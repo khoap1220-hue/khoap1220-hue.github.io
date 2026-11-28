@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark" data-root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>(function(){try{var t=localStorage.getItem("kp_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);try{if(localStorage.getItem("kp_motion")==="off")document.documentElement.classList.add("motion-reduced");}catch(_){}}catch(e){}})();</script>
+  <title>Giải pháp Tự động hóa VietQR, Webhook &amp; Tích hợp API 48h — Khoa Phan (khoaphan.dev/vn)</title>
+  <meta name="description" content="Triển khai trọn gói Bot bán hàng tự động VietQR/SePay 24/7, đồng bộ Haravan/Sapo/Shopify <-> Lark Base/ERP &amp; bộ công cụ n8n/API từ 490.000đ. Bàn giao 24–48h, nghiệm thu demo chạy thật mới chuyển khoản VietQR." />
+  <meta name="author" content="Khoa Phan (Phan Đăng Khoa)" />
+  <meta name="theme-color" content="#0B1014" />
+  <link rel="canonical" href="https://khoaphan.dev/vn/" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://khoaphan.dev/vn/" />
+  <meta property="og:title" content="Tự động hóa VietQR, Bot Bán Hàng &amp; Pilot API 48h — Khoa Phan" />
+  <meta property="og:description" content="3 gói cố định từ 490.000đ đến 1.650.000đ: bộ nguồn n8n/API, Bot đối soát VietQR/SePay 24/7, và Pilot đồng bộ Haravan/Sapo/Shopify <-> Lark Base/ERP. Thanh toán VietQR sau khi nghiệm thu demo." />
+  <meta property="og:image" content="https://khoaphan.dev/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@KPhan407" />
+  <meta name="twitter:title" content="Giải pháp Tự động hóa VietQR &amp; Pilot API 48h — Khoa Phan" />
+  <meta name="twitter:description" content="22+ PR mã nguồn mở quốc tế đã merge • 5 Official MCP Servers • 2 Apify Actors • Bàn giao 24–48h, thanh toán VietQR sau khi nghiệm thu demo chạy thật." />
+  <meta name="twitter:image" content="https://khoaphan.dev/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/main.css" />
+  <style>
+    .vn-pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 28px;
+      align-items: stretch;
+    }
+    .vn-tier-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      box-shadow: var(--shadow-card);
+      transition: border-color var(--dur-std) var(--ease), transform var(--dur-std) var(--ease);
+    }
+    .vn-tier-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+    .vn-tier-featured {
+      border-color: rgba(51, 246, 246, 0.48);
+      background: linear-gradient(180deg, rgba(51, 246, 246, 0.05) 0%, var(--bg-surface) 38%);
+    }
+    [data-theme="light"] .vn-tier-featured {
+      border-color: rgba(14, 116, 144, 0.45);
+      background: linear-gradient(180deg, rgba(14, 116, 144, 0.06) 0%, var(--bg-surface) 38%);
+    }
+    .vn-price-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .vn-price-vnd {
+      font-family: var(--font-display);
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--accent);
+    }
+    .vn-price-usd {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .vn-guarantee-banner {
+      margin-top: 24px;
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(16, 185, 129, 0.36);
+      background: var(--verified-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .vn-guarantee-text {
+      font-size: 0.94rem;
+      color: var(--text-primary);
+      line-height: 1.55;
+      max-width: 760px;
+    }
+    .vn-cta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+    }
+    .vn-cta-stack .btn {
+      width: 100%;
+      white-space: normal;
+      text-align: center;
+      line-height: 1.35;
+      padding: 10px 14px;
+      height: auto;
+    }
+    .vn-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+    .vn-step-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      min-width: 0;
+    }
+    .vn-step-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .vn-proof-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+    }
+    .vn-brief-box {
+      background: var(--bg-surface);
+      border: 1px solid rgba(51, 246, 246, 0.36);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-top: 24px;
+      box-shadow: var(--shadow-card);
+    }
+    [data-theme="light"] .vn-brief-box {
+      border-color: rgba(14, 116, 144, 0.36);
+    }
+    .vn-brief-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .vn-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .vn-chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 4px 10px;
+      border-radius: 5px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      overflow-wrap: anywhere;
+    }
+    .vn-chip:hover {
+      border-color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    @media (max-width: 980px) {
+      .vn-pricing-grid,
+      .vn-steps-grid,
+      .vn-proof-grid,
+      .vn-brief-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 480px) {
+      .editorial-h1, .metric-card, .status-pill, .vn-guarantee-text { overflow-wrap: anywhere; word-break: break-word; min-width: 0; }
+      .status-pill { max-width: 100%; }
+      .vn-tier-card,
+      .vn-brief-box {
+        padding: 18px 14px;
+      }
+      .hero-cta-row .btn {
+        white-space: normal;
+        height: auto;
+        padding: 10px 14px;
+        line-height: 1.35;
+        flex: 1 1 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Chuyển tới nội dung chính</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-lockup" href="../" aria-label="Trang chủ Khoa Phan">
+        <img class="brand-mark" src="../assets/logo-kp-mark.svg" alt="Biểu trưng KP" width="34" height="34" />
+        <span class="brand-name">
+          <span class="brand-title">Khoa Phan</span>
+          <span class="brand-sub">khoaphan.dev/vn</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Điều hướng chính">
+        <a class="nav-link" href="../">Trang chủ</a>
+        <a class="nav-link" href="../services/">Services (EN)</a>
+        <a class="nav-link active" href="./">Việt Nam</a>
+        <a class="nav-link" href="../writing/">Bài viết</a>
+        <a class="nav-link" href="../journal/">Nhật ký</a>
+        <a class="nav-link" href="../resume/">Hồ sơ</a>
+        <a class="nav-link" href="../links/">Liên kết</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" data-open-cmdk aria-label="Tìm kiếm trang (Ctrl+K)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="kbd-hint">⌘K</span>
+        </button>
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Chuyển giao diện sáng tối"><span data-theme-label>PAPER</span></button>
+        <a class="btn btn-primary btn-sm header-cta-desktop" href="#dat-goi-vietqr">Đặt Pilot 48h</a>
+        <button type="button" id="mobile-menu-toggle" class="icon-btn mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Mở trình đơn di động">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-drawer" class="mobile-drawer" aria-label="Điều hướng di động">
+      <a class="nav-link" href="../">Trang chủ</a>
+      <a class="nav-link" href="../services/">Services (English)</a>
+      <a class="nav-link active" href="./">Bảng giá Việt Nam (VietQR)</a>
+      <a class="nav-link" href="../writing/">Bài viết Kỹ thuật</a>
+      <a class="nav-link" href="../journal/">Nhật ký GitHub</a>
+      <a class="nav-link" href="../resume/">Hồ sơ / CV</a>
+      <a class="nav-link" href="../links/">Liên kết</a>
+      <a class="btn btn-primary" style="margin-top:8px;" href="#dat-goi-vietqr">Gửi yêu cầu Pilot 48h</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-eyebrow">
+          <span class="status-pill"><span class="status-dot"></span><span>NGHIỆM THU DEMO CHẠY THẬT MỚI CHUYỂN KHOẢN VIETQR</span></span>
+          <span class="tag tag-accent">100% BẤT ĐỒNG BỘ • KHÔNG HỌP RƯỜM RÀ</span>
+        </div>
+
+        <h1 class="editorial-h1" style="max-width:920px;">
+          Tự động hóa <em>VietQR / SePay</em>, đồng bộ <em>Haravan · Sapo · Shopify</em> &amp; <em>Lark Base / ERP</em> trong 24–48 giờ.
+        </h1>
+
+        <p class="hero-lead" style="max-width:780px;">
+          Dành riêng cho Shop TMĐT, Agency triển khai và Doanh nghiệp tại Việt Nam cần tách nhanh đầu việc kỹ thuật backend/API với chi phí trọn gói rõ ràng từ <strong>490.000đ</strong>. Tôi là <strong>Khoa Phan</strong> — <strong>Nguyên Trưởng bộ phận R&amp;D tại Tập đoàn APECGLOBAL (2020–2023, vai trò cũ)</strong>, tác giả <strong>22+ PR mã nguồn mở quốc tế đã merge</strong>, bàn giao <strong>100% qua đặc tả văn bản + Git PR kèm kiểm thử tự động + video quay màn hình demo 2 phút</strong>.
+        </p>
+
+        <div class="hero-cta-row">
+          <a class="btn btn-primary" href="#bang-gia-vietqr">Xem 3 Gói VietQR (Từ 490.000đ) ↓</a>
+          <a class="btn btn-secondary" href="#bang-chung-thuc-te">Kiểm chứng 22+ PR &amp; MCP Live</a>
+          <a class="btn btn-secondary" href="#dat-goi-vietqr">Tạo Email Đặc tả 15 giây</a>
+          <a class="btn btn-ghost" href="../services/">English / Contra ($65) →</a>
+        </div>
+
+        <div class="metrics-strip" aria-label="Chỉ số kỹ thuật đã kiểm chứng">
+          <div class="metric-card">
+            <div class="metric-val">22+ PR</div>
+            <div class="metric-label">Mã nguồn mở quốc tế đã merge</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">5 MCP</div>
+            <div class="metric-label">Official MCP Registry Servers</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">2 Actors</div>
+            <div class="metric-label">Apify Store chạy công khai</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">24–48h</div>
+            <div class="metric-label">Bàn giao + Bảo hành 30 ngày</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 GÓI DỊCH VỤ VIETQR -->
+    <section id="bang-gia-vietqr" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">01 // BẢNG GIÁ TRỌN GÓI DÀNH CHO KHÁCH HÀNG &amp; AGENCY VIỆT NAM</div>
+            <h2>3 Gói Triển Khai Nhanh — <em>Không Phí Ẩn, Thanh Toán Sau Demo</em></h2>
+            <p class="section-desc" style="max-width:760px;">
+              Chọn tải bộ mã nguồn cài ngay hoặc đặt triển khai trọn gói. Riêng Gói Shop Tự Động và Gói Pilot 48h, anh/chị <strong>kiểm tra demo chạy thật và kết quả test đạt 100% rồi mới chuyển khoản VietQR MBBank</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div class="vn-pricing-grid">
+          <!-- Gói 1: Tự Cài -->
+          <article class="vn-tier-card" id="goi-tu-cai">
+            <div class="card-top">
+              <div>
+                <h3 class="card-title">1. Gói Tự Cài (Mã nguồn + Tài liệu)</h3>
+                <div class="card-subtitle">PACK-02 n8n hoặc KIT-03 API • Nhận ngay</div>
+              </div>
+              <span class="tag tag-verified">TỰ TRIỂN KHAI</span>
+            </div>
+            <div class="vn-price-row">
+              <span class="vn-price-vnd">490.000đ</span>
+              <span class="vn-price-usd">(~$19 USD)</span>
+            </div>
+            <p class="card-body">
+              Phù hợp team kỹ thuật hoặc chủ shop đã có VPS/n8n muốn sở hữu trọn bộ mã nguồn sạch kèm hướng dẫn tiếng Việt từng bước để chạy nội bộ không giới hạn.
+            </p>
+            <ul class="check-list">
+              <li><span>Chọn bộ <strong>PACK-02 n8n SMB Automation</strong> (workflow JSON webhook chống trùng, đồng bộ CRM, cảnh báo sự cố) HOẶC <strong>KIT-03 API Kiểm toán WCAG/EAA</strong> (Docker + FastAPI)</span></li>
+              <li><span>Tài liệu hướng dẫn cấu hình chi tiết bằng tiếng Việt + file biến môi trường mẫu an toàn</span></li>
+              <li><span>Toàn quyền chạy tự chủ trên hạ tầng riêng, không phát sinh phí SaaS hằng tháng</span></li>
+            </ul>
+            <div class="vn-cta-stack">
+              <a class="btn btn-secondary" href="https://khoapster1.gumroad.com/l/eaa-wcag-auditor-api" target="_blank" rel="noopener noreferrer">Tải ngay KIT-03 trên Gumroad ($19) ↗</a>
+              <a class="btn btn-secondary" href="https://khoapster1.gumroad.com/l/n8n-smb-automation-pack" target="_blank" rel="noopener noreferrer">Xem PACK-02 n8n trên Gumroad ($29) ↗</a>
+              <a class="btn btn-primary" href="mailto:khoa@khoaphan.dev?subject=%5Bkhoaphan.dev%2Fvn%5D%20%C4%90%E1%BA%B7t%20G%C3%B3i%20T%E1%BB%B1%20C%C3%A0i%20490.000%C4%91%20%28PACK-02%20%2F%20KIT-03%29&amp;body=Ch%C3%A0o%20Khoa%2C%0A%0AM%C3%ACnh%20mu%E1%BB%91n%20%C4%91%E1%BA%B7t%20G%C3%B3i%20T%E1%BB%B1%20C%C3%A0i%20490.000%C4%91%20qua%20VietQR.%0AB%E1%BB%99%20c%C3%B4ng%20c%E1%BB%A5%20ch%E1%BB%8Dn%20%28PACK-02%20ho%E1%BA%B7c%20KIT-03%29%3A%20%0AEmail%20nh%E1%BA%ADn%20file%20%26%20h%C6%B0%E1%BB%9Bng%20d%E1%BA%ABn%20ti%E1%BA%BFng%20Vi%E1%BB%87t%3A%20">Đặt qua VietQR (490.000đ) — Gửi Email ↗</a>
+            </div>
+          </article>
+
+          <!-- Gói 2: Shop Tự Động VietQR -->
+          <article class="vn-tier-card" id="goi-shop-vietqr">
+            <div class="card-top">
+              <div>
+                <h3 class="card-title">2. Gói Shop Tự Động VietQR</h3>
+                <div class="card-subtitle">Bot Telegram + Đối soát VietQR/SePay 24/7 • 24h</div>
+              </div>
+              <span class="tag tag-accent">BÀN GIAO 24H</span>
+            </div>
+            <div class="vn-price-row">
+              <span class="vn-price-vnd">990.000đ</span>
+              <span class="vn-price-usd">(~$39 USD)</span>
+            </div>
+            <p class="card-body">
+              Cài đặt hoàn chỉnh hệ thống <strong>Bot Telegram bán hàng số</strong> tự tạo mã QR, tự động đối soát chuyển khoản VietQR/SePay 24/7 và trả hàng tức thì trên nền tảng <strong>KIT-01</strong> có sẵn.
+            </p>
+            <ul class="check-list">
+              <li><span>Khóa chống trùng lặp webhook <code>SQLite WAL</code> + kiểm tra chữ ký HMAC — không bao giờ cộng tiền hoặc giao đơn 2 lần khi mạng giật</span></li>
+              <li><span>Tự động trừ kho nguyên tử, gửi key/tài liệu số ngay sau khi tiền về và ghi nhận lịch sử bảo hành</span></li>
+              <li><span>Cài đặt chạy thật trên VPS của anh/chị trong 24h + video quay màn hình hướng dẫn quản trị + bảo hành lỗi 30 ngày</span></li>
+            </ul>
+            <div class="vn-cta-stack">
+              <a class="btn btn-primary" href="mailto:khoa@khoaphan.dev?subject=%5Bkhoaphan.dev%2Fvn%5D%20%C4%90%E1%BA%B7t%20G%C3%B3i%20Shop%20T%E1%BB%B1%20%C4%90%E1%BB%99ng%20VietQR%20990.000%C4%91%20%2824h%29&amp;body=Ch%C3%A0o%20Khoa%2C%0A%0AM%C3%ACnh%20mu%E1%BB%91n%20tri%E1%BB%83n%20khai%20G%C3%B3i%20Shop%20T%E1%BB%B1%20%C4%90%E1%BB%99ng%20VietQR%20%28990.000%C4%91%20-%20b%C3%A0n%20giao%2024h%2C%20thanh%20to%C3%A1n%20VietQR%20sau%20demo%29.%0AS%E1%BA%A3n%20ph%E1%BA%A9m%20s%E1%BB%91%20%C4%91ang%20b%C3%A1n%3A%20%0AC%E1%BB%95ng%20%C4%91%E1%BB%91i%20so%C3%A1t%20%28SePay%20%2F%20Casso%20%2F%20kh%C3%A1c%29%3A%20%0A%C4%90%C3%A3%20c%C3%B3%20VPS%20hay%20c%E1%BA%A7n%20t%C6%B0%20v%E1%BA%A5n%3A%20">Đặt Triển Khai 24h (990.000đ) ↗</a>
+              <a class="btn btn-secondary" href="https://khoapster1.gumroad.com/l/auto-fulfillment-shop-kit" target="_blank" rel="noopener noreferrer">Hoặc tải nguồn KIT-01 trên Gumroad ($39) ↗</a>
+            </div>
+          </article>
+
+          <!-- Gói 3: Pilot Agency & Doanh nghiệp -->
+          <article class="vn-tier-card vn-tier-featured" id="goi-pilot-agency">
+            <div class="card-top">
+              <div>
+                <h3 class="card-title">3. Gói Pilot Agency &amp; Doanh nghiệp</h3>
+                <div class="card-subtitle">Haravan / Sapo / Shopify &lt;-&gt; Lark Base / ERP • 48h</div>
+              </div>
+              <span class="tag tag-verified">PHỔ BIẾN NHẤT</span>
+            </div>
+            <div class="vn-price-row">
+              <span class="vn-price-vnd">1.650.000đ</span>
+              <span class="vn-price-usd">(~$65 USD)</span>
+            </div>
+            <p class="card-body">
+              Gói thử nghiệm rủi ro bằng 0 cho Agency &amp; Doanh nghiệp bán lẻ: đóng gói hoàn chỉnh <strong>1 luồng đồng bộ API/Webhook sản xuất thực tế</strong> trong 48 giờ, bàn giao mã nguồn sạch qua Git PR kèm kiểm thử tự động.
+            </p>
+            <ul class="check-list">
+              <li><span>Đồng bộ đơn hàng / tồn kho / khách hàng giữa <strong>Haravan, Sapo, Shopify</strong> với <strong>Lark Base, Google Sheets, PostgreSQL hoặc ERP</strong></span></li>
+              <li><span>Hoặc xây dựng <strong>Webhook đối soát VietQR/SePay chống ghi trùng 100%</strong>, xử lý lỗi form/SMTP rơi lead, hoặc custom n8n node</span></li>
+              <li><span><strong>Thanh toán chuyển khoản VietQR MBBank sau khi nghiệm thu demo chạy thật</strong> (thông tin mã QR thanh toán gửi riêng trong email nghiệm thu — bảo hành kỹ thuật 30 ngày)</span></li>
+            </ul>
+            <div class="vn-cta-stack">
+              <a class="btn btn-primary" href="#dat-goi-vietqr">Khởi chạy Pilot 48h — 1.650.000đ ↓</a>
+              <a class="btn btn-secondary" href="https://contra.com/s/lUkcc27W-48-hour-starter-milestone-2-tool-mcp-api-or-webhook-fix" target="_blank" rel="noopener noreferrer">Hoặc Ký quỹ 0% phí trên Contra ($65) ↗</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="vn-guarantee-banner" role="note" aria-label="Cam kết thanh toán sau nghiệm thu">
+          <div class="vn-guarantee-text">
+            <strong>Cam kết Minh bạch &amp; Rủi ro 0đ cho Khách hàng Việt Nam:</strong> Không thu cọc trước cho Gói Pilot 48h. Anh/chị gửi mô tả ngắn bằng văn bản → Tôi chốt phạm vi trong 2–4 giờ → Bàn giao demo chạy thật kèm mã nguồn &amp; test xanh → Nghiệm thu xong mới nhận mã QR chuyển khoản <strong>VietQR MBBank</strong> qua email chính chủ <code>khoa@khoaphan.dev</code>.
+          </div>
+          <span class="tag tag-verified">BẢO HÀNH 30 NGÀY</span>
+        </div>
+
+        <div class="vn-steps-grid" aria-label="Quy trình 4 bước bất đồng bộ">
+          <div class="vn-step-card">
+            <div class="vn-step-num">BƯỚC 01 // 15 GIÂY</div>
+            <h3 class="card-title" style="font-size:1rem;">Gửi Đặc tả Văn bản</h3>
+            <p class="card-body" style="margin-top:6px;">Gửi link hệ thống, đầu vào/đầu ra mong muốn qua email. Không cần sắp lịch họp làm mất thời gian của team.</p>
+          </div>
+          <div class="vn-step-card">
+            <div class="vn-step-num">BƯỚC 02 // 2–4 GIỜ</div>
+            <h3 class="card-title" style="font-size:1rem;">Chốt Phạm vi Cố định</h3>
+            <p class="card-body" style="margin-top:6px;">Tôi phản hồi bản đặc tả kỹ thuật ngắn gọn, danh sách đầu mục kiểm thử và mốc bàn giao 24h–48h cố định.</p>
+          </div>
+          <div class="vn-step-card">
+            <div class="vn-step-num">BƯỚC 03 // 24–48 GIỜ</div>
+            <h3 class="card-title" style="font-size:1rem;">Bàn giao PR + Video Demo</h3>
+            <p class="card-body" style="margin-top:6px;">Nhận mã nguồn sạch trên GitHub/ZIP, báo cáo unit/integration test tự động và video quay màn hình demo chạy thật 2 phút.</p>
+          </div>
+          <div class="vn-step-card">
+            <div class="vn-step-num">BƯỚC 04 // NGHIỆM THU</div>
+            <h3 class="card-title" style="font-size:1rem;">Chuyển khoản VietQR</h3>
+            <p class="card-body" style="margin-top:6px;">Xác nhận chạy đúng thực tế rồi thanh toán VietQR MBBank theo thông tin gửi trong thư nghiệm thu. Bảo hành lỗi 30 ngày.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BẰNG CHỨNG MÃ NGUỒN THẬT -->
+    <section id="bang-chung-thuc-te" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">02 // BẰNG CHỨNG MÃ NGUỒN CÔNG KHAI — BẤM KIỂM CHỨNG TRỰC TIẾP</div>
+            <h2>Năng lực Thực chiến Đã Kiểm chứng <em>Trên Dự án Quốc tế</em></h2>
+            <p class="section-desc" style="max-width:780px;">
+              <strong>Nguyên Trưởng bộ phận R&amp;D tại Tập đoàn APECGLOBAL (2020–2023, vai trò cũ)</strong> — hiện hoạt động độc lập chuyên sâu Python, TypeScript, Go, Rust, Webhook tài chính và hệ sinh thái AI/MCP. Mọi con số dưới đây đều có liên kết mở kiểm chứng trực tiếp.
+            </p>
+          </div>
+        </div>
+
+        <div class="vn-proof-grid">
+          <article class="card">
+            <div class="card-top">
+              <div>
+                <h3 class="card-title">22+ PR Mã nguồn Mở Quốc tế Đã Merge</h3>
+                <div class="card-subtitle">Kiểm chứng trực tiếp lịch sử GitHub @khoap1220-hue</div>
+              </div>
+              <span class="tag tag-verified">22+ MERGED</span>
+            </div>
+            <p class="card-body">
+              Bao gồm <strong>Lelu-ai/lelu#160</strong> (Python SDK xác thực AI Agent được founder merge thẳng vào nhánh chính sau <strong>30 phút</strong> với <code>122/122</code> bài test xanh), <strong>Miracle656/veil#1350</strong> (đồng bộ 4 nhóm thông báo mobile, merge 28/11/2026), <strong>solana-foundation/program-examples#760</strong> và 3 PR backend SQLite/rate-limit tại <strong>Altacon-Labs/RevMarket</strong>.
+            </p>
+            <div class="vn-chip-row">
+              <a class="vn-chip" href="https://github.com/Lelu-ai/lelu/pull/160" target="_blank" rel="noopener noreferrer">Lelu-ai/lelu#160 ↗</a>
+              <a class="vn-chip" href="https://github.com/Miracle656/veil/pull/1350" target="_blank" rel="noopener noreferrer">Miracle656/veil#1350 ↗</a>
+              <a class="vn-chip" href="https://github.com/Altacon-Labs/RevMarket/pull/42" target="_blank" rel="noopener noreferrer">RevMarket#42 ↗</a>
+              <a class="vn-chip" href="https://github.com/khoap1220-hue/ts-idempotent-webhook-guard" target="_blank" rel="noopener noreferrer">Webhook Guard (MIT) ↗</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <div>
+                <h3 class="card-title">5 Official MCP Servers &amp; 2 Apify Store Actors</h3>
+                <div class="card-subtitle">Hạ tầng đang vận hành công khai trên kho chính thức</div>
+              </div>
+              <span class="tag tag-accent">LIVE PRODUCTION</span>
+            </div>
+            <p class="card-body">
+              Tác giả <strong>5 máy chủ MCP</strong> đã niêm yết trên Official Anthropic MCP Registry &amp; Glama, <strong>2 Apify Store Actors</strong> chạy quét trực tiếp trên trình duyệt và <strong>3 bộ Gumroad Toolkits</strong> (<code>KIT-01</code>, <code>PACK-02</code>, <code>KIT-03</code>) sẵn sàng tải ngay.
+            </p>
+            <div class="vn-chip-row">
+              <a class="vn-chip" href="https://glama.ai/mcp/servers/khoap1220-hue/caido-mcp" target="_blank" rel="noopener noreferrer">caido-mcp ↗</a>
+              <a class="vn-chip" href="https://glama.ai/mcp/servers/khoap1220-hue/wakatime-mcp" target="_blank" rel="noopener noreferrer">wakatime-mcp ↗</a>
+              <a class="vn-chip" href="https://glama.ai/mcp/servers/khoap1220-hue/shopnex-mcp" target="_blank" rel="noopener noreferrer">shopnex-mcp ↗</a>
+              <a class="vn-chip" href="https://glama.ai/mcp/servers/khoap1220-hue/trefle-mcp" target="_blank" rel="noopener noreferrer">trefle-mcp ↗</a>
+              <a class="vn-chip" href="https://glama.ai/mcp/servers/khoap1220-hue/blender-mcp-suite" target="_blank" rel="noopener noreferrer">blender-mcp-suite ↗</a>
+              <a class="vn-chip" href="https://apify.com/khoaphan/eaa-accessibility-auditor" target="_blank" rel="noopener noreferrer">Apify: EAA Auditor ↗</a>
+              <a class="vn-chip" href="https://apify.com/khoaphan/b2b-contact-auditor" target="_blank" rel="noopener noreferrer">Apify: B2B Auditor ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TẠO EMAIL ĐẶT GÓI NHANH -->
+    <section id="dat-goi-vietqr" class="section">
+      <div class="container">
+        <div class="section-header" style="margin-bottom:12px;">
+          <div>
+            <div class="section-kicker">03 // KHỞI TẠO ĐẶC TẢ NHANH TRONG 15 GIÂY</div>
+            <h2>Gửi Yêu Cầu Triển Khai <em>(100% Văn bản • Phản hồi &lt; 4h)</em></h2>
+            <p class="section-desc" style="max-width:740px;">
+              Chọn gói mong muốn và điền ngắn gọn hệ thống cần kết nối để tạo sẵn email gửi trực tiếp tới <code>khoa@khoaphan.dev</code>.
+            </p>
+          </div>
+        </div>
+
+        <div class="vn-brief-box">
+          <div class="vn-brief-grid">
+            <div class="form-field">
+              <label for="vn-pkg">1. Chọn Gói Triển Khai</label>
+              <select id="vn-pkg" class="form-select">
+                <option value="pilot_1650">Gói Pilot Agency &amp; Doanh nghiệp — 1.650.000đ (48h • VietQR sau demo)</option>
+                <option value="shop_990">Gói Shop Tự Động VietQR — 990.000đ (24h • Bot Telegram + SePay/VietQR)</option>
+                <option value="self_490">Gói Tự Cài — 490.000đ (Bộ nguồn PACK-02 n8n hoặc KIT-03 API + hướng dẫn VN)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="vn-stack">2. Hệ thống / Website cần tích hợp</label>
+              <input id="vn-stack" class="form-input" type="text" placeholder="VD: Haravan <-> Lark Base, Sapo <-> Sheets, WordPress SMTP, Bot Telegram..." />
+            </div>
+          </div>
+          <div class="form-field" style="margin-top:4px;">
+            <label for="vn-notes">3. Mô tả ngắn đầu việc hoặc lỗi cần xử lý</label>
+            <textarea id="vn-notes" class="form-textarea" style="min-height:84px;" placeholder="VD: Cần đồng bộ đơn hàng mới từ Shopify/Haravan sang Lark Base chống trùng lặp, hoặc sửa form liên hệ WordPress bị lỗi gửi mail..."></textarea>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-top:12px;">
+            <span id="vn-summary-line" style="font-family:var(--font-mono); font-size:0.8rem; color:var(--verified);">
+              ✔ Gói Pilot 48h • 1.650.000đ • Thanh toán VietQR MBBank sau khi nghiệm thu demo chạy thật
+            </span>
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <a id="vn-mailto-btn" class="btn btn-primary" href="mailto:khoa@khoaphan.dev?subject=%5Bkhoaphan.dev%2Fvn%5D%20G%C3%B3i%20Pilot%20Agency%20%26%20Doanh%20nghi%E1%BB%87p%20%E2%80%94%201.650.000%C4%91">Mở Email Gửi Đặc Tả Ngay ↗</a>
+              <button type="button" id="vn-copy-btn" class="btn btn-secondary">Sao chép Nội dung Brief</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-editorial">
+      <div>
+        <div class="footer-loop-title">Cần tách nhánh backend/API gọn trong 48h?</div>
+        <p style="max-width:480px;">100% bất đồng bộ qua đặc tả văn bản &amp; GitHub PR kèm kiểm thử tự động — không họp trực tuyến, nghiệm thu demo xong mới thanh toán VietQR.</p>
+        <div class="footer-pills">
+          <a class="footer-pill" href="mailto:khoa@khoaphan.dev">Email &nbsp;<code>khoa@khoaphan.dev</code></a>
+          <a class="footer-pill" href="https://github.com/khoap1220-hue" target="_blank" rel="noopener noreferrer">GitHub &nbsp;<code>@khoap1220-hue</code></a>
+          <a class="footer-pill" href="../services/">English Services &nbsp;<code>$65+</code></a>
+          <button type="button" class="footer-pill" data-open-cmdk>Tìm kiếm &nbsp;<code>⌘K</code></button>
+        </div>
+      </div>
+      <div class="footer-right">
+        <div style="display:flex; align-items:center; gap:10px; font-family:var(--font-mono); font-size:0.8rem;">
+          <img src="../assets/logo-kp-mark.svg" alt="Khoa Phan KP Monogram" width="24" height="24" />
+          <span>&copy; 2026 KHOA PHAN • khoaphan.dev/vn</span>
+        </div>
+        <div class="footer-links">
+          <a href="../">Trang chủ</a>
+          <a href="../services/">Services (EN)</a>
+          <a href="./">Việt Nam</a>
+          <a href="../writing/">Bài viết</a>
+          <a href="../resume/">Hồ sơ</a>
+          <a href="../privacy/">Quyền riêng tư</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/i18n.js?v=20261128c" defer></script>
+  <script>
+    (function () {
+      "use strict";
+      var PKGS = {
+        pilot_1650: {
+          title: "Gói Pilot Agency & Doanh nghiệp — 1.650.000đ (48h)",
+          summary: "✔ Gói Pilot 48h • 1.650.000đ • Thanh toán VietQR MBBank sau khi nghiệm thu demo chạy thật"
+        },
+        shop_990: {
+          title: "Gói Shop Tự Động VietQR — 990.000đ (24h)",
+          summary: "✔ Gói Shop Tự Động 24h • 990.000đ • Bot Telegram + đối soát VietQR/SePay 24/7 (KIT-01)"
+        },
+        self_490: {
+          title: "Gói Tự Cài — 490.000đ (PACK-02 / KIT-03 + Hướng dẫn VN)",
+          summary: "✔ Gói Tự Cài • 490.000đ (~$19) • Bộ mã nguồn PACK-02 n8n hoặc KIT-03 API + hướng dẫn tiếng Việt"
+        }
+      };
+
+      var pkgEl = document.getElementById("vn-pkg");
+      var stackEl = document.getElementById("vn-stack");
+      var notesEl = document.getElementById("vn-notes");
+      var summaryEl = document.getElementById("vn-summary-line");
+      var mailBtn = document.getElementById("vn-mailto-btn");
+      var copyBtn = document.getElementById("vn-copy-btn");
+      if (!pkgEl || !mailBtn) return;
+
+      function getRefTag() {
+        var a = window.__kpAttribution || null;
+        if (a && (a.lastRef || a.firstSource) && (a.lastRef || a.firstSource) !== "direct") {
+          return String(a.lastRef || a.firstSource).replace(/[^a-zA-Z0-9._/-]+/g, "-").slice(0, 36);
+        }
+        try {
+          var sp = new URLSearchParams(window.location.search || "");
+          var r = sp.get("ref") || sp.get("utm_source") || "";
+          if (r) return r.replace(/[^a-zA-Z0-9._/-]+/g, "-").slice(0, 36);
+        } catch (_) {}
+        return "";
+      }
+
+      function buildBody() {
+        var p = PKGS[pkgEl.value] || PKGS.pilot_1650;
+        var stack = stackEl && stackEl.value.trim() ? stackEl.value.trim() : "(Ghi rõ nền tảng: Haravan/Sapo/Shopify/Lark Base/WordPress/Telegram...)";
+        var notes = notesEl && notesEl.value.trim() ? notesEl.value.trim() : "(Mô tả ngắn luồng cần tự động hóa hoặc lỗi cần khắc phục)";
+        var ref = getRefTag();
+        return {
+          subject: "[khoaphan.dev/vn] " + p.title + (ref ? " [via " + ref + "]" : ""),
+          body: [
+            "Chào Khoa,",
+            "",
+            "Gói quan tâm: " + p.title,
+            "Hình thức phối hợp: 100% bất đồng bộ qua đặc tả văn bản + Git PR & video demo 2 phút",
+            "Thanh toán: Chuyển khoản VietQR MBBank sau khi nghiệm thu demo chạy thật",
+            ref ? "Nguồn giới thiệu: " + ref : "Nguồn: khoaphan.dev/vn",
+            "Hệ thống / Website: " + stack,
+            "",
+            "Mục tiêu & đầu việc cụ thể:",
+            notes
+          ].join("\n"),
+          summary: p.summary
+        };
+      }
+
+      function sync() {
+        var payload = buildBody();
+        if (summaryEl) summaryEl.textContent = payload.summary;
+        mailBtn.setAttribute(
+          "href",
+          "mailto:khoa@khoaphan.dev?subject=" + encodeURIComponent(payload.subject) + "&body=" + encodeURIComponent(payload.body)
+        );
+      }
+
+      pkgEl.addEventListener("change", sync);
+      if (stackEl) stackEl.addEventListener("input", sync);
+      if (notesEl) notesEl.addEventListener("input", sync);
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+          var payload = buildBody();
+          var text = payload.subject + "\n\n" + payload.body;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              copyBtn.textContent = "Đã sao chép ✓";
+              setTimeout(function () { copyBtn.textContent = "Sao chép Nội dung Brief"; }, 2200);
+            }).catch(function () {});
+          }
+        });
+      }
+      window.addEventListener("DOMContentLoaded", sync);
+      sync();
+    })();
+  </script>
+</body>
+</html>

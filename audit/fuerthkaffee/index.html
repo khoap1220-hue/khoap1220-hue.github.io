@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark" data-root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <script>(function(){try{var t=localStorage.getItem("kp_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);try{if(localStorage.getItem("kp_motion")==="off")document.documentElement.classList.add("motion-reduced");}catch(_){}}catch(e){}})();</script>
+  <title>Live Technical Diagnostic: fuerthkaffee.at (2026-11-28) — Khoa Phan</title>
+  <meta name="description" content="Private read-only public HTML, BaFG/EAA &amp; HTTP header diagnostic snapshot for fuerthkaffee.at captured on 2026-11-28." />
+  <meta name="theme-color" content="#0B1014" />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/tokens.css" />
+  <link rel="stylesheet" href="../../css/main.css" />
+  <style>
+    .diag-table-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-surface); }
+    .diag-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    .diag-table th, .diag-table td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--border-subtle); vertical-align: top; }
+    .diag-table tr:last-child td { border-bottom: none; }
+    .diag-table th { font-family: var(--font-mono); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); background: var(--bg-elevated); }
+    .sev-high { display: inline-flex; padding: 3px 8px; border-radius: 4px; font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600; background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.42); color: #F87171; }
+    [data-theme="light"] .sev-high { color: #B91C1C; background: rgba(220, 38, 38, 0.10); }
+    .sev-med { display: inline-flex; padding: 3px 8px; border-radius: 4px; font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600; background: var(--progress-subtle); border: 1px solid rgba(245, 158, 11, 0.4); color: var(--progress); }
+    .cta-dual { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 28px 0; }
+    .cta-box { background: var(--bg-surface); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); padding: 22px; display: flex; flex-direction: column; gap: 12px; min-width: 0; overflow-wrap: anywhere; }
+    .cta-box-primary { border-color: rgba(51, 246, 246, 0.48); }
+    [data-theme="light"] .cta-box-primary { border-color: rgba(14, 116, 144, 0.45); }
+    .cta-box .btn { width: 100%; white-space: normal; height: auto; padding: 11px 14px; line-height: 1.35; text-align: center; }
+    .editorial-h1, .metric-card, .metric-val, .metric-label, .hero-lead, .status-pill, .prose { overflow-wrap: anywhere; word-break: break-word; min-width: 0; }
+    .status-pill { max-width: 100%; }
+    @media (max-width: 768px) { .cta-dual { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 480px) { .editorial-h1 { font-size: 1.5rem !important; } .metric-val { font-size: 1.2rem; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-lockup" href="../../" aria-label="Khoa Phan Home">
+        <img class="brand-mark" src="../../assets/logo-kp-mark.svg" alt="KP Monogram" width="34" height="34" />
+        <span class="brand-name">
+          <span class="brand-title">Khoa Phan</span>
+          <span class="brand-sub">private diagnostic</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="../../">Index</a>
+        <a class="nav-link" href="../../services/">Services</a>
+        <a class="nav-link" href="../../writing/">Writing</a>
+        <a class="nav-link" href="../../resume/">Resume</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle theme"><span data-theme-label>PAPER</span></button>
+        <a class="btn btn-primary btn-sm header-cta-desktop" href="#conversion-options">48h Fix ($65)</a>
+        <button type="button" id="mobile-menu-toggle" class="icon-btn mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
+      <a class="nav-link" href="../../">Index</a>
+      <a class="nav-link" href="../../services/">Services</a>
+      <a class="nav-link" href="../../writing/">Writing</a>
+      <a class="nav-link" href="../../resume/">Resume</a>
+      <a class="btn btn-primary" style="margin-top:8px;" href="#conversion-options">48h Fix ($65)</a>
+    </div>
+  </header>
+
+  <main id="main-content" class="container-narrow" style="padding-top:44px; padding-bottom:84px;">
+    <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+      <span class="status-pill"><span class="status-dot"></span><span>PRIVATE LINK • NOINDEX • VERIFIED 2026-11-28</span></span>
+      <span class="tag tag-accent">AT / EU BaFG § 14 &amp; WCAG 2.2 AA</span>
+    </div>
+
+    <h1 class="editorial-h1" style="font-size:clamp(1.9rem,3.8vw,2.85rem); margin-bottom:14px;">
+      Live Technical Diagnostic: <em>fuerthkaffee.at</em>
+    </h1>
+    <p class="hero-lead" style="margin-bottom:24px;">
+      Read-only, non-intrusive public HTML, endpoint, header, and passive DNS verification run on <strong>2026-11-28 (16:00 UTC)</strong> against <code>https://www.fuerthkaffee.at/</code> (WordPress / WooCommerce on Apache). This private link is excluded from search engines (<code>noindex, nofollow</code>) to protect business privacy.
+    </p>
+
+    <div class="metrics-strip" style="margin-top:0; margin-bottom:28px;" aria-label="Verified audit summary">
+      <div class="metric-card">
+        <div class="metric-val">HTTP 404</div>
+        <div class="metric-label">/barrierefreiheit/</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">20 / 22</div>
+        <div class="metric-label">Images missing/empty alt</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">6 Controls</div>
+        <div class="metric-label">Unlabeled links/input/btn</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">0 / 6</div>
+        <div class="metric-label">HTTP Security Headers</div>
+      </div>
+    </div>
+
+    <div class="prose">
+      <h2>1. Verified Public Findings (2026-11-28)</h2>
+      <div class="diag-table-wrap">
+        <table class="diag-table">
+          <thead>
+            <tr>
+              <th>Severity</th>
+              <th>Finding &amp; Measured Evidence</th>
+              <th>Legal / Conversion Impact</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="sev-high">HIGH</span></td>
+              <td><strong>Live Checkout Degraded Notice:</strong> Homepage actively displays verbatim notice: <em>„Aus technischen Gründen sind Bestellungen nur auf Rechnung möglich. Danke für Ihr Verständnis!“</em></td>
+              <td>Direct revenue friction for new retail buyers expecting instant card / Apple Pay / EPS checkout.</td>
+            </tr>
+            <tr>
+              <td><span class="sev-high">HIGH</span></td>
+              <td><strong>Missing BaFG § 14 Accessibility Statement:</strong> <code>GET /barrierefreiheit/</code> returned <strong>HTTP 404</strong> (<code>2,469 ms</code>).</td>
+              <td>Austrian <strong>BaFG</strong> (Barrierefreiheitsgesetz, transposing Directive (EU) 2019/882) requires a public statement for B2C online shops.</td>
+            </tr>
+            <tr>
+              <td><span class="sev-high">HIGH</span></td>
+              <td><strong>Deprecated EU ODR Link on Impressum:</strong> <code>GET /impressum/</code> (<code>HTTP 200</code>) still links <code>https://ec.europa.eu/consumers/odr</code>.</td>
+              <td>The EU Online Dispute Resolution platform was permanently retired on 20 July 2025 (Regulation (EU) 2024/3228); outdated ODR text is a common DACH warning-letter trigger.</td>
+            </tr>
+            <tr>
+              <td><span class="sev-high">HIGH</span></td>
+              <td><strong>Mobile Viewport Scaling Disabled (WCAG 1.4.4):</strong> <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"&gt;</code>.</td>
+              <td>Blocks viewport scaling for low-vision shoppers on mobile devices (fails WCAG 2.2 AA Resize Text).</td>
+            </tr>
+            <tr>
+              <td><span class="sev-med">MEDIUM</span></td>
+              <td><strong>Images, Landmarks &amp; Unlabeled Controls:</strong> <code>7/22</code> homepage <code>&lt;img&gt;</code> omit <code>alt</code> entirely (<code>logo.png</code>, <code>logo-icon.png</code>), <code>13/22</code> have empty <code>alt=""</code> (incl. WooCommerce product thumbnails); <code>0</code> <code>&lt;main&gt;</code> landmarks; <code>0</code> skip-links; duplicate <code>id="cart-button"</code> (<code>2×</code>); <code>4</code> unlabeled <code>&lt;a&gt;</code> links (<code>#cart-button</code> to <code>/warenkorb/</code>, <code>#menu-button</code>, header phone &amp; logo links), <code>1</code> unlabeled <code>&lt;button&gt;</code>, and <code>1</code> unlabeled search <code>&lt;input placeholder="Shop durchsuchen ..."&gt;</code>.</td>
+              <td>Screen-reader users and keyboard-only customers cannot identify cart, mobile menu, or product thumbnails.</td>
+            </tr>
+            <tr>
+              <td><span class="sev-med">MEDIUM</span></td>
+              <td><strong>HTTP Headers &amp; Email Policy:</strong> <code>0/6</code> security headers (<code>HSTS</code>, <code>CSP</code>, <code>X-Frame-Options</code>, <code>X-Content-Type-Options</code>, <code>Referrer-Policy</code>, <code>Permissions-Policy</code>) present on Apache response; DMARC is monitor-only (<code>v=DMARC1;p=none;</code>).</td>
+              <td>Leaves storefront and transactional invoice emails more exposed to framing/spoofing.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>2. Free Starter Fix (10% Copy-Paste Patch)</h2>
+      <p>
+        You can apply the snippet below directly in your WordPress child theme (<code>header.php</code> + <code>functions.php</code>) to immediately unlock mobile viewport scaling, label the cart/search controls, and populate missing WooCommerce thumbnail <code>alt</code> attributes:
+      </p>
+
+      <div class="code-block">
+        <div class="code-block-head"><span>php // child-theme/header.php &amp; functions.php (WCAG 2.2 AA starter patch)</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div>
+        <pre><code>&lt;!-- 1. In header.php: unlock mobile viewport scaling (WCAG 1.4.4) --&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+
+&lt;!-- 2. Immediately after &lt;body&gt;: add skip-link &amp; wrap page body in &lt;main id="main-content"&gt; --&gt;
+&lt;a class="screen-reader-text" href="#main-content"&gt;Direkt zum Hauptinhalt springen&lt;/a&gt;
+
+&lt;!-- 3. Label mobile cart/menu icons &amp; search input (avoid duplicate id="cart-button") --&gt;
+&lt;a href="/warenkorb/" id="cart-button-mobile" class="visible-xs-inline-block" aria-label="Warenkorb öffnen"&gt;...&lt;/a&gt;
+&lt;a href="#" id="menu-button" class="visible-xs-inline-block" aria-label="Menü öffnen" aria-expanded="false"&gt;...&lt;/a&gt;
+&lt;input type="search" name="s" aria-label="Shop durchsuchen" placeholder="Shop durchsuchen ..." /&gt;
+
+&lt;?php
+// 4. In functions.php: auto-fill empty WooCommerce product thumbnail alt attributes
+add_filter('wp_get_attachment_image_attributes', function (array $attr, $attachment) {
+    if (!isset($attr['alt']) || trim((string) $attr['alt']) === '') {
+        $title = get_the_title($attachment-&gt;post_parent ?: $attachment-&gt;ID);
+        $attr['alt'] = $title ? wp_strip_all_tags($title) : 'Fürth Kaffee Wien';
+    }
+    return $attr;
+}, 10, 2);</code></pre>
+      </div>
+    </div>
+
+    <section id="conversion-options" aria-labelledby="cta-heading" style="margin-top:32px;">
+      <div class="section-kicker">TWO FAST NEXT STEPS • 100% ASYNC WRITTEN SPEC + TESTED PR</div>
+      <h2 id="cta-heading" class="editorial-h2" style="margin-top:6px;">Self-Serve Compliance Scanner or Done-For-You 48h Patch</h2>
+
+      <div class="cta-dual">
+        <article class="cta-box">
+          <div class="card-top">
+            <div>
+              <h3 class="card-title">Option A: Self-Serve Audit API</h3>
+              <div class="card-subtitle">KIT-03 • Docker + FastAPI • Instant ZIP</div>
+            </div>
+            <span class="tag tag-verified">$19</span>
+          </div>
+          <p class="card-body">
+            Run unlimited private EAA / BaFG / WCAG 2.2 AA storefront scans locally or in CI after your internal team patches the theme — outputs structured JSON &amp; Markdown checklists with SSRF guards.
+          </p>
+          <a class="btn btn-secondary" href="https://khoapster1.gumroad.com/l/eaa-wcag-auditor-api" target="_blank" rel="noopener noreferrer">Download KIT-03 on Gumroad ($19) ↗</a>
+        </article>
+
+        <article class="cta-box cta-box-primary">
+          <div class="card-top">
+            <div>
+              <h3 class="card-title">Option B: 48h Done-For-You Fix</h3>
+              <div class="card-subtitle">Payment Plugin / Webhook Debug OR BaFG + WCAG Patch</div>
+            </div>
+            <span class="tag tag-accent">$65 Starter</span>
+          </div>
+          <p class="card-body">
+            Delivered 100% asynchronously via written specification, clean staging/child-theme PR (plus BaFG § 14 statement draft &amp; ODR cleanup), automated verification report, and 2-min screen recording. 0% fee escrow on Contra.
+          </p>
+          <a class="btn btn-primary" href="https://contra.com/s/lUkcc27W-48-hour-starter-milestone-2-tool-mcp-api-or-webhook-fix" target="_blank" rel="noopener noreferrer">Book $65 48h Starter on Contra (0% Fee) ↗</a>
+          <a class="btn btn-ghost" href="mailto:khoa@khoaphan.dev?subject=%5Bfuerthkaffee.at%5D%2048h%20Checkout%20%2F%20BaFG%20Fix%20Inquiry&amp;body=Hi%20Khoa%2C%0A%0AReviewing%20the%20live%20diagnostic%20for%20fuerthkaffee.at.%0APriority%20issue%20%28payment%20gateway%20plugin%20%2F%20BaFG%20%26%20WCAG%20patch%29%3A%20">Or Reply Directly via Email ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <aside class="author-card" aria-label="Engineer credentials">
+      <div class="author-card-left">
+        <img class="author-avatar" src="../../assets/avatar.png" alt="Khoa Phan" width="60" height="60" />
+        <div>
+          <strong style="font-family:var(--font-display); font-size:1.02rem;">Khoa Phan — Independent Systems &amp; E-Commerce Engineer</strong>
+          <p style="font-size:0.86rem; color:var(--text-secondary); margin-top:4px;">
+            Former Head of R&amp;D at APECGLOBAL Economic Group (2020–2023, past role) • 22+ merged upstream open-source PRs (<a href="https://github.com/Lelu-ai/lelu/pull/160" target="_blank" rel="noopener noreferrer">Lelu-ai/lelu#160</a>, <a href="https://github.com/Miracle656/veil/pull/1350" target="_blank" rel="noopener noreferrer">Miracle656/veil#1350</a>) • Live public scanner: <a href="https://apify.com/khoaphan/eaa-accessibility-auditor" target="_blank" rel="noopener noreferrer">Apify EAA Accessibility Auditor</a> • 30-day defect warranty.
+          </p>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-editorial">
+      <div>
+        <div class="footer-loop-title">Questions about any finding above?</div>
+        <div class="footer-pills" style="margin-top:10px;">
+          <a class="footer-pill" href="mailto:khoa@khoaphan.dev">Email &nbsp;<code>khoa@khoaphan.dev</code></a>
+          <a class="footer-pill" href="../../services/?ref=audit-fuerthkaffee">All Services &nbsp;<code>/services/</code></a>
+        </div>
+      </div>
+      <div class="footer-right">
+        <span style="font-family:var(--font-mono); font-size:0.78rem;">&copy; 2026 KHOA PHAN • Private Audit Snapshot</span>
+      </div>
+    </div>
+  </footer>
+  <script src="../../js/i18n.js?v=20261128c" defer></script>
+</body>
+</html>

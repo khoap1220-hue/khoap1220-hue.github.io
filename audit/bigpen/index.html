@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark" data-root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <script>(function(){try{var t=localStorage.getItem("kp_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);try{if(localStorage.getItem("kp_motion")==="off")document.documentElement.classList.add("motion-reduced");}catch(_){}}catch(e){}})();</script>
+  <title>Báo cáo Chẩn đoán Kỹ thuật Riêng: bigpen.vn (2026-11-28) — Khoa Phan</title>
+  <meta name="description" content="Báo cáo kiểm tra chỉ-đọc công khai HTML, SEO ngữ nghĩa, HTTP headers và DNS thụ động cho bigpen.vn ngày 2026-11-28." />
+  <meta name="theme-color" content="#0B1014" />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/tokens.css" />
+  <link rel="stylesheet" href="../../css/main.css" />
+  <style>
+    .diag-table-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-surface); }
+    .diag-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    .diag-table th, .diag-table td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--border-subtle); vertical-align: top; }
+    .diag-table tr:last-child td { border-bottom: none; }
+    .diag-table th { font-family: var(--font-mono); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); background: var(--bg-elevated); }
+    .sev-high { display: inline-flex; padding: 3px 8px; border-radius: 4px; font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600; background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.42); color: #F87171; }
+    [data-theme="light"] .sev-high { color: #B91C1C; background: rgba(220, 38, 38, 0.10); }
+    .sev-med { display: inline-flex; padding: 3px 8px; border-radius: 4px; font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600; background: var(--progress-subtle); border: 1px solid rgba(245, 158, 11, 0.4); color: var(--progress); }
+    .cta-dual { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 28px 0; }
+    .cta-box { background: var(--bg-surface); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); padding: 22px; display: flex; flex-direction: column; gap: 12px; min-width: 0; overflow-wrap: anywhere; }
+    .cta-box-primary { border-color: rgba(51, 246, 246, 0.48); }
+    [data-theme="light"] .cta-box-primary { border-color: rgba(14, 116, 144, 0.45); }
+    .cta-box .btn { width: 100%; white-space: normal; height: auto; padding: 11px 14px; line-height: 1.35; text-align: center; }
+    .editorial-h1, .metric-card, .metric-val, .metric-label, .hero-lead, .status-pill, .prose { overflow-wrap: anywhere; word-break: break-word; min-width: 0; }
+    .status-pill { max-width: 100%; }
+    @media (max-width: 768px) { .cta-dual { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 480px) { .editorial-h1 { font-size: 1.5rem !important; } .metric-val { font-size: 1.2rem; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Chuyển tới nội dung chính</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-lockup" href="../../" aria-label="Trang chủ Khoa Phan">
+        <img class="brand-mark" src="../../assets/logo-kp-mark.svg" alt="Biểu trưng KP" width="34" height="34" />
+        <span class="brand-name">
+          <span class="brand-title">Khoa Phan</span>
+          <span class="brand-sub">báo cáo riêng</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Điều hướng chính">
+        <a class="nav-link" href="../../">Trang chủ</a>
+        <a class="nav-link" href="../../vn/">Bảng giá VN</a>
+        <a class="nav-link" href="../../services/">Services (EN)</a>
+        <a class="nav-link" href="../../resume/">Hồ sơ</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Đổi giao diện sáng tối"><span data-theme-label>PAPER</span></button>
+        <a class="btn btn-primary btn-sm header-cta-desktop" href="#conversion-options">Pilot 48h (1.650k)</a>
+        <button type="button" id="mobile-menu-toggle" class="icon-btn mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Mở trình đơn di động">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-drawer" class="mobile-drawer" aria-label="Điều hướng di động">
+      <a class="nav-link" href="../../">Trang chủ</a>
+      <a class="nav-link" href="../../vn/">Bảng giá VN (VietQR)</a>
+      <a class="nav-link" href="../../services/">Services (EN)</a>
+      <a class="nav-link" href="../../resume/">Hồ sơ</a>
+      <a class="btn btn-primary" style="margin-top:8px;" href="#conversion-options">Pilot 48h (1.650.000đ)</a>
+    </div>
+  </header>
+
+  <main id="main-content" class="container-narrow" style="padding-top:44px; padding-bottom:84px;">
+    <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+      <span class="status-pill"><span class="status-dot"></span><span>LIÊN KẾT RIÊNG • NOINDEX • ĐO TRỰC TIẾP 2026-11-28</span></span>
+      <span class="tag tag-accent">SEO SEMANTICS • HARAVAN / SHOPIFY • WHITE-LABEL</span>
+    </div>
+
+    <h1 class="editorial-h1" style="font-size:clamp(1.9rem,3.8vw,2.85rem); margin-bottom:14px;">
+      Báo cáo Chẩn đoán Kỹ thuật: <em>bigpen.vn</em>
+    </h1>
+    <p class="hero-lead" style="margin-bottom:24px;">
+      Kiểm tra công khai chỉ-đọc (1 GET nhẹ + tra cứu DNS thụ động) thực hiện ngày <strong>2026-11-28 (16:00 UTC)</strong> trên <code>https://bigpen.vn/</code> (nền tảng Shopify/Haravan qua Cloudflare, <code>HTTP 200</code> / <code>547 ms</code>). Trang gắn <code>noindex, nofollow</code> dành riêng cho đội ngũ BIGPEN.
+    </p>
+
+    <div class="metrics-strip" style="margin-top:0; margin-bottom:28px;" aria-label="Tóm tắt số liệu đo thực tế">
+      <div class="metric-card">
+        <div class="metric-val">0 &lt;h1&gt;</div>
+        <div class="metric-label">Thiếu H1 &amp; &lt;main&gt;</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">4 Controls</div>
+        <div class="metric-label">3 link + 1 input thiếu nhãn</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">lang="en"</div>
+        <div class="metric-label">Lệch ngôn ngữ giao diện VN</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">p=none</div>
+        <div class="metric-label">DMARC mới ở chế độ giám sát</div>
+      </div>
+    </div>
+
+    <div class="prose">
+      <h2>1. Các Điểm Đã Xác Minh Thực Tế Trên Trang Chủ (2026-11-28)</h2>
+      <div class="diag-table-wrap">
+        <table class="diag-table">
+          <thead>
+            <tr>
+              <th>Mức độ</th>
+              <th>Phát hiện &amp; Bằng chứng Đo Trực tiếp</th>
+              <th>Ảnh hưởng SEO / Chuyển đổi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="sev-high">CAO</span></td>
+              <td><strong>Thiếu hoàn toàn thẻ <code>&lt;h1&gt;</code> và vùng ngữ nghĩa <code>&lt;main&gt;</code>:</strong> Trang chủ ghi nhận <code>h1_count = 0</code>, <code>main_landmark_count = 0</code> và <code>0</code> skip-link; thẻ gốc khai báo <code>&lt;html lang="en"&gt;</code> dù ô tìm kiếm dùng tiếng Việt (<code>placeholder="Tìm kiếm"</code>).</td>
+              <td>Làm suy yếu tín hiệu ngữ nghĩa SEO cốt lõi trên Google Việt Nam và giảm khả năng điều hướng chuẩn trên thiết bị hỗ trợ.</td>
+            </tr>
+            <tr>
+              <td><span class="sev-med">TRUNG BÌNH</span></td>
+              <td><strong>4 thành phần tương tác &amp; 1 ảnh thiếu nhãn tiếp cận:</strong> <code>&lt;input type="search" name="q" placeholder="Tìm kiếm"&gt;</code> thiếu <code>&lt;label&gt;</code> / <code>aria-label</code>; <code>3</code> liên kết icon (2 nút Facebook <code>bigpen.vn</code> + nút chat nổi <code>a.zalochat.icon-chat</code>) không có tên tiếp cận; <code>1/2</code> thẻ <code>&lt;img&gt;</code> (Meta Pixel noscript) thiếu <code>alt=""</code>.</td>
+              <td>Nút chat Zalo là điểm chuyển đổi tư vấn B2B chính — gắn rõ <code>aria-label</code> và <code>title</code> giúp đo event GTM sạch và đạt chuẩn WCAG 2.2 AA (đặc biệt hữu ích cho khách hàng Shopify xuất khẩu EU của BIGPEN).</td>
+            </tr>
+            <tr>
+              <td><span class="sev-med">TRUNG BÌNH</span></td>
+              <td><strong>Headers &amp; Email Auth:</strong> Cloudflare/Shopify đã bật tốt <code>HSTS</code>, <code>CSP</code>, <code>X-Frame-Options</code> và <code>nosniff</code>; chỉ còn thiếu <code>Referrer-Policy</code>, <code>Permissions-Policy</code>, và DMARC đang để <code>v=DMARC1; p=none;</code> kèm SPF <code>~all</code>.</td>
+              <td>Nâng cấp dần DMARC lên <code>p=quarantine</code> sau khi đối chiếu báo cáo giúp tăng uy tín gửi proposal/báo giá cho khách hàng doanh nghiệp.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>2. Đoạn Mã Vá Mẫu Miễn Phí (10% Copy-Paste Liquid Patch)</h2>
+      <p>
+        Đoạn mẫu dưới đây xử lý nhanh toàn bộ phần ngữ nghĩa SEO &amp; nhãn nút tìm kiếm / Zalo Chat trong theme Shopify/Haravan mà không đổi giao diện hiển thị:
+      </p>
+
+      <div class="code-block">
+        <div class="code-block-head"><span>liquid // layout/theme.liquid &amp; header/chat snippet</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div>
+        <pre><code>&lt;!-- 1. Đồng bộ ngôn ngữ tài liệu theo locale --&gt;
+&lt;html lang="{{ request.locale.iso_code | default: 'vi' }}"&gt;
+
+&lt;!-- 2. Bọc nội dung chính bằng &lt;main&gt; &amp; đảm bảo đúng 1 &lt;h1&gt; chuẩn SEO --&gt;
+&lt;main id="main-content"&gt;
+  &lt;h1 class="hero-heading"&gt;BIGPEN — Tư vấn Dữ liệu &amp; Giải pháp Thương mại Điện tử&lt;/h1&gt;
+  {{ content_for_layout }}
+&lt;/main&gt;
+
+&lt;!-- 3. Gắn nhãn cho ô tìm kiếm, nút Zalo Chat &amp; Meta Pixel noscript --&gt;
+&lt;input type="search" name="q" placeholder="Tìm kiếm" aria-label="Tìm kiếm giải pháp và bài viết" /&gt;
+&lt;a href="https://zalo.me/..." class="zalochat icon-chat" aria-label="Chat tư vấn trực tiếp qua Zalo" title="Chat Zalo BIGPEN"&gt;...&lt;/a&gt;
+&lt;noscript&gt;&lt;img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?..." /&gt;&lt;/noscript&gt;</code></pre>
+      </div>
+    </div>
+
+    <section id="conversion-options" aria-labelledby="cta-heading" style="margin-top:32px;">
+      <div class="section-kicker">HAI LỰA CHỌN HỢP TÁC NHANH CHO AGENCY • 100% VĂN BẢN &amp; GIT PR</div>
+      <h2 id="cta-heading" class="editorial-h2" style="margin-top:6px;">Tải Bộ Công Cụ Dùng Ngay Hoặc Thử Việc Pilot 48h (VietQR Sau Demo)</h2>
+
+      <div class="cta-dual">
+        <article class="cta-box">
+          <div class="card-top">
+            <div>
+              <h3 class="card-title">Lựa chọn A: Bộ Nguồn Tự Triển Khai</h3>
+              <div class="card-subtitle">PACK-02 n8n ($29) &amp; KIT-03 WCAG API ($19)</div>
+            </div>
+            <span class="tag tag-verified">$19 – $29</span>
+          </div>
+          <p class="card-body">
+            Dùng ngay cho đội dự án BIGPEN: bộ workflow n8n đồng bộ CRM/webhook chống ghi trùng (<code>PACK-02</code>) và Docker API kiểm toán WCAG/EAA tự động cho các dự án Shopify xuất khẩu (<code>KIT-03</code>).
+          </p>
+          <a class="btn btn-secondary" href="https://khoapster1.gumroad.com/l/n8n-smb-automation-pack" target="_blank" rel="noopener noreferrer">Tải PACK-02 n8n ($29) ↗</a>
+          <a class="btn btn-ghost" href="https://khoapster1.gumroad.com/l/eaa-wcag-auditor-api" target="_blank" rel="noopener noreferrer">Tải KIT-03 WCAG API ($19) ↗</a>
+        </article>
+
+        <article class="cta-box cta-box-primary">
+          <div class="card-top">
+            <div>
+              <h3 class="card-title">Lựa chọn B: Pilot White-Label 48h</h3>
+              <div class="card-subtitle">Haravan / Sapo / Shopify &lt;-&gt; Lark Base / ERP / VietQR</div>
+            </div>
+            <span class="tag tag-accent">1.650.000đ</span>
+          </div>
+          <p class="card-body">
+            Đóng gói hoàn chỉnh <strong>1 connector API Haravan/Sapo/Shopify</strong> hoặc <strong>1 luồng webhook VietQR/SePay chống ghi trùng 100%</strong> theo đúng spec của BIGPEN trong 48h (kèm unit/E2E test + video demo 2 phút). <strong>Nghiệm thu demo chạy thật mới chuyển khoản VietQR MBBank.</strong>
+          </p>
+          <a class="btn btn-primary" href="mailto:khoa@khoaphan.dev?subject=%5Bbigpen.vn%5D%20Pilot%20White-Label%2048h%20%281.650.000%C4%91%20VietQR%20sau%20demo%29&amp;body=Ch%C3%A0o%20Khoa%2C%0A%0AM%C3%ACnh%20t%E1%BB%AB%20team%20BIGPEN%2C%20%C4%91%C3%A3%20xem%20b%C3%A1o%20c%C3%A1o%20ch%E1%BA%A9n%20%C4%91o%C3%A1n%20bigpen.vn.%0A%C4%90%E1%BA%A7u%20vi%E1%BB%87c%20mu%E1%BB%91n%20t%C3%A1ch%20nh%C3%A1nh%20th%E1%BB%AD%20Pilot%2048h%20%28Haravan%2FSapo%2FShopify%20API%2C%20n8n%2C%20VietQR%29%3A%20">Đặt Pilot 48h — 1.650.000đ (Gửi Email) ↗</a>
+          <a class="btn btn-ghost" href="../../vn/?ref=audit-bigpen">Xem đầy đủ Bảng giá Việt Nam (/vn/) →</a>
+        </article>
+      </div>
+    </section>
+
+    <aside class="author-card" aria-label="Hồ sơ kỹ sư thực hiện">
+      <div class="author-card-left">
+        <img class="author-avatar" src="../../assets/avatar.png" alt="Khoa Phan" width="60" height="60" />
+        <div>
+          <strong style="font-family:var(--font-display); font-size:1.02rem;">Khoa Phan — Kỹ sư Hệ thống &amp; Tích hợp Backend Độc lập</strong>
+          <p style="font-size:0.86rem; color:var(--text-secondary); margin-top:4px;">
+            Nguyên Trưởng bộ phận R&amp;D tại Tập đoàn APECGLOBAL (2020–2023, vai trò cũ) • 22+ PR mã nguồn mở quốc tế đã merge (<a href="https://github.com/Lelu-ai/lelu/pull/160" target="_blank" rel="noopener noreferrer">Lelu-ai/lelu#160</a> trong 30p, <a href="https://github.com/Miracle656/veil/pull/1350" target="_blank" rel="noopener noreferrer">Miracle656/veil#1350</a>) • 5 Official MCP Registry Servers • 100% bất đồng bộ qua đặc tả văn bản &amp; Git PR.
+          </p>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-editorial">
+      <div>
+        <div class="footer-loop-title">Cần tách đầu việc backend/API cho dự án tuần này?</div>
+        <div class="footer-pills" style="margin-top:10px;">
+          <a class="footer-pill" href="mailto:khoa@khoaphan.dev">Email &nbsp;<code>khoa@khoaphan.dev</code></a>
+          <a class="footer-pill" href="../../vn/?ref=audit-bigpen">Bảng giá VN &nbsp;<code>/vn/</code></a>
+        </div>
+      </div>
+      <div class="footer-right">
+        <span style="font-family:var(--font-mono); font-size:0.78rem;">&copy; 2026 KHOA PHAN • Báo cáo Chẩn đoán Riêng</span>
+      </div>
+    </div>
+  </footer>
+  <script src="../../js/i18n.js?v=20261128c" defer></script>
+</body>
+</html>
