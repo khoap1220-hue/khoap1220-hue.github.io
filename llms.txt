@@ -1,6 +1,6 @@
 # Khoa Phan (khoaphan.dev) — Custom MCP Servers, Agent-Native Python CLIs & Distributed Systems
 
-> Senior Polyglot Systems, Web3 & Custom Model Context Protocol (MCP) Architect (Rust, Go, TypeScript, Python). Former Head of R&D at APECGLOBAL Economic Group (2020–2023, past role). Author of 22+ pull requests merged into international open-source repositories (including Miracle656/veil#1350 merged 2026-11-28, Lelu-ai/lelu#160 merged into main by founder in 30 minutes with 122/122 tests, Solana Foundation, Anza, Altacon-Labs RevMarket, ZkPayroll, Wraith Protocol, SoroBeacon, and Wayfare), official organization Python SDK PR SendDock/senddock-python#1 (invited by founder, Python 3.9–3.13 CI green), 5 active Official Anthropic MCP Registry & Glama servers, 2 live Apify Store Actors with ready-to-run Task Examples, 3 instant-download Gumroad toolkits ($19–$39), and 6 MIT-licensed defensive engineering GuardKits (4 GPG-signed core kits). 100% async written-spec + GPG-signed GitHub PR workflow (no Zoom or Google Meet calls).
+> Senior Polyglot Systems, Web3 & Custom Model Context Protocol (MCP) Architect (Rust, Go, TypeScript, Python). Former Head of R&D at APECGLOBAL Economic Group (2020–2023, past role). Author of 24+ pull requests merged into international open-source repositories (including decover-tech/kosha#611 zero-dep AsyncKoshaClient merged 2026-11-29 by DecoverAI CEO at b97914250f with 21/21 CI green, Lelu-ai/lelu#185 Go engine MCP tool-definition SHA-256 pinning & 5-layer injection guard merged 2026-11-29 at 5a76dada90, Miracle656/veil#1350 merged 2026-11-28, Lelu-ai/lelu#160 merged into main by founder in 30 minutes with 122/122 tests, Solana Foundation, Anza, Altacon-Labs RevMarket, ZkPayroll, Wraith Protocol, SoroBeacon, and Wayfare), official organization Python SDK PR SendDock/senddock-python#1 (invited by founder, Python 3.9–3.13 CI green), 5 active Official Anthropic MCP Registry & Glama servers, 2 live Apify Store Actors with ready-to-run Task Examples, 3 instant-download Gumroad toolkits ($19–$39), and 6 MIT-licensed defensive engineering GuardKits (4 GPG-signed core kits). 100% async written-spec + GPG-signed GitHub PR workflow (no live meetings).
 
 ## Instant Self-Serve Toolkits (Gumroad — Instant Download, $19–$39)
 
@@ -20,6 +20,8 @@
 
 ## Recent Verified Upstream Merges & Commercial SDK Deliveries
 
+- Lelu Go Engine MCP Tool-Definition SHA-256 Pinning & 5-Layer Injection Guard (`Lelu-ai/lelu#185` — Merged `2026-11-29T07:05:12Z`, commit `5a76dada90`): https://github.com/Lelu-ai/lelu/pull/185
+- DecoverAI Kosha Zero-Dep Python `AsyncKoshaClient` (`decover-tech/kosha#611` — Merged `2026-11-29T06:59:20Z` by DecoverAI CEO, commit `b97914250f`, `21/21` CI green): https://github.com/decover-tech/kosha/pull/611
 - Veil Mobile Notification Categories & Server Sync (`Miracle656/veil#1350` — Merged `2026-11-28T12:03:26Z`): https://github.com/Miracle656/veil/pull/1350
 - Lelu AI Agent Auth Python SDK (`Lelu-ai/lelu#160` — Merged into `main` by founder in 30 minutes on `2026-11-27T18:06:47Z`, `122/122` tests passing): https://github.com/Lelu-ai/lelu/pull/160
 - Official SendDock Python SDK (`SendDock/senddock-python#1` — Invited by founder, v0.2.0 parity across Python 3.9–3.13 CI): https://github.com/SendDock/senddock-python/pull/1
@@ -47,7 +49,7 @@
 - Website: https://khoaphan.dev/
 - Services & 48h Scope Estimator: https://khoaphan.dev/services/
 - Gumroad Instant Self-Serve Toolkits ($19–$39): https://khoapster1.gumroad.com/l/auto-fulfillment-shop-kit | https://khoapster1.gumroad.com/l/n8n-smb-automation-pack | https://khoapster1.gumroad.com/l/eaa-wcag-auditor-api
-- GitHub (`22+` Merged Upstream PRs): https://github.com/khoap1220-hue
+- GitHub (`24+` Merged Upstream PRs): https://github.com/khoap1220-hue
 - Contra (`0%` Commission Escrow): https://contra.com/khoa_phan_abmwtndn
 - LinkedIn: https://www.linkedin.com/in/khoa-phan-55bab8448/
 - X (Twitter): https://x.com/KPhan407
