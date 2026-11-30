@@ -1,8 +1,22 @@
 {
-  "generated_at": "2026-11-29T08:49:36Z",
+  "generated_at": "2026-11-30T09:54:44Z",
   "user": "khoap1220-hue",
-  "merged_count": 24,
+  "merged_count": 26,
   "merged_prs": [
+    {
+      "repo": "SendDock/senddock-python",
+      "number": 1,
+      "title": "feat: add initial SendDock Python SDK (v0.2.0)",
+      "merged_at": "2026-11-30T02:37:38Z",
+      "url": "https://github.com/SendDock/senddock-python/pull/1"
+    },
+    {
+      "repo": "getrunbase/runbase",
+      "number": 145,
+      "title": "feat(connectors): add Pipedrive connector",
+      "merged_at": "2026-11-29T16:23:47Z",
+      "url": "https://github.com/getrunbase/runbase/pull/145"
+    },
     {
       "repo": "Lelu-ai/lelu",
       "number": 185,
@@ -185,10 +199,10 @@
     }
   },
   "contributions": {
-    "total": 8042,
-    "active_days": 45,
+    "total": 8125,
+    "active_days": 46,
     "start": "2025-11-30",
-    "end": "2026-11-29",
+    "end": "2026-11-30",
     "source": "github-public-calendar",
     "days": {
       "2026-02-23": 3,
@@ -200,7 +214,7 @@
       "2026-10-15": 1,
       "2026-10-16": 287,
       "2026-10-17": 50,
-      "2026-10-25": 144,
+      "2026-10-25": 139,
       "2026-10-26": 408,
       "2026-10-27": 142,
       "2026-10-28": 90,
@@ -235,7 +249,8 @@
       "2026-11-26": 92,
       "2026-11-27": 95,
       "2026-11-28": 94,
-      "2026-11-29": 69
+      "2026-11-29": 109,
+      "2026-11-30": 48
     }
   }
 }
