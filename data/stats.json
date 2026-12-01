@@ -1,8 +1,22 @@
 {
-  "generated_at": "2026-11-30T09:54:44Z",
+  "generated_at": "2026-12-01T17:27:57Z",
   "user": "khoap1220-hue",
-  "merged_count": 26,
+  "merged_count": 28,
   "merged_prs": [
+    {
+      "repo": "openaudr/audr",
+      "number": 118,
+      "title": "feat(openmeter): add TypeScript sink for OpenMeter CloudEvents ingest",
+      "merged_at": "2026-12-01T05:39:37Z",
+      "url": "https://github.com/openaudr/audr/pull/118"
+    },
+    {
+      "repo": "Softeria/ms-365-mcp-server",
+      "number": 868,
+      "title": "feat(tools): add --strict-params option to reject unrecognized tool parameters",
+      "merged_at": "2026-11-30T12:47:18Z",
+      "url": "https://github.com/Softeria/ms-365-mcp-server/pull/868"
+    },
     {
       "repo": "SendDock/senddock-python",
       "number": 1,
@@ -199,10 +213,10 @@
     }
   },
   "contributions": {
-    "total": 8125,
-    "active_days": 46,
+    "total": 8228,
+    "active_days": 47,
     "start": "2025-11-30",
-    "end": "2026-11-30",
+    "end": "2026-12-01",
     "source": "github-public-calendar",
     "days": {
       "2026-02-23": 3,
@@ -250,7 +264,8 @@
       "2026-11-27": 95,
       "2026-11-28": 94,
       "2026-11-29": 109,
-      "2026-11-30": 48
+      "2026-11-30": 77,
+      "2026-12-01": 74
     }
   }
 }
