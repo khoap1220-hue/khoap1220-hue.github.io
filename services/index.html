@@ -3,23 +3,23 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <script>(function(){try{var t=localStorage.getItem("kp_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);try{if(localStorage.getItem("kp_motion")==="off")document.documentElement.classList.add("motion-reduced");}catch(_){}var l=localStorage.getItem("kp_lang");if(l==="vi"||l==="en")document.documentElement.lang=l;}catch(e){}})();</script>
-  <title>Async Python/API Reliability, Custom MCP Servers &amp; A2A v1.0 Security Hardening — Khoa Phan</title>
-  <meta name="description" content="Fixed-scope async engineering by Khoa Phan: Single-Agent Reliability &amp; 48h Webhook Idempotency Fixes ($40–$240 / $150), Custom MCP Servers for Claude Desktop, Cursor &amp; Windsurf ($90/$165/$295), and A2A v1.0 &amp; MCP Security Hardening Audits ($450 / 72h). 100% Async • Written Specs • Tested Code." />
-  <meta name="author" content="Khoa Phan (Phan Đăng Khoa)" />
+  <script>(function(){try{var t=localStorage.getItem("kp_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);try{if(localStorage.getItem("kp_motion")==="off")document.documentElement.classList.add("motion-reduced");}catch(_){}}catch(e){}})();</script>
+  <title>Backend, Webhook &amp; MCP Reliability Sprints — Khoa Phan</title>
+  <meta name="description" content="Fixed-scope engineering by Khoa Phan: 48h Webhook &amp; API Reliability Fix ($150), Custom MCP Servers ($145/$290), and A2A v1.0 &amp; MCP Security Hardening ($450 / 72h). First-time trial with $0 upfront Pay-on-Green-PR-Pass." />
+  <meta name="author" content="Khoa Phan" />
   <meta name="theme-color" content="#0B1014" />
   <link rel="canonical" href="https://khoaphan.dev/services/" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://khoaphan.dev/services/" />
-  <meta property="og:title" content="Python/Webhook Reliability, Custom MCP Servers &amp; A2A v1.0 Security Audit — Khoa Phan" />
-  <meta property="og:description" content="2-step international offer: Single-Agent &amp; Webhook Idempotency Fixes ($40–$240 / $150 48h), Custom MCP Servers ($90/$165/$295), and A2A v1.0 &amp; MCP Security Hardening ($450 / 72h). Backed by 24+ merged upstream PRs." />
+  <meta property="og:title" content="Backend, Webhook &amp; MCP Reliability Sprints — Khoa Phan" />
+  <meta property="og:description" content="48h Webhook &amp; API Fixes ($150), Custom MCP Servers ($145/$290), and A2A v1.0 &amp; MCP Security Hardening ($450 / 72h). Pay-on-Green-PR-Pass trial available." />
   <meta property="og:image" content="https://khoaphan.dev/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@KPhan407" />
-  <meta name="twitter:title" content="Custom MCP Servers, Webhook Fixes &amp; A2A v1.0 Security Hardening — Khoa Phan" />
-  <meta name="twitter:description" content="Track 1: Python/API &amp; Webhook Fixes ($40–$240 / $150 48h) • Track 2: Custom MCP Server ($90/$165/$295) • Track 3: A2A v1.0 &amp; MCP Security Audit ($450 / 72h). 100% Async • Tested Code." />
+  <meta name="twitter:title" content="Webhook Reliability, Custom MCP Servers &amp; A2A v1.0 Hardening — Khoa Phan" />
+  <meta name="twitter:description" content="Fixed-scope sprints ($150–$450) backed by 24+ merged upstream PRs and mcp-tool-guard v0.4.0 (150/150 pytest green)." />
   <meta name="twitter:image" content="https://khoaphan.dev/og-image.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -27,1384 +27,623 @@
   <link rel="stylesheet" href="../css/tokens.css" />
   <link rel="stylesheet" href="../css/main.css" />
   <style>
-    .async-protocol-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin-top: 18px;
-    }
-    .value-path-banner {
+    .compact-nav { display: flex; align-items: center; gap: 2px; }
+    .hero-slim { padding: 42px 0 38px; border-bottom: 1px solid var(--border-subtle); }
+    .hero-split {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-      gap: 14px;
-      align-items: stretch;
-      margin-top: 22px;
-      margin-bottom: 24px;
+      grid-template-columns: minmax(0, 1.32fr) minmax(260px, 0.68fr);
+      gap: 32px;
+      align-items: start;
     }
-    .value-step {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
+    .risk-banner {
+      margin-top: 18px;
+      padding: 13px 16px;
       border-radius: var(--radius-md);
-      padding: 16px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      min-width: 0;
-    }
-    .value-step-flagship {
-      border-color: rgba(51, 246, 246, 0.42);
-    }
-    [data-theme="light"] .value-step-flagship {
-      border-color: rgba(14, 116, 144, 0.38);
-    }
-    .value-step-kicker {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--accent);
-    }
-    .value-step-title {
-      font-family: var(--font-display);
-      font-size: 1rem;
-      font-weight: 700;
+      border: 1px solid rgba(16, 185, 129, 0.38);
+      background: var(--verified-subtle);
       color: var(--text-primary);
-      line-height: 1.3;
-    }
-    .value-step-desc {
-      font-size: 0.86rem;
-      color: var(--text-secondary);
+      font-size: 0.9rem;
       line-height: 1.55;
     }
-    .value-path-arrow {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--accent);
-      font-family: var(--font-mono);
-      font-size: 1.1rem;
-      font-weight: 600;
-      padding: 0 2px;
-    }
-    .track-card-flagship {
-      border-color: rgba(51, 246, 246, 0.44);
-      box-shadow: var(--shadow-card);
-    }
-    [data-theme="light"] .track-card-flagship {
-      border-color: rgba(14, 116, 144, 0.40);
-    }
-    .tier-matrix {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      padding: 11px 12px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-canvas);
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-    }
-    .tier-matrix-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 5px;
-      border-bottom: 1px dashed var(--border-subtle);
-    }
-    .tier-matrix-row:last-child {
-      padding-bottom: 0;
-      border-bottom: none;
-    }
-    .tier-matrix-label {
-      color: var(--text-secondary);
-      min-width: 0;
-      overflow-wrap: anywhere;
-    }
-    .tier-matrix-val {
-      color: var(--verified);
-      font-weight: 600;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .tier-matrix-row.is-highlight .tier-matrix-label {
-      color: var(--text-primary);
-      font-weight: 600;
-    }
-    .tier-matrix-row.is-highlight .tier-matrix-val {
-      color: var(--accent);
-    }
-    .sr-anchor {
-      display: block;
-      position: relative;
-      top: -86px;
-      height: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-    .proof-est-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-      gap: 22px;
-      margin-top: 28px;
-      align-items: stretch;
-    }
-    .proof-panel,
-    .estimator-panel {
+    .risk-banner strong { color: var(--verified); }
+    .human-card {
       background: var(--bg-surface);
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-lg);
-      padding: 24px;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
+      padding: 18px;
       box-shadow: var(--shadow-card);
-    }
-    .estimator-panel {
-      border-color: rgba(51, 246, 246, 0.36);
-    }
-    [data-theme="light"] .estimator-panel {
-      border-color: rgba(14, 116, 144, 0.34);
-    }
-    .proof-ledger {
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
-    .proof-row {
-      padding: 13px 15px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-canvas);
-      min-width: 0;
-      overflow-wrap: anywhere;
+    .human-head { display: flex; align-items: center; gap: 14px; }
+    .hero-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 14px;
+      object-fit: cover;
+      object-position: center top;
+      border: 1px solid var(--border-strong);
+      flex-shrink: 0;
     }
-    .proof-row-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-    .proof-row-title {
-      font-family: var(--font-display);
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-    .proof-row-desc {
-      font-size: 0.88rem;
+    .human-name { font-family: var(--font-display); font-size: 1.08rem; font-weight: 700; color: var(--text-primary); }
+    .human-role { font-family: var(--font-mono); font-size: 0.76rem; color: var(--accent); margin-top: 2px; }
+    .human-facts {
+      font-size: 0.84rem;
       color: var(--text-secondary);
       line-height: 1.55;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
     }
-    .proof-chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 8px;
-    }
-    .proof-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      min-height: 32px;
-      padding: 4px 9px;
-      border-radius: 5px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-elevated);
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      color: var(--accent);
-      font-weight: 500;
-      overflow-wrap: anywhere;
-    }
-    .proof-chip:hover {
-      border-color: var(--accent);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-    .cred-strip {
-      padding: 12px 14px;
-      border-radius: var(--radius-sm);
-      border: 1px dashed var(--border-strong);
-      background: var(--bg-elevated);
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      color: var(--text-secondary);
-      line-height: 1.55;
-      overflow-wrap: anywhere;
-    }
-    .est-tier-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .est-tier-btn {
-      width: 100%;
-      text-align: left;
-      padding: 11px 13px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-canvas);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      min-height: 46px;
-      transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
-    }
-    .est-tier-btn:hover {
-      border-color: var(--border-strong);
-      background: var(--bg-elevated);
-    }
-    .est-tier-btn[aria-checked="true"] {
-      border-color: var(--accent);
-      background: var(--accent-subtle);
-    }
-    .est-tier-name {
-      font-family: var(--font-body);
-      font-size: 0.87rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      min-width: 0;
-    }
-    .est-tier-price {
+    .human-links { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 4px; }
+    .human-links a {
       font-family: var(--font-mono);
       font-size: 0.78rem;
       font-weight: 600;
-      color: var(--verified);
-      flex-shrink: 0;
+      color: var(--accent);
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-canvas);
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
     }
-    .est-summary-box {
-      padding: 14px;
+    .human-links a:hover { border-color: var(--accent); }
+    .sprint-card-featured { border-color: rgba(51, 246, 246, 0.42); }
+    [data-theme="light"] .sprint-card-featured { border-color: rgba(14, 116, 144, 0.38); }
+    .agency-strip {
+      margin-top: 18px;
+      padding: 15px 18px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+    .proof-walkthrough-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+    .walkthrough-slot {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .walkthrough-frame {
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--bg-canvas);
+      padding: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+    .intake-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 22px;
+      align-items: start;
+    }
+    .intake-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+    .form-row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .form-error {
+      color: var(--warning);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      margin-bottom: 10px;
+    }
+    .dispatch-box {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(16, 185, 129, 0.42);
       background: var(--bg-canvas);
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      min-width: 0;
-      overflow-wrap: anywhere;
+      gap: 10px;
     }
-    .est-summary-top {
+    .dispatch-box[hidden] { display: none; }
+    .dispatch-status { font-family: var(--font-mono); font-size: 0.8rem; color: var(--verified); font-weight: 600; }
+    .dispatch-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .dispatch-actions .btn { flex: 1 1 165px; text-align: center; }
+    .sow-details {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+    }
+    .sow-details summary {
+      cursor: pointer;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      list-style: none;
       display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
-    .est-price-badge {
-      font-family: var(--font-display);
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--accent);
-    }
-    .est-sla-badge {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      color: var(--verified);
-      font-weight: 600;
-    }
-    .est-actions {
+    .sow-details summary::after { content: "+"; font-family: var(--font-mono); color: var(--accent); font-size: 1.1rem; }
+    .sow-details[open] summary::after { content: "−"; }
+    .sow-body {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 4px;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
     }
-    .est-actions .btn {
-      flex: 1 1 190px;
-      text-align: center;
+    .sow-body strong { color: var(--text-primary); }
+    .terminal-compact { min-height: 168px; font-size: 0.8rem; padding: 14px 16px; }
+    @media (max-width: 1080px) {
+      .site-nav.compact-nav { display: flex; flex-wrap: wrap; gap: 2px; }
+      .compact-nav .nav-link { padding: 6px 8px; font-size: 0.82rem; min-height: 40px; }
+      .header-inner { height: auto; min-height: 64px; padding: 8px 0; flex-wrap: wrap; }
     }
-    @media (max-width: 980px) {
-      .proof-est-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-      .value-path-banner {
-        grid-template-columns: minmax(0, 1fr);
-      }
-      .value-path-arrow {
-        transform: rotate(90deg);
-        padding: 2px 0;
-      }
+    @media (max-width: 920px) {
+      .hero-split, .proof-walkthrough-grid, .intake-grid { grid-template-columns: minmax(0, 1fr); }
     }
-    @media (max-width: 480px) {
-      .proof-panel,
-      .estimator-panel {
-        padding: 16px 14px;
-      }
-      .hero-cta-row .btn,
-      .est-actions .btn {
-        white-space: normal;
-        height: auto;
-        padding: 10px 14px;
-        line-height: 1.35;
-        flex: 1 1 100%;
-      }
+    @media (max-width: 640px) {
+      .form-row-2 { grid-template-columns: minmax(0, 1fr); }
+      .intake-panel { padding: 18px 14px; }
     }
   </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "ProfessionalService",
-        "name": "Khoa Phan — Async Python/API Reliability, Custom MCP Servers & A2A v1.0 Security Hardening",
-        "description": "100% async fixed-scope engineering: Single-Agent Reliability & 48h Webhook Idempotency Fixes ($40–$240 / $150), Custom MCP Servers for Claude Desktop, Cursor & Windsurf ($90/$165/$295), and A2A v1.0 & MCP Security Hardening Audits ($450 / 72h) grounded in mcp-tool-guard v0.4.0 & A2ABreak (arXiv:2609.10871).",
-        "url": "https://khoaphan.dev/services/",
-        "image": "https://khoaphan.dev/og-image.png",
-        "email": "mailto:khoa@khoaphan.dev",
-        "priceRange": "$40 - $5,000+",
-        "founder": {
-          "@type": "Person",
-          "name": "Khoa Phan",
-          "url": "https://khoaphan.dev/",
-          "sameAs": [
-            "https://github.com/khoap1220-hue",
-            "https://www.linkedin.com/in/khoa-phan-55bab8448/",
-            "https://x.com/KPhan407",
-            "https://contra.com/khoa_phan_abmwtndn",
-            "https://apify.com/khoaphan",
-            "https://www.fiverr.com/khoaphan665"
-          ]
-        },
-        "hasOfferCatalog": {
-          "@type": "OfferCatalog",
-          "name": "14-Day Single-Lane International Engineering & Security Offer",
-          "itemListElement": [
-            {
-              "@type": "Offer",
-              "name": "Track 1 — Single-Agent Reliability, Python Automation & API/Webhook Fixes",
-              "description": "Fixed-scope Python automation, retries, idempotency keys, and automated tests ($40–$240 Starter), including the $150 48h Webhook Audit + Idempotency Fix delivered asynchronously.",
-              "price": "40.00",
-              "priceCurrency": "USD"
-            },
-            {
-              "@type": "Offer",
-              "name": "Track 1B — 48h Webhook Audit + Idempotency Fix",
-              "description": "48-hour fixed-scope webhook audit and replay-safe idempotency patch with SQLite/Postgres WAL locking, constant-time HMAC verification, retries, and executable regression tests.",
-              "price": "150.00",
-              "priceCurrency": "USD"
-            },
-            {
-              "@type": "Offer",
-              "name": "Track 2 — Custom MCP Server for Claude Desktop, Cursor or Windsurf",
-              "description": "Python or TypeScript MCP server over stdio or Streamable HTTP ($90 / $165 / $295) with strict JSON-Schema input validation, zero-zombie process containment, setup guide, and automated tests.",
-              "price": "90.00",
-              "priceCurrency": "USD"
-            },
-            {
-              "@type": "Offer",
-              "name": "Track 3 — A2A v1.0 & MCP Security Hardening Audit (72h Fixed Slice)",
-              "description": "Grounded in mcp-tool-guard v0.4.0 and A2ABreak (arXiv:2609.10871): /.well-known/agent-card.json JWS (RFC 7515/8785) signing & lockfile pinning, 5-layer prompt-injection/tool-poisoning scan, A2A-to-MCP monotonic capability attenuation, and x402/AP2 payment idempotency guardrails.",
-              "price": "450.00",
-              "priceCurrency": "USD"
-            },
-            {
-              "@type": "Offer",
-              "name": "EU EAA and WCAG 2.2 Storefront Accessibility Fix",
-              "description": "HTML, ARIA, form-label, and keyboard checkout remediation for Shopify, WooCommerce, and EU-facing storefronts under Directive (EU) 2019/882.",
-              "price": "145.00",
-              "priceCurrency": "USD"
-            }
-          ]
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "How does your 100% async written-spec + tested-code workflow operate?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Every engagement runs 100% asynchronously via written technical specifications, deterministic automated tests, and GPG-signed GitHub pull requests — no live meetings — backed by a 30-day bug warranty."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What is included in the $450 / 72h A2A v1.0 & MCP Security Hardening Audit?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Grounded in mcp-tool-guard v0.4.0 and A2ABreak (arXiv:2609.10871), the 72-hour fixed slice delivers /.well-known/agent-card.json JWS (RFC 7515/8785) signing and lockfile pinning, a 5-layer prompt-injection and tool-poisoning scan, A2A-to-MCP monotonic capability attenuation, and x402/AP2 payment idempotency guardrails with executable regression tests."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How can we start — direct written scope or escrow?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Select your track in the Interactive Scope Estimator to generate a pre-filled written spec email to khoa@khoaphan.dev, or book through Contra (0% commission escrow) or Fiverr (@khoaphan665)."
-            }
-          }
-        ]
-      }
-    ]
+    "@type": "ProfessionalService",
+    "name": "Khoa Phan — Backend, Webhook & MCP Reliability Sprints",
+    "url": "https://khoaphan.dev/services/",
+    "image": "https://khoaphan.dev/assets/avatar.png",
+    "email": "mailto:khoa@khoaphan.dev",
+    "priceRange": "$145 - $450",
+    "founder": {
+      "@type": "Person",
+      "name": "Khoa Phan",
+      "url": "https://khoaphan.dev/",
+      "sameAs": [
+        "https://github.com/khoap1220-hue",
+        "https://www.linkedin.com/in/khoa-phan-55bab8448/"
+      ]
+    }
   }
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content" data-vi="Chuyển tới nội dung chính">Skip to main content</a>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand-lockup" href="../" aria-label="Khoa Phan Home">
+      <div class="brand-lockup">
         <img class="brand-mark" src="../assets/logo-kp-mark.svg" alt="KP Monogram" width="34" height="34" />
         <span class="brand-name">
           <span class="brand-title">Khoa Phan</span>
           <span class="brand-sub">khoaphan.dev/services</span>
         </span>
-      </a>
-      <nav class="site-nav" aria-label="Primary navigation">
-        <a class="nav-link" href="../" data-i18n="nav_index">Index</a>
-        <a class="nav-link active" href="../services/" data-vi="Dịch vụ">Services</a>
-        <a class="nav-link" href="../now/" data-i18n="nav_now">Now</a>
-        <a class="nav-link" href="../writing/" data-i18n="nav_writing">Writing</a>
-        <a class="nav-link" href="../journal/" data-i18n="nav_journal">Journal</a>
-        <a class="nav-link" href="../resume/" data-i18n="nav_resume">Resume</a>
-        <a class="nav-link" href="../brand/" data-i18n="nav_brand">Brand</a>
-        <a class="nav-link" href="../links/" data-i18n="nav_links">Links</a>
+      </div>
+      <nav class="site-nav compact-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="../">Index</a>
+        <a class="nav-link active" href="./">Services</a>
+        <a class="nav-link" href="../writing/">Writing</a>
+        <a class="nav-link" href="../resume/">Resume</a>
+        <a class="nav-link" href="https://github.com/khoap1220-hue" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
       <div class="header-actions">
-        <button type="button" class="icon-btn" data-open-cmdk aria-label="Search site (Ctrl+K)">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <span class="kbd-hint">⌘K</span>
-        </button>
-        <button type="button" class="icon-btn" data-lang-toggle aria-label="Switch language">VI</button>
         <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle theme"><span data-theme-label>PAPER</span></button>
-        <button type="button" class="btn btn-primary btn-sm header-cta-desktop" data-open-brief="Custom MCP & AI Agent Suite ($5k-$15k)" data-i18n="cta_start">Start a Project</button>
-        <button type="button" id="mobile-menu-toggle" class="icon-btn mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-        </button>
       </div>
-    </div>
-    <div id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
-      <a class="nav-link" href="../" data-i18n="nav_index">Index</a>
-      <a class="nav-link active" href="../services/" data-vi="Dịch vụ">Services</a>
-      <a class="nav-link" href="../now/" data-i18n="nav_now">Now</a>
-      <a class="nav-link" href="../writing/" data-i18n="nav_writing">Writing</a>
-      <a class="nav-link" href="../journal/" data-i18n="nav_journal">Journal</a>
-      <a class="nav-link" href="../resume/" data-i18n="nav_resume">Resume</a>
-      <a class="nav-link" href="../brand/" data-i18n="nav_brand">Brand</a>
-      <a class="nav-link" href="../links/" data-i18n="nav_links">Links</a>
-      <a class="nav-link" href="../arcade/" data-vi="Game 3D (60-FPS)">3D Arcade</a>
-      <button type="button" class="btn btn-primary" style="margin-top:8px;" data-open-brief="Custom MCP & AI Agent Suite ($5k-$15k)" data-i18n="cta_start">Start a Project</button>
     </div>
   </header>
 
-  <main id="main-content" class="section">
-    <div class="container">
-      <div class="section-header">
+  <main id="main-content">
+    <section class="hero-slim">
+      <div class="container hero-split">
         <div>
-          <div class="section-kicker" data-vi="LỘ TRÌNH QUỐC TẾ 14 NGÀY • 24+ PR MERGED UPSTREAM • 100% ASYNC">14-DAY INTERNATIONAL OFFER • 24+ MERGED UPSTREAM PRS • 100% ASYNC</div>
-          <h1 class="editorial-h1" style="font-size:clamp(2rem,4vw,3.05rem); margin-top:8px;" data-vi-html="Tự động hóa <em>Python/Webhook</em> Bền bỉ, <em>Custom MCP</em> &amp; Bảo mật <em>A2A v1.0 / MCP</em>.">
-            Reliable <em>Python/Webhook</em> Fixes, Custom <em>MCP Servers</em> &amp; <em>A2A v1.0 / MCP</em> Hardening.
+          <div class="section-kicker">BACKEND, WEBHOOK &amp; MCP RELIABILITY</div>
+          <h1 class="editorial-h1" style="font-size:clamp(2rem,3.9vw,2.95rem); margin-bottom:14px;">
+            Fixed-Scope <em>Webhook Fixes</em>, <em>Custom MCP</em> &amp; <em>A2A v1.0</em> Hardening.
           </h1>
-          <p class="section-desc" style="max-width:790px; margin-top:12px;" data-vi-html="Hai bước hợp tác cố định phạm vi cho đội ngũ kỹ thuật quốc tế: bắt đầu nhanh bằng <strong>bản vá độ bền Python/API &amp; Webhook ($40–$240 / $150 trong 48h)</strong> hoặc <strong>Custom MCP Server ($90 / $165 / $295)</strong>, sau đó khóa chặt ranh giới đa tác nhân bằng <strong>Kiểm toán Bảo mật A2A v1.0 &amp; MCP ($450 / 72h)</strong> — <strong>100% Async • Đặc tả Văn bản • Mã nguồn Có Kiểm thử</strong> (không họp trực tuyến).">
-            A two-step fixed-scope ladder for engineering teams: start fast with <strong>Python/API &amp; Webhook Reliability ($40–$240 / $150 in 48h)</strong> or a <strong>Custom MCP Server ($90 / $165 / $295)</strong>, then harden your agent boundary with an <strong>A2A v1.0 &amp; MCP Security Hardening Audit ($450 / 72h)</strong> — <strong>100% Async • Written Specs • Tested Code</strong> (no live meetings).
+          <p class="section-desc" style="margin-top:0; max-width:600px;">
+            Deterministic fixes and tested PRs for SaaS, AI, and agency engineering teams. Async-first written specs plus short screen walkthroughs — overnight UTC+7 turnaround.
           </p>
-          <div class="async-protocol-bar" aria-label="Delivery protocol guarantees">
-            <span class="status-pill"><span class="status-dot"></span><span data-vi="100% ASYNC • ĐẶC TẢ VĂN BẢN • MÃ NGUỒN CÓ TEST">100% ASYNC • WRITTEN SPECS • TESTED CODE</span></span>
-            <span class="tag tag-verified" data-vi="GIT PR KÝ SỐ GPG">GPG-SIGNED PR DELIVERY</span>
-            <span class="tag" data-vi="BẢO HÀNH LỖI 30 NGÀY">30-DAY BUG WARRANTY</span>
+          <div class="risk-banner">
+            <strong>First-Time Client Trial ($150–$250):</strong> $0 upfront via Pay-on-Green-PR-Pass (pay only after automated tests pass on staging) or Contra Escrow.
           </div>
-          <div class="hero-cta-row" style="margin-top:20px; display:flex; flex-wrap:wrap; gap:10px;">
-            <a class="btn btn-primary" href="#offer-ladder" data-vi="Xem 3 Nhánh Dịch vụ ($40–$450) ↓">View 3 Core Tracks ($40–$450) ↓</a>
-            <a class="btn btn-secondary" href="#a2a-mcp-audit" data-vi="Kiểm toán A2A v1.0 &amp; MCP ($450 / 72h) ↓">A2A v1.0 &amp; MCP Audit ($450) ↓</a>
-            <a class="btn btn-secondary" href="#scope-estimator" data-vi="Ước tính &amp; Tạo Email Đặc tả ↓">Scope Estimator ↓</a>
-            <a class="btn btn-secondary" href="https://contra.com/khoa_phan_abmwtndn" target="_blank" rel="noopener noreferrer">Contra (0% Fee) ↗</a>
-            <a class="btn btn-secondary" href="https://www.fiverr.com/khoaphan665" target="_blank" rel="noopener noreferrer">Fiverr (@khoaphan665) ↗</a>
-            <a class="btn btn-secondary" href="mailto:khoa@khoaphan.dev?subject=%5Bkhoaphan.dev%5D%20Async%20Engineering%20Scope" data-vi="Gửi Email Đặc tả ↗">Email Scope ↗</a>
-            <a class="btn btn-ghost" href="../vn/" data-vi="Bảng giá Việt Nam (VietQR từ 490k) →">Vietnam (VietQR) →</a>
+          <div class="hero-cta-row" style="margin-top:20px; margin-bottom:0;">
+            <a class="btn btn-primary" href="#scope-intake-form">Send Written Scope ↓</a>
+            <a class="btn btn-secondary" href="https://contra.com/s/lUkcc27W-48-hour-starter-milestone-2-tool-mcp-api-or-webhook-fix" target="_blank" rel="noopener noreferrer">Book Trial Escrow ↗</a>
+          </div>
+        </div>
+
+        <aside class="human-card" aria-label="Engineer credentials">
+          <div class="human-head">
+            <img class="hero-avatar" src="../assets/avatar.png" alt="Khoa Phan — Backend &amp; MCP Reliability Engineer" width="72" height="72" />
+            <div>
+              <div class="human-name">Khoa Phan</div>
+              <div class="human-role">Former Head of R&amp;D (2020–2023)</div>
+            </div>
+          </div>
+          <div class="human-facts">
+            <strong>95.3rd-Percentile OSS</strong> · 24+ merged upstream PRs at Chargebee, DecoverAI, Solana Foundation, and Anza.
+          </div>
+          <div class="human-links">
+            <a href="https://github.com/khoap1220-hue" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/khoa-phan-55bab8448/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="sprints-heading">
+      <div class="container">
+        <div class="section-kicker">THREE FIXED SPRINTS</div>
+        <h2 id="sprints-heading" class="editorial-h2" style="margin-bottom:20px;">Clear Scope, Fixed Price, Passing Tests.</h2>
+
+        <div class="grid-3">
+          <article class="card sprint-card-featured">
+            <div class="card-top">
+              <div>
+                <h3 class="card-title">48h Webhook &amp; API Fix</h3>
+                <div class="card-subtitle">ENTRY FLAGSHIP • 48H</div>
+              </div>
+              <span class="tag tag-verified">$150</span>
+            </div>
+            <p class="card-body">Replay-safe idempotency, constant-time HMAC verification, bounded retries, and deterministic <code>pytest</code>/<code>vitest</code> coverage.</p>
+            <div class="card-footer">
+              <button type="button" class="card-link" data-pick-track="webhook">Select $150 ↓</button>
+              <a class="card-link" href="../webhooks/">Webhook Lane →</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <div>
+                <h3 class="card-title">Custom MCP Server</h3>
+                <div class="card-subtitle">CLAUDE / CURSOR / WINDSURF • 2–5D</div>
+              </div>
+              <span class="tag tag-verified">$145 / $290</span>
+            </div>
+            <p class="card-body">Typed Python or TypeScript MCP server over <code>stdio</code>/HTTP with strict input validation and offline handshake tests.</p>
+            <div class="card-footer">
+              <button type="button" class="card-link" data-pick-track="mcp">Select MCP ↓</button>
+              <a class="card-link" href="../mcp/">MCP Lane →</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <div>
+                <h3 class="card-title">A2A v1.0 &amp; MCP Hardening</h3>
+                <div class="card-subtitle">SECURITY AUDIT + PR • 72H</div>
+              </div>
+              <span class="tag tag-accent">$450</span>
+            </div>
+            <p class="card-body">Grounded in <code>mcp-tool-guard v0.4.0</code> (150/150 tests, zero runtime deps): JWS <code>agent-card.json</code> pinning, 5-layer tool-poisoning scan, <code>A2A → MCP</code> attenuation, <code>x402/AP2</code> idempotency.</p>
+            <div class="card-footer">
+              <button type="button" class="card-link" data-pick-track="a2a">Select $450 ↓</button>
+              <span class="card-subtitle" style="margin:0;">Report + Patch PR</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="agency-strip">
+          <span><strong>Running a HubSpot, n8n, Shopify, or AI agency?</strong> Overnight UTC+7 overflow tickets start at $150 Pay-on-PR-Pass.</span>
+          <a class="card-link" href="../whitelabel/">Agency Overnight Overflow →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="proof-heading">
+      <div class="container">
+        <div class="section-kicker">VERIFIED EXECUTION</div>
+        <h2 id="proof-heading" class="editorial-h2" style="margin-bottom:20px;">Public Tests &amp; Screen Walkthrough.</h2>
+
+        <div class="proof-walkthrough-grid">
+          <div class="terminal">
+            <div class="terminal-bar">
+              <span class="t-dot"></span><span class="t-dot"></span><span class="t-dot"></span>
+              <span class="terminal-title">verification // mcp-tool-guard v0.4.0</span>
+            </div>
+            <pre class="terminal-body terminal-compact"><span class="t-prompt">$</span> pytest -q  <span class="t-muted"># zero runtime deps</span>
+<span class="t-ok">150 passed in 0.41s</span>
+
+<span class="t-prompt">$</span> gh search prs --author=khoap1220-hue --merged
+<span class="t-ok">✓ 24+ merged upstream PRs</span>
+<span class="t-muted">  ↳ Chargebee · DecoverAI · Lelu-ai#185 · Solana · Anza</span></pre>
+          </div>
+
+          <div id="walkthrough-video-slot" class="walkthrough-slot">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+              <div class="section-kicker" style="margin-bottom:0;">45-SECOND LIVE WALKTHROUGHS</div>
+              <div role="group" aria-label="Choose demo walkthrough" style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="card-link" data-demo-switch="webhook" aria-pressed="true" style="min-height:32px; padding:4px 10px; font-size:0.75rem; border:1px solid var(--accent); border-radius:var(--radius-sm); background:var(--accent-subtle);">Webhook 20x</button>
+                <button type="button" class="card-link" data-demo-switch="mcp" aria-pressed="false" style="min-height:32px; padding:4px 10px; font-size:0.75rem; border:1px solid var(--border-subtle); border-radius:var(--radius-sm); background:var(--bg-canvas);">MCP &amp; A2A</button>
+              </div>
+            </div>
+            <video id="walkthrough-player" controls playsinline preload="metadata" width="100%" poster="../assets/demos/webhook-idempotency-poster.png" style="border-radius:10px; border:1px solid var(--border, var(--border-strong)); background:#0F172A; display:block;">
+              <source src="../assets/demos/webhook-idempotency-demo.mp4" type="video/mp4" />
+            </video>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; font-family:var(--font-mono); font-size:0.76rem; color:var(--text-secondary);">
+              <span id="walkthrough-caption">HMAC 401 + 20x concurrent SQLite WAL replay (0 double-credits)</span>
+              <a id="walkthrough-alt-link" class="card-link" style="min-height:32px; font-size:0.76rem;" href="../assets/demos/mcp-guard-v040-demo.mp4">MCP/A2A Demo MP4 ↗</a>
+            </div>
           </div>
         </div>
       </div>
+    </section>
 
-      <!-- 2-STEP INTERNATIONAL OFFER LADDER (3 CORE TRACKS) -->
-      <section id="offer-ladder" aria-labelledby="offer-ladder-heading" style="margin-top:40px;">
-        <div class="section-header" style="margin-bottom:14px;">
-          <div>
-            <div class="section-kicker" data-vi="LỘ TRÌNH GIÁ TRỊ 2 BƯỚC • PHẠM VI &amp; ĐƠN GIÁ CỐ ĐỊNH">2-STEP VALUE PATH • FIXED-SCOPE INTERNATIONAL OFFER LADDER</div>
-            <h2 id="offer-ladder-heading" class="editorial-h2" style="margin-top:6px;" data-vi-html="Bắt đầu bằng <em>Độ bền 48h</em> hoặc <em>Custom MCP</em> — Nâng cấp lên <em>Gia cố A2A v1.0 / MCP</em>.">
-              Start with <em>48h Reliability</em> or <em>Custom MCP</em> — Upgrade to <em>A2A v1.0 / MCP Hardening</em>.
-            </h2>
-            <p class="section-desc" style="max-width:800px; margin-top:8px;" data-vi="Mọi gói đều có ranh giới đầu mục rõ ràng, bộ kiểm thử tự động xác định và bàn giao hoàn toàn bất đồng bộ qua GitHub PR hoặc kho mã nguồn kèm tài liệu cài đặt.">
-              Every track ships with fixed deliverables, executable automated tests, and 100% async written delivery — verify execution speed on Step 1 before locking down multi-agent production security on Step 2.
-            </p>
-          </div>
-        </div>
-
-        <div class="value-path-banner" aria-label="Two-step engagement path">
-          <div class="value-step">
-            <span class="value-step-kicker" data-vi="BƯỚC 1 // KIỂM CHỨNG THỰC THI NHANH (24–72H)">STEP 1 // PROVE EXECUTION FAST (24–72H)</span>
-            <div class="value-step-title" data-vi="Track 1 ($40–$240 • $150 48h Webhook) hoặc Track 2 ($90 / $165 / $295 MCP)">Track 1 ($40–$240 • $150 48h Webhook) or Track 2 ($90 / $165 / $295 MCP)</div>
-            <p class="value-step-desc" data-vi="Xử lý dứt điểm lỗi retry, trùng lặp webhook, tự động hóa Python/API hoặc dựng Custom MCP Server sạch lỗi cho Claude Desktop, Cursor &amp; Windsurf.">
-              Eliminate flaky retries, duplicate webhooks, or brittle scripts — or ship a typed Custom MCP Server for Claude Desktop, Cursor, or Windsurf with clean tests.
-            </p>
-          </div>
-          <div class="value-path-arrow" aria-hidden="true">→</div>
-          <div class="value-step value-step-flagship">
-            <span class="value-step-kicker" data-vi="BƯỚC 2 // KHÓA CHẶT RANH GIỚI AGENT (72H CỐ ĐỊNH)">STEP 2 // HARDEN THE AGENT BOUNDARY (72H FIXED SLICE)</span>
-            <div class="value-step-title" data-vi="Track 3 — Kiểm toán Gia cố Bảo mật A2A v1.0 &amp; MCP ($450 / 72h)">Track 3 — A2A v1.0 &amp; MCP Security Hardening Audit ($450 / 72h)</div>
-            <p class="value-step-desc" data-vi-html="Dựa trực tiếp trên <code>mcp-tool-guard v0.4.0</code> &amp; <code>A2ABreak</code> (<code>arXiv:2609.10871</code>): ký JWS <code>agent-card.json</code>, quét tiêm lệnh 5 tầng, giảm quyền đơn điệu <code>A2A → MCP</code> và chống lặp thanh toán <code>x402 / AP2</code>.">
-              Grounded directly in <code>mcp-tool-guard v0.4.0</code> &amp; <code>A2ABreak</code> (<code>arXiv:2609.10871</code>): JWS <code>agent-card.json</code> pinning, 5-layer tool-poisoning scan, monotonic <code>A2A → MCP</code> attenuation, and <code>x402 / AP2</code> idempotency.
-            </p>
-          </div>
-        </div>
-
-        <div class="grid-3">
-          <!-- TRACK 1 -->
-          <article class="card" id="agent-cli">
-            <div class="card-top">
-              <div>
-                <h3 class="card-title" data-vi="Track 1 • Độ bền Single-Agent, Tự động hóa Python &amp; Vá API/Webhook">Track 1 • Single-Agent Reliability, Python Automation &amp; API/Webhook Fixes</h3>
-                <div class="card-subtitle" data-vi="BƯỚC 1 • PYTHON / FASTAPI / WEBHOOKS • 24–48H">STEP 1 • PYTHON / FASTAPI / WEBHOOKS • 24–48H</div>
-              </div>
-              <span class="tag tag-verified">$40 – $240</span>
-            </div>
-            <div class="tier-matrix" aria-label="Track 1 pricing breakdown">
-              <div class="tier-matrix-row">
-                <span class="tier-matrix-label" data-vi="Khởi động (Vá Script / Retry / API)">Starter Reliability / API Script Fix</span>
-                <span class="tier-matrix-val">$40 – $95</span>
-              </div>
-              <div class="tier-matrix-row is-highlight">
-                <span class="tier-matrix-label" data-vi="Kiểm toán &amp; Vá Idempotency Webhook 48h">48h Webhook Audit + Idempotency Fix</span>
-                <span class="tier-matrix-val">$150 • 48h</span>
-              </div>
-              <div class="tier-matrix-row">
-                <span class="tier-matrix-label" data-vi="Tự động hóa Python / CLI --json Đầy đủ">Full Python Automation / --json CLI</span>
-                <span class="tier-matrix-val">$180 – $240</span>
-              </div>
-            </div>
-            <p class="card-body" data-vi="Biến các script tự động hóa và endpoint webhook dễ gãy thành hạ tầng xác định: chống trùng lặp thanh toán, chịu lỗi mạng và có bộ kiểm thử tự động chạy lại bất cứ lúc nào.">
-              Turn brittle Python scripts, single-agent runners, and webhook endpoints into deterministic infrastructure with clear fixed-scope deliverables and zero guesswork.
-            </p>
-            <ul class="check-list">
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span data-vi-html="Cơ chế thử lại backoff mũ, xử lý <code>Retry-After</code> &amp; giới hạn timeout chống treo tiến trình">Exponential backoff retries, <code>Retry-After</code> handling &amp; bounded timeouts</span>
-              </li>
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span data-vi-html="Khóa bất biến chống lặp webhook (<code>idempotency_key</code> + SQLite/Postgres WAL + xác thực <code>HMAC</code> thời gian hằng định)">Replay-safe idempotency keys (SQLite/Postgres WAL locks + constant-time <code>HMAC</code> verification)</span>
-              </li>
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span data-vi-html="Bộ kiểm thử <code>pytest</code> / <code>vitest</code> tái hiện lỗi và bàn giao 100% bất đồng bộ qua tài liệu văn bản &amp; GitHub PR">Executable <code>pytest</code> / <code>vitest</code> test suite delivered 100% async via written spec &amp; GitHub PR</span>
-              </li>
-            </ul>
-            <div class="card-footer">
-              <button type="button" class="card-link" data-jump-tier="track1_webhook_150" data-vi="Chọn gói $150 48h ↓">Configure $150 / 48h ↓</button>
-              <a class="card-link" href="mailto:khoa@khoaphan.dev?subject=%5Bkhoaphan.dev%5D%20Track%201%20%E2%80%94%2048h%20Webhook%20%2F%20Python%20Reliability%20Fix" data-vi="Gửi Đặc tả ↗">Email Scope ↗</a>
-            </div>
-          </article>
-
-          <!-- TRACK 2 -->
-          <article class="card" id="custom-mcp">
-            <div class="card-top">
-              <div>
-                <h3 class="card-title" data-vi="Track 2 • Custom MCP Server (Claude Desktop, Cursor &amp; Windsurf)">Track 2 • Custom MCP Server for Claude Desktop, Cursor or Windsurf</h3>
-                <div class="card-subtitle" data-vi="BƯỚC 1 • PYTHON HOẶC TYPESCRIPT • STDIO / HTTP">STEP 1 • PYTHON OR TYPESCRIPT • STDIO / HTTP</div>
-              </div>
-              <span class="tag tag-verified">$90 / $165 / $295</span>
-            </div>
-            <div class="tier-matrix" aria-label="Track 2 pricing tiers">
-              <div class="tier-matrix-row">
-                <span class="tier-matrix-label" data-vi="Gói Starter (2–3 công cụ đọc, stdio)">Starter (2–3 Read Tools • stdio)</span>
-                <span class="tier-matrix-val">$90 • 48h</span>
-              </div>
-              <div class="tier-matrix-row is-highlight">
-                <span class="tier-matrix-label" data-vi="Gói Standard (5–8 công cụ định kiểu + Auth)">Standard (5–8 Typed Tools + Auth)</span>
-                <span class="tier-matrix-val">$165 • 3–4d</span>
-              </div>
-              <div class="tier-matrix-row">
-                <span class="tier-matrix-label" data-vi="Gói Production (10+ công cụ, HTTP + Guardrails)">Production (10+ Tools • HTTP + Guards)</span>
-                <span class="tier-matrix-val">$295 • 5d</span>
-              </div>
-            </div>
-            <p class="card-body" data-vi="Kết nối cơ sở dữ liệu nội bộ, CRM hoặc API doanh nghiệp vào Claude Desktop, Cursor và Windsurf qua máy chủ MCP định kiểu chặt, không rò rỉ tiến trình nền hay khóa bí mật.">
-              Connect internal databases, APIs, or SaaS workflows to Claude Desktop, Cursor, or Windsurf with a typed, schema-validated MCP server engineered for zero zombie processes.
-            </p>
-            <ul class="check-list">
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span data-vi-html="Phát triển bằng Python (<code>FastMCP</code> / MCP SDK) hoặc TypeScript qua giao thức <code>stdio</code> &amp; Streamable HTTP">Python or TypeScript MCP SDK over <code>stdio</code> or Streamable HTTP transport</span>
-              </li>
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span data-vi="Kiểm định đầu vào JSON Schema chặt chẽ, lọc DLP chống lộ bí mật &amp; cô lập tiến trình con an toàn">Strict input validation (JSON Schema / Pydantic / Zod), DLP redaction &amp; clean subprocess containment</span>
-              </li>
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span data-vi="Hướng dẫn cấu hình từng bước cho Claude Desktop / Cursor / Windsurf kèm bộ test tự động">Drop-in Claude Desktop, Cursor &amp; Windsurf setup guide plus automated unit/integration tests</span>
-              </li>
-            </ul>
-            <div class="card-footer">
-              <span data-vi-html="Bài kỹ thuật: <a href='../writing/zero-zombie-mcp-servers/'>Zero-Zombie MCP</a>">Note: <a href="../writing/zero-zombie-mcp-servers/">Zero-Zombie MCP</a></span>
-              <button type="button" class="card-link" data-jump-tier="track2_mcp" data-vi="Chọn gói MCP ($90+) ↓">Configure MCP ($90+) ↓</button>
-            </div>
-          </article>
-
-          <!-- TRACK 3 (FLAGSHIP) -->
-          <article class="card track-card-flagship" id="a2a-mcp-audit">
-            <span id="security-audits" class="sr-anchor" aria-hidden="true"></span>
-            <div class="card-top">
-              <div>
-                <h3 class="card-title" data-vi="Track 3 • Kiểm toán &amp; Gia cố Bảo mật A2A v1.0 &amp; MCP">Track 3 • A2A v1.0 &amp; MCP Security Hardening Audit</h3>
-                <div class="card-subtitle" data-vi="BƯỚC 2 CHỦ LỰC • MCP-TOOL-GUARD v0.4.0 &amp; A2ABREAK">STEP 2 FLAGSHIP • MCP-TOOL-GUARD v0.4.0 &amp; A2ABREAK</div>
-              </div>
-              <span class="tag tag-accent">$450 • 72h</span>
-            </div>
-            <div class="tier-matrix" aria-label="Track 3 fixed slice deliverables">
-              <div class="tier-matrix-row is-highlight">
-                <span class="tier-matrix-label" data-vi="Gói Cố định 72 giờ (Kiểm toán + Bản vá PR)">72h Fixed Hardening Slice (Audit + Patch PR)</span>
-                <span class="tier-matrix-val">$450 Fixed</span>
-              </div>
-              <div class="tier-matrix-row">
-                <span class="tier-matrix-label" data-vi="Chuẩn Tham chiếu Kỹ thuật">Research &amp; Tooling Baseline</span>
-                <span class="tier-matrix-val">arXiv:2609.10871</span>
-              </div>
-              <div class="tier-matrix-row">
-                <span class="tier-matrix-label" data-vi="Bàn giao Bắt buộc">Guaranteed Output</span>
-                <span class="tier-matrix-val" data-vi="Báo cáo + Tests + PR">Report + Tests + PR</span>
-              </div>
-            </div>
-            <p class="card-body" data-vi-html="Khóa chặt ranh giới tác nhân đa giao thức dựa trực tiếp trên <code>mcp-tool-guard v0.4.0</code> và nghiên cứu <code>A2ABreak</code> (<code>arXiv:2609.10871</code>) — triệt tiêu giả mạo Agent Card, đầu độc mô tả công cụ, leo thang đặc quyền chéo và phát lại thanh toán.">
-              Grounded directly in <code>mcp-tool-guard v0.4.0</code> &amp; <code>A2ABreak</code> (<code>arXiv:2609.10871</code>): harden agent-to-agent and MCP tool boundaries before production scale.
-            </p>
-            <ul class="check-list">
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span data-vi-html="Ký số <code>/.well-known/agent-card.json</code> chuẩn JWS (<code>RFC 7515 / 8785</code>) &amp; khóa băm lockfile chống thay đổi ngầm"><code>/.well-known/agent-card.json</code> JWS (<code>RFC 7515 / 8785</code>) signing &amp; lockfile pinning</span>
-              </li>
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span data-vi-html="Quét 5 tầng chống tiêm lệnh (prompt-injection) &amp; đầu độc công cụ MCP (<code>tool-poisoning</code>, kiểm chứng thực tế qua <code>Lelu-ai/lelu#185</code>)">5-layer prompt-injection &amp; tool-poisoning scan (proven upstream in <code>Lelu-ai/lelu#185</code>)</span>
-              </li>
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span data-vi-html="Giảm quyền đơn điệu <code>A2A → MCP</code> (monotonic capability attenuation) chặn leo thang đặc quyền theo <code>A2ABreak</code>"><code>A2A → MCP</code> monotonic capability attenuation blocking confused-deputy &amp; privilege escalation</span>
-              </li>
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span data-vi-html="Rào chắn chống trùng lặp thanh toán <code>x402 / AP2</code> (khóa 4 thành phần, chống phát lại nonce &amp; bộ test hồi quy chạy được)"><code>x402 / AP2</code> payment idempotency guardrails (4-tuple key scoping, anti-replay nonces &amp; regression tests)</span>
-              </li>
-            </ul>
-            <div class="card-footer">
-              <button type="button" class="card-link" data-jump-tier="track3_a2a_mcp_450" data-vi="Chọn gói $450 / 72h ↓">Configure $450 / 72h ↓</button>
-              <a class="card-link" href="mailto:khoa@khoaphan.dev?subject=%5Bkhoaphan.dev%5D%20Track%203%20%E2%80%94%20A2A%20v1.0%20%26%20MCP%20Security%20Hardening%20Audit%20(%24450%20%2F%2072h)" data-vi="Đặt Kiểm toán ↗">Book Audit ↗</a>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- RECENT VERIFIED DELIVERIES & INTERACTIVE ASYNC SCOPE ESTIMATOR -->
-      <section id="live-proof-estimator" aria-labelledby="proof-estimator-heading" style="margin-top:52px;">
-        <div class="section-header" style="margin-bottom:16px;">
-          <div>
-            <div class="section-kicker" data-vi="BẰNG CHỨNG MÃ NGUỒN THẬT &amp; CÔNG CỤ TẠO ĐẶC TẢ TỨC THÌ">LIVE THIRD-PARTY PROOF &amp; INSTANT ASYNC SCOPE BUILDER</div>
-            <h2 id="proof-estimator-heading" class="editorial-h2" style="margin-top:6px;" data-vi-html="Bằng chứng Upstream Đã Merge &amp; <em>Trình Cấu hình Phạm vi Async</em>.">
-              Verified Upstream Deliveries &amp; <em>Interactive Async Scope Estimator</em>.
-            </h2>
-            <p class="section-desc" style="max-width:790px; margin-top:8px;" data-vi="Kiểm chứng trực tiếp các PR MCP Security, Python SDK và hạ tầng thanh toán đã được maintainer quốc tế merge, 5 máy chủ trên Anthropic MCP Registry &amp; Glama — rồi khóa phạm vi cố định trong 15 giây.">
-              Inspect live founder-merged MCP security pinning, commercial Python SDKs, 5 Official Anthropic MCP Registry &amp; Glama servers, and 2 public Apify Store Actors — then configure your fixed-price async spec in 15 seconds.
-            </p>
-          </div>
-        </div>
-
-        <div class="proof-est-grid">
-          <!-- Left: Undeniable Live Proof Ledger -->
-          <div class="proof-panel">
-            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
-              <span class="status-pill"><span class="status-dot"></span><span data-vi="KIỂM CHỨNG HTTP-200 TRỰC TIẾP">CLICK-TO-VERIFY LIVE PROOF</span></span>
-              <span class="tag tag-verified" data-vi="24+ PR ĐÃ MERGE">24+ UPSTREAM MERGES</span>
-            </div>
-
-            <div class="proof-ledger">
-              <div class="proof-row">
-                <div class="proof-row-head">
-                  <a class="proof-row-title" href="https://github.com/Lelu-ai/lelu/pull/185" target="_blank" rel="noopener noreferrer">Lelu-ai/lelu#185 — Go Engine MCP SHA-256 Pinning &amp; 5-Layer Injection Guard ↗</a>
-                  <span class="tag tag-verified" data-vi="ĐÃ MERGE 29/11/2026 • 5a76dada90">MERGED 2026-11-29 • 5a76dada90</span>
-                </div>
-                <p class="proof-row-desc" data-vi-html="Bàn giao cơ chế khóa băm SHA-256 định nghĩa công cụ MCP và lớp chặn tiêm lệnh 5 tầng trong Go engine (commit <code>5a76dada90</code>) — bằng chứng thực chiến trực tiếp cho Track 3 (A2A/MCP Security).">
-                  Shipped Go engine MCP tool-definition SHA-256 pinning and a 5-layer prompt-injection guard (commit <code>5a76dada90</code>) — merged directly into <code>main</code> by the Lelu founder.
-                </p>
-              </div>
-
-              <div class="proof-row">
-                <div class="proof-row-head">
-                  <a class="proof-row-title" href="https://github.com/decover-tech/kosha/pull/611" target="_blank" rel="noopener noreferrer">decover-tech/kosha#611 — Zero-Dep AsyncKoshaClient (Python) ↗</a>
-                  <span class="tag tag-verified" data-vi="ĐÃ MERGE 29/11/2026 • 21/21 CI">MERGED 2026-11-29 • 21/21 CI</span>
-                </div>
-                <p class="proof-row-desc" data-vi-html="Bàn giao <code>AsyncKoshaClient</code> không phụ thuộc thừa với cơ chế hủy tác vụ và quản trị vòng đời kết nối (commit <code>b97914250f</code>, <code>21/21</code> cổng CI xanh) — được CEO DecoverAI merge trực tiếp.">
-                  Shipped zero-dependency Python <code>AsyncKoshaClient</code> with cancellation and lifecycle management (commit <code>b97914250f</code>, <code>21/21</code> CI checks green) — merged by the DecoverAI CEO.
-                </p>
-              </div>
-
-              <div class="proof-row">
-                <div class="proof-row-head">
-                  <a class="proof-row-title" href="https://github.com/Miracle656/veil/pull/1350" target="_blank" rel="noopener noreferrer">Miracle656/veil#1350 — Mobile Notification Categories &amp; Server Sync ↗</a>
-                  <span class="tag tag-verified" data-vi="ĐÃ MERGE 28/11/2026">MERGED 2026-11-28</span>
-                </div>
-                <p class="proof-row-desc" data-vi-html="Bàn giao đồng bộ 4 nhóm thông báo ứng dụng di động kèm server sync (<code>#1287</code>), góp phần mở rộng hồ sơ lên <strong>24+ PR đã merge quốc tế</strong>.">
-                  Shipped four mobile notification categories with server preference sync (<code>#1287</code>) — part of <strong>24+ merged upstream PRs</strong>.
-                </p>
-              </div>
-
-              <div class="proof-row">
-                <div class="proof-row-head">
-                  <a class="proof-row-title" href="https://github.com/Lelu-ai/lelu/pull/160" target="_blank" rel="noopener noreferrer">Lelu-ai/lelu#160 — AI Agent Auth Python SDK ↗</a>
-                  <span class="tag tag-verified" data-vi="MERGE TRONG 30 PHÚT • 122/122 TESTS">MERGED IN 30 MIN • 122/122 TESTS</span>
-                </div>
-                <p class="proof-row-desc" data-vi-html="SDK Python xác thực AI Agent thương mại (<code>confidence_signal</code> &amp; <code>signal_from</code> builders) — <strong>được founder merge thẳng vào <code>main</code> chỉ sau 30 phút</strong> mở PR với <code>122/122</code> bài kiểm thử xanh.">
-                  Commercial AI Agent Auth Python SDK (<code>confidence_signal</code> &amp; <code>signal_from</code> builders) — <strong>merged into <code>main</code> by the founder in 30 minutes</strong> with <code>122/122</code> automated tests green.
-                </p>
-              </div>
-
-              <div class="proof-row">
-                <div class="proof-row-head">
-                  <a class="proof-row-title" href="https://github.com/SendDock/senddock-python/pull/1" target="_blank" rel="noopener noreferrer">SendDock/senddock-python#1 — Official Python SDK ↗</a>
-                  <span class="tag tag-accent" data-vi="FOUNDER MỜI TRỰC TIẾP • PY 3.9–3.13">INVITED BY FOUNDER • PY 3.9–3.13</span>
-                </div>
-                <p class="proof-row-desc" data-vi-html="PR Python SDK chính thức cho tổ chức SendDock do founder trực tiếp mời triển khai, đồng bộ 1:1 với <code>@senddock/sdk</code> v0.2.0 và vượt qua 100% ma trận CI <code>Python 3.9–3.13</code>.">
-                  Official organization Python SDK PR invited directly by the founder, mirroring <code>@senddock/sdk</code> v0.2.0 one-to-one with <code>Python 3.9–3.13</code> CI green.
-                </p>
-              </div>
-
-              <div class="proof-row">
-                <div class="proof-row-head">
-                  <span class="proof-row-title" data-vi="5 Máy chủ trên Official Anthropic MCP Registry &amp; Glama">5 Servers on Official Anthropic MCP Registry &amp; Glama</span>
-                  <span class="tag tag-verified">5 LIVE MCP</span>
-                </div>
-                <p class="proof-row-desc" data-vi-html="Xuất bản chính thức dưới namespace <code>io.github.khoap1220-hue/*</code> kèm kiểm định schema JSON-RPC 2.0 &amp; chống rò rỉ tiến trình:">
-                  Published under <code>io.github.khoap1220-hue/*</code> with strict JSON-Schema validation &amp; zero-zombie containment:
-                </p>
-                <div class="proof-chip-row">
-                  <a class="proof-chip" href="https://glama.ai/mcp/servers/khoap1220-hue/caido-mcp" target="_blank" rel="noopener noreferrer">caido-mcp ↗</a>
-                  <a class="proof-chip" href="https://glama.ai/mcp/servers/khoap1220-hue/wakatime-mcp" target="_blank" rel="noopener noreferrer">wakatime-mcp ↗</a>
-                  <a class="proof-chip" href="https://glama.ai/mcp/servers/khoap1220-hue/shopnex-mcp" target="_blank" rel="noopener noreferrer">shopnex-mcp ↗</a>
-                  <a class="proof-chip" href="https://glama.ai/mcp/servers/khoap1220-hue/trefle-mcp" target="_blank" rel="noopener noreferrer">trefle-mcp ↗</a>
-                  <a class="proof-chip" href="https://glama.ai/mcp/servers/khoap1220-hue/blender-mcp-suite" target="_blank" rel="noopener noreferrer">blender-mcp-suite ↗</a>
-                </div>
-              </div>
-
-              <div class="proof-row">
-                <div class="proof-row-head">
-                  <span class="proof-row-title" data-vi="2 Apify Store Actors &amp; Ghi chú Kỹ thuật Idempotency">2 Live Apify Store Actors &amp; Production Guardkits</span>
-                  <span class="tag tag-verified">PUBLIC PROOF</span>
-                </div>
-                <p class="proof-row-desc" data-vi="Kiểm thử công khai bộ scanner Apify Store và thư viện khóa webhook/MCP MIT trước khi đặt gói:">
-                  Run public storefront/B2B scanners and inspect our MIT webhook &amp; MCP idempotency patterns before booking:
-                </p>
-                <div class="proof-chip-row">
-                  <a class="proof-chip" href="https://apify.com/khoaphan/eaa-accessibility-auditor" target="_blank" rel="noopener noreferrer">eaa-accessibility-auditor ↗</a>
-                  <a class="proof-chip" href="https://apify.com/khoaphan/b2b-contact-auditor" target="_blank" rel="noopener noreferrer">b2b-contact-auditor ↗</a>
-                  <a class="proof-chip" href="https://github.com/khoap1220-hue/ts-idempotent-webhook-guard" target="_blank" rel="noopener noreferrer">ts-idempotent-webhook-guard ↗</a>
-                  <a class="proof-chip" href="../writing/mcp-idempotency-key-scoping/" data-vi="Bài: MCP Idempotency 4-Tuple →">Note: MCP 4-Tuple Idempotency →</a>
-                </div>
-              </div>
-            </div>
-
-            <div class="cred-strip" data-vi-html="<strong>Hồ sơ &amp; Quy trình Chuẩn:</strong> Former Head of R&amp;D at APECGLOBAL Economic Group (2020–2023) • 100% Async • Đặc tả Văn bản • Mã nguồn Có Kiểm thử &amp; GitHub PR ký số GPG (không họp trực tuyến) • Bảo hành kỹ thuật 30 ngày.">
-              <strong>Leadership &amp; Async Protocol:</strong> Former Head of R&amp;D at APECGLOBAL Economic Group (2020–2023) • 100% Async • Written Specs • Tested Code &amp; GPG-signed GitHub PRs (no live meetings) • 30-day bug warranty.
-            </div>
-          </div>
-
-          <!-- Right: Interactive Instant Scope & Price Selector -->
-          <div class="estimator-panel" id="scope-estimator">
-            <div>
-              <div class="section-kicker" style="margin-bottom:4px;" data-vi="CHỌN NHÁNH &amp; TẠO ĐẶC TẢ TRONG 15 GIÂY">INSTANT SCOPE &amp; PRICE SELECTOR</div>
-              <h3 class="card-title" style="font-size:1.25rem;" data-vi="Cấu hình Gói Kỹ thuật Cố định (100% Async)">Configure Your Fixed-Price Async Slice</h3>
-              <p style="font-size:0.86rem; color:var(--text-muted); margin-top:4px;" data-vi="Chọn đúng nhánh triển khai bên dưới để sinh sẵn Email đặc tả gửi tới khoa@khoaphan.dev hoặc sao chép bản Brief chuẩn.">
-                Pick a track below to generate a pre-filled written specification email to khoa@khoaphan.dev or copy the structured spec in one click.
-              </p>
-            </div>
-
-            <div class="form-field" style="margin-bottom:4px;">
-              <label for="est-package" data-vi="1. Chọn Nhánh Kỹ thuật &amp; Mức giá Cố định">1. Select Track &amp; Fixed Price Tier</label>
-              <select id="est-package" class="form-select" aria-label="Select engineering track and price tier">
-                <option value="track1_starter" data-vi="Track 1A • Độ bền Single-Agent &amp; Tự động hóa Python/API — $40–$240">Track 1A • Single-Agent Reliability &amp; Python/API Fix — $40–$240</option>
-                <option value="track1_webhook_150" data-vi="Track 1B • Kiểm toán &amp; Vá Idempotency Webhook 48h — $150">Track 1B • 48h Webhook Audit + Idempotency Fix — $150</option>
-                <option value="track2_mcp" data-vi="Track 2 • Custom MCP Server (Claude / Cursor / Windsurf) — $90 / $165 / $295">Track 2 • Custom MCP Server (Claude / Cursor / Windsurf) — $90 / $165 / $295</option>
-                <option value="track3_a2a_mcp_450" data-vi="Track 3 • Kiểm toán Bảo mật A2A v1.0 &amp; MCP (72h Cố định) — $450">Track 3 • A2A v1.0 &amp; MCP Security Hardening Audit (72h) — $450</option>
-                <option value="eaa_145" data-vi="Hỗ trợ • Vá EU EAA / WCAG 2.2 Cửa hàng Thương mại — $145">Add-On • EU EAA / WCAG 2.2 Storefront Fix — $145</option>
+    <section class="section" aria-labelledby="intake-heading">
+      <div class="container intake-grid">
+        <div class="intake-panel">
+          <div class="section-kicker">START IN 60 SECONDS</div>
+          <h2 id="intake-heading" class="editorial-h2" style="margin-bottom:14px;">Send Your Scope</h2>
+          <form id="scope-intake-form" novalidate>
+            <div class="form-field">
+              <label for="scope-track">Sprint Track</label>
+              <select id="scope-track" name="track" class="form-select">
+                <option value="webhook">48h Webhook/API Fix — $150</option>
+                <option value="mcp">Custom MCP Server — $145/$290</option>
+                <option value="a2a">A2A v1.0 &amp; MCP Hardening — $450</option>
+                <option value="whitelabel">Agency Overnight Overflow Trial — $150</option>
               </select>
             </div>
-
-            <div class="est-tier-list" role="radiogroup" aria-label="Quick scope tier selector">
-              <button type="button" class="est-tier-btn" role="radio" aria-checked="false" data-est-pick="track1_starter">
-                <span class="est-tier-name" data-vi="Track 1A • Độ bền Agent &amp; Tự động hóa Python/API">Track 1A • Single-Agent Reliability &amp; Python/API Fix</span>
-                <span class="est-tier-price">$40 – $240</span>
-              </button>
-              <button type="button" class="est-tier-btn" role="radio" aria-checked="true" data-est-pick="track1_webhook_150">
-                <span class="est-tier-name" data-vi="Track 1B • Kiểm toán &amp; Vá Idempotency Webhook 48h">Track 1B • 48h Webhook Audit + Idempotency Fix</span>
-                <span class="est-tier-price">$150 • 48h</span>
-              </button>
-              <button type="button" class="est-tier-btn" role="radio" aria-checked="false" data-est-pick="track2_mcp">
-                <span class="est-tier-name" data-vi="Track 2 • Custom MCP Server (Claude / Cursor / Windsurf)">Track 2 • Custom MCP Server (Claude / Cursor / Windsurf)</span>
-                <span class="est-tier-price">$90 / $165 / $295</span>
-              </button>
-              <button type="button" class="est-tier-btn" role="radio" aria-checked="false" data-est-pick="track3_a2a_mcp_450">
-                <span class="est-tier-name" data-vi="Track 3 • Kiểm toán Bảo mật A2A v1.0 &amp; MCP (72h)">Track 3 • A2A v1.0 &amp; MCP Security Hardening Audit</span>
-                <span class="est-tier-price">$450 • 72h</span>
-              </button>
-              <button type="button" class="est-tier-btn" role="radio" aria-checked="false" data-est-pick="eaa_145">
-                <span class="est-tier-name" data-vi="Hỗ trợ • Vá EU EAA / WCAG 2.2 Cửa hàng">Add-On • EU EAA / WCAG 2.2 Storefront Fix</span>
-                <span class="est-tier-price">$145</span>
-              </button>
-            </div>
-
-            <div class="form-field" style="margin-bottom:2px;">
-              <label for="est-target" data-vi="2. Link Repo GitHub / URL API / /.well-known/agent-card.json (Tùy chọn)">2. Target GitHub Repo, API Docs, or agent-card.json URL (Optional)</label>
-              <input id="est-target" class="form-input" type="text" placeholder="e.g., https://github.com/org/repo or https://api.example.com/.well-known/agent-card.json" data-vi-placeholder="VD: https://github.com/org/repo hoặc https://api.example.com/.well-known/agent-card.json" />
-            </div>
-
-            <div class="form-field" style="margin-bottom:2px;">
-              <label for="est-notes" data-vi="3. Đầu mục Bàn giao &amp; Tiêu chí Nghiệm thu (100% Văn bản Async)">3. Key Deliverables &amp; Acceptance Tests (100% Async Written)</label>
-              <textarea id="est-notes" class="form-textarea" style="min-height:72px;" placeholder="List endpoints/tools, failing retries or duplicate webhook edge cases, or A2A/MCP security boundaries..." data-vi-placeholder="Mô tả ngắn endpoint/công cụ MCP, lỗi retry/trùng webhook hoặc ranh giới A2A/MCP cần gia cố..."></textarea>
-            </div>
-
-            <div class="est-summary-box" aria-live="polite">
-              <div class="est-summary-top">
-                <span id="est-price-out" class="est-price-badge">$150 Fixed (48h Slice)</span>
-                <span id="est-sla-out" class="est-sla-badge">&lt;= 48h Async PR Delivery</span>
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="scope-email">Your Work Email</label>
+                <input id="scope-email" name="email" type="email" class="form-input" required placeholder="you@company.com" autocomplete="email" />
               </div>
-              <p id="est-deliverable-out" style="font-size:0.85rem; color:var(--text-secondary); line-height:1.52;">
-                Full webhook failure audit + replay-safe idempotency patch (SQLite/Postgres WAL locks, constant-time HMAC verification, bounded retries) with automated regression tests and written delivery report.
-              </p>
-              <div style="font-family:var(--font-mono); font-size:0.75rem; color:var(--text-muted);" data-vi="100% Async • Đặc tả Văn bản • Mã nguồn Có Kiểm thử • Bảo hành 30 Ngày">
-                100% Async • Written Specs • Tested Code • 30-Day Bug Warranty
+              <div class="form-field">
+                <label for="scope-url">Repo / API / Site URL</label>
+                <input id="scope-url" name="url" type="text" class="form-input" placeholder="https://github.com/org/repo" />
               </div>
             </div>
+            <div class="form-field">
+              <label for="scope-details">What is failing or needs to ship?</label>
+              <textarea id="scope-details" name="details" class="form-textarea" required placeholder="Describe the failing webhook, MCP tools, or security check..."></textarea>
+            </div>
+            <p id="scope-error" class="form-error" role="alert" hidden></p>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Prepare Written Scope</button>
+          </form>
 
-            <div class="est-actions">
-              <a id="est-mailto-btn" class="btn btn-primary" href="mailto:khoa@khoaphan.dev?subject=%5Bkhoaphan.dev%5D%20Track%201B%20%E2%80%94%2048h%20Webhook%20Audit%20%2B%20Idempotency%20Fix%20(%24150)" data-vi="Gửi Email Đặc tả Đã Điền Sẵn ↗">Send Pre-Filled Scope Email ↗</a>
-              <button type="button" id="est-copy-btn" class="btn btn-secondary" data-vi="Sao chép Đặc tả Văn bản">Copy Written Spec</button>
-              <a id="est-contra-btn" class="btn btn-ghost" href="https://contra.com/s/lUkcc27W-48-hour-starter-milestone-2-tool-mcp-api-or-webhook-fix" target="_blank" rel="noopener noreferrer">Book via Contra (0% Fee) ↗</a>
+          <div id="scope-confirmation" class="dispatch-box" aria-live="polite" hidden>
+            <div id="dispatch-status" class="dispatch-status">Scope ready — pick your preferred send option:</div>
+            <div class="dispatch-actions">
+              <a id="dispatch-gmail" class="btn btn-primary btn-sm" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=khoa@khoaphan.dev" target="_blank" rel="noopener noreferrer">Open in Gmail Web ↗</a>
+              <a id="dispatch-mailto" class="btn btn-secondary btn-sm" href="mailto:khoa@khoaphan.dev">Open Mail App ↗</a>
+              <button type="button" id="dispatch-copy" class="btn btn-secondary btn-sm">Copy Scope</button>
+              <a id="dispatch-contra" class="btn btn-ghost btn-sm" href="https://contra.com/s/lUkcc27W-48-hour-starter-milestone-2-tool-mcp-api-or-webhook-fix" target="_blank" rel="noopener noreferrer">Book Escrow on Contra ↗</a>
             </div>
           </div>
         </div>
-      </section>
 
-      <!-- INSTANT SELF-SERVE TOOLKITS (GUMROAD — INSTANT DOWNLOAD) -->
-      <section id="gumroad-toolkits" aria-labelledby="gumroad-toolkits-heading" style="margin-top:52px;">
-        <div class="section-header" style="margin-bottom:20px;">
-          <div>
-            <div class="section-kicker" data-vi="TẦNG TỰ PHỤC VỤ TỨC THÌ ($19–$39 • TẢI NGAY QUA GUMROAD)">INSTANT SELF-SERVE TOOLKITS (GUMROAD — INSTANT DOWNLOAD)</div>
-            <h2 id="gumroad-toolkits-heading" class="editorial-h2" style="margin-top:8px;" data-vi-html="Bộ Công cụ <em>Tự triển khai Ngay</em> ($19–$39) trên Gumroad.">
-              Instant Self-Serve <em>Toolkits</em> ($19–$39) on Gumroad.
-            </h2>
-            <p class="section-desc" style="max-width:780px; margin-top:8px;" data-vi="Lựa chọn tự triển khai trước khi đặt gói tùy biến: tải ngay mã nguồn Docker, n8n và webhook chống trùng lặp sẵn chạy trên Gumroad ($19–$39).">
-              Prefer self-serve source kits before booking a custom async track? Download production-ready Docker, n8n, and idempotent webhook source kits immediately on Gumroad ($19–$39).
-            </p>
+        <details class="sow-details" open>
+          <summary>1-Page Sample SOW</summary>
+          <div class="sow-body">
+            <div><strong>Acceptance:</strong> Automated <code>pytest</code> or <code>jest</code> suite passes green on staging plus a 60s walkthrough.</div>
+            <div><strong>Payment:</strong> $0 upfront Pay-on-Green-PR-Pass ($150–$250 trials) or Contra Escrow.</div>
+            <div><strong>Warranty:</strong> 30-day bug warranty on all delivered code.</div>
+            <div><strong>Out of Scope:</strong> Unbacked production migrations or endpoints added after sign-off.</div>
           </div>
-        </div>
-
-        <div class="grid-3">
-          <article class="card" id="kit-01">
-            <div class="card-top">
-              <div>
-                <h3 class="card-title">KIT-01 • Auto-Fulfillment Shop Kit</h3>
-                <div class="card-subtitle" data-vi="Webhook Thanh toán Bất biến &amp; Tự giao hàng">Idempotent Webhook &amp; Auto-Fulfillment Starter</div>
-              </div>
-              <span class="tag tag-verified">$39</span>
-            </div>
-            <p class="card-body" data-vi="Hệ thống tự động giao đơn kỹ thuật số chống trùng lặp thanh toán với khóa WAL, xác thực chữ ký HMAC và cơ chế tự cấp bù bảo hành.">Complete TypeScript + SQLite WAL auto-fulfillment stack with replay-safe webhook locks, constant-time HMAC verification, atomic inventory decrement, and warranty replacement.</p>
-            <ul class="check-list">
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span data-vi="Chống đua tranh TOCTOU thanh toán &amp; bền vững sổ cái JSONL/SQLite WAL">Zero-TOCTOU payment deduplication &amp; JSONL/SQLite WAL durability</span>
-              </li>
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span data-vi="Tự động giao hàng + luồng xử lý yêu cầu đổi bảo hành 30 ngày">Automated order delivery + 30-day replacement claim flow</span>
-              </li>
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span data-vi="Tải tệp ZIP ngay kèm hướng dẫn cài đặt &amp; bộ test hồi quy">Instant ZIP download with setup guide &amp; regression tests</span>
-              </li>
-            </ul>
-            <div class="card-footer">
-              <span data-vi="Gumroad • Tải Ngay">Gumroad • Instant Download</span>
-              <a class="card-link" href="https://khoapster1.gumroad.com/l/auto-fulfillment-shop-kit" target="_blank" rel="noopener noreferrer" data-vi="Tải KIT-01 ($39) ↗">Buy KIT-01 ($39) ↗</a>
-            </div>
-          </article>
-
-          <article class="card" id="pack-02">
-            <div class="card-top">
-              <div>
-                <h3 class="card-title">PACK-02 • n8n SMB Automation Pack</h3>
-                <div class="card-subtitle" data-vi="Bộ Luồng n8n Webhook, CRM &amp; Hóa đơn">Production n8n Webhooks, CRM &amp; Ops Workflows</div>
-              </div>
-              <span class="tag tag-verified">$29</span>
-            </div>
-            <p class="card-body" data-vi="Bộ template JSON n8n nhập trực tiếp cho đội ngũ vận hành SMB: đồng bộ CRM chống trùng, đối soát thanh toán và cảnh báo sự cố.">Import-ready n8n workflow pack engineered for SMB &amp; agency operations: replay-safe webhook ingestion, B2B contact enrichment, invoice reconciliation, and dead-letter alerts.</p>
-            <ul class="check-list">
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span data-vi="Bản vẽ JSON n8n nhập dùng ngay với ranh giới bảo vệ thông tin xác thực sạch">Drop-in n8n JSON blueprints with clean credential boundaries</span>
-              </li>
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span data-vi="Kết nối mượt với Apify B2B Contact Auditor Actor đang chạy công khai">Pairs directly with our live Apify B2B Contact Auditor Actor</span>
-              </li>
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span data-vi="Không phí SaaS định kỳ — tự vận hành trên n8n self-hosted">Zero recurring SaaS markup — run on self-hosted n8n</span>
-              </li>
-            </ul>
-            <div class="card-footer">
-              <span data-vi="Gumroad • Tải Ngay">Gumroad • Instant Download</span>
-              <a class="card-link" href="https://khoapster1.gumroad.com/l/n8n-smb-automation-pack" target="_blank" rel="noopener noreferrer" data-vi="Tải PACK-02 ($29) ↗">Buy PACK-02 ($29) ↗</a>
-            </div>
-          </article>
-
-          <article class="card" id="kit-03">
-            <div class="card-top">
-              <div>
-                <h3 class="card-title">KIT-03 • EAA / WCAG 2.2 Auditor API</h3>
-                <div class="card-subtitle" data-vi="Docker + FastAPI Kiểm toán EAA Không Giới Hạn">Self-Hosted Docker &amp; FastAPI Compliance API</div>
-              </div>
-              <span class="tag tag-verified">$19</span>
-            </div>
-            <p class="card-body" data-vi="Tự vận hành API kiểm toán Directive (EU) 2019/882 &amp; WCAG 2.2 AA bằng Docker + FastAPI với bảo vệ SSRF và xuất báo cáo JSON/Markdown cho CI/CD.">Self-hosted Docker + FastAPI Directive (EU) 2019/882 &amp; WCAG 2.2 AA accessibility scanner with SSRF guards, checkout form/ARIA checks, and JSON + Markdown reports for CI pipelines.</p>
-            <ul class="check-list">
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span data-vi="Quét cửa hàng nội bộ không giới hạn trên máy chủ Docker riêng">Run unlimited private storefront scans on your own Docker host</span>
-              </li>
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span data-vi="Phát hiện ô nhập checkout thiếu nhãn, rủi ro overlay &amp; thiếu vùng landmark">Detects unlabeled checkout inputs, overlay risk &amp; missing landmarks</span>
-              </li>
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span data-vi="Sẵn sàng gắn cổng CI GitHub Actions &amp; kiểm toán white-label cho agency">Ready for GitHub Actions CI gates &amp; agency white-label audits</span>
-              </li>
-            </ul>
-            <div class="card-footer">
-              <span data-vi="Gumroad • Tải Ngay">Gumroad • Instant Download</span>
-              <a class="card-link" href="https://khoapster1.gumroad.com/l/eaa-wcag-auditor-api" target="_blank" rel="noopener noreferrer" data-vi="Tải KIT-03 ($19) ↗">Buy KIT-03 ($19) ↗</a>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- SUPPORTING COMPLIANCE, AUTOMATION & REGISTRY PACKAGES -->
-      <div class="section-header" style="margin-top:52px;">
-        <div>
-          <div class="section-kicker" data-vi="GÓI BỔ TRỢ: TUÂN THỦ CỬA HÀNG, TỰ ĐỘNG HÓA &amp; WHITE-LABEL">SUPPORTING TRACKS • COMPLIANCE, AUTOMATION &amp; REGISTRY PROOF</div>
-          <h2 class="editorial-h2" style="margin-top:8px;" data-vi-html="Tuân thủ <em>EAA / WCAG 2.2</em>, Đường ống <em>CRM/Webhook</em> &amp; Hợp tác <em>White-Label</em>.">
-            <em>EAA / WCAG 2.2</em> Fixes, <em>CRM Pipelines</em> &amp; <em>White-Label</em> Delivery.
-          </h2>
-          <p class="section-desc" style="max-width:760px; margin-top:8px;" data-vi="Chạy thử miễn phí công cụ quét trên Apify Store và kiểm chứng 5 máy chủ trên Official MCP Registry trước khi chốt phạm vi — 100% văn bản bất đồng bộ.">
-            Test public scanners on the Apify Store and inspect 5 live packages on the Official MCP Registry before committing a single dollar — 100% async written scope.
-          </p>
-        </div>
+        </details>
       </div>
-
-      <div class="grid-3" style="margin-top:24px;">
-        <article class="card" id="eaa-audit">
-          <div class="card-top">
-            <div>
-              <h3 class="card-title" data-vi="4. Vá EAA / WCAG 2.2 Cửa hàng EU">4. EAA / WCAG 2.2 Storefront Fix</h3>
-              <div class="card-subtitle" data-vi="Shopify • WooCommerce • Tuân thủ EU • 48–72h">Shopify • WooCommerce • EU Compliance • 48–72h</div>
-            </div>
-            <span class="tag tag-verified">$145</span>
-          </div>
-          <p class="card-body" data-vi="Phòng tránh rủi ro phạt theo Chỉ thị Tiếp cận Châu Âu (Directive 2019/882) và cải thiện tỷ lệ thanh toán mobile. Sửa trực tiếp HTML, ARIA &amp; nhãn biểu mẫu — không dùng widget overlay hình thức.">
-            Avoid European Accessibility Act (Directive 2019/882) fines and broken mobile checkouts. Real HTML, ARIA &amp; form-label remediation — never superficial overlay widgets.
-          </p>
-          <ul class="check-list">
-            <li>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              <span data-vi-html="Quét miễn phí trước qua <a href='https://apify.com/khoaphan/eaa-accessibility-auditor' target='_blank' rel='noopener noreferrer'>EAA Accessibility Auditor</a> (<a href='https://apify.com/khoaphan/eaa-accessibility-auditor/examples/audit-shopify-eu-storefront-eaa-wcag22' target='_blank' rel='noopener noreferrer'>Mẫu Shopify EU ↗</a>)">Free pre-scan via live <a href="https://apify.com/khoaphan/eaa-accessibility-auditor" target="_blank" rel="noopener noreferrer">EAA Accessibility Auditor</a> (<a href="https://apify.com/khoaphan/eaa-accessibility-auditor/examples/audit-shopify-eu-storefront-eaa-wcag22" target="_blank" rel="noopener noreferrer">Shopify EU Example ↗</a>)</span>
-            </li>
-            <li>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              <span data-vi="Sửa ô nhập thanh toán thiếu nhãn, mở khóa thu phóng khung nhìn &amp; nút giỏ hàng chỉ có icon">Fix unlabeled checkout inputs, viewport scaling locks &amp; icon-only cart buttons</span>
-            </li>
-            <li>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              <span data-vi="Bao gồm Tuyên bố Tiếp cận (Accessibility Statement) &amp; báo cáo đối chiếu trước/sau">Includes compliant Accessibility Statement &amp; before/after verification</span>
-            </li>
-          </ul>
-          <div class="card-footer">
-            <span><a href="https://apify.com/khoaphan/eaa-accessibility-auditor" target="_blank" rel="noopener noreferrer" data-vi="Quét Miễn phí ↗">Run Free Scan ↗</a></span>
-            <button type="button" class="card-link" data-jump-tier="eaa_145" data-vi="Chọn Gói $145 ↑">Configure $145 ↑</button>
-          </div>
-        </article>
-
-        <article class="card" id="business-automation">
-          <div class="card-top">
-            <div>
-              <h3 class="card-title" data-vi="5. Đường ống n8n, VietQR, Zalo OA &amp; CRM">5. n8n, VietQR, Zalo OA &amp; CRM Pipelines</h3>
-              <div class="card-subtitle">Apify Actors • n8n • VietQR • Zalo OA • Webhooks</div>
-            </div>
-            <span class="tag tag-verified">$150 – $240</span>
-          </div>
-          <p class="card-body" data-vi="Loại bỏ thao tác sao chép thủ công cho đội bán hàng, thương mại điện tử và tài chính bằng Apify Actors kiểm định schema, đồng bộ Zalo OA/CRM và webhook thanh toán bất biến.">
-            Eliminate manual copy-paste for sales, e-commerce, and finance teams with schema-validated Apify Actors, Zalo OA / CRM syncs, and idempotent payment webhooks.
-          </p>
-          <ul class="check-list">
-            <li>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              <span data-vi-html="Dùng thử <a href='https://apify.com/khoaphan/b2b-contact-auditor' target='_blank' rel='noopener noreferrer'>B2B Contact &amp; Tech-Stack Auditor</a> (<a href='https://apify.com/khoaphan/b2b-contact-auditor/examples/verify-b2b-agency-domain-contacts-tech-stack' target='_blank' rel='noopener noreferrer'>Mẫu Agency ↗</a>)">Try live <a href="https://apify.com/khoaphan/b2b-contact-auditor" target="_blank" rel="noopener noreferrer">B2B Contact &amp; Tech-Stack Auditor</a> (<a href="https://apify.com/khoaphan/b2b-contact-auditor/examples/verify-b2b-agency-domain-contacts-tech-stack" target="_blank" rel="noopener noreferrer">Agency Domain Example ↗</a>)</span>
-            </li>
-            <li>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              <span data-vi="Đối soát hóa đơn PDF &amp; VietQR / Stripe chính xác từng đơn vị nhỏ sang Sheets/Slack">Exact minor-unit PDF invoice &amp; VietQR / Stripe reconciliation to Sheets/Slack</span>
-            </li>
-            <li>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              <span data-vi="Custom n8n nodes, callback Zalo OA có xác thực &amp; bảo hành 30 ngày">Custom n8n nodes, verified Zalo OA callbacks &amp; 30-day warranty</span>
-            </li>
-          </ul>
-          <div class="card-footer">
-            <span><a href="https://apify.com/khoaphan" target="_blank" rel="noopener noreferrer">Apify @khoaphan ↗</a></span>
-            <button type="button" class="card-link" data-jump-tier="track1_starter" data-vi="Ước tính Đường ống ↑">Estimate Pipeline ↑</button>
-          </div>
-        </article>
-
-        <article class="card" id="published-ecosystems">
-          <div class="card-top">
-            <div>
-              <h3 class="card-title" data-vi="6. Bằng chứng Registry &amp; Hợp tác White-Label">6. Live Registry &amp; White-Label Proof</h3>
-              <div class="card-subtitle">Anthropic MCP Registry • Glama • Apify Store</div>
-            </div>
-            <span class="tag tag-accent" data-vi="Công khai &amp; MIT">Public &amp; MIT</span>
-          </div>
-          <p class="card-body" data-vi="Kiểm tra trực tiếp các gói phần mềm có CI xanh trên các registry chính thức trước khi hợp tác thầu phụ white-label cho agency hoặc phát triển SDK chính chủ.">
-            Inspect live, CI-verified packages shipped across official registries before engaging for white-label agency overflow or custom vendor SDKs.
-          </p>
-          <ul class="check-list">
-            <li>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>5 MCP Servers: <a href="https://github.com/khoap1220-hue/caido-mcp" target="_blank" rel="noopener noreferrer">caido-mcp</a>, <a href="https://github.com/khoap1220-hue/wakatime-mcp" target="_blank" rel="noopener noreferrer">wakatime-mcp</a>, <a href="https://github.com/khoap1220-hue/shopnex-mcp" target="_blank" rel="noopener noreferrer">shopnex-mcp</a>, <a href="https://github.com/khoap1220-hue/trefle-mcp" target="_blank" rel="noopener noreferrer">trefle-mcp</a>, <a href="https://github.com/khoap1220-hue/blender-mcp-suite" target="_blank" rel="noopener noreferrer">blender-mcp-suite</a></span>
-            </li>
-            <li>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Vendor SDKs &amp; MCP Engine: <a href="https://github.com/decover-tech/kosha/pull/611" target="_blank" rel="noopener noreferrer">decover-tech/kosha#611</a>, <a href="https://github.com/Lelu-ai/lelu/pull/185" target="_blank" rel="noopener noreferrer">Lelu-ai/lelu#185</a>, <a href="https://github.com/Lelu-ai/lelu/pull/160" target="_blank" rel="noopener noreferrer">Lelu-ai/lelu#160</a> &amp; <a href="https://github.com/SendDock/senddock-python/pull/1" target="_blank" rel="noopener noreferrer">SendDock/senddock-python#1</a></span>
-            </li>
-            <li>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              <span data-vi="100% Async • Đặc tả văn bản • Commit ký số GPG &amp; bảo hành 30 ngày">100% Async • Written specs • GPG-signed commits &amp; 30-day warranty</span>
-            </li>
-          </ul>
-          <div class="card-footer">
-            <span data-vi="Sẵn sàng White-Label">White-Label Ready</span>
-            <a class="card-link" href="mailto:khoa@khoaphan.dev?subject=%5Bkhoaphan.dev%5D%20White-Label%20Agency%20or%20Vendor%20SDK%20Partnership" data-vi="Liên hệ Đối tác ↗">Partner Inquiry ↗</a>
-          </div>
-        </article>
-      </div>
-    </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-editorial">
       <div>
-        <div class="footer-loop-title" data-vi="Sẵn sàng triển khai hạ tầng xác định — 100% Async?">Ready to ship deterministic infrastructure — 100% Async?</div>
-        <div class="footer-pills" style="margin-top:12px;">
-          <a class="footer-pill" href="mailto:khoa@khoaphan.dev">Email &nbsp;<code>khoa@khoaphan.dev</code></a>
-          <a class="footer-pill" href="https://contra.com/khoa_phan_abmwtndn" target="_blank" rel="noopener noreferrer">Contra &nbsp;<code>0% Fee</code></a>
-          <a class="footer-pill" href="https://www.fiverr.com/khoaphan665" target="_blank" rel="noopener noreferrer">Fiverr &nbsp;<code>@khoaphan665</code></a>
-          <a class="footer-pill" href="https://www.linkedin.com/in/khoa-phan-55bab8448/" target="_blank" rel="noopener noreferrer">LinkedIn &nbsp;<code>in/khoa-phan-55bab8448</code></a>
-          <a class="footer-pill" href="https://x.com/KPhan407" target="_blank" rel="noopener noreferrer">X &nbsp;<code>@KPhan407</code></a>
-          <a class="footer-pill" href="https://github.com/khoap1220-hue" target="_blank" rel="noopener noreferrer">GitHub &nbsp;<code>@khoap1220-hue</code></a>
-        </div>
+        <div class="footer-loop-title" style="font-size:1.15rem;">Khoa Phan</div>
+        <div style="font-family:var(--font-mono); font-size:0.8rem;">khoa@khoaphan.dev · UTC+7 · Fixed-Scope Sprints</div>
       </div>
-      <div class="footer-right">
-        <div class="footer-links">
-          <a href="../" data-i18n="nav_index">Index</a>
-          <a href="./" data-vi="Dịch vụ">Services</a>
-          <a href="../vn/">Việt Nam (VietQR)</a>
-          <a href="../writing/" data-i18n="nav_writing">Writing</a>
-          <a href="../resume/" data-i18n="nav_resume">Resume</a>
-          <a href="../privacy/" data-vi="Quyền riêng tư &amp; Điều khoản">Privacy &amp; Terms</a>
-        </div>
-      </div>
+      <div class="footer-pills" style="margin-top:0;"></div>
     </div>
   </footer>
+
   <script src="../js/i18n.js?v=20261129" defer></script>
   <script>
     (function () {
       "use strict";
-      var CONTRA_STARTER = "https://contra.com/s/lUkcc27W-48-hour-starter-milestone-2-tool-mcp-api-or-webhook-fix";
-      var CONTRA_MCP = "https://contra.com/s/Ll3krLoU-custom-mcp-server-for-claude-desktop-cursor-and-ai-agents";
-      var CONTRA_PROFILE = "https://contra.com/khoa_phan_abmwtndn";
-
-      var TIERS = {
-        track1_starter: {
-          contraUrl: CONTRA_STARTER,
-          en: {
-            label: "Track 1A — Single-Agent Reliability, Python Automation & API Fix ($40–$240)",
-            price: "$40 – $240 Fixed Scope",
-            sla: "24–72h Async PR Delivery",
-            desc: "Bounded single-agent reliability patch, Python automation script, or API/CLI fix with exponential retries, strict error handling, automated pytest/vitest coverage, and async written handoff.",
-            contraLabel: "Book Starter on Contra (0% Fee) ↗"
-          },
-          vi: {
-            label: "Track 1A — Độ bền Single-Agent, Tự động hóa Python & Vá API ($40–$240)",
-            price: "$40 – $240 Phạm vi Cố định",
-            sla: "Bàn giao PR Async 24–72h",
-            desc: "Bản vá độ bền single-agent, script tự động hóa Python hoặc sửa lỗi API/CLI kèm cơ chế thử lại backoff, xử lý lỗi chặt, bộ kiểm thử tự động pytest/vitest và tài liệu bàn giao văn bản.",
-            contraLabel: "Đặt Gói Starter trên Contra (0% Phí) ↗"
-          }
+      var TRACKS = {
+        webhook: {
+          label: "48h Webhook/API Fix — $150",
+          contra: "https://contra.com/s/lUkcc27W-48-hour-starter-milestone-2-tool-mcp-api-or-webhook-fix"
         },
-        track1_webhook_150: {
-          contraUrl: CONTRA_STARTER,
-          en: {
-            label: "Track 1B — 48h Webhook Audit + Idempotency Fix ($150)",
-            price: "$150 Fixed (48h Slice)",
-            sla: "<= 48h Async PR Delivery",
-            desc: "Full webhook failure audit + replay-safe idempotency patch (idempotency keys, SQLite/Postgres WAL locks, constant-time HMAC verification, bounded retries) with automated regression tests and written delivery report.",
-            contraLabel: "Book via Contra Escrow (0% Fee) ↗"
-          },
-          vi: {
-            label: "Track 1B — Kiểm toán & Vá Idempotency Webhook 48h ($150)",
-            price: "$150 Cố định (Gói 48h)",
-            sla: "Bàn giao PR Async <= 48h",
-            desc: "Kiểm toán toàn diện lỗi webhook + bản vá bất biến chống lặp (idempotency key, khóa SQLite/Postgres WAL, xác thực HMAC thời gian hằng định, retry có giới hạn) kèm bộ test hồi quy chạy được và báo cáo văn bản.",
-            contraLabel: "Đặt qua Ký quỹ Contra (0% Phí) ↗"
-          }
+        mcp: {
+          label: "Custom MCP Server — $145/$290",
+          contra: "https://contra.com/s/Ll3krLoU-custom-mcp-server-for-claude-desktop-cursor-and-ai-agents"
         },
-        track2_mcp: {
-          contraUrl: CONTRA_MCP,
-          en: {
-            label: "Track 2 — Custom MCP Server for Claude Desktop, Cursor or Windsurf ($90 / $165 / $295)",
-            price: "$90 / $165 / $295 Fixed Tiers",
-            sla: "48h – 5d • Typed + Tested",
-            desc: "Custom Python or TypeScript MCP server over stdio or Streamable HTTP with strict JSON-Schema input validation, zero-zombie process containment, step-by-step client setup guide, and automated tests.",
-            contraLabel: "Order MCP on Contra (0% Fee) ↗"
-          },
-          vi: {
-            label: "Track 2 — Custom MCP Server cho Claude Desktop, Cursor hoặc Windsurf ($90 / $165 / $295)",
-            price: "$90 / $165 / $295 Theo Gói",
-            sla: "48h – 5 ngày • Định kiểu + Có Test",
-            desc: "Máy chủ MCP tùy chỉnh bằng Python hoặc TypeScript qua stdio hoặc Streamable HTTP, kiểm định đầu vào JSON Schema chặt chẽ, cô lập tiến trình chống zombie, hướng dẫn cài đặt từng bước và kiểm thử tự động.",
-            contraLabel: "Đặt Gói MCP trên Contra (0% Phí) ↗"
-          }
+        a2a: {
+          label: "A2A v1.0 & MCP Hardening — $450",
+          contra: "https://contra.com/khoa_phan_abmwtndn"
         },
-        track3_a2a_mcp_450: {
-          contraUrl: CONTRA_PROFILE,
-          en: {
-            label: "Track 3 — A2A v1.0 & MCP Security Hardening Audit ($450 / 72h Fixed Slice)",
-            price: "$450 Fixed (72h Slice)",
-            sla: "72h Turnaround • Report + Patch PR",
-            desc: "Grounded in mcp-tool-guard v0.4.0 & A2ABreak (arXiv:2609.10871): /.well-known/agent-card.json JWS (RFC 7515/8785) signing & lockfile pinning, 5-layer prompt-injection/tool-poisoning scan, A2A-to-MCP monotonic capability attenuation, and x402/AP2 payment idempotency guardrails.",
-            contraLabel: "Contra Profile (0% Fee Escrow) ↗"
-          },
-          vi: {
-            label: "Track 3 — Kiểm toán Gia cố Bảo mật A2A v1.0 & MCP ($450 / 72h Cố định)",
-            price: "$450 Cố định (Gói 72h)",
-            sla: "Hoàn thành 72h • Báo cáo + Bản vá PR",
-            desc: "Dựa trực tiếp trên mcp-tool-guard v0.4.0 & A2ABreak (arXiv:2609.10871): ký JWS (RFC 7515/8785) & khóa lockfile cho /.well-known/agent-card.json, quét tiêm lệnh/đầu độc công cụ 5 tầng, giảm quyền đơn điệu A2A → MCP và rào chắn bất biến thanh toán x402 / AP2.",
-            contraLabel: "Hồ sơ Contra (Ký quỹ 0% Phí) ↗"
-          }
-        },
-        eaa_145: {
-          contraUrl: CONTRA_STARTER,
-          en: {
-            label: "Add-On — EU EAA / WCAG 2.2 Storefront Fix ($145)",
-            price: "$145 Fixed Storefront Sprint",
-            sla: "48–72h Turnaround",
-            desc: "Full Shopify, WooCommerce, or custom checkout remediation under Directive (EU) 2019/882 (labels, ARIA, keyboard focus, viewport scaling unlock), before/after Apify EAA scan & Accessibility Statement.",
-            contraLabel: "Book on Contra (0% Fee) ↗"
-          },
-          vi: {
-            label: "Bổ trợ — Vá EU EAA / WCAG 2.2 Cửa hàng Thương mại ($145)",
-            price: "$145 Cố định Cho Cửa hàng",
-            sla: "Hoàn thành 48–72h",
-            desc: "Khắc phục triệt để Shopify, WooCommerce hoặc trang checkout theo Directive (EU) 2019/882 (nhãn input, ARIA, điều hướng bàn phím, mở khóa thu phóng), kèm quét đối chiếu Apify EAA và Tuyên bố Tiếp cận.",
-            contraLabel: "Đặt trên Contra (0% Phí) ↗"
-          }
+        whitelabel: {
+          label: "Agency Overnight Overflow Trial — $150",
+          contra: "https://contra.com/s/lUkcc27W-48-hour-starter-milestone-2-tool-mcp-api-or-webhook-fix"
         }
       };
 
-      var selectEl = document.getElementById("est-package");
-      var targetEl = document.getElementById("est-target");
-      var notesEl = document.getElementById("est-notes");
-      var priceOut = document.getElementById("est-price-out");
-      var slaOut = document.getElementById("est-sla-out");
-      var descOut = document.getElementById("est-deliverable-out");
-      var mailBtn = document.getElementById("est-mailto-btn");
-      var copyBtn = document.getElementById("est-copy-btn");
-      var contraBtn = document.getElementById("est-contra-btn");
-      var quickBtns = document.querySelectorAll("[data-est-pick]");
-      var jumpBtns = document.querySelectorAll("[data-jump-tier]");
-      if (!selectEl || !mailBtn || !contraBtn) return;
+      var form = document.getElementById("scope-intake-form");
+      var trackEl = document.getElementById("scope-track");
+      var emailEl = document.getElementById("scope-email");
+      var urlEl = document.getElementById("scope-url");
+      var detailsEl = document.getElementById("scope-details");
+      var errEl = document.getElementById("scope-error");
+      var boxEl = document.getElementById("scope-confirmation");
+      var statusEl = document.getElementById("dispatch-status");
+      var gmailBtn = document.getElementById("dispatch-gmail");
+      var mailtoBtn = document.getElementById("dispatch-mailto");
+      var copyBtn = document.getElementById("dispatch-copy");
+      var contraBtn = document.getElementById("dispatch-contra");
+      var lastScope = "";
 
-      // Default to featured Track 1B ($150 48h Webhook Audit + Idempotency Fix)
-      selectEl.value = "track1_webhook_150";
-
-      function currentLangCode() {
-        return document.documentElement.lang === "vi" ? "vi" : "en";
-      }
-
-      function getAttribution() {
-        var a = window.__kpAttribution || null;
-        if (!a) {
-          try {
-            var sp = new URLSearchParams(window.location.search || "");
-            var r = sp.get("ref") || sp.get("utm_source") || sp.get("source") || "";
-            if (r) return { shortTag: r.replace(/[^a-zA-Z0-9._/-]+/g, "-").slice(0, 36), detailLine: r };
-          } catch (_) {}
-          return { shortTag: "direct", detailLine: "khoaphan.dev/services" };
-        }
-        var primary = a.lastRef || a.firstSource || "direct";
-        var shortTag = String(primary).replace(/[^a-zA-Z0-9._/-]+/g, "-").slice(0, 36) || "direct";
-        var parts = [primary];
-        if (a.firstReferrer && a.firstReferrer !== primary) parts.push("ref:" + a.firstReferrer);
-        if (a.entryPage) parts.push("entry:" + a.entryPage);
-        return { shortTag: shortTag, detailLine: parts.join(" | ") };
-      }
-
-      var lastBuiltBody = "";
-
-      function syncEstimator() {
-        var lang = currentLangCode();
-        var key = selectEl.value in TIERS ? selectEl.value : "track1_webhook_150";
-        var tierObj = TIERS[key];
-        var tier = tierObj[lang] || tierObj.en;
-
-        if (priceOut) priceOut.textContent = tier.price;
-        if (slaOut) slaOut.textContent = tier.sla;
-        if (descOut) descOut.textContent = tier.desc;
-        if (contraBtn) contraBtn.textContent = tier.contraLabel;
-
-        quickBtns.forEach(function (btn) {
-          var active = btn.getAttribute("data-est-pick") === key;
-          btn.setAttribute("aria-checked", String(active));
+      document.querySelectorAll("[data-pick-track]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var key = btn.getAttribute("data-pick-track");
+          if (trackEl && key in TRACKS) trackEl.value = key;
+          if (form && form.scrollIntoView) form.scrollIntoView({ behavior: "smooth", block: "center" });
+          if (emailEl) emailEl.focus();
         });
+      });
 
-        var targetFallback = lang === "vi"
-          ? "(chia sẻ link repo GitHub, tài liệu API hoặc URL agent-card.json)"
-          : "(share GitHub repo, API docs, or /.well-known/agent-card.json URL)";
-        var notesFallback = lang === "vi"
-          ? "(mô tả đầu mục cần xử lý, tiêu chí test nghiệm thu và thời hạn mong muốn)"
-          : "(outline tools/endpoints, failing retries/webhooks or security boundaries, and acceptance tests)";
-
-        var targetVal = targetEl && targetEl.value.trim() ? targetEl.value.trim() : targetFallback;
-        var notesVal = notesEl && notesEl.value.trim() ? notesEl.value.trim() : notesFallback;
-        var attr = getAttribution();
-        var viaSuffix = attr.shortTag && attr.shortTag !== "direct" ? " [via " + attr.shortTag + "]" : "";
-        var subject = "[khoaphan.dev] " + tier.label + viaSuffix;
-        var bodyLines = lang === "vi"
-          ? [
-              "Chào Khoa,",
-              "",
-              "Gói Đã Chọn: " + tier.label,
-              "Mức giá & Thời gian: " + tier.price + " | " + tier.sla,
-              "Quy trình: 100% Async • Đặc tả Văn bản • Mã nguồn Có Kiểm thử & GitHub PR ký GPG (không họp trực tuyến)",
-              "Nguồn giới thiệu: " + attr.detailLine,
-              "Repo / API / URL Đích: " + targetVal,
-              "",
-              "Đầu mục & Tiêu chí Nghiệm thu:",
-              notesVal
-            ]
-          : [
-              "Hi Khoa,",
-              "",
-              "Selected Track: " + tier.label,
-              "Pricing & Turnaround: " + tier.price + " | " + tier.sla,
-              "Workflow: 100% Async • Written Specs • Tested Code & GPG-Signed GitHub PR (no live meetings)",
-              "Referral Source: " + attr.detailLine,
-              "Target Repo / API / URL: " + targetVal,
-              "",
-              "Scope & Acceptance Criteria:",
-              notesVal
-            ];
-        lastBuiltBody = bodyLines.join("\n");
-
-        mailBtn.setAttribute(
-          "href",
-          "mailto:khoa@khoaphan.dev?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lastBuiltBody)
-        );
-
+      function copyText(text, onDone) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { onDone(true); }).catch(function () { onDone(false); });
+          return;
+        }
         try {
-          var cu = new URL(tierObj.contraUrl || CONTRA_STARTER);
-          cu.searchParams.set("utm_source", "khoaphan_dev");
-          cu.searchParams.set("utm_medium", "services_estimator");
-          cu.searchParams.set("utm_content", attr.shortTag || "direct");
-          contraBtn.setAttribute("href", cu.toString());
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          onDone(Boolean(ok));
         } catch (_) {
-          contraBtn.setAttribute("href", tierObj.contraUrl || CONTRA_STARTER);
+          onDone(false);
         }
       }
 
-      function selectTier(tierKey, scrollToEstimator) {
-        if (tierKey && tierKey in TIERS) {
-          selectEl.value = tierKey;
-          syncEstimator();
-          if (scrollToEstimator) {
-            var panel = document.getElementById("scope-estimator");
-            if (panel && typeof panel.scrollIntoView === "function") {
-              panel.scrollIntoView({ behavior: "smooth", block: "start" });
-            }
+      if (form) {
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var email = (emailEl.value || "").trim();
+          var targetUrl = (urlEl.value || "").trim() || "(to be shared)";
+          var details = (detailsEl.value || "").trim();
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            errEl.textContent = "Please enter a valid work email address.";
+            errEl.hidden = false;
+            emailEl.focus();
+            return;
           }
-        }
+          if (details.length < 8) {
+            errEl.textContent = "Please add a short summary of what is failing or needs to ship.";
+            errEl.hidden = false;
+            detailsEl.focus();
+            return;
+          }
+          errEl.hidden = true;
+          var cfg = TRACKS[trackEl.value] || TRACKS.webhook;
+          var attr = window.__kpAttribution || null;
+          var refTag = attr && (attr.lastRef || attr.firstSource) && (attr.lastRef || attr.firstSource) !== "direct"
+            ? String(attr.lastRef || attr.firstSource).replace(/[^a-zA-Z0-9._/-]+/g, "-").slice(0, 36)
+            : "";
+          var subject = "[khoaphan.dev] " + cfg.label + (refTag ? " [via " + refTag + "]" : "");
+          lastScope = [
+            "Hi Khoa,",
+            "",
+            "Track: " + cfg.label,
+            "Work Email: " + email,
+            "Repo / API / Site URL: " + targetUrl,
+            (refTag ? "Source: " + refTag : "Source: khoaphan.dev/services"),
+            "",
+            "Scope & Acceptance Target:",
+            details
+          ].join("\n");
+
+          gmailBtn.href =
+            "https://mail.google.com/mail/?view=cm&fs=1&to=khoa@khoaphan.dev&su=" +
+            encodeURIComponent(subject) +
+            "&body=" +
+            encodeURIComponent(lastScope);
+          mailtoBtn.href =
+            "mailto:khoa@khoaphan.dev?subject=" +
+            encodeURIComponent(subject) +
+            "&body=" +
+            encodeURIComponent(lastScope);
+          try {
+            var cu = new URL(cfg.contra);
+            cu.searchParams.set("utm_source", "khoaphan_dev");
+            cu.searchParams.set("utm_medium", "services_form");
+            cu.searchParams.set("utm_content", refTag || "direct");
+            contraBtn.href = cu.toString();
+          } catch (_) {
+            contraBtn.href = cfg.contra;
+          }
+          boxEl.hidden = false;
+
+          copyText(lastScope, function (copied) {
+            statusEl.textContent = copied
+              ? "Scope ready & copied to clipboard — choose how to dispatch:"
+              : "Scope ready — choose how to dispatch:";
+          });
+        });
       }
-
-      quickBtns.forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          selectTier(btn.getAttribute("data-est-pick") || "track1_webhook_150", false);
-        });
-      });
-
-      jumpBtns.forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          selectTier(btn.getAttribute("data-jump-tier") || "track1_webhook_150", true);
-        });
-      });
 
       if (copyBtn) {
         copyBtn.addEventListener("click", function () {
-          var lang = currentLangCode();
-          var doneLabel = lang === "vi" ? "Đã sao chép!" : "Copied!";
-          var origLabel = lang === "vi" ? (copyBtn.getAttribute("data-vi") || "Sao chép Đặc tả Văn bản") : "Copy Written Spec";
-          var showCopied = function () {
-            copyBtn.textContent = doneLabel;
-            setTimeout(function () {
-              copyBtn.textContent = currentLangCode() === "vi"
-                ? (copyBtn.getAttribute("data-vi") || "Sao chép Đặc tả Văn bản")
-                : "Copy Written Spec";
-            }, 1800);
-          };
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(lastBuiltBody).then(showCopied).catch(function () {
-              copyBtn.textContent = origLabel;
-            });
-          } else {
-            try {
-              var ta = document.createElement("textarea");
-              ta.value = lastBuiltBody;
-              ta.style.position = "fixed";
-              ta.style.opacity = "0";
-              document.body.appendChild(ta);
-              ta.select();
-              document.execCommand("copy");
-              document.body.removeChild(ta);
-              showCopied();
-            } catch (_) {}
-          }
+          if (!lastScope) return;
+          copyText(lastScope, function (ok) {
+            copyBtn.textContent = ok ? "Copied!" : "Copy Scope";
+            setTimeout(function () { copyBtn.textContent = "Copy Scope"; }, 1800);
+          });
         });
       }
 
-      selectEl.addEventListener("change", syncEstimator);
-      if (targetEl) targetEl.addEventListener("input", syncEstimator);
-      if (notesEl) notesEl.addEventListener("input", syncEstimator);
-
-      if (typeof MutationObserver === "function") {
-        new MutationObserver(function () {
-          syncEstimator();
-        }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
-      }
-
-      window.addEventListener("DOMContentLoaded", syncEstimator);
-      syncEstimator();
+      var DEMOS = {
+        webhook: {
+          src: "../assets/demos/webhook-idempotency-demo.mp4",
+          poster: "../assets/demos/webhook-idempotency-poster.png",
+          caption: "HMAC 401 + 20x concurrent SQLite WAL replay (0 double-credits)",
+          altHref: "../assets/demos/mcp-guard-v040-demo.mp4",
+          altText: "MCP/A2A Demo MP4 ↗"
+        },
+        mcp: {
+          src: "../assets/demos/mcp-guard-v040-demo.mp4",
+          poster: "../assets/demos/mcp-guard-v040-poster.png",
+          caption: "150/150 pytest green + AgentCard rug-pull & payee hijack blocked",
+          altHref: "../assets/demos/webhook-idempotency-demo.mp4",
+          altText: "Webhook Demo MP4 ↗"
+        }
+      };
+      var demoPlayer = document.getElementById("walkthrough-player");
+      var demoCaption = document.getElementById("walkthrough-caption");
+      var demoAlt = document.getElementById("walkthrough-alt-link");
+      var demoBtns = document.querySelectorAll("[data-demo-switch]");
+      demoBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var key = btn.getAttribute("data-demo-switch");
+          var cfg = DEMOS[key];
+          if (!cfg || !demoPlayer) return;
+          demoPlayer.pause();
+          demoPlayer.setAttribute("poster", cfg.poster);
+          var sourceEl = demoPlayer.querySelector("source");
+          if (sourceEl) sourceEl.setAttribute("src", cfg.src);
+          demoPlayer.src = cfg.src;
+          demoPlayer.load();
+          if (demoCaption) demoCaption.textContent = cfg.caption;
+          if (demoAlt) { demoAlt.href = cfg.altHref; demoAlt.textContent = cfg.altText; }
+          demoBtns.forEach(function (b) {
+            var active = b === btn;
+            b.setAttribute("aria-pressed", active ? "true" : "false");
+            b.style.borderColor = active ? "var(--accent)" : "var(--border-subtle)";
+            b.style.background = active ? "var(--accent-subtle)" : "var(--bg-canvas)";
+          });
+        });
+      });
     })();
   </script>
 </body>

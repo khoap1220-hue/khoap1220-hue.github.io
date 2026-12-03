@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>(function(){try{var t=localStorage.getItem("kp_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);try{if(localStorage.getItem("kp_motion")==="off")document.documentElement.classList.add("motion-reduced");}catch(_){}}catch(e){}})();</script>
+  <title>48h CRM, Stripe, HubSpot &amp; n8n Webhook Reliability Fix ($150) — Khoa Phan</title>
+  <meta name="description" content="Fixed-scope 48h webhook and API reliability sprint ($150) for Stripe, HubSpot, Zapier, and n8n pipelines. Replay-safe idempotency, HMAC checks, and deterministic tests — $0 upfront Pay-on-Green-PR-Pass." />
+  <meta name="author" content="Khoa Phan" />
+  <meta name="theme-color" content="#0B1014" />
+  <link rel="canonical" href="https://khoaphan.dev/webhooks/" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://khoaphan.dev/webhooks/" />
+  <meta property="og:title" content="48h Webhook &amp; API Reliability Fix ($150) — Khoa Phan" />
+  <meta property="og:description" content="Stop duplicate Stripe charges, dropped HubSpot syncs, and flaky Zapier/n8n retries in 48 hours. $0 upfront Pay-on-Green-PR-Pass." />
+  <meta property="og:image" content="https://khoaphan.dev/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/main.css" />
+  <style>
+    .compact-nav { display: flex; align-items: center; gap: 2px; }
+    .hero-slim { padding: 40px 0 36px; border-bottom: 1px solid var(--border-subtle); }
+    .hero-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(250px, 0.68fr);
+      gap: 30px;
+      align-items: start;
+    }
+    .risk-banner {
+      margin-top: 16px;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(16, 185, 129, 0.38);
+      background: var(--verified-subtle);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+    .risk-banner strong { color: var(--verified); }
+    .human-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .human-head { display: flex; align-items: center; gap: 14px; }
+    .hero-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 14px;
+      object-fit: cover;
+      object-position: center top;
+      border: 1px solid var(--border-strong);
+      flex-shrink: 0;
+    }
+    .human-name { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--text-primary); }
+    .human-role { font-family: var(--font-mono); font-size: 0.76rem; color: var(--accent); margin-top: 2px; }
+    .human-facts { font-size: 0.84rem; color: var(--text-secondary); line-height: 1.55; padding-top: 10px; border-top: 1px solid var(--border-subtle); }
+    .intake-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 22px; align-items: start; }
+    .intake-panel { background: var(--bg-surface); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); padding: 22px; box-shadow: var(--shadow-card); }
+    .form-row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .form-error { color: var(--warning); font-family: var(--font-mono); font-size: 0.8rem; margin-bottom: 10px; }
+    .dispatch-box { margin-top: 14px; padding: 14px; border-radius: var(--radius-md); border: 1px solid rgba(16, 185, 129, 0.42); background: var(--bg-canvas); display: flex; flex-direction: column; gap: 10px; }
+    .dispatch-box[hidden] { display: none; }
+    .dispatch-status { font-family: var(--font-mono); font-size: 0.8rem; color: var(--verified); font-weight: 600; }
+    .dispatch-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .dispatch-actions .btn { flex: 1 1 155px; text-align: center; }
+    .sow-details { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 18px 20px; }
+    .sow-details summary { cursor: pointer; font-family: var(--font-display); font-size: 0.98rem; font-weight: 700; color: var(--text-primary); list-style: none; display: flex; align-items: center; justify-content: space-between; }
+    .sow-details summary::after { content: "+"; font-family: var(--font-mono); color: var(--accent); font-size: 1.1rem; }
+    .sow-details[open] summary::after { content: "−"; }
+    .sow-body { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 8px; font-size: 0.85rem; color: var(--text-secondary); line-height: 1.55; }
+    .sow-body strong { color: var(--text-primary); }
+    @media (max-width: 1080px) {
+      .site-nav.compact-nav { display: flex; flex-wrap: wrap; gap: 2px; }
+      .compact-nav .nav-link { padding: 6px 8px; font-size: 0.82rem; min-height: 40px; }
+      .header-inner { height: auto; min-height: 64px; padding: 8px 0; flex-wrap: wrap; }
+    }
+    @media (max-width: 900px) { .hero-split, .intake-grid { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 640px) { .form-row-2 { grid-template-columns: minmax(0, 1fr); } .intake-panel { padding: 16px 14px; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-lockup">
+        <img class="brand-mark" src="../assets/logo-kp-mark.svg" alt="KP Monogram" width="34" height="34" />
+        <span class="brand-name">
+          <span class="brand-title">Khoa Phan</span>
+          <span class="brand-sub">khoaphan.dev/webhooks</span>
+        </span>
+      </div>
+      <nav class="site-nav compact-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="../">Index</a>
+        <a class="nav-link" href="../services/">Services</a>
+        <a class="nav-link" href="../writing/">Writing</a>
+        <a class="nav-link" href="https://github.com/khoap1220-hue" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle theme"><span data-theme-label>PAPER</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero-slim">
+      <div class="container hero-split">
+        <div>
+          <div class="section-kicker">48H WEBHOOK &amp; API RELIABILITY SPRINT • $150 FIXED</div>
+          <h1 class="editorial-h1" style="font-size:clamp(1.95rem,3.8vw,2.85rem); margin-bottom:14px;">
+            Stop Duplicate <em>Stripe</em>, <em>HubSpot</em>, <em>Zapier</em> &amp; <em>n8n</em> Webhooks in 48 Hours.
+          </h1>
+          <p class="section-desc" style="margin-top:0; max-width:580px;">
+            Replay-safe idempotency locks, constant-time HMAC verification, bounded retries, and automated <code>pytest</code>/<code>vitest</code> tests. Async-first written specs with overnight UTC+7 turnaround.
+          </p>
+          <div class="risk-banner">
+            <strong>Pay-on-Green-PR-Pass ($150 Fixed):</strong> $0 upfront for first-time clients — pay only after automated tests pass on staging, or use Contra Escrow.
+          </div>
+          <div class="hero-cta-row" style="margin-top:18px; margin-bottom:0;">
+            <a class="btn btn-primary" href="#scope-intake-form">Fix My Webhook ($150) ↓</a>
+          </div>
+        </div>
+
+        <aside class="human-card" aria-label="Engineer profile">
+          <div class="human-head">
+            <img class="hero-avatar" src="../assets/avatar.png" alt="Khoa Phan — Webhook &amp; Backend Reliability Engineer" width="68" height="68" />
+            <div>
+              <div class="human-name">Khoa Phan</div>
+              <div class="human-role">Former Head of R&amp;D (2020–2023)</div>
+            </div>
+          </div>
+          <div class="human-facts">
+            24+ merged upstream PRs (incl. Chargebee &amp; DecoverAI) and author of MIT <a class="card-link" style="display:inline; min-height:auto; padding:0;" href="https://github.com/khoap1220-hue/ts-idempotent-webhook-guard" target="_blank" rel="noopener noreferrer">ts-idempotent-webhook-guard ↗</a>.
+          </div>
+          <div>
+            <a class="card-link" style="min-height:36px;" href="https://www.linkedin.com/in/khoa-phan-55bab8448/" target="_blank" rel="noopener noreferrer">Verify on LinkedIn ↗</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="intake-heading">
+      <div class="container intake-grid">
+        <div class="intake-panel">
+          <div class="section-kicker">48-HOUR FIXED SLICE</div>
+          <h2 id="intake-heading" class="editorial-h2" style="margin-bottom:14px;">Submit Your Failing Endpoint</h2>
+          <form id="scope-intake-form" novalidate>
+            <div class="form-field">
+              <label for="scope-track">Pipeline Stack</label>
+              <select id="scope-track" name="track" class="form-select">
+                <option value="Stripe / Billing Webhooks — $150 (48h)">Stripe / Billing Webhooks — $150 (48h)</option>
+                <option value="HubSpot / CRM Sync — $150 (48h)">HubSpot / CRM Sync — $150 (48h)</option>
+                <option value="Zapier / n8n Webhook Queue — $150 (48h)">Zapier / n8n Webhook Queue — $150 (48h)</option>
+              </select>
+            </div>
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="scope-email">Your Work Email</label>
+                <input id="scope-email" name="email" type="email" class="form-input" required placeholder="ops@company.com" autocomplete="email" />
+              </div>
+              <div class="form-field">
+                <label for="scope-url">Repo / API / Site URL</label>
+                <input id="scope-url" name="url" type="text" class="form-input" placeholder="https://github.com/org/repo" />
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="scope-details">What is failing or duplicating?</label>
+              <textarea id="scope-details" name="details" class="form-textarea" required placeholder="Duplicate CRM contacts, 502 retry storms, missing signature check..."></textarea>
+            </div>
+            <p id="scope-error" class="form-error" role="alert" hidden></p>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Prepare Written Scope</button>
+          </form>
+
+          <div id="scope-confirmation" class="dispatch-box" aria-live="polite" hidden>
+            <div id="dispatch-status" class="dispatch-status">Scope ready — pick how to send:</div>
+            <div class="dispatch-actions">
+              <a id="dispatch-gmail" class="btn btn-primary btn-sm" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=khoa@khoaphan.dev" target="_blank" rel="noopener noreferrer">Open in Gmail Web ↗</a>
+              <a id="dispatch-mailto" class="btn btn-secondary btn-sm" href="mailto:khoa@khoaphan.dev">Open Mail App ↗</a>
+              <button type="button" id="dispatch-copy" class="btn btn-secondary btn-sm">Copy Scope</button>
+              <a id="dispatch-contra" class="btn btn-ghost btn-sm" href="https://contra.com/s/lUkcc27W-48-hour-starter-milestone-2-tool-mcp-api-or-webhook-fix" target="_blank" rel="noopener noreferrer">Book Escrow on Contra ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:18px;">
+          <div id="walkthrough-video-slot" class="sow-details">
+            <div class="section-kicker" style="margin-bottom:8px;">45S LIVE TERMINAL WALKTHROUGH</div>
+            <video controls playsinline preload="metadata" width="100%" poster="../assets/demos/webhook-idempotency-poster.png" style="border-radius:10px; border:1px solid var(--border, var(--border-strong)); background:#0F172A; display:block;">
+              <source src="../assets/demos/webhook-idempotency-demo.mp4" type="video/mp4" />
+            </video>
+            <p style="margin:10px 0 0; font-family:var(--font-mono); font-size:0.76rem; color:var(--text-secondary);">HMAC 401 guard + 20x concurrent WAL replay (0 double-credits).</p>
+          </div>
+
+          <details class="sow-details" open>
+            <summary>1-Page Sample SOW</summary>
+            <div class="sow-body">
+              <div><strong>Deliverables:</strong> Atomic idempotency key store (SQLite/Postgres WAL), constant-time HMAC check, retry backoff, and regression tests.</div>
+              <div><strong>Acceptance:</strong> Automated <code>pytest</code>/<code>vitest</code> suite passes green on staging + 60s walkthrough.</div>
+              <div><strong>Payment &amp; Warranty:</strong> $150 Pay-on-Green-PR-Pass or Contra Escrow. 30-day bug warranty included.</div>
+              <div><strong>Out of Scope:</strong> Unbacked live DB migrations or net-new endpoints outside the written spec.</div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-editorial">
+      <div style="font-family:var(--font-mono); font-size:0.8rem;">Khoa Phan · khoa@khoaphan.dev · 48h Webhook Reliability</div>
+      <div class="footer-pills" style="margin-top:0;"></div>
+    </div>
+  </footer>
+
+  <script src="../js/i18n.js?v=20261129" defer></script>
+  <script>
+    (function () {
+      "use strict";
+      var CONTRA_URL = "https://contra.com/s/lUkcc27W-48-hour-starter-milestone-2-tool-mcp-api-or-webhook-fix";
+      var form = document.getElementById("scope-intake-form");
+      var trackEl = document.getElementById("scope-track");
+      var emailEl = document.getElementById("scope-email");
+      var urlEl = document.getElementById("scope-url");
+      var detailsEl = document.getElementById("scope-details");
+      var errEl = document.getElementById("scope-error");
+      var boxEl = document.getElementById("scope-confirmation");
+      var statusEl = document.getElementById("dispatch-status");
+      var gmailBtn = document.getElementById("dispatch-gmail");
+      var mailtoBtn = document.getElementById("dispatch-mailto");
+      var copyBtn = document.getElementById("dispatch-copy");
+      var contraBtn = document.getElementById("dispatch-contra");
+      var lastScope = "";
+
+      function copyText(text, cb) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { cb(true); }).catch(function () { cb(false); });
+          return;
+        }
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          cb(Boolean(ok));
+        } catch (_) { cb(false); }
+      }
+
+      if (form) {
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var email = (emailEl.value || "").trim();
+          var targetUrl = (urlEl.value || "").trim() || "(to be shared)";
+          var details = (detailsEl.value || "").trim();
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            errEl.textContent = "Please enter a valid work email.";
+            errEl.hidden = false;
+            emailEl.focus();
+            return;
+          }
+          if (details.length < 8) {
+            errEl.textContent = "Please describe the webhook failure briefly.";
+            errEl.hidden = false;
+            detailsEl.focus();
+            return;
+          }
+          errEl.hidden = true;
+          var attr = window.__kpAttribution || null;
+          var refTag = attr && (attr.lastRef || attr.firstSource) && (attr.lastRef || attr.firstSource) !== "direct"
+            ? String(attr.lastRef || attr.firstSource).replace(/[^a-zA-Z0-9._/-]+/g, "-").slice(0, 36)
+            : "";
+          var subject = "[khoaphan.dev/webhooks] " + trackEl.value + (refTag ? " [via " + refTag + "]" : "");
+          lastScope = [
+            "Hi Khoa,",
+            "",
+            "Sprint: " + trackEl.value,
+            "Work Email: " + email,
+            "Repo / API / Site URL: " + targetUrl,
+            (refTag ? "Source: " + refTag : "Source: khoaphan.dev/webhooks"),
+            "",
+            "Failure & Acceptance Target:",
+            details
+          ].join("\n");
+
+          gmailBtn.href = "https://mail.google.com/mail/?view=cm&fs=1&to=khoa@khoaphan.dev&su=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lastScope);
+          mailtoBtn.href = "mailto:khoa@khoaphan.dev?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lastScope);
+          try {
+            var cu = new URL(CONTRA_URL);
+            cu.searchParams.set("utm_source", "khoaphan_dev");
+            cu.searchParams.set("utm_medium", "webhooks_form");
+            cu.searchParams.set("utm_content", refTag || "direct");
+            contraBtn.href = cu.toString();
+          } catch (_) { contraBtn.href = CONTRA_URL; }
+          boxEl.hidden = false;
+          copyText(lastScope, function (copied) {
+            statusEl.textContent = copied ? "Scope ready & copied to clipboard — pick how to send:" : "Scope ready — pick how to send:";
+          });
+        });
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+          if (!lastScope) return;
+          copyText(lastScope, function (ok) {
+            copyBtn.textContent = ok ? "Copied!" : "Copy Scope";
+            setTimeout(function () { copyBtn.textContent = "Copy Scope"; }, 1800);
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
