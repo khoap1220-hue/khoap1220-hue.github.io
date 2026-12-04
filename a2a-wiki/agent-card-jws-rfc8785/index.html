@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>(function(){try{var t=localStorage.getItem("kp_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);try{if(localStorage.getItem("kp_motion")==="off")document.documentElement.classList.add("motion-reduced");}catch(_){}var l=localStorage.getItem("kp_lang");if(l==="vi"||l==="en")document.documentElement.lang=l;}catch(e){}})();</script>
+  <title>Signing /.well-known/agent-card.json with Ed25519 JWKS, RFC 8785 JCS &amp; ProtoJSON S4-REJECT-005 Guard — Khoa Phan</title>
+  <meta name="description" content="Step-by-step cryptographic specification for signing A2A v1.0.1 /.well-known/agent-card.json with RFC 8785 JCS (UTF-16 key sort), RFC 7515 EdDSA JWS, out-of-band /.well-known/jwks.json, and strict S4-REJECT-005 dual-case smuggling rejection." />
+  <meta name="author" content="Khoa Phan (Phan Đăng Khoa)" />
+  <meta name="theme-color" content="#0B1014" />
+  <link rel="canonical" href="https://khoaphan.dev/a2a-wiki/agent-card-jws-rfc8785/" />
+  <link rel="alternate" type="application/rss+xml" title="Khoa Phan Engineering Notes &amp; A2A Wiki (RSS)" href="https://khoaphan.dev/rss.xml" />
+  <link rel="manifest" href="../../manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://khoaphan.dev/a2a-wiki/agent-card-jws-rfc8785/" />
+  <meta property="og:title" content="Signing /.well-known/agent-card.json with Ed25519 JWKS, RFC 8785 JCS &amp; ProtoJSON S4-REJECT-005 Guard — Khoa Phan" />
+  <meta property="og:description" content="Step-by-step cryptographic specification for signing A2A v1.0.1 /.well-known/agent-card.json with RFC 8785 JCS (UTF-16 key sort), RFC 7515 EdDSA JWS, out-of-band /.well-known/jwks.json, and strict S4-REJECT-005 dual-case smuggling rejection." />
+  <meta property="og:image" content="https://khoaphan.dev/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@KPhan407" />
+  <meta name="twitter:title" content="Signing /.well-known/agent-card.json with Ed25519 JWKS, RFC 8785 JCS &amp; ProtoJSON S4-REJECT-005 Guard — Khoa Phan" />
+  <meta name="twitter:description" content="Step-by-step cryptographic specification for signing A2A v1.0.1 /.well-known/agent-card.json with RFC 8785 JCS (UTF-16 key sort), RFC 7515 EdDSA JWS, out-of-band /.well-known/jwks.json, and strict S4-REJECT-005 dual-case smuggling rejection." />
+  <meta name="twitter:image" content="https://khoaphan.dev/og-image.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/tokens.css" />
+  <link rel="stylesheet" href="../../css/main.css" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Signing /.well-known/agent-card.json with Ed25519 JWKS, RFC 8785 JCS & ProtoJSON S4-REJECT-005 Guard",
+      "description": "Step-by-step cryptographic specification for signing A2A v1.0.1 /.well-known/agent-card.json with RFC 8785 JCS (UTF-16 key sort), RFC 7515 EdDSA JWS, out-of-band /.well-known/jwks.json, and strict S4-REJECT-005 dual-case smuggling rejection.",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04",
+      "url": "https://khoaphan.dev/a2a-wiki/agent-card-jws-rfc8785/",
+      "image": "https://khoaphan.dev/og-image.png",
+      "proficiencyLevel": "Expert",
+      "author": {
+        "@type": "Person",
+        "name": "Khoa Phan",
+        "url": "https://khoaphan.dev/"
+      },
+      "isPartOf": {
+        "@id": "https://khoaphan.dev/a2a-wiki/#collection"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Khoa Phan",
+          "item": "https://khoaphan.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "A2A Protocol Wiki",
+          "item": "https://khoaphan.dev/a2a-wiki/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Signing agent-card.json: Ed25519 JWKS, RFC 8785 JCS & S4-REJECT-005",
+          "item": "https://khoaphan.dev/a2a-wiki/agent-card-jws-rfc8785/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <style>
+    .wiki-hero {
+      padding: 42px 0 30px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .wiki-breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .wiki-breadcrumb a {
+      color: var(--accent);
+      min-height: 32px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .wiki-breadcrumb a:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .wiki-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      margin-top: 18px;
+      min-width: 0;
+    }
+    .wiki-toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      min-width: 0;
+    }
+    .wiki-wrap-btn {
+      white-space: normal;
+      text-align: center;
+      height: auto;
+      min-height: 44px;
+      padding: 9px 14px;
+      line-height: 1.35;
+      max-width: 100%;
+    }
+    .wiki-search-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-card);
+      min-width: 0;
+    }
+    .wiki-search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .wiki-search-input {
+      flex: 1 1 260px;
+      min-width: 0;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+    }
+    .wiki-cat-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+    .wiki-cat-btn {
+      min-height: 38px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-canvas);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      white-space: normal;
+      text-align: center;
+    }
+    .wiki-cat-btn:hover {
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+    .wiki-cat-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-fg);
+    }
+    .wiki-table-wrap {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 18px 0 24px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+    }
+    .wiki-table {
+      width: 100%;
+      min-width: 580px;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      line-height: 1.52;
+    }
+    .wiki-table th,
+    .wiki-table td {
+      padding: 11px 13px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .wiki-table th {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .wiki-table tr:last-child td {
+      border-bottom: none;
+    }
+    .wiki-term-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .wiki-term-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .wiki-term-card.hidden,
+    .wiki-chapter-card.hidden,
+    .wiki-recipe-card.hidden {
+      display: none !important;
+    }
+    .wiki-mcpb-strip {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin: 28px 0;
+      min-width: 0;
+    }
+    .wiki-mcpb-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .wiki-mcpb-item {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+    .wiki-callout {
+      padding: 15px 18px;
+      border-radius: var(--radius-md);
+      border-left: 3px solid var(--accent);
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-subtle);
+      border-right: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      margin: 18px 0;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      overflow-wrap: anywhere;
+    }
+    .wiki-faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .wiki-faq-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      min-width: 0;
+    }
+    .wiki-faq-item summary {
+      cursor: pointer;
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      overflow-wrap: anywhere;
+    }
+    .wiki-faq-item summary::after {
+      content: "+";
+      font-family: var(--font-mono);
+      color: var(--accent);
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .wiki-faq-item[open] summary::after {
+      content: "−";
+    }
+    .wiki-faq-body {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.62;
+      overflow-wrap: anywhere;
+    }
+    .code-block pre {
+      max-width: 100%;
+    }
+    @media (max-width: 980px) {
+      .wiki-term-grid,
+      .wiki-mcpb-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 680px) {
+      .wiki-term-grid,
+      .wiki-mcpb-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .wiki-toolbar,
+      .wiki-search-box,
+      .wiki-mcpb-strip {
+        padding: 14px 12px;
+      }
+      .wiki-toolbar-actions,
+      .wiki-toolbar-actions .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-vi="Chuyển tới nội dung chính">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-lockup" href="../../" aria-label="Khoa Phan Home">
+        <img class="brand-mark" src="../../assets/logo-kp-mark.svg" alt="KP Monogram" width="34" height="34" />
+        <span class="brand-name">
+          <span class="brand-title">Khoa Phan</span>
+          <span class="brand-sub">khoaphan.dev/a2a-wiki</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="../../" data-i18n="nav_index">Index</a>
+        <a class="nav-link" href="../../services/" data-vi="Dịch vụ">Services</a>
+        <a class="nav-link" href="../../mcp/">MCP</a>
+        <a class="nav-link active" href="../" data-vi="A2A Wiki">A2A Wiki</a>
+        <a class="nav-link" href="../../a2a-iq/">A2A IQ</a>
+        <a class="nav-link" href="../../writing/" data-i18n="nav_writing">Writing</a>
+        <a class="nav-link" href="../../resume/" data-i18n="nav_resume">Resume</a>
+        <a class="nav-link" href="../../links/" data-i18n="nav_links">Links</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" data-open-cmdk aria-label="Search site (Ctrl+K)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="kbd-hint">⌘K</span>
+        </button>
+        <button type="button" class="icon-btn" data-lang-toggle aria-label="Switch language">VI</button>
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle theme"><span data-theme-label>PAPER</span></button>
+        <button type="button" id="mobile-menu-toggle" class="icon-btn mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
+      <a class="nav-link" href="../../" data-i18n="nav_index">Index</a>
+      <a class="nav-link" href="../../services/" data-vi="Dịch vụ">Services</a>
+      <a class="nav-link" href="../../mcp/">MCP &amp; A2A Security</a>
+      <a class="nav-link active" href="../" data-vi="Bách khoa A2A v1.0.1">A2A Protocol Wiki</a>
+      <a class="nav-link" href="../../a2a-iq/" data-vi="A2A IQ &amp; .mcpb Hub">A2A IQ &amp; .mcpb Hub</a>
+      <a class="nav-link" href="../../writing/" data-i18n="nav_writing">Writing</a>
+      <a class="nav-link" href="../../resume/" data-i18n="nav_resume">Resume</a>
+      <a class="nav-link" href="../../links/" data-i18n="nav_links">Links</a>
+      <a class="nav-link" href="../../arcade/" data-vi="Game 3D (60-FPS)">3D Arcade</a>
+      <button type="button" class="btn btn-primary" style="margin-top:8px;" data-open-brief="Defensive Security & FinTech Audit" data-i18n="cta_start">Start a Project</button>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <section class="wiki-hero">
+      <div class="container-narrow">
+        <nav class="wiki-breadcrumb" aria-label="Breadcrumb">
+          <a href="../../" data-vi="Trang chủ">Home</a><span>/</span>
+          <a href="../">A2A Protocol Wiki</a><span>/</span>
+          <span>AgentCard JWS &amp; RFC 8785 JCS</span>
+        </nav>
+        <div class="section-kicker" data-vi="CHƯƠNG 03 // CHỮ KÝ MẬT MÃ ED25519 &amp; CHỐNG BUÔN LẬU PROTOJSON">CHAPTER 03 // ED25519 JWKS, RFC 8785 JCS &amp; S4-REJECT-005</div>
+        <h1 class="editorial-h1" style="font-size:clamp(1.9rem,3.8vw,2.75rem); margin-bottom:14px;" data-vi="Ký số /.well-known/agent-card.json bằng Ed25519 JWKS, RFC 8785 JCS &amp; Chốt chặn S4-REJECT-005">Signing <code>/.well-known/agent-card.json</code> with Ed25519 JWKS, RFC 8785 JCS &amp; ProtoJSON <code>S4-REJECT-005</code> Guard</h1>
+        <p class="section-desc" style="margin-top:0; max-width:740px;" data-vi="Quy trình chuẩn hóa chuỗi JSON theo đơn vị mã UTF-16 (RFC 8785 JCS), ký tách rời RFC 7515 EdDSA đối chiếu khóa công khai OKP Ed25519 tại /.well-known/jwks.json và triệt tiêu lỗ hổng lệch trình phân tích ProtoJSON (S4-REJECT-005).">
+          Production cryptographic specification for A2A v1.0.1 §8.4.2 <code>AgentCardSignature</code> — covering UTF-16 code-unit <strong>RFC 8785 JCS</strong> canonicalization, out-of-band <strong>Ed25519 JWKS</strong> key rotation, and blocking cross-SDK ProtoJSON dual-case signature smuggling (<code>S4-REJECT-005</code>).
+        </p>
+        <div class="wiki-toolbar">
+          <span style="font-family:var(--font-mono); font-size:0.76rem; color:var(--text-muted);">RFC 8785 JCS · RFC 7515 JWS · RFC 8032 ED25519</span>
+          <div class="wiki-toolbar-actions">
+            <button type="button" class="btn btn-primary btn-sm wiki-wrap-btn" data-copy-llm-md>📋 Copy Markdown for LLM / Cursor @Docs</button>
+            <a class="btn btn-secondary btn-sm wiki-wrap-btn" href="../../a2a-iq/#panel-jcs" data-vi="Chạy Trình Kiểm tra JCS Live →">Live Browser JCS Validator →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container-narrow" style="padding-top:32px; padding-bottom:76px;">
+      <article class="prose" data-reading-progress>
+        <h2 data-vi="1. Quy trình 4 Bước Ký số AgentCard Chuẩn A2A v1.0.1 (§8.4.2)">1. Four-Step Cryptographic Signing Pipeline (A2A v1.0.1 §8.4.2)</h2>
+        <ol>
+          <li data-vi-html="<strong>Loại bỏ mảng <code>signatures</code> cấp cao nhất:</strong> Sao chép đối tượng <code>AgentCard</code> và chỉ xóa khóa <code>&quot;signatures&quot;</code> ở gốc trước khi chuẩn hóa."><strong>Omit top-level <code>signatures</code>:</strong> Clone the <code>AgentCard</code> map and strip only the root <code>"signatures"</code> field.</li>
+          <li data-vi-html="<strong>Chuẩn hóa RFC 8785 JCS:</strong> Sắp xếp khóa theo đơn vị mã <strong>UTF-16BE</strong> (khác với UTF-8 ở các ký tự trên <code>U+FFFF</code>), chuẩn hóa số theo quy tắc ECMAScript ngắn nhất (<code>-0.0 &rarr; 0</code>, từ chối <code>NaN</code>/<code>Infinity</code>) và xuất chuỗi UTF-8 nén không khoảng trắng."><strong>Canonicalize via RFC 8785 JCS:</strong> Sort object keys by <strong>UTF-16BE code units</strong>, format numbers using ECMAScript shortest round-trip rules (<code>-0.0 &rarr; 0</code>, reject <code>NaN</code>/<code>Inf</code>), and emit compact UTF-8 bytes.</li>
+          <li data-vi-html="<strong>Đóng gói Header JWS Bảo vệ:</strong> Tạo header <code>{&quot;alg&quot;:&quot;EdDSA&quot;,&quot;cty&quot;:&quot;application/a2a-agent-card+json&quot;,&quot;kid&quot;:&quot;...&quot;,&quot;typ&quot;:&quot;JOSE&quot;}</code> mã hóa <code>base64url</code> không dấu <code>=</code>; chặn tuyệt đối <code>alg: &quot;none&quot;</code>, <code>jwk</code> tự ký nhúng trong thẻ hoặc <code>jku</code>/<code>x5u</code> ngoại lai."><strong>Build Protected JWS Header:</strong> Base64url-encode <code>{"alg":"EdDSA","cty":"application/a2a-agent-card+json","kid":"...","typ":"JOSE"}</code>; block <code>alg: "none"</code>, inline self-asserted <code>jwk</code>, and untrusted remote <code>jku</code>/<code>x5u</code> URLs.</li>
+          <li data-vi-html="<strong>Ký Ed25519 &amp; Xuất bản JWKS Ngoài băng:</strong> Ký chuỗi byte <code>ASCII(protected_b64) || &quot;.&quot; || UTF8(jcs_payload)</code> bằng khóa riêng RFC 8032 Ed25519 và công bố khóa công khai <code>OKP</code> tại <code>/.well-known/jwks.json</code>."><strong>Sign with Ed25519 &amp; Serve Out-of-Band JWKS:</strong> Sign <code>ASCII(protected_b64) + "." + UTF8(jcs_payload)</code> with an RFC 8032 Ed25519 key and publish the public <code>OKP</code> keyset at <code>/.well-known/jwks.json</code>.</li>
+        </ol>
+
+        <h2 data-vi="2. Lỗ hổng Lệch Trình phân tích ProtoJSON vs JCS (S4-REJECT-005)">2. ProtoJSON vs RFC 8785 JCS Divergence &amp; <code>S4-REJECT-005</code></h2>
+        <p data-vi-html="Các trình đọc <code>google.protobuf.json_format</code> chấp nhận đồng thời cả <code>defaultInputModes</code> (<code>camelCase</code>) lẫn <code>default_input_modes</code> (<code>snake_case</code>) cho cùng một trường Proto3, trong khi bộ kiểm tra chữ ký JCS coi chúng là hai khóa độc lập. Kẻ tấn công có thể chèn cặp khóa song sinh để đánh lừa tầng nghiệp vụ sau khi chữ ký đã pass!">Standard ProtoJSON parsers accept both <code>camelCase</code> and <code>snake_case</code> representations of the same Proto3 field, whereas JCS hashes them as distinct string keys — creating a classic parser-differential smuggling vector (tracked across <code>A2A#2122</code>, <code>a2a-js#627</code>, and <code>a2a-tck#261</code>):</p>
+
+        <div class="wiki-table-wrap" role="region" aria-label="ProtoJSON vs JCS divergence matrix" tabindex="0">
+          <table class="wiki-table">
+            <thead>
+              <tr>
+                <th>Wire Anomaly</th>
+                <th>Unhardened ProtoJSON Parser</th>
+                <th>Hardened <code>S4-REJECT-005</code> JCS Guard</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Dual-Case Field Pair</strong> (<code>defaultInputModes</code> + <code>default_input_modes</code>)</td><td>Hydrates both into one Proto3 field (last key wins)</td><td>Fails closed with <code>A2A_JSON_DUAL_CASE_SMUGGLING</code></td></tr>
+              <tr><td><strong>Duplicate Identical Keys</strong> (<code>{"url": "a", "url": "b"}</code>)</td><td>Silently overwrites first value</td><td>Fails closed inside <code>object_pairs_hook</code></td></tr>
+              <tr><td><strong>Proto3 Default Elision</strong> (<code>"streaming": false</code>)</td><td>Drops <code>false</code> if re-serialized before JCS</td><td>Hashes exact raw wire JSON before Proto hydration</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 data-vi="3. Mã mẫu Python Thuần: Bộ lọc S4-REJECT-005 + Chuẩn hóa RFC 8785 JCS">3. Pure-Python Reference: <code>S4-REJECT-005</code> Parser + RFC 8785 JCS</h2>
+        <div class="code-block">
+          <div class="code-block-head"><span>python // rfc8785_jcs_and_s4_guard.py (0 runtime dependencies)</span><button type="button" class="code-copy-btn" data-copy-code data-vi="Chép mã">Copy</button></div>
+          <pre><code>import base64
+import json
+import re
+from typing import Any
+
+def _to_camel(key: str) -> str:
+    return re.sub(r"_([a-zA-Z0-9])", lambda m: m.group(1).upper(), key)
+
+def parse_strict_a2a_json(raw_text: str) -> dict[str, Any]:
+    def _pairs_hook(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+        out: dict[str, Any] = {}
+        seen_canonical: dict[str, str] = {}
+        for k, v in pairs:
+            if k in out:
+                raise ValueError(f"S4-REJECT-005 duplicate JSON key: {k!r}")
+            canon = _to_camel(k)
+            if canon in seen_canonical:
+                raise ValueError(
+                    f"A2A_JSON_DUAL_CASE_SMUGGLING (S4-REJECT-005): {k!r} vs {seen_canonical[canon]!r}"
+                )
+            seen_canonical[canon] = k
+            out[k] = v
+        return out
+
+    parsed = json.loads(raw_text, object_pairs_hook=_pairs_hook)
+    if not isinstance(parsed, dict):
+        raise ValueError("AgentCard root must be a JSON object")
+    return parsed
+
+def jcs_canonicalize(value: Any) -> str:
+    if value is None or isinstance(value, bool):
+        return json.dumps(value)
+    if isinstance(value, int):
+        return str(value)
+    if isinstance(value, float):
+        if value != value or value in (float("inf"), float("-inf")):
+            raise ValueError("RFC 8785 forbids NaN and Infinity")
+        if value == 0.0:
+            return "0"
+        if value.is_integer() and abs(value) &lt; 10**21:
+            return str(int(value))
+        return json.dumps(value, allow_nan=False)
+    if isinstance(value, str):
+        return json.dumps(value, ensure_ascii=False)
+    if isinstance(value, list):
+        return "[" + ",".join(jcs_canonicalize(v) for v in value) + "]"
+    if isinstance(value, dict):
+        items = sorted(value.items(), key=lambda kv: kv[0].encode("utf-16-be"))
+        return "{" + ",".join(f"{json.dumps(k, ensure_ascii=False)}:{jcs_canonicalize(v)}" for k, v in items) + "}"
+    raise TypeError(f"Unsupported JSON type: {type(value)!r}")
+
+def build_jws_signing_input(card: dict[str, Any], kid: str) -> bytes:
+    unsigned = {k: v for k, v in card.items() if k != "signatures"}
+    hdr = {"alg": "EdDSA", "cty": "application/a2a-agent-card+json", "kid": kid, "typ": "JOSE"}
+    p_b64 = base64.urlsafe_b64encode(jcs_canonicalize(hdr).encode("utf-8")).rstrip(b"=").decode("ascii")
+    return f"{p_b64}.".encode("ascii") + jcs_canonicalize(unsigned).encode("utf-8")</code></pre>
+        </div>
+      </article>
+
+      
+    <section class="wiki-mcpb-strip" aria-label="1-Click .mcpb Desktop Bundles">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+        <div>
+          <div class="section-kicker" style="margin-bottom:4px;" data-vi="CÀI ĐẶT 1-CLICK CHO CLAUDE DESKTOP, CURSOR &amp; WINDSURF">1-CLICK .MCPB BUNDLES • MANIFEST V0.3 • ZERO RUNTIME DEPS</div>
+          <h2 class="editorial-title" style="font-size:1.22rem;" data-vi="Tải Trực tiếp 6 Gói Máy chủ A2A &amp; MCP (.mcpb)">Install Companion A2A &amp; MCP Verification Bundles in 1 Click</h2>
+        </div>
+        <a class="btn btn-secondary btn-sm wiki-wrap-btn" href="../../a2a-iq/#panel-mcpb" data-vi="Mở Trung tâm 9 Gói .mcpb →">Full 9-Server .mcpb Hub →</a>
+      </div>
+      <div class="wiki-mcpb-grid">
+            <div class="wiki-mcpb-item" style="">
+              <div>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+                  <code style="font-weight:600; color:var(--text-primary);">a2a-wiki.mcpb</code>
+                  <span class="tag tag-verified">.mcpb v0.3</span>
+                </div>
+                <p style="font-size:0.8rem; color:var(--text-secondary); line-height:1.45; margin:0;">Offline A2A v1.0.1 + MCP encyclopedia search &amp; wire-diff reference server</p>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <a class="btn btn-primary btn-sm wiki-wrap-btn" style="flex:1 1 130px; font-size:0.78rem; padding:7px 10px;" href="https://github.com/khoap1220-hue/a2a-wiki/releases/latest/download/a2a-wiki.mcpb" target="_blank" rel="noopener noreferrer">⬇ 1-Click .mcpb</a>
+                <a class="btn btn-ghost btn-sm wiki-wrap-btn" style="flex:0 0 auto; font-size:0.76rem; padding:7px 10px;" href="https://github.com/khoap1220-hue/a2a-wiki" target="_blank" rel="noopener noreferrer">Repo ↗</a>
+              </div>
+            </div>
+            <div class="wiki-mcpb-item" style="">
+              <div>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+                  <code style="font-weight:600; color:var(--text-primary);">a2a-iq-mcp.mcpb</code>
+                  <span class="tag tag-verified">.mcpb v0.3</span>
+                </div>
+                <p style="font-size:0.8rem; color:var(--text-secondary); line-height:1.45; margin:0;">8-Dimension A2A v1.0.1 &amp; MCP Model IQ Benchmark (IQ 60-160 + SVG radar)</p>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <a class="btn btn-primary btn-sm wiki-wrap-btn" style="flex:1 1 130px; font-size:0.78rem; padding:7px 10px;" href="https://github.com/khoap1220-hue/a2a-iq-mcp/releases/latest/download/a2a-iq-mcp.mcpb" target="_blank" rel="noopener noreferrer">⬇ 1-Click .mcpb</a>
+                <a class="btn btn-ghost btn-sm wiki-wrap-btn" style="flex:0 0 auto; font-size:0.76rem; padding:7px 10px;" href="https://github.com/khoap1220-hue/a2a-iq-mcp" target="_blank" rel="noopener noreferrer">Repo ↗</a>
+              </div>
+            </div>
+            <div class="wiki-mcpb-item" style="border-color:var(--accent);">
+              <div>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+                  <code style="font-weight:600; color:var(--text-primary);">mcp-tool-guard.mcpb</code>
+                  <span class="tag tag-accent">PRIMARY</span>
+                </div>
+                <p style="font-size:0.8rem; color:var(--text-secondary); line-height:1.45; margin:0;">7-tool A2A v1.0.1 JCS/JWKS verifier, 11-CVE SCA &amp; 5-layer MCP guard</p>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <a class="btn btn-primary btn-sm wiki-wrap-btn" style="flex:1 1 130px; font-size:0.78rem; padding:7px 10px;" href="https://github.com/khoap1220-hue/mcp-tool-guard/releases/latest/download/mcp-tool-guard.mcpb" target="_blank" rel="noopener noreferrer">⬇ 1-Click .mcpb</a>
+                <a class="btn btn-ghost btn-sm wiki-wrap-btn" style="flex:0 0 auto; font-size:0.76rem; padding:7px 10px;" href="https://github.com/khoap1220-hue/mcp-tool-guard" target="_blank" rel="noopener noreferrer">Repo ↗</a>
+              </div>
+            </div>
+            <div class="wiki-mcpb-item" style="">
+              <div>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+                  <code style="font-weight:600; color:var(--text-primary);">a2a-registry-bridge-mcp.mcpb</code>
+                  <span class="tag tag-verified">.mcpb v0.3</span>
+                </div>
+                <p style="font-size:0.8rem; color:var(--text-secondary); line-height:1.45; margin:0;">Bidirectional A2A v1.0.1 &lt;-&gt; MCP converter &amp; RFC 8032 Ed25519 card signer</p>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <a class="btn btn-primary btn-sm wiki-wrap-btn" style="flex:1 1 130px; font-size:0.78rem; padding:7px 10px;" href="https://github.com/khoap1220-hue/a2a-registry-bridge-mcp/releases/latest/download/a2a-registry-bridge-mcp.mcpb" target="_blank" rel="noopener noreferrer">⬇ 1-Click .mcpb</a>
+                <a class="btn btn-ghost btn-sm wiki-wrap-btn" style="flex:0 0 auto; font-size:0.76rem; padding:7px 10px;" href="https://github.com/khoap1220-hue/a2a-registry-bridge-mcp" target="_blank" rel="noopener noreferrer">Repo ↗</a>
+              </div>
+            </div>
+            <div class="wiki-mcpb-item" style="">
+              <div>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+                  <code style="font-weight:600; color:var(--text-primary);">a2a-x402-guard-mcp.mcpb</code>
+                  <span class="tag tag-verified">.mcpb v0.3</span>
+                </div>
+                <p style="font-size:0.8rem; color:var(--text-secondary); line-height:1.45; margin:0;">HTTP 402 x402 v2 Base USDC EIP-3009, Stacks sBTC &amp; AP2 mandate guard</p>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <a class="btn btn-primary btn-sm wiki-wrap-btn" style="flex:1 1 130px; font-size:0.78rem; padding:7px 10px;" href="https://github.com/khoap1220-hue/a2a-x402-guard-mcp/releases/latest/download/a2a-x402-guard-mcp.mcpb" target="_blank" rel="noopener noreferrer">⬇ 1-Click .mcpb</a>
+                <a class="btn btn-ghost btn-sm wiki-wrap-btn" style="flex:0 0 auto; font-size:0.76rem; padding:7px 10px;" href="https://github.com/khoap1220-hue/a2a-x402-guard-mcp" target="_blank" rel="noopener noreferrer">Repo ↗</a>
+              </div>
+            </div>
+            <div class="wiki-mcpb-item" style="">
+              <div>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+                  <code style="font-weight:600; color:var(--text-primary);">a2a-task-orchestrator-mcp.mcpb</code>
+                  <span class="tag tag-verified">.mcpb v0.3</span>
+                </div>
+                <p style="font-size:0.8rem; color:var(--text-secondary); line-height:1.45; margin:0;">CAS atomic A2A TaskState FSM, 4-tuple WAL idempotency &amp; BFT quorum</p>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <a class="btn btn-primary btn-sm wiki-wrap-btn" style="flex:1 1 130px; font-size:0.78rem; padding:7px 10px;" href="https://github.com/khoap1220-hue/a2a-task-orchestrator-mcp/releases/latest/download/a2a-task-orchestrator-mcp.mcpb" target="_blank" rel="noopener noreferrer">⬇ 1-Click .mcpb</a>
+                <a class="btn btn-ghost btn-sm wiki-wrap-btn" style="flex:0 0 auto; font-size:0.76rem; padding:7px 10px;" href="https://github.com/khoap1220-hue/a2a-task-orchestrator-mcp" target="_blank" rel="noopener noreferrer">Repo ↗</a>
+              </div>
+            </div>
+      </div>
+    </section>
+
+      <nav class="article-nav-grid" aria-label="Wiki chapter navigation">
+        <a class="article-nav-card" href="../v0-3-to-v1-0-migration/">
+          <span class="article-nav-kicker" data-vi="← Chương 02">← Chapter 02</span>
+          <span class="article-nav-title">A2A v0.3 to v1.0.1 Migration: JSON-RPC Methods &amp; Dual-Card Compatibility</span>
+        </a>
+        <a class="article-nav-card" href="../x402-ap2-agent-payments/">
+          <span class="article-nav-kicker" data-vi="Chương 04 tiếp theo →">Next: Chapter 04 →</span>
+          <span class="article-nav-title">x402 HTTP 402 &amp; AP2 Agent Payments: Base USDC, sBTC &amp; Integer Math</span>
+        </a>
+      </nav>
+
+      
+    <section class="spotlight-card" style="margin-top:34px;" aria-label="Fixed-scope A2A and MCP engineering sprints">
+      <div style="min-width:0;">
+        <div class="section-kicker" data-vi="TRIỂN KHAI KỸ THUẬT A2A CỐ ĐỊNH PHẠM VI • 100% VĂN BẢN ASYNC">FIXED-SCOPE A2A &amp; MCP ENGINEERING • 100% WRITTEN WORKFLOW</div>
+        <h2 class="editorial-title" style="font-size:1.34rem; margin-bottom:8px;" data-vi="Cần Kiến trúc Cầu nối A2A/MCP ($145–$290) hoặc Kiểm toán Bảo mật 72h ($450)?">Need Production A2A v1.0.1 / MCP Bridging ($145–$290) or a 72h Security Hardening Audit ($450)?</h2>
+        <p class="card-body" style="margin-bottom:14px;" data-vi="Vận hành kỹ thuật A2A minh bạch 100% qua kênh văn bản (Email, GitHub Specs/PRs — 0 họp trực tuyến), bàn giao Code-First PoC kèm bộ kiểm thử tự động ngay từ đầu và hỗ trợ gói dùng thử $0 trả trước Pay-on-Green-PR-Pass ($145–$250).">
+          I operate a transparent A2A engineering practice strictly via written channels (Email, GitHub Specs/PRs — zero live meetings), leading with Code-First PoCs, deterministic <code>pytest</code>/<code>vitest</code> suites, and $0 upfront Pay-on-Green-PR-Pass first-time trials ($145–$250).
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <a class="btn btn-primary btn-sm wiki-wrap-btn" href="../../services/?ref=a2a-wiki-ch3-jcs" data-vi="Xem Bảng giá Sprint Cố định →">Scope Fixed-Price A2A / MCP Sprint →</a>
+          <a class="btn btn-secondary btn-sm wiki-wrap-btn" href="../../mcp/?ref=a2a-wiki-ch3-jcs" data-vi="Đặt Gói Kiểm toán 72h ($450) →">72h A2A &amp; MCP Hardening ($450) →</a>
+          <a class="btn btn-ghost btn-sm wiki-wrap-btn" href="../../a2a-iq/?ref=a2a-wiki-ch3-jcs" data-vi="Chấm điểm Agent IQ (60–160) →">Test Agent IQ (60–160) →</a>
+        </div>
+      </div>
+      <div class="spotlight-preview" aria-label="Engineering proof summary">
+        <div class="code-line"><span>A2A AGENT CARD</span><strong style="color:var(--verified);">v1.1.0 · VERIFIED_EDDSA</strong></div>
+        <div class="code-line"><span>UPSTREAM TRACK</span><strong>32+ Merged Pull Requests</strong></div>
+        <div class="code-line"><span>SECURITY SUITE</span><strong>mcp-tool-guard v0.7.0 (0 Deps)</strong></div>
+        <div class="code-line"><span>WRITTEN SLA</span><strong style="color:var(--accent);">&lt; 2–4h Initial Async Reply</strong></div>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-editorial">
+      <div>
+        <div class="footer-loop-title" data-i18n="footer_loop">Stay in the loop</div>
+        <p style="max-width:480px;" data-i18n="footer_loop_sub">Follow verified engineering notes, open-source releases, or reach out directly for architecture sprints.</p>
+        <div class="footer-pills">
+          <a class="footer-pill" href="mailto:khoa@khoaphan.dev">Email &nbsp;<code>khoa@khoaphan.dev</code></a>
+          <a class="footer-pill" href="../../llms-full.txt">LLM Corpus &nbsp;<code>/llms-full.txt</code></a>
+          <a class="footer-pill" href="../../.well-known/agent-card.json">AgentCard &nbsp;<code>v1.1.0</code></a>
+          <button type="button" class="footer-pill" data-open-cmdk><span data-vi="Tìm kiếm">Search</span> &nbsp;<code>⌘K</code></button>
+        </div>
+      </div>
+      <div class="footer-right">
+        <div style="display:flex; align-items:center; gap:10px; font-family:var(--font-mono); font-size:0.8rem;">
+          <img src="../../assets/logo-kp-mark.svg" alt="Khoa Phan KP Monogram" width="24" height="24" />
+          <span>&copy; 2026 KHOA PHAN • khoaphan.dev/a2a-wiki</span>
+        </div>
+        <div class="footer-links">
+          <a href="../../">Index</a>
+          <a href="../../services/">Services</a>
+          <a href="../../mcp/">MCP</a>
+          <a href="../">A2A Wiki</a>
+          <a href="../../a2a-iq/">A2A IQ</a>
+          <a href="../../writing/">Writing</a>
+          <a href="../../resume/">Resume</a>
+          <a href="../../privacy/">Privacy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="text/markdown" id="page-llm-markdown">
+# Signing /.well-known/agent-card.json with Ed25519 JWKS, RFC 8785 JCS & ProtoJSON S4-REJECT-005 Guard
+
+Canonical URL: https://khoaphan.dev/a2a-wiki/agent-card-jws-rfc8785/
+Author: Khoa Phan (https://khoaphan.dev) | Updated: 2026-12-04
+
+## 1. Cryptographic Pipeline for A2A v1.0.1 `AgentCardSignature` (§8.4.2)
+
+Unsigned `/.well-known/agent-card.json` endpoints allow DNS/BGP/CDN attackers or compromised registries to swap `supportedInterfaces[].url` or inject malicious `skills[]` descriptions. A2A v1.0.1 §8.4.2 standardizes detached-payload **RFC 7515 JSON Web Signatures (`signatures[]`)** over **RFC 8785 JSON Canonicalization Scheme (JCS)**:
+
+1. **Strip `signatures`:** Clone the `AgentCard` JSON object and delete only the top-level `"signatures"` key.
+2. **RFC 8785 JCS Serialization:**
+   - Sort object keys lexicographically by **UTF-16BE code units** (note: characters above `U+FFFF` encode as surrogate pairs `0xD800..0xDFFF`, differing from naive UTF-8 codepoint sorting!).
+   - Format numbers per **ECMAScript `Number.prototype.toString()`** (`-0.0 -> 0`, integer form for exact integers `< 10^21`, reject `NaN`/`Infinity`).
+   - Emit compact UTF-8 with zero whitespace between tokens.
+3. **Protected JWS Header (`EdDSA`):** Encode `{"alg":"EdDSA","cty":"application/a2a-agent-card+json","kid":"<key-id>","typ":"JOSE"}` using unpadded URL-safe Base64. Never allow `"alg": "none"`, symmetric `"HS256"` on public cards, inline self-asserted `"jwk"`, or arbitrary remote `"jku"`/`"x5u"` headers.
+4. **Out-of-Band JWKS (`/.well-known/jwks.json`):** Publish public `OKP` `Ed25519` keys over HTTPS on the provider's verified origin so verifiers match `protected.kid` deterministically.
+
+## 2. Why ProtoJSON Breaks Naive JWS Verification (`S4-REJECT-005` / `A2A_JSON_DUAL_CASE_SMUGGLING`)
+
+Cross-SDK interoperability audits (`A2A#2122`, `a2a-js#627`, `a2a-tck#261`) exposed a subtle parser differential between **RFC 8785 JCS** and **Google Protobuf JSON (`ProtoJSON`)**:
+
+| Input Anomaly | RFC 8785 JCS Verifier | Unhardened ProtoJSON Parser | Security Impact |
+| :--- | :--- | :--- | :--- |
+| **Dual-Case Twins** (`defaultInputModes` + `default_input_modes`) | Preserves both keys in canonical digest | Hydrates both into the same Proto3 field (last wins) | Attacker smuggles unverified field values past JWS check |
+| **Duplicate JSON Keys** (`{"url": "https://good", "url": "https://evil"}`) | Undefined / last-key overwrite in `json.loads` | Last key wins or silently overwrites | Signature mismatch or SSRF endpoint swap |
+| **Default-Value Elision** (`"streaming": false`) | Hashes explicit `false` if present | `emit_defaults=False` drops `false` on re-serialize | Cross-SDK re-serialization breaks valid Ed25519 signatures |
+
+**Mandatory Mitigation (`S4-REJECT-005`):** Parse raw `agent-card.json` bytes with a strict `object_pairs_hook` that rejects both exact duplicate keys and normalized `snake_case <-> camelCase` collisions *before* JCS hashing or Protobuf hydration, and always sign the exact raw JSON document served over HTTPS rather than re-serializing through `MessageToJson`.
+
+## 3. Copy-Paste Python Reference: `S4-REJECT-005` Guard + RFC 8785 JCS + Ed25519 Signer
+
+```python
+import base64
+import json
+import re
+from typing import Any
+
+def _to_camel(key: str) -> str:
+    return re.sub(r"_([a-zA-Z0-9])", lambda m: m.group(1).upper(), key)
+
+def parse_strict_a2a_json(raw_text: str) -> dict[str, Any]:
+    """Enforce S4-REJECT-005: block duplicate keys & snake_case/camelCase smuggling."""
+    def _pairs_hook(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+        out: dict[str, Any] = {}
+        seen_canonical: dict[str, str] = {}
+        for k, v in pairs:
+            if k in out:
+                raise ValueError(f"S4-REJECT-005 duplicate JSON key: {k!r}")
+            canon = _to_camel(k)
+            if canon in seen_canonical:
+                raise ValueError(
+                    f"A2A_JSON_DUAL_CASE_SMUGGLING (S4-REJECT-005): {k!r} collides with {seen_canonical[canon]!r}"
+                )
+            seen_canonical[canon] = k
+            out[k] = v
+        return out
+
+    parsed = json.loads(raw_text, object_pairs_hook=_pairs_hook)
+    if not isinstance(parsed, dict):
+        raise ValueError("AgentCard root must be a JSON object")
+    return parsed
+
+def _utf16_sort_key(s: str) -> bytes:
+    return s.encode("utf-16-be")
+
+def jcs_canonicalize(value: Any) -> str:
+    """Deterministic RFC 8785 JCS serializer for JSON values."""
+    if value is None or isinstance(value, bool):
+        return json.dumps(value)
+    if isinstance(value, int):
+        return str(value)
+    if isinstance(value, float):
+        if value != value or value in (float("inf"), float("-inf")):
+            raise ValueError("RFC 8785 forbids NaN and Infinity")
+        if value == 0.0:
+            return "0"
+        if value.is_integer() and abs(value) < 10**21:
+            return str(int(value))
+        return json.dumps(value, allow_nan=False)
+    if isinstance(value, str):
+        return json.dumps(value, ensure_ascii=False)
+    if isinstance(value, list):
+        return "[" + ",".join(jcs_canonicalize(item) for item in value) + "]"
+    if isinstance(value, dict):
+        items = sorted(value.items(), key=lambda kv: _utf16_sort_key(kv[0]))
+        return "{" + ",".join(f"{json.dumps(k, ensure_ascii=False)}:{jcs_canonicalize(v)}" for k, v in items) + "}"
+    raise TypeError(f"Unsupported JSON type: {type(value)!r}")
+
+def b64url_encode(raw: bytes) -> str:
+    return base64.urlsafe_b64encode(raw).rstrip(b"=").decode("ascii")
+
+def build_signing_input(agent_card: dict[str, Any], kid: str) -> tuple[str, bytes]:
+    unsigned = {k: v for k, v in agent_card.items() if k != "signatures"}
+    jcs_bytes = jcs_canonicalize(unsigned).encode("utf-8")
+    protected = {"alg": "EdDSA", "cty": "application/a2a-agent-card+json", "kid": kid, "typ": "JOSE"}
+    protected_b64 = b64url_encode(jcs_canonicalize(protected).encode("utf-8"))
+    signing_input = f"{protected_b64}.".encode("ascii") + jcs_bytes
+    return protected_b64, signing_input
+```
+
+  </script>
+  <script src="https://cdn.counter.dev/script.js" data-id="3b1708c7-4d79-4e25-ae15-eb63a3c45224" data-utcoffset="7" defer></script>
+  <script src="../../js/i18n.js?v=20261204b" defer></script>
+  <script>
+    (() => {
+      "use strict";
+      function copyRaw(text, btn, okLabel) {
+        const restore = (ok) => {
+          if (!btn) return;
+          const orig = btn.getAttribute("data-orig") || btn.textContent;
+          btn.setAttribute("data-orig", orig);
+          btn.textContent = ok ? okLabel : "Copy failed";
+          setTimeout(() => { btn.textContent = orig; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => restore(true)).catch(() => restore(false));
+          return;
+        }
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          restore(Boolean(ok));
+        } catch (_) {
+          restore(false);
+        }
+      }
+      const mdEl = document.getElementById("page-llm-markdown");
+      document.querySelectorAll("[data-copy-llm-md]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const md = mdEl ? mdEl.textContent.trim() : "";
+          const isVi = document.documentElement.lang === "vi";
+          copyRaw(md, btn, isVi ? "✓ Đã chép Markdown cho LLM!" : "✓ Copied Markdown for LLM / @Docs!");
+        });
+      });
+    })();
+</script>
+</body>
+</html>

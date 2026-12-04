@@ -465,6 +465,7 @@ VERIFIED OPEN-SOURCE & PRODUCTION HIGHLIGHTS:
 - Printable CV & PDF: https://khoaphan.dev/resume/`;
 
   const CMDK_GROUP_VI = {
+    "A2A Protocol Wiki": "Bách khoa Giao thức A2A (v1.0.1)",
     "Articles": "Bài viết Kỹ thuật",
     "Pages": "Các trang chính",
     "Contact & PDF": "Liên hệ & Tải CV PDF",
@@ -476,6 +477,12 @@ VERIFIED OPEN-SOURCE & PRODUCTION HIGHLIGHTS:
   };
 
   const CMDK_ITEMS = [
+    { group: "A2A Protocol Wiki", title: "A2A Protocol Wiki (v1.0.1) — Master Encyclopedia & Live Filter", viTitle: "Bách khoa Giao thức A2A (v1.0.1) — Trung tâm Tra cứu & Bộ lọc Live", kw: "a2a wiki encyclopedia bách khoa agentcard jws mcp bridge x402 ap2 security llms-full.txt @docs", sub: "/a2a-wiki/", url: "a2a-wiki/" },
+    { group: "A2A Protocol Wiki", title: "A2A vs MCP (2026): Architecture Comparison, .mcpb v0.3 & Bridging", viTitle: "So sánh Kiến trúc A2A vs MCP (2026), Gói .mcpb v0.3 & Cầu nối Hai chiều", kw: "a2a vs mcp bridge mcpb v0.3 manifest claude desktop cursor attenuation", sub: "CH 01 • ARCH", url: "a2a-wiki/a2a-vs-mcp-bridge/" },
+    { group: "A2A Protocol Wiki", title: "A2A v0.3 to v1.0.1 Migration: SendMessage, ProtoJSON & Dual-Card", viTitle: "Nâng cấp A2A v0.3 lên v1.0.1: SendMessage, ProtoJSON Enum & Thẻ Kép", kw: "a2a v0.3 v1.0.1 migration message/send SendMessage TaskState supportedInterfaces agent-card.json", sub: "CH 02 • MIGRATE", url: "a2a-wiki/v0-3-to-v1-0-migration/" },
+    { group: "A2A Protocol Wiki", title: "Signing agent-card.json: Ed25519 JWKS, RFC 8785 JCS & S4-REJECT-005", viTitle: "Ký số agent-card.json: Ed25519 JWKS, RFC 8785 JCS & Chốt S4-REJECT-005", kw: "agent-card.json jws ed25519 eddsa jwks rfc 8785 jcs S4-REJECT-005 dual case smuggling", sub: "CH 03 • CRYPTO", url: "a2a-wiki/agent-card-jws-rfc8785/" },
+    { group: "A2A Protocol Wiki", title: "x402 HTTP 402 & AP2 Agent Payments: Base USDC EIP-3009 & sBTC", viTitle: "Thanh toán Agent x402 HTTP 402 & AP2: Base USDC EIP-3009 & Stacks sBTC", kw: "x402 http 402 ap2 base usdc eip-3009 eip155:8453 stacks sbtc CartMandate minor unit", sub: "CH 04 • X402", url: "a2a-wiki/x402-ap2-agent-payments/" },
+    { group: "A2A Protocol Wiki", title: "11 A2A SDK CVEs, 5-Layer Tool Poisoning, SSRF & Agent IQ Rubric", viTitle: "11 CVE SDK A2A, Đầu độc 5 Tầng MCP, SSRF Webhook & Thang Agent IQ", kw: "a2a cve security CVE-2026-90790 CVE-2026-118128 mcp tool poisoning rug pull ssrf agent iq", sub: "CH 05 • SEC", url: "a2a-wiki/security-cves-and-iq-benchmark/" },
     { group: "Articles", title: "Idempotency Key Scoping for Production MCP Servers (4-Tuple + WAL)", viTitle: "Phạm vi Khóa Bất biến cho Production MCP Server (4-Tuple + WAL)", kw: "bài viết mcp idempotency key scoping sha256 409 postgres sqlite wal ttl", sub: "9 MIN • MCP", url: "writing/mcp-idempotency-key-scoping/" },
     { group: "Articles", title: "Zero-Zombie MCP Servers & Sub-210ms TCP Recovery", viTitle: "Zero-Zombie MCP Servers & Tự phục hồi TCP RST dưới 210ms", kw: "bài viết mcp windows job object socket tiến trình", sub: "10 MIN • MCP", url: "writing/zero-zombie-mcp-servers/" },
     { group: "Articles", title: "Stopping 20x Concurrent Payment Webhook Storms with WAL Locks", viTitle: "Chặn Bão 20x Webhook Thanh toán Đồng thời bằng Khóa In-Flight & WAL", kw: "bài viết thanh toán fintech webhook idempotency wal", sub: "9 MIN • FINTECH", url: "writing/idempotent-webhook-wal/" },

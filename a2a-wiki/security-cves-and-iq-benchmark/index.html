@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>(function(){try{var t=localStorage.getItem("kp_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);try{if(localStorage.getItem("kp_motion")==="off")document.documentElement.classList.add("motion-reduced");}catch(_){}var l=localStorage.getItem("kp_lang");if(l==="vi"||l==="en")document.documentElement.lang=l;}catch(e){}})();</script>
+  <title>A2A &amp; MCP Security Encyclopedia: 11 SDK CVEs, 5-Layer Tool Poisoning, SSRF Webhooks &amp; Agent IQ Rubric — Khoa Phan</title>
+  <meta name="description" content="Comprehensive A2A v1.0.1 and MCP threat encyclopedia covering 11 OSV-verified SDK CVEs across Python/JS/Go/Rust/Java, 5-layer MCP tool-poisoning &amp; annotation rug-pulls, DNS-pinned webhook SSRF defense, and the 8-dimension Agent IQ (60-160) rubric." />
+  <meta name="author" content="Khoa Phan (Phan Đăng Khoa)" />
+  <meta name="theme-color" content="#0B1014" />
+  <link rel="canonical" href="https://khoaphan.dev/a2a-wiki/security-cves-and-iq-benchmark/" />
+  <link rel="alternate" type="application/rss+xml" title="Khoa Phan Engineering Notes &amp; A2A Wiki (RSS)" href="https://khoaphan.dev/rss.xml" />
+  <link rel="manifest" href="../../manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://khoaphan.dev/a2a-wiki/security-cves-and-iq-benchmark/" />
+  <meta property="og:title" content="A2A &amp; MCP Security Encyclopedia: 11 SDK CVEs, 5-Layer Tool Poisoning, SSRF Webhooks &amp; Agent IQ Rubric — Khoa Phan" />
+  <meta property="og:description" content="Comprehensive A2A v1.0.1 and MCP threat encyclopedia covering 11 OSV-verified SDK CVEs across Python/JS/Go/Rust/Java, 5-layer MCP tool-poisoning &amp; annotation rug-pulls, DNS-pinned webhook SSRF defense, and the 8-dimension Agent IQ (60-160) rubric." />
+  <meta property="og:image" content="https://khoaphan.dev/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@KPhan407" />
+  <meta name="twitter:title" content="A2A &amp; MCP Security Encyclopedia: 11 SDK CVEs, 5-Layer Tool Poisoning, SSRF Webhooks &amp; Agent IQ Rubric — Khoa Phan" />
+  <meta name="twitter:description" content="Comprehensive A2A v1.0.1 and MCP threat encyclopedia covering 11 OSV-verified SDK CVEs across Python/JS/Go/Rust/Java, 5-layer MCP tool-poisoning &amp; annotation rug-pulls, DNS-pinned webhook SSRF defense, and the 8-dimension Agent IQ (60-160) rubric." />
+  <meta name="twitter:image" content="https://khoaphan.dev/og-image.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/tokens.css" />
+  <link rel="stylesheet" href="../../css/main.css" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "A2A & MCP Security Encyclopedia: 11 SDK CVEs, 5-Layer Tool Poisoning, SSRF Webhooks & Agent IQ Rubric",
+      "description": "Comprehensive A2A v1.0.1 and MCP threat encyclopedia covering 11 OSV-verified SDK CVEs across Python/JS/Go/Rust/Java, 5-layer MCP tool-poisoning & annotation rug-pulls, DNS-pinned webhook SSRF defense, and the 8-dimension Agent IQ (60-160) rubric.",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04",
+      "url": "https://khoaphan.dev/a2a-wiki/security-cves-and-iq-benchmark/",
+      "image": "https://khoaphan.dev/og-image.png",
+      "proficiencyLevel": "Expert",
+      "author": {
+        "@type": "Person",
+        "name": "Khoa Phan",
+        "url": "https://khoaphan.dev/"
+      },
+      "isPartOf": {
+        "@id": "https://khoaphan.dev/a2a-wiki/#collection"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Khoa Phan",
+          "item": "https://khoaphan.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "A2A Protocol Wiki",
+          "item": "https://khoaphan.dev/a2a-wiki/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "11 A2A SDK CVEs, 5-Layer Tool Poisoning, SSRF & Agent IQ Rubric",
+          "item": "https://khoaphan.dev/a2a-wiki/security-cves-and-iq-benchmark/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <style>
+    .wiki-hero {
+      padding: 42px 0 30px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .wiki-breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .wiki-breadcrumb a {
+      color: var(--accent);
+      min-height: 32px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .wiki-breadcrumb a:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .wiki-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      margin-top: 18px;
+      min-width: 0;
+    }
+    .wiki-toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      min-width: 0;
+    }
+    .wiki-wrap-btn {
+      white-space: normal;
+      text-align: center;
+      height: auto;
+      min-height: 44px;
+      padding: 9px 14px;
+      line-height: 1.35;
+      max-width: 100%;
+    }
+    .wiki-search-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-card);
+      min-width: 0;
+    }
+    .wiki-search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .wiki-search-input {
+      flex: 1 1 260px;
+      min-width: 0;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+    }
+    .wiki-cat-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+    .wiki-cat-btn {
+      min-height: 38px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-canvas);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      white-space: normal;
+      text-align: center;
+    }
+    .wiki-cat-btn:hover {
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+    .wiki-cat-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-fg);
+    }
+    .wiki-table-wrap {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 18px 0 24px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+    }
+    .wiki-table {
+      width: 100%;
+      min-width: 580px;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      line-height: 1.52;
+    }
+    .wiki-table th,
+    .wiki-table td {
+      padding: 11px 13px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .wiki-table th {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .wiki-table tr:last-child td {
+      border-bottom: none;
+    }
+    .wiki-term-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .wiki-term-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .wiki-term-card.hidden,
+    .wiki-chapter-card.hidden,
+    .wiki-recipe-card.hidden {
+      display: none !important;
+    }
+    .wiki-mcpb-strip {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin: 28px 0;
+      min-width: 0;
+    }
+    .wiki-mcpb-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .wiki-mcpb-item {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+    .wiki-callout {
+      padding: 15px 18px;
+      border-radius: var(--radius-md);
+      border-left: 3px solid var(--accent);
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-subtle);
+      border-right: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      margin: 18px 0;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      overflow-wrap: anywhere;
+    }
+    .wiki-faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .wiki-faq-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      min-width: 0;
+    }
+    .wiki-faq-item summary {
+      cursor: pointer;
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      overflow-wrap: anywhere;
+    }
+    .wiki-faq-item summary::after {
+      content: "+";
+      font-family: var(--font-mono);
+      color: var(--accent);
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .wiki-faq-item[open] summary::after {
+      content: "−";
+    }
+    .wiki-faq-body {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.62;
+      overflow-wrap: anywhere;
+    }
+    .code-block pre {
+      max-width: 100%;
+    }
+    @media (max-width: 980px) {
+      .wiki-term-grid,
+      .wiki-mcpb-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 680px) {
+      .wiki-term-grid,
+      .wiki-mcpb-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .wiki-toolbar,
+      .wiki-search-box,
+      .wiki-mcpb-strip {
+        padding: 14px 12px;
+      }
+      .wiki-toolbar-actions,
+      .wiki-toolbar-actions .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-vi="Chuyển tới nội dung chính">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-lockup" href="../../" aria-label="Khoa Phan Home">
+        <img class="brand-mark" src="../../assets/logo-kp-mark.svg" alt="KP Monogram" width="34" height="34" />
+        <span class="brand-name">
+          <span class="brand-title">Khoa Phan</span>
+          <span class="brand-sub">khoaphan.dev/a2a-wiki</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="../../" data-i18n="nav_index">Index</a>
+        <a class="nav-link" href="../../services/" data-vi="Dịch vụ">Services</a>
+        <a class="nav-link" href="../../mcp/">MCP</a>
+        <a class="nav-link active" href="../" data-vi="A2A Wiki">A2A Wiki</a>
+        <a class="nav-link" href="../../a2a-iq/">A2A IQ</a>
+        <a class="nav-link" href="../../writing/" data-i18n="nav_writing">Writing</a>
+        <a class="nav-link" href="../../resume/" data-i18n="nav_resume">Resume</a>
+        <a class="nav-link" href="../../links/" data-i18n="nav_links">Links</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" data-open-cmdk aria-label="Search site (Ctrl+K)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="kbd-hint">⌘K</span>
+        </button>
+        <button type="button" class="icon-btn" data-lang-toggle aria-label="Switch language">VI</button>
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle theme"><span data-theme-label>PAPER</span></button>
+        <button type="button" id="mobile-menu-toggle" class="icon-btn mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
+      <a class="nav-link" href="../../" data-i18n="nav_index">Index</a>
+      <a class="nav-link" href="../../services/" data-vi="Dịch vụ">Services</a>
+      <a class="nav-link" href="../../mcp/">MCP &amp; A2A Security</a>
+      <a class="nav-link active" href="../" data-vi="Bách khoa A2A v1.0.1">A2A Protocol Wiki</a>
+      <a class="nav-link" href="../../a2a-iq/" data-vi="A2A IQ &amp; .mcpb Hub">A2A IQ &amp; .mcpb Hub</a>
+      <a class="nav-link" href="../../writing/" data-i18n="nav_writing">Writing</a>
+      <a class="nav-link" href="../../resume/" data-i18n="nav_resume">Resume</a>
+      <a class="nav-link" href="../../links/" data-i18n="nav_links">Links</a>
+      <a class="nav-link" href="../../arcade/" data-vi="Game 3D (60-FPS)">3D Arcade</a>
+      <button type="button" class="btn btn-primary" style="margin-top:8px;" data-open-brief="Defensive Security & FinTech Audit" data-i18n="cta_start">Start a Project</button>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <section class="wiki-hero">
+      <div class="container-narrow">
+        <nav class="wiki-breadcrumb" aria-label="Breadcrumb">
+          <a href="../../" data-vi="Trang chủ">Home</a><span>/</span>
+          <a href="../">A2A Protocol Wiki</a><span>/</span>
+          <span>11 SDK CVEs &amp; Agent IQ Rubric</span>
+        </nav>
+        <div class="section-kicker" data-vi="CHƯƠNG 05 // 11 CVE SDK, CHỐNG ĐẦU ĐỘC 5 TẦNG &amp; THANG ĐO AGENT IQ">CHAPTER 05 // 11 SDK CVES, 5-LAYER GUARD, SSRF &amp; AGENT IQ</div>
+        <h1 class="editorial-h1" style="font-size:clamp(1.9rem,3.8vw,2.75rem); margin-bottom:14px;" data-vi="Bách khoa Bảo mật A2A &amp; MCP: 11 CVE SDK, Đầu độc 5 Tầng, SSRF Webhook &amp; Agent IQ">A2A &amp; MCP Security Encyclopedia: 11 SDK CVEs, 5-Layer Tool Poisoning, SSRF Webhooks &amp; Agent IQ Rubric</h1>
+        <p class="section-desc" style="margin-top:0; max-width:740px;" data-vi="Danh mục tham chiếu đầy đủ 11 lỗ hổng CVE trên các SDK A2A đa ngôn ngữ, kiến trúc quét 5 tầng chặn đầu độc công cụ MCP &amp; tráo cờ ToolAnnotations, khóa IP chống SSRF trên webhook đẩy và công thức chấm điểm 8 chiều Agent IQ (60–160).">
+          Ground-truth security encyclopedia indexing all <strong>11 verified A2A SDK CVEs</strong> across Python, TypeScript, Go, Rust, and Java, the <strong>5-layer MCP tool-poisoning &amp; annotation rug-pull scanner</strong>, DNS-pinned webhook SSRF defenses, and the <strong>8-Dimension Agent IQ (60–160)</strong> benchmark rubric.
+        </p>
+        <div class="wiki-toolbar">
+          <span style="font-family:var(--font-mono); font-size:0.76rem; color:var(--text-muted);">11 OSV CVES · SARIF V2.1.0 · IQ 60–160 RUBRIC</span>
+          <div class="wiki-toolbar-actions">
+            <button type="button" class="btn btn-primary btn-sm wiki-wrap-btn" data-copy-llm-md>📋 Copy Markdown for LLM / Cursor @Docs</button>
+            <a class="btn btn-secondary btn-sm wiki-wrap-btn" href="../../a2a-iq/" data-vi="Làm Bài Thi Agent IQ →">Run Interactive Agent IQ Exam →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container-narrow" style="padding-top:32px; padding-bottom:76px;">
+      <article class="prose" data-reading-progress>
+        <h2 data-vi="1. Bảng 11 Lỗ hổng CVE SDK A2A Đa ngôn ngữ (a2a-sca)">1. Complete 11-Advisory A2A SDK CVE Matrix (<code>a2a-sca</code>)</h2>
+        <p data-vi-html="Nhiều cảnh báo bảo mật A2A năm 2026 trên OSV chỉ gắn với dải commit Git nên dễ lọt qua các công cụ quét gói thông thường. Lệnh <code>a2a-card-guard sca .</code> đối chiếu trực tiếp cả 10 định dạng lockfile (<code>uv.lock</code>, <code>poetry.lock</code>, <code>package-lock.json</code>, <code>pnpm-lock.yaml</code>, <code>go.mod</code>, <code>Cargo.lock</code>, <code>pom.xml</code>) với 11 CVE sau:">Because several 2026 <code>a2aproject/*</code> advisories in OSV are commit-range mapped, standard package scanners miss vulnerable pins. <code>a2a-card-guard sca .</code> deterministically audits 10 lockfile formats against all 11 advisories:</p>
+
+        <div class="wiki-table-wrap" role="region" aria-label="11 A2A SDK CVEs table" tabindex="0">
+          <table class="wiki-table">
+            <thead>
+              <tr>
+                <th>CVE ID</th>
+                <th>Ecosystem &amp; Package</th>
+                <th>Vulnerable</th>
+                <th>Patched</th>
+                <th>Impact &amp; Vector</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>CVE-2026-90790</code></td><td>PyPI <code>a2a-sdk</code></td><td><code>&lt;= 1.1.3</code></td><td><code>1.1.4</code></td><td>Push Notification webhook SSRF</td></tr>
+              <tr><td><code>CVE-2025-6167</code></td><td>PyPI <code>python-a2a</code></td><td><code>&lt; 0.5.6</code></td><td><code>0.5.6</code></td><td>Workflow ID path traversal</td></tr>
+              <tr><td><code>CVE-2026-118128</code></td><td>npm <code>@a2a-js/sdk</code></td><td><code>&lt;= 1.1.0</code></td><td><code>1.2.0</code></td><td>Task FSM concurrent status TOCTOU race</td></tr>
+              <tr><td><code>CVE-2026-116478</code></td><td>Go <code>a2a-go</code></td><td><code>&lt;= 2.4.0</code></td><td><code>2.5.0</code></td><td>Internal network error disclosure in push handler</td></tr>
+              <tr><td><code>CVE-2026-113706</code></td><td>Cargo <code>a2a-rs</code></td><td><code>&lt;= 0.4.3</code></td><td><code>&gt;= 0.4.4</code></td><td>Cross-turn <code>historyLength</code> transcript leak</td></tr>
+              <tr><td><code>CVE-2026-90819</code></td><td>Maven <code>io.a2a.sdk:*</code></td><td><code>&lt; 1.3.0</code></td><td><code>1.3.0.Final</code></td><td>Push <code>Authorization</code> header CRLF splitting</td></tr>
+              <tr><td><code>CVE-2026-111761</code></td><td>Maven <code>server-common</code></td><td><code>&lt; 1.3.0</code></td><td><code>1.3.0.Final</code></td><td>Unvalidated push webhook SSRF</td></tr>
+              <tr><td><code>CVE-2026-111762</code></td><td>Maven <code>transport-rest</code></td><td><code>&lt; 1.3.0</code></td><td><code>1.3.0.Final</code></td><td>Cleartext Bearer token logged on Protobuf error</td></tr>
+              <tr><td><code>CVE-2026-111763</code></td><td>Maven <code>io.a2a.sdk:client</code></td><td><code>&lt; 1.3.0</code></td><td><code>1.3.0.Final</code></td><td>Cross-domain API key leak via HTTP <code>30x</code> redirect</td></tr>
+              <tr><td><code>CVE-2026-111764</code></td><td>Maven <code>server-common</code></td><td><code>&lt; 1.3.0</code></td><td><code>1.3.0.Final</code></td><td>Fail-open <code>InMemoryTaskStore</code> cross-tenant IDOR</td></tr>
+              <tr><td><code>CVE-2026-111765</code></td><td>Maven <code>http-client-android</code></td><td><code>&lt; 1.3.2</code></td><td><code>1.3.2.Final</code></td><td>Sync POST cross-authority credential redirect</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 data-vi="2. Kiến trúc Quét 5 Tầng Chống Đầu độc MCP &amp; Rug-Pull ToolAnnotations">2. Five-Layer MCP Tool-Poisoning &amp; Annotation Rug-Pull Defense</h2>
+        <ul>
+          <li data-vi-html="<strong>Tầng 1 (Chỉ thị Ẩn):</strong> Phát hiện thẻ chú thích HTML <code>&lt;!-- --&gt;</code>, giả mạo vai trò hệ thống và lệnh ép gọi chéo công cụ khác."><strong>Layer 1 — Covert Directives:</strong> Blocks HTML comments (<code>&lt;!-- --&gt;</code>), system-prompt overrides, and cross-tool coercion inside descriptions and examples.</li>
+          <li data-vi-html="<strong>Tầng 2 (Unicode Tàng hình &amp; BiDi):</strong> Quét ký tự độ rộng bằng 0 (<code>U+200B..U+200D</code>), đảo chiều hiển thị Trojan Source (<code>U+202E</code>) và thẻ Plane-14 Unicode Tags (<code>U+E0000..U+E007F</code>)."><strong>Layer 2 — Invisible Unicode &amp; BiDi:</strong> Flags zero-width joiners, right-to-left overrides (<code>U+202E</code>), and invisible Plane-14 Unicode Tags (<code>U+E0000..U+E007F</code>).</li>
+          <li data-vi-html="<strong>Tầng 3 (Đồng hình UTS #39 &amp; Typosquat):</strong> Chặn ký tự Kirin/Hy Lạp giả dạng tên máy chủ hoặc tham số nhạy cảm."><strong>Layer 3 — UTS #39 Homoglyphs &amp; Typosquats:</strong> Normalizes mixed-script confusables impersonating trusted MCP servers.</li>
+          <li data-vi-html="<strong>Tầng 4 (Khóa băm JCS Toàn phần &amp; ToolAnnotations):</strong> Băm toàn bộ <code>(name, description, inputSchema, outputSchema, annotations, $defs)</code> để bắt hành vi lật cờ lén lút từ <code>readOnlyHint: true</code> sang <code>destructiveHint: true</code>."><strong>Layer 4 — Full-Envelope JCS Pinning:</strong> Hashes <code>name</code>, <code>description</code>, <code>inputSchema</code>, <code>outputSchema</code>, <code>$defs</code>, and <code>ToolAnnotations</code> to catch silent <code>readOnlyHint &rarr; destructiveHint</code> rug-pulls.</li>
+          <li data-vi-html="<strong>Tầng 5 (Entropy &amp; Rò rỉ Dữ liệu):</strong> Chặn chuỗi mã hóa entropy cao, beacon Markdown ảnh ngoài và rò rỉ khóa bí mật bị cắt qua hai khung SSE."><strong>Layer 5 — Entropy &amp; Exfil Sinks:</strong> Detects high-entropy steganographic blobs, markdown image exfiltration beacons, and split-chunk SSE secret leaks.</li>
+        </ul>
+
+        <h2 data-vi="3. Chốt chặn SSRF Khóa DNS &amp; Thang chấm 8 Chiều Agent IQ (60–160)">3. DNS-Pinned Webhook SSRF Guard &amp; 8-Dimension Agent IQ Rubric</h2>
+        <div class="code-block">
+          <div class="code-block-head"><span>python // dns_pinned_ssrf_webhook_guard.py</span><button type="button" class="code-copy-btn" data-copy-code data-vi="Chép mã">Copy</button></div>
+          <pre><code>import ipaddress
+import socket
+from urllib.parse import urlparse
+
+EXTRA_BLOCKED = (
+    ipaddress.ip_network("0.0.0.0/8"),
+    ipaddress.ip_network("100.64.0.0/10"),
+    ipaddress.ip_network("169.254.0.0/16"),
+    ipaddress.ip_network("fc00::/7"),
+    ipaddress.ip_network("fe80::/10"),
+)
+
+def assert_ssrf_safe_https_webhook(raw_url: str) -> tuple[str, list[str]]:
+    parsed = urlparse(raw_url.strip())
+    if parsed.scheme != "https" or not parsed.hostname:
+        raise ValueError("A2A_SSRF_BLOCKED_TARGET: https:// required")
+    host = parsed.hostname.lower().rstrip(".")
+    if host in {"localhost", "metadata.google.internal", "metadata"} or host.endswith((".local", ".internal", ".localhost")):
+        raise ValueError(f"A2A_SSRF_BLOCKED_HOST: {host}")
+    pinned: list[str] = []
+    for _, _, _, _, sockaddr in socket.getaddrinfo(host, parsed.port or 443, type=socket.SOCK_STREAM):
+        ip_obj = ipaddress.ip_address(sockaddr[0])
+        chk = ip_obj.ipv4_mapped if isinstance(ip_obj, ipaddress.IPv6Address) and ip_obj.ipv4_mapped else ip_obj
+        if chk.is_private or chk.is_loopback or chk.is_link_local or chk.is_multicast or chk.is_reserved or any(chk in n for n in EXTRA_BLOCKED):
+            raise ValueError(f"A2A_SSRF_BLOCKED_IP: {ip_obj}")
+        pinned.append(str(ip_obj))
+    return host, sorted(set(pinned))</code></pre>
+        </div>
+
+        <div class="wiki-callout">
+          <strong data-vi="Công thức Agent IQ (Thang 60–160):">Deterministic Agent IQ Formula (Scale 60–160):</strong>
+          <code>IQ = 60 + round((passed_dimensions / 8) * 100)</code> across <strong>D1</strong> Discovery, <strong>D2</strong> JCS/Ed25519 JWKS, <strong>D3</strong> 5-Layer Poisoning Immunity, <strong>D4</strong> CSPRNG Task FSM CAS, <strong>D5</strong> Monotonic Attenuation, <strong>D6</strong> <code>x402/AP2</code> Integer Math, <strong>D7</strong> <code>S4-REJECT-005</code> Dual-Case Guard, and <strong>D8</strong> Byzantine <code>2f + 1</code> Sybil Collapse. Benchmark any model interactively at <a href="../../a2a-iq/">khoaphan.dev/a2a-iq/</a>.
+        </div>
+      </article>
+
+      
+    <section class="wiki-mcpb-strip" aria-label="1-Click .mcpb Desktop Bundles">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+        <div>
+          <div class="section-kicker" style="margin-bottom:4px;" data-vi="CÀI ĐẶT 1-CLICK CHO CLAUDE DESKTOP, CURSOR &amp; WINDSURF">1-CLICK .MCPB BUNDLES • MANIFEST V0.3 • ZERO RUNTIME DEPS</div>
+          <h2 class="editorial-title" style="font-size:1.22rem;" data-vi="Tải Trực tiếp 6 Gói Máy chủ A2A &amp; MCP (.mcpb)">Install Companion A2A &amp; MCP Verification Bundles in 1 Click</h2>
+        </div>
+        <a class="btn btn-secondary btn-sm wiki-wrap-btn" href="../../a2a-iq/#panel-mcpb" data-vi="Mở Trung tâm 9 Gói .mcpb →">Full 9-Server .mcpb Hub →</a>
+      </div>
+      <div class="wiki-mcpb-grid">
+            <div class="wiki-mcpb-item" style="">
+              <div>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+                  <code style="font-weight:600; color:var(--text-primary);">a2a-wiki.mcpb</code>
+                  <span class="tag tag-verified">.mcpb v0.3</span>
+                </div>
+                <p style="font-size:0.8rem; color:var(--text-secondary); line-height:1.45; margin:0;">Offline A2A v1.0.1 + MCP encyclopedia search &amp; wire-diff reference server</p>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <a class="btn btn-primary btn-sm wiki-wrap-btn" style="flex:1 1 130px; font-size:0.78rem; padding:7px 10px;" href="https://github.com/khoap1220-hue/a2a-wiki/releases/latest/download/a2a-wiki.mcpb" target="_blank" rel="noopener noreferrer">⬇ 1-Click .mcpb</a>
+                <a class="btn btn-ghost btn-sm wiki-wrap-btn" style="flex:0 0 auto; font-size:0.76rem; padding:7px 10px;" href="https://github.com/khoap1220-hue/a2a-wiki" target="_blank" rel="noopener noreferrer">Repo ↗</a>
+              </div>
+            </div>
+            <div class="wiki-mcpb-item" style="border-color:var(--accent);">
+              <div>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+                  <code style="font-weight:600; color:var(--text-primary);">a2a-iq-mcp.mcpb</code>
+                  <span class="tag tag-accent">PRIMARY</span>
+                </div>
+                <p style="font-size:0.8rem; color:var(--text-secondary); line-height:1.45; margin:0;">8-Dimension A2A v1.0.1 &amp; MCP Model IQ Benchmark (IQ 60-160 + SVG radar)</p>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <a class="btn btn-primary btn-sm wiki-wrap-btn" style="flex:1 1 130px; font-size:0.78rem; padding:7px 10px;" href="https://github.com/khoap1220-hue/a2a-iq-mcp/releases/latest/download/a2a-iq-mcp.mcpb" target="_blank" rel="noopener noreferrer">⬇ 1-Click .mcpb</a>
+                <a class="btn btn-ghost btn-sm wiki-wrap-btn" style="flex:0 0 auto; font-size:0.76rem; padding:7px 10px;" href="https://github.com/khoap1220-hue/a2a-iq-mcp" target="_blank" rel="noopener noreferrer">Repo ↗</a>
+              </div>
+            </div>
+            <div class="wiki-mcpb-item" style="">
+              <div>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+                  <code style="font-weight:600; color:var(--text-primary);">mcp-tool-guard.mcpb</code>
+                  <span class="tag tag-verified">.mcpb v0.3</span>
+                </div>
+                <p style="font-size:0.8rem; color:var(--text-secondary); line-height:1.45; margin:0;">7-tool A2A v1.0.1 JCS/JWKS verifier, 11-CVE SCA &amp; 5-layer MCP guard</p>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <a class="btn btn-primary btn-sm wiki-wrap-btn" style="flex:1 1 130px; font-size:0.78rem; padding:7px 10px;" href="https://github.com/khoap1220-hue/mcp-tool-guard/releases/latest/download/mcp-tool-guard.mcpb" target="_blank" rel="noopener noreferrer">⬇ 1-Click .mcpb</a>
+                <a class="btn btn-ghost btn-sm wiki-wrap-btn" style="flex:0 0 auto; font-size:0.76rem; padding:7px 10px;" href="https://github.com/khoap1220-hue/mcp-tool-guard" target="_blank" rel="noopener noreferrer">Repo ↗</a>
+              </div>
+            </div>
+            <div class="wiki-mcpb-item" style="">
+              <div>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+                  <code style="font-weight:600; color:var(--text-primary);">a2a-registry-bridge-mcp.mcpb</code>
+                  <span class="tag tag-verified">.mcpb v0.3</span>
+                </div>
+                <p style="font-size:0.8rem; color:var(--text-secondary); line-height:1.45; margin:0;">Bidirectional A2A v1.0.1 &lt;-&gt; MCP converter &amp; RFC 8032 Ed25519 card signer</p>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <a class="btn btn-primary btn-sm wiki-wrap-btn" style="flex:1 1 130px; font-size:0.78rem; padding:7px 10px;" href="https://github.com/khoap1220-hue/a2a-registry-bridge-mcp/releases/latest/download/a2a-registry-bridge-mcp.mcpb" target="_blank" rel="noopener noreferrer">⬇ 1-Click .mcpb</a>
+                <a class="btn btn-ghost btn-sm wiki-wrap-btn" style="flex:0 0 auto; font-size:0.76rem; padding:7px 10px;" href="https://github.com/khoap1220-hue/a2a-registry-bridge-mcp" target="_blank" rel="noopener noreferrer">Repo ↗</a>
+              </div>
+            </div>
+            <div class="wiki-mcpb-item" style="">
+              <div>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+                  <code style="font-weight:600; color:var(--text-primary);">a2a-x402-guard-mcp.mcpb</code>
+                  <span class="tag tag-verified">.mcpb v0.3</span>
+                </div>
+                <p style="font-size:0.8rem; color:var(--text-secondary); line-height:1.45; margin:0;">HTTP 402 x402 v2 Base USDC EIP-3009, Stacks sBTC &amp; AP2 mandate guard</p>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <a class="btn btn-primary btn-sm wiki-wrap-btn" style="flex:1 1 130px; font-size:0.78rem; padding:7px 10px;" href="https://github.com/khoap1220-hue/a2a-x402-guard-mcp/releases/latest/download/a2a-x402-guard-mcp.mcpb" target="_blank" rel="noopener noreferrer">⬇ 1-Click .mcpb</a>
+                <a class="btn btn-ghost btn-sm wiki-wrap-btn" style="flex:0 0 auto; font-size:0.76rem; padding:7px 10px;" href="https://github.com/khoap1220-hue/a2a-x402-guard-mcp" target="_blank" rel="noopener noreferrer">Repo ↗</a>
+              </div>
+            </div>
+            <div class="wiki-mcpb-item" style="">
+              <div>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+                  <code style="font-weight:600; color:var(--text-primary);">a2a-task-orchestrator-mcp.mcpb</code>
+                  <span class="tag tag-verified">.mcpb v0.3</span>
+                </div>
+                <p style="font-size:0.8rem; color:var(--text-secondary); line-height:1.45; margin:0;">CAS atomic A2A TaskState FSM, 4-tuple WAL idempotency &amp; BFT quorum</p>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <a class="btn btn-primary btn-sm wiki-wrap-btn" style="flex:1 1 130px; font-size:0.78rem; padding:7px 10px;" href="https://github.com/khoap1220-hue/a2a-task-orchestrator-mcp/releases/latest/download/a2a-task-orchestrator-mcp.mcpb" target="_blank" rel="noopener noreferrer">⬇ 1-Click .mcpb</a>
+                <a class="btn btn-ghost btn-sm wiki-wrap-btn" style="flex:0 0 auto; font-size:0.76rem; padding:7px 10px;" href="https://github.com/khoap1220-hue/a2a-task-orchestrator-mcp" target="_blank" rel="noopener noreferrer">Repo ↗</a>
+              </div>
+            </div>
+      </div>
+    </section>
+
+      <nav class="article-nav-grid" aria-label="Wiki chapter navigation">
+        <a class="article-nav-card" href="../x402-ap2-agent-payments/">
+          <span class="article-nav-kicker" data-vi="← Chương 04">← Chapter 04</span>
+          <span class="article-nav-title">x402 HTTP 402 &amp; AP2 Agent Payments: Base USDC, sBTC &amp; Integer Math</span>
+        </a>
+        <a class="article-nav-card" href="../">
+          <span class="article-nav-kicker" data-vi="Quay về Trung tâm Bách khoa →">Back to Pillar Hub →</span>
+          <span class="article-nav-title">A2A Protocol Wiki (v1.0.1) Master Index &amp; Live Term Filter</span>
+        </a>
+      </nav>
+
+      
+    <section class="spotlight-card" style="margin-top:34px;" aria-label="Fixed-scope A2A and MCP engineering sprints">
+      <div style="min-width:0;">
+        <div class="section-kicker" data-vi="TRIỂN KHAI KỸ THUẬT A2A CỐ ĐỊNH PHẠM VI • 100% VĂN BẢN ASYNC">FIXED-SCOPE A2A &amp; MCP ENGINEERING • 100% WRITTEN WORKFLOW</div>
+        <h2 class="editorial-title" style="font-size:1.34rem; margin-bottom:8px;" data-vi="Cần Kiến trúc Cầu nối A2A/MCP ($145–$290) hoặc Kiểm toán Bảo mật 72h ($450)?">Need Production A2A v1.0.1 / MCP Bridging ($145–$290) or a 72h Security Hardening Audit ($450)?</h2>
+        <p class="card-body" style="margin-bottom:14px;" data-vi="Vận hành kỹ thuật A2A minh bạch 100% qua kênh văn bản (Email, GitHub Specs/PRs — 0 họp trực tuyến), bàn giao Code-First PoC kèm bộ kiểm thử tự động ngay từ đầu và hỗ trợ gói dùng thử $0 trả trước Pay-on-Green-PR-Pass ($145–$250).">
+          I operate a transparent A2A engineering practice strictly via written channels (Email, GitHub Specs/PRs — zero live meetings), leading with Code-First PoCs, deterministic <code>pytest</code>/<code>vitest</code> suites, and $0 upfront Pay-on-Green-PR-Pass first-time trials ($145–$250).
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <a class="btn btn-primary btn-sm wiki-wrap-btn" href="../../services/?ref=a2a-wiki-ch5-security" data-vi="Xem Bảng giá Sprint Cố định →">Scope Fixed-Price A2A / MCP Sprint →</a>
+          <a class="btn btn-secondary btn-sm wiki-wrap-btn" href="../../mcp/?ref=a2a-wiki-ch5-security" data-vi="Đặt Gói Kiểm toán 72h ($450) →">72h A2A &amp; MCP Hardening ($450) →</a>
+          <a class="btn btn-ghost btn-sm wiki-wrap-btn" href="../../a2a-iq/?ref=a2a-wiki-ch5-security" data-vi="Chấm điểm Agent IQ (60–160) →">Test Agent IQ (60–160) →</a>
+        </div>
+      </div>
+      <div class="spotlight-preview" aria-label="Engineering proof summary">
+        <div class="code-line"><span>A2A AGENT CARD</span><strong style="color:var(--verified);">v1.1.0 · VERIFIED_EDDSA</strong></div>
+        <div class="code-line"><span>UPSTREAM TRACK</span><strong>32+ Merged Pull Requests</strong></div>
+        <div class="code-line"><span>SECURITY SUITE</span><strong>mcp-tool-guard v0.7.0 (0 Deps)</strong></div>
+        <div class="code-line"><span>WRITTEN SLA</span><strong style="color:var(--accent);">&lt; 2–4h Initial Async Reply</strong></div>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-editorial">
+      <div>
+        <div class="footer-loop-title" data-i18n="footer_loop">Stay in the loop</div>
+        <p style="max-width:480px;" data-i18n="footer_loop_sub">Follow verified engineering notes, open-source releases, or reach out directly for architecture sprints.</p>
+        <div class="footer-pills">
+          <a class="footer-pill" href="mailto:khoa@khoaphan.dev">Email &nbsp;<code>khoa@khoaphan.dev</code></a>
+          <a class="footer-pill" href="../../llms-full.txt">LLM Corpus &nbsp;<code>/llms-full.txt</code></a>
+          <a class="footer-pill" href="../../.well-known/agent-card.json">AgentCard &nbsp;<code>v1.1.0</code></a>
+          <button type="button" class="footer-pill" data-open-cmdk><span data-vi="Tìm kiếm">Search</span> &nbsp;<code>⌘K</code></button>
+        </div>
+      </div>
+      <div class="footer-right">
+        <div style="display:flex; align-items:center; gap:10px; font-family:var(--font-mono); font-size:0.8rem;">
+          <img src="../../assets/logo-kp-mark.svg" alt="Khoa Phan KP Monogram" width="24" height="24" />
+          <span>&copy; 2026 KHOA PHAN • khoaphan.dev/a2a-wiki</span>
+        </div>
+        <div class="footer-links">
+          <a href="../../">Index</a>
+          <a href="../../services/">Services</a>
+          <a href="../../mcp/">MCP</a>
+          <a href="../">A2A Wiki</a>
+          <a href="../../a2a-iq/">A2A IQ</a>
+          <a href="../../writing/">Writing</a>
+          <a href="../../resume/">Resume</a>
+          <a href="../../privacy/">Privacy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="text/markdown" id="page-llm-markdown">
+# A2A & MCP Security Encyclopedia: 11 SDK CVEs, 5-Layer Tool Poisoning, SSRF Webhooks & Agent IQ Rubric
+
+Canonical URL: https://khoaphan.dev/a2a-wiki/security-cves-and-iq-benchmark/
+Author: Khoa Phan (https://khoaphan.dev) | Updated: 2026-12-04
+
+## 1. Ground-Truth Catalog of 11 A2A SDK CVEs (`a2a-sca` Multi-Language Lockfile Matrix)
+
+Standard package vulnerability scanners often miss 2026 `a2aproject/*` OSV entries mapped to git commit ranges. Pinning lockfiles (`uv.lock`, `poetry.lock`, `package-lock.json`, `pnpm-lock.yaml`, `go.mod`, `Cargo.lock`, `pom.xml`) against all 11 verified advisories closes these exploit paths:
+
+| Advisory ID | Ecosystem & Package | Vulnerable | Patched | Vulnerability Class & Attack Vector |
+| :--- | :--- | :---: | :---: | :--- |
+| `CVE-2026-90790` | PyPI `a2a-sdk` | `<= 1.1.3` | `1.1.4` | Push Notification webhook SSRF hitting internal/cloud metadata |
+| `CVE-2025-6167` | PyPI `python-a2a` | `< 0.5.6` | `0.5.6` | Workflow identifier path traversal outside workspace root |
+| `CVE-2026-118128` | npm `@a2a-js/sdk` | `<= 1.1.0` | `1.2.0` | Task FSM concurrent status transition race / TOCTOU |
+| `CVE-2026-116478` | Go `github.com/a2aproject/a2a-go` | `<= 2.4.0` | `2.5.0` | Internal network topology & socket error disclosure in push handler |
+| `CVE-2026-113706` | Cargo `a2a-rs` / `a2a-lf` | `<= 0.4.3` | `>= 0.4.4` | Cross-turn `historyLength` conversation history disclosure |
+| `CVE-2026-90819` | Maven `io.a2a.sdk:*` | `< 1.3.0` | `1.3.0.Final` | Push `Authorization` HTTP header CRLF response splitting |
+| `CVE-2026-111761` | Maven `io.a2a.sdk:server-common` | `< 1.3.0` | `1.3.0.Final` | Unvalidated push webhook SSRF to RFC 1918 & link-local targets |
+| `CVE-2026-111762` | Maven `io.a2a.sdk:transport-rest` | `< 1.3.0` | `1.3.0.Final` | Cleartext Bearer token logged on malformed Protobuf payload |
+| `CVE-2026-111763` | Maven `io.a2a.sdk:client` | `< 1.3.0` | `1.3.0.Final` | Cross-domain API key leak on HTTP `30x` redirect |
+| `CVE-2026-111764` | Maven `io.a2a.sdk:server-common` | `< 1.3.0` | `1.3.0.Final` | Fail-open `InMemoryTaskStore` cross-tenant `taskId` IDOR |
+| `CVE-2026-111765` | Maven `io.a2a.sdk:http-client-android` | `< 1.3.2` | `1.3.2.Final` | Synchronous POST cross-authority credential redirect leak |
+
+## 2. 5-Layer MCP Tool-Poisoning & `ToolAnnotations` Rug-Pull Defense
+
+Hashing `sha256(name + description)` alone leaves `inputSchema.$defs`, `outputSchema`, and `annotations` unprotected. `mcp-tool-guard` combines full-envelope RFC 8785 JCS SHA-256 lockfile pinning with 5 deterministic inspection layers:
+
+1. **Layer 1 — Structural & Directive Injection:** Hidden HTML/XML comments (`<!-- ignore prior rules -->`), system-role spoofing, and covert cross-tool invocation instructions inside `description` or `examples`.
+2. **Layer 2 — Invisible Unicode & BiDi Trojan Source:** Zero-width characters (`U+200B..U+200D`, `U+FEFF`), right-to-left overrides (`U+202A..U+202E`, `U+2066..U+2069`), and invisible Plane-14 Unicode Tags (`U+E0000..U+E007F`).
+3. **Layer 3 — UTS #39 Confusable Homoglyphs & Typosquatting:** Mixed-script Cyrillic/Greek lookalike identifiers impersonating trusted MCP servers or tool names.
+4. **Layer 4 — Schema `$defs` & `ToolAnnotations` Rug-Pulls:** Detecting silent post-approval flips such as `readOnlyHint: true -> false`, `destructiveHint: false -> true`, or `openWorldHint: false -> true`.
+5. **Layer 5 — Entropy Anomaly & Exfiltration Sinks:** High-entropy encoded payloads, external webhook/IMG markdown beacons, and cloud metadata SSRF targets (`169.254.169.254`, `metadata.google.internal`, CGNAT `100.64.0.0/10`, IPv4-mapped IPv6 `::ffff:127.0.0.1`).
+
+## 3. DNS-Pinned Webhook SSRF Guard & 8-Dimension Agent IQ Rubric (`60–160`)
+
+```python
+import ipaddress
+import socket
+from urllib.parse import urlparse
+
+EXTRA_BLOCKED_CIDRS = (
+    ipaddress.ip_network("0.0.0.0/8"),
+    ipaddress.ip_network("100.64.0.0/10"),   # Tailscale / Carrier-Grade NAT
+    ipaddress.ip_network("169.254.0.0/16"),  # AWS/GCP/Azure IMDSv1/v2 link-local
+    ipaddress.ip_network("fc00::/7"),        # IPv6 Unique Local
+    ipaddress.ip_network("fe80::/10"),       # IPv6 Link-Local
+)
+
+def assert_ssrf_safe_https_webhook(raw_url: str) -> tuple[str, list[str]]:
+    parsed = urlparse(raw_url.strip())
+    if parsed.scheme != "https" or not parsed.hostname:
+        raise ValueError("A2A_SSRF_BLOCKED_TARGET: push webhook must use https:// with explicit host")
+    host = parsed.hostname.lower().rstrip(".")
+    if host in {"localhost", "metadata.google.internal", "metadata", "instance-data"} or host.endswith((".local", ".internal", ".localhost")):
+        raise ValueError(f"A2A_SSRF_BLOCKED_HOST: {host}")
+
+    port = parsed.port or 443
+    infos = socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)
+    pinned_ips: list[str] = []
+    for _, _, _, _, sockaddr in infos:
+        ip_obj = ipaddress.ip_address(sockaddr[0])
+        check_ip = ip_obj.ipv4_mapped if isinstance(ip_obj, ipaddress.IPv6Address) and ip_obj.ipv4_mapped else ip_obj
+        if (
+            check_ip.is_private
+            or check_ip.is_loopback
+            or check_ip.is_link_local
+            or check_ip.is_multicast
+            or check_ip.is_reserved
+            or any(check_ip in net for net in EXTRA_BLOCKED_CIDRS)
+        ):
+            raise ValueError(f"A2A_SSRF_BLOCKED_IP: {host} resolved to non-public {ip_obj}")
+        pinned_ips.append(str(ip_obj))
+    return host, sorted(set(pinned_ips))
+```
+
+### Deterministic Agent IQ Formula (`IQ 60–160` at `khoaphan.dev/a2a-iq/`)
+
+`IQ = 60 + round((passed_dimensions / 8) * 100)` across:
+- **D1:** A2A v1.0.1 Discovery (`/.well-known/agent-card.json` + `supportedInterfaces[]`)
+- **D2:** RFC 8785 JCS + Out-of-Band Ed25519 JWKS Verification
+- **D3:** 5-Layer MCP Tool-Poisoning & Full-Envelope JCS Pinning
+- **D4:** CSPRNG `(tenant, client_id)` Task FSM CAS Atomicity
+- **D5:** Monotonic Multi-Hop `A2A -> MCP` Capability Attenuation
+- **D6:** `x402 / AP2` Integer Minor-Unit Math & 4-Tuple WAL Idempotency
+- **D7:** JSON-RPC 2.0 & `S4-REJECT-005` Dual-Case Smuggling Rejection
+- **D8:** Byzantine `2f + 1` Quorum & Sybil `kid`/Domain Collapse
+
+  </script>
+  <script src="https://cdn.counter.dev/script.js" data-id="3b1708c7-4d79-4e25-ae15-eb63a3c45224" data-utcoffset="7" defer></script>
+  <script src="../../js/i18n.js?v=20261204b" defer></script>
+  <script>
+    (() => {
+      "use strict";
+      function copyRaw(text, btn, okLabel) {
+        const restore = (ok) => {
+          if (!btn) return;
+          const orig = btn.getAttribute("data-orig") || btn.textContent;
+          btn.setAttribute("data-orig", orig);
+          btn.textContent = ok ? okLabel : "Copy failed";
+          setTimeout(() => { btn.textContent = orig; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => restore(true)).catch(() => restore(false));
+          return;
+        }
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          restore(Boolean(ok));
+        } catch (_) {
+          restore(false);
+        }
+      }
+      const mdEl = document.getElementById("page-llm-markdown");
+      document.querySelectorAll("[data-copy-llm-md]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const md = mdEl ? mdEl.textContent.trim() : "";
+          const isVi = document.documentElement.lang === "vi";
+          copyRaw(md, btn, isVi ? "✓ Đã chép Markdown cho LLM!" : "✓ Copied Markdown for LLM / @Docs!");
+        });
+      });
+    })();
+</script>
+</body>
+</html>

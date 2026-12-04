@@ -1,12 +1,54 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Khoa Phan (khoaphan.dev) — Engineering Notes</title>
-    <link>https://khoaphan.dev/writing/</link>
-    <description>First-principles systems engineering notes on Rust, Go, TypeScript, Python, cryptography, and resilient Custom MCP architecture.</description>
+    <title>Khoa Phan (khoaphan.dev) — Engineering Notes &amp; A2A Protocol Wiki</title>
+    <link>https://khoaphan.dev/a2a-wiki/</link>
+    <description>First-principles systems engineering notes and the 6-part A2A v1.0.1 &amp; MCP Encyclopedia covering RFC 8785 JCS, Ed25519 JWKS, .mcpb v0.3 bundles, x402/AP2 payments, and 11 SDK CVEs.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 28 Nov 2026 12:45:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 15:45:00 +0000</lastBuildDate>
     <atom:link href="https://khoaphan.dev/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>A2A Protocol Wiki (v1.0.1): Architecture, AgentCard JWS, MCP Bridge, x402/AP2 &amp; Security Encyclopedia</title>
+      <link>https://khoaphan.dev/a2a-wiki/</link>
+      <guid>https://khoaphan.dev/a2a-wiki/</guid>
+      <pubDate>Fri, 04 Dec 2026 15:45:00 +0000</pubDate>
+      <description>Master Pillar Hub indexing 6 deep-dive A2A v1.0.1 &amp; MCP chapters, 28 canonical protocol terms, 6 1-click .mcpb v0.3 bundles, and single-file /llms-full.txt corpus.</description>
+    </item>
+    <item>
+      <title>A2A vs MCP (2026): Complete Architecture Comparison, .mcpb v0.3 Bundles &amp; Bidirectional Bridging</title>
+      <link>https://khoaphan.dev/a2a-wiki/a2a-vs-mcp-bridge/</link>
+      <guid>https://khoaphan.dev/a2a-wiki/a2a-vs-mcp-bridge/</guid>
+      <pubDate>Fri, 04 Dec 2026 15:40:00 +0000</pubDate>
+      <description>10-layer comparison separating horizontal A2A v1.0.1 task delegation from vertical MCP tool execution, Manifest v0.3 .mcpb layout, and monotonic A2A-to-MCP scope attenuation.</description>
+    </item>
+    <item>
+      <title>A2A v0.3 to v1.0.1 Migration Guide: JSON-RPC Methods, ProtoJSON Enums &amp; Dual-Card Compatibility</title>
+      <link>https://khoaphan.dev/a2a-wiki/v0-3-to-v1-0-migration/</link>
+      <guid>https://khoaphan.dev/a2a-wiki/v0-3-to-v1-0-migration/</guid>
+      <pubDate>Fri, 04 Dec 2026 15:35:00 +0000</pubDate>
+      <description>Exact wire-format migration diffs from /.well-known/agent.json to /.well-known/agent-card.json, PascalCase JSON-RPC methods, SCREAMING_SNAKE_CASE TaskState enums, and dual-card serving.</description>
+    </item>
+    <item>
+      <title>Signing /.well-known/agent-card.json with Ed25519 JWKS, RFC 8785 JCS &amp; ProtoJSON S4-REJECT-005 Guard</title>
+      <link>https://khoaphan.dev/a2a-wiki/agent-card-jws-rfc8785/</link>
+      <guid>https://khoaphan.dev/a2a-wiki/agent-card-jws-rfc8785/</guid>
+      <pubDate>Fri, 04 Dec 2026 15:30:00 +0000</pubDate>
+      <description>Deterministic UTF-16 RFC 8785 JCS canonicalization, detached RFC 7515 EdDSA JWS signing, out-of-band OKP Ed25519 JWKS, and S4-REJECT-005 dual-case smuggling guards.</description>
+    </item>
+    <item>
+      <title>x402 HTTP 402 &amp; AP2 Agent Payments Wiki: Base USDC EIP-3009, Stacks sBTC &amp; Integer Minor-Unit Caps</title>
+      <link>https://khoaphan.dev/a2a-wiki/x402-ap2-agent-payments/</link>
+      <guid>https://khoaphan.dev/a2a-wiki/x402-ap2-agent-payments/</guid>
+      <pubDate>Fri, 04 Dec 2026 15:25:00 +0000</pubDate>
+      <description>Machine-to-machine HTTP 402 x402 v2 settlement on Base Mainnet USDC EIP-3009 and Stacks sBTC paired with Google AP2 mandates, zero-float integer math, and 4-tuple WAL locks.</description>
+    </item>
+    <item>
+      <title>A2A &amp; MCP Security Encyclopedia: 11 SDK CVEs, 5-Layer Tool Poisoning, SSRF Webhooks &amp; Agent IQ Rubric</title>
+      <link>https://khoaphan.dev/a2a-wiki/security-cves-and-iq-benchmark/</link>
+      <guid>https://khoaphan.dev/a2a-wiki/security-cves-and-iq-benchmark/</guid>
+      <pubDate>Fri, 04 Dec 2026 15:20:00 +0000</pubDate>
+      <description>Commit-mapped matrix of all 11 A2A SDK CVEs across Python/JS/Go/Rust/Java, 5-layer MCP poisoning &amp; ToolAnnotations rug-pull defense, DNS-pinned SSRF guard, and Agent IQ 60-160 rubric.</description>
+    </item>
     <item>
       <title>Idempotency Key Scoping for Production MCP Servers: Why (tenant_id, token_id, tool_name, client_key) Beats Per-Token Alone</title>
       <link>https://khoaphan.dev/writing/mcp-idempotency-key-scoping/</link>

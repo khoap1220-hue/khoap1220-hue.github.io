@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>(function(){try{var t=localStorage.getItem("kp_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);try{if(localStorage.getItem("kp_motion")==="off")document.documentElement.classList.add("motion-reduced");}catch(_){}var l=localStorage.getItem("kp_lang");if(l==="vi"||l==="en")document.documentElement.lang=l;}catch(e){}})();</script>
+  <title>A2A v0.3 to v1.0.1 Migration Guide: JSON-RPC Methods, ProtoJSON Enums &amp; Dual-Card Compatibility — Khoa Phan</title>
+  <meta name="description" content="Complete wire-level A2A v0.3 to v1.0.1 migration guide covering /.well-known/agent-card.json, supportedInterfaces[], PascalCase JSON-RPC methods (SendMessage, GetTask), SCREAMING_SNAKE_CASE TaskState enums, flat Part oneof, and zero-downtime dual-card routing." />
+  <meta name="author" content="Khoa Phan (Phan Đăng Khoa)" />
+  <meta name="theme-color" content="#0B1014" />
+  <link rel="canonical" href="https://khoaphan.dev/a2a-wiki/v0-3-to-v1-0-migration/" />
+  <link rel="alternate" type="application/rss+xml" title="Khoa Phan Engineering Notes &amp; A2A Wiki (RSS)" href="https://khoaphan.dev/rss.xml" />
+  <link rel="manifest" href="../../manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://khoaphan.dev/a2a-wiki/v0-3-to-v1-0-migration/" />
+  <meta property="og:title" content="A2A v0.3 to v1.0.1 Migration Guide: JSON-RPC Methods, ProtoJSON Enums &amp; Dual-Card Compatibility — Khoa Phan" />
+  <meta property="og:description" content="Complete wire-level A2A v0.3 to v1.0.1 migration guide covering /.well-known/agent-card.json, supportedInterfaces[], PascalCase JSON-RPC methods (SendMessage, GetTask), SCREAMING_SNAKE_CASE TaskState enums, flat Part oneof, and zero-downtime dual-card routing." />
+  <meta property="og:image" content="https://khoaphan.dev/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@KPhan407" />
+  <meta name="twitter:title" content="A2A v0.3 to v1.0.1 Migration Guide: JSON-RPC Methods, ProtoJSON Enums &amp; Dual-Card Compatibility — Khoa Phan" />
+  <meta name="twitter:description" content="Complete wire-level A2A v0.3 to v1.0.1 migration guide covering /.well-known/agent-card.json, supportedInterfaces[], PascalCase JSON-RPC methods (SendMessage, GetTask), SCREAMING_SNAKE_CASE TaskState enums, flat Part oneof, and zero-downtime dual-card routing." />
+  <meta name="twitter:image" content="https://khoaphan.dev/og-image.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/tokens.css" />
+  <link rel="stylesheet" href="../../css/main.css" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "A2A v0.3 to v1.0.1 Migration Guide: JSON-RPC Methods, ProtoJSON Enums & Dual-Card Compatibility",
+      "description": "Complete wire-level A2A v0.3 to v1.0.1 migration guide covering /.well-known/agent-card.json, supportedInterfaces[], PascalCase JSON-RPC methods (SendMessage, GetTask), SCREAMING_SNAKE_CASE TaskState enums, flat Part oneof, and zero-downtime dual-card routing.",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04",
+      "url": "https://khoaphan.dev/a2a-wiki/v0-3-to-v1-0-migration/",
+      "image": "https://khoaphan.dev/og-image.png",
+      "proficiencyLevel": "Expert",
+      "author": {
+        "@type": "Person",
+        "name": "Khoa Phan",
+        "url": "https://khoaphan.dev/"
+      },
+      "isPartOf": {
+        "@id": "https://khoaphan.dev/a2a-wiki/#collection"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Khoa Phan",
+          "item": "https://khoaphan.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "A2A Protocol Wiki",
+          "item": "https://khoaphan.dev/a2a-wiki/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "A2A v0.3 to v1.0.1 Wire Migration & Dual-Card Strategy",
+          "item": "https://khoaphan.dev/a2a-wiki/v0-3-to-v1-0-migration/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <style>
+    .wiki-hero {
+      padding: 42px 0 30px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .wiki-breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .wiki-breadcrumb a {
+      color: var(--accent);
+      min-height: 32px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .wiki-breadcrumb a:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .wiki-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      margin-top: 18px;
+      min-width: 0;
+    }
+    .wiki-toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      min-width: 0;
+    }
+    .wiki-wrap-btn {
+      white-space: normal;
+      text-align: center;
+      height: auto;
+      min-height: 44px;
+      padding: 9px 14px;
+      line-height: 1.35;
+      max-width: 100%;
+    }
+    .wiki-search-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-card);
+      min-width: 0;
+    }
+    .wiki-search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .wiki-search-input {
+      flex: 1 1 260px;
+      min-width: 0;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+    }
+    .wiki-cat-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+    .wiki-cat-btn {
+      min-height: 38px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-canvas);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      white-space: normal;
+      text-align: center;
+    }
+    .wiki-cat-btn:hover {
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+    .wiki-cat-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-fg);
+    }
+    .wiki-table-wrap {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 18px 0 24px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+    }
+    .wiki-table {
+      width: 100%;
+      min-width: 580px;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      line-height: 1.52;
+    }
+    .wiki-table th,
+    .wiki-table td {
+      padding: 11px 13px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .wiki-table th {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .wiki-table tr:last-child td {
+      border-bottom: none;
+    }
+    .wiki-term-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .wiki-term-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .wiki-term-card.hidden,
+    .wiki-chapter-card.hidden,
+    .wiki-recipe-card.hidden {
+      display: none !important;
+    }
+    .wiki-mcpb-strip {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin: 28px 0;
+      min-width: 0;
+    }
+    .wiki-mcpb-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .wiki-mcpb-item {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+    .wiki-callout {
+      padding: 15px 18px;
+      border-radius: var(--radius-md);
+      border-left: 3px solid var(--accent);
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-subtle);
+      border-right: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      margin: 18px 0;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      overflow-wrap: anywhere;
+    }
+    .wiki-faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .wiki-faq-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      min-width: 0;
+    }
+    .wiki-faq-item summary {
+      cursor: pointer;
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      overflow-wrap: anywhere;
+    }
+    .wiki-faq-item summary::after {
+      content: "+";
+      font-family: var(--font-mono);
+      color: var(--accent);
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .wiki-faq-item[open] summary::after {
+      content: "−";
+    }
+    .wiki-faq-body {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.62;
+      overflow-wrap: anywhere;
+    }
+    .code-block pre {
+      max-width: 100%;
+    }
+    @media (max-width: 980px) {
+      .wiki-term-grid,
+      .wiki-mcpb-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 680px) {
+      .wiki-term-grid,
+      .wiki-mcpb-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .wiki-toolbar,
+      .wiki-search-box,
+      .wiki-mcpb-strip {
+        padding: 14px 12px;
+      }
+      .wiki-toolbar-actions,
+      .wiki-toolbar-actions .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-vi="Chuyển tới nội dung chính">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-lockup" href="../../" aria-label="Khoa Phan Home">
+        <img class="brand-mark" src="../../assets/logo-kp-mark.svg" alt="KP Monogram" width="34" height="34" />
+        <span class="brand-name">
+          <span class="brand-title">Khoa Phan</span>
+          <span class="brand-sub">khoaphan.dev/a2a-wiki</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="../../" data-i18n="nav_index">Index</a>
+        <a class="nav-link" href="../../services/" data-vi="Dịch vụ">Services</a>
+        <a class="nav-link" href="../../mcp/">MCP</a>
+        <a class="nav-link active" href="../" data-vi="A2A Wiki">A2A Wiki</a>
+        <a class="nav-link" href="../../a2a-iq/">A2A IQ</a>
+        <a class="nav-link" href="../../writing/" data-i18n="nav_writing">Writing</a>
+        <a class="nav-link" href="../../resume/" data-i18n="nav_resume">Resume</a>
+        <a class="nav-link" href="../../links/" data-i18n="nav_links">Links</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" data-open-cmdk aria-label="Search site (Ctrl+K)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="kbd-hint">⌘K</span>
+        </button>
+        <button type="button" class="icon-btn" data-lang-toggle aria-label="Switch language">VI</button>
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle theme"><span data-theme-label>PAPER</span></button>
+        <button type="button" id="mobile-menu-toggle" class="icon-btn mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
+      <a class="nav-link" href="../../" data-i18n="nav_index">Index</a>
+      <a class="nav-link" href="../../services/" data-vi="Dịch vụ">Services</a>
+      <a class="nav-link" href="../../mcp/">MCP &amp; A2A Security</a>
+      <a class="nav-link active" href="../" data-vi="Bách khoa A2A v1.0.1">A2A Protocol Wiki</a>
+      <a class="nav-link" href="../../a2a-iq/" data-vi="A2A IQ &amp; .mcpb Hub">A2A IQ &amp; .mcpb Hub</a>
+      <a class="nav-link" href="../../writing/" data-i18n="nav_writing">Writing</a>
+      <a class="nav-link" href="../../resume/" data-i18n="nav_resume">Resume</a>
+      <a class="nav-link" href="../../links/" data-i18n="nav_links">Links</a>
+      <a class="nav-link" href="../../arcade/" data-vi="Game 3D (60-FPS)">3D Arcade</a>
+      <button type="button" class="btn btn-primary" style="margin-top:8px;" data-open-brief="Defensive Security & FinTech Audit" data-i18n="cta_start">Start a Project</button>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <section class="wiki-hero">
+      <div class="container-narrow">
+        <nav class="wiki-breadcrumb" aria-label="Breadcrumb">
+          <a href="../../" data-vi="Trang chủ">Home</a><span>/</span>
+          <a href="../">A2A Protocol Wiki</a><span>/</span>
+          <span>v0.3 to v1.0.1 Migration</span>
+        </nav>
+        <div class="section-kicker" data-vi="CHƯƠNG 02 // NÂNG CẤP GIAO THỨC &amp; TƯƠNG THÍCH THẺ KÉP">CHAPTER 02 // WIRE MIGRATION &amp; DUAL-CARD COMPATIBILITY</div>
+        <h1 class="editorial-h1" style="font-size:clamp(1.9rem,3.8vw,2.75rem); margin-bottom:14px;" data-vi="Hướng dẫn Nâng cấp A2A v0.3 lên v1.0.1: JSON-RPC, ProtoJSON Enum &amp; Thẻ Kép">A2A v0.3 to v1.0.1 Migration Guide: JSON-RPC Methods, ProtoJSON Enums &amp; Dual-Card Compatibility</h1>
+        <p class="section-desc" style="margin-top:0; max-width:740px;" data-vi="Bảng ánh xạ chi tiết từng trường wire-format khi chuyển đổi từ A2A v0.3 sang A2A v1.0.1 chuẩn Protobuf: đổi tên phương thức JSON-RPC PascalCase, hằng số trạng thái SCREAMING_SNAKE_CASE, cấu trúc Part phẳng và bộ định tuyến tương thích ngược không gián đoạn.">
+          Exact wire-level migration checklist from legacy A2A <code>v0.3.0</code> to canonical Protobuf-aligned <strong>A2A <code>v1.0.1</code></strong> — covering <code>supportedInterfaces[]</code>, PascalCase JSON-RPC methods, <code>SCREAMING_SNAKE_CASE</code> enums, flat <code>Part</code> unions, and zero-downtime dual-card serving.
+        </p>
+        <div class="wiki-toolbar">
+          <span style="font-family:var(--font-mono); font-size:0.76rem; color:var(--text-muted);">CARD-DISC-002 · CARD-DISC-006 · PROTOJSON V1.0.1</span>
+          <div class="wiki-toolbar-actions">
+            <button type="button" class="btn btn-primary btn-sm wiki-wrap-btn" data-copy-llm-md>📋 Copy Markdown for LLM / Cursor @Docs</button>
+            <a class="btn btn-secondary btn-sm wiki-wrap-btn" href="../../.well-known/agent-card.json" target="_blank" rel="noopener noreferrer">Live v1.0.1 Card ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container-narrow" style="padding-top:32px; padding-bottom:76px;">
+      <article class="prose" data-reading-progress>
+        <h2 data-vi="1. Ma trận Thay đổi Wire-Format Từ A2A v0.3.0 Sang v1.0.1">1. Complete Wire-Format Migration Matrix (<code>v0.3.0 &rarr; v1.0.1</code>)</h2>
+        <p data-vi-html="Bản phát hành A2A <code>v1.0.1</code> chuẩn hóa toàn bộ thông điệp theo <code>a2a.proto</code> (Proto3 JSON). Các SDK chỉ kiểm tra bề mặt JSON cũ sẽ gặp lỗi <code>-32601 Method not found</code> hoặc trượt kiểm định <code>strict_v1</code> nếu bỏ sót 8 thay đổi cốt lõi dưới đây:">A2A <code>v1.0.1</code> finalized the canonical Proto3 wire contract (<code>a2a.proto</code>). Gateways migrating from <code>v0.3</code> must update eight structural surfaces to pass strict conformance suites (<code>a2a-tck</code> and <code>a2a-card-guard --strict-v1</code>):</p>
+
+        <div class="wiki-table-wrap" role="region" aria-label="A2A v0.3 to v1.0.1 wire migration table" tabindex="0">
+          <table class="wiki-table">
+            <thead>
+              <tr>
+                <th>Surface</th>
+                <th>Legacy A2A <code>v0.3.0</code></th>
+                <th>Canonical A2A <code>v1.0.1</code></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Discovery Endpoint</strong></td><td><code>/.well-known/agent.json</code></td><td><code>/.well-known/agent-card.json</code> (<code>CARD-DISC-002</code>)</td></tr>
+              <tr><td><strong>Interface Declaration</strong></td><td>Top-level <code>url</code>, <code>protocolVersion</code>, <code>preferredTransport</code></td><td><code>supportedInterfaces: [{url, protocolBinding, protocolVersion: "1.0"}]</code></td></tr>
+              <tr><td><strong>Message RPCs</strong></td><td><code>message/send</code>, <code>message/stream</code></td><td><code>SendMessage</code>, <code>SendStreamingMessage</code></td></tr>
+              <tr><td><strong>Task RPCs</strong></td><td><code>tasks/get</code>, <code>tasks/cancel</code>, <code>tasks/resubscribe</code></td><td><code>GetTask</code>, <code>ListTasks</code>, <code>CancelTask</code>, <code>SubscribeToTask</code></td></tr>
+              <tr><td><strong>Extended Card</strong></td><td><code>supportsAuthenticatedExtendedCard</code> + <code>agent/getAuthenticatedExtendedCard</code></td><td><code>capabilities.extendedAgentCard: true</code> + <code>GetExtendedAgentCard</code></td></tr>
+              <tr><td><strong>TaskState Enum</strong></td><td><code>"submitted"</code>, <code>"working"</code>, <code>"input-required"</code></td><td><code>"TASK_STATE_SUBMITTED"</code>, <code>"TASK_STATE_WORKING"</code>, <code>"TASK_STATE_INPUT_REQUIRED"</code></td></tr>
+              <tr><td><strong>Part Union</strong></td><td><code>{"kind": "text", "text": "..."}</code></td><td>Flat <code>oneof</code>: <code>{"text": "..."}</code>, <code>{"raw": "..."}, {"url": "..."}, {"data": {}}</code></td></tr>
+              <tr><td><strong>Security Schemes</strong></td><td><code>{"type": "http", "scheme": "bearer"}</code></td><td>Proto3 <code>oneof</code>: <code>{"httpAuthSecurityScheme": {"scheme": "Bearer"}}</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 data-vi="2. Đối chiếu Trực tiếp JSON AgentCard (v0.3 vs v1.0.1)">2. Side-by-Side <code>AgentCard</code> Wire Diff</h2>
+        <div class="code-block">
+          <div class="code-block-head"><span>diff // agent.json (v0.3) vs agent-card.json (v1.0.1)</span><button type="button" class="code-copy-btn" data-copy-code data-vi="Chép mã">Copy</button></div>
+          <pre><code>-// Legacy /.well-known/agent.json (v0.3.0)
+-{
+-  "name": "Order Reconciler",
+-  "url": "https://agent.acme.dev/a2a",
+-  "protocolVersion": "0.3.0",
+-  "preferredTransport": "JSONRPC",
+-  "supportsAuthenticatedExtendedCard": false
+-}
++// Canonical /.well-known/agent-card.json (v1.0.1)
++{
++  "name": "Order Reconciler",
++  "version": "1.1.0",
++  "supportedInterfaces": [
++    {
++      "url": "https://agent.acme.dev/a2a",
++      "protocolBinding": "JSONRPC",
++      "protocolVersion": "1.0"
++    }
++  ],
++  "capabilities": {
++    "streaming": true,
++    "pushNotifications": false,
++    "extendedAgentCard": false
++  },
++  "securitySchemes": {
++    "bearerAuth": {
++      "httpAuthSecurityScheme": { "scheme": "Bearer", "bearerFormat": "JWT" }
++    }
++  },
++  "securityRequirements": [
++    { "schemes": { "bearerAuth": { "list": ["a2a:task.invoke"] } } }
++  ]
++}</code></pre>
+        </div>
+
+        <h2 data-vi="3. Chiến lược Phục vụ Thẻ Kép Không Gián đoạn (Dual-Card Router)">3. Zero-Downtime Dual-Card &amp; Method Compatibility Router</h2>
+        <p data-vi-html="Để vừa đạt chuẩn <code>v1.0.1</code> nghiêm ngặt vừa không làm gãy các client <code>v0.3</code> cũ đang lưu cache đường dẫn cũ, hãy xuất bản thẻ chính đã ký số tại <code>/.well-known/agent-card.json</code>, đồng thời sinh tự động bản chiếu chỉ đọc tại <code>/.well-known/agent.json</code> (như cách vận hành thực tế trên <code>khoaphan.dev</code>) kèm bộ ánh xạ <code>Object.hasOwn</code> an toàn chống prototype pollution:">To maintain 100% compatibility with older v0.3 clients without polluting your signed v1.0.1 card with deprecated top-level fields, publish your canonical signed v1.0.1 card at <code>/.well-known/agent-card.json</code>, project a read-only v0.3 view to <code>/.well-known/agent.json</code>, and map legacy JSON-RPC method names via <code>Object.hasOwn</code>:</p>
+
+        <div class="code-block">
+          <div class="code-block-head"><span>typescript // a2a_dual_version_router.ts</span><button type="button" class="code-copy-btn" data-copy-code data-vi="Chép mã">Copy</button></div>
+          <pre><code>export const LEGACY_V03_TO_V1_METHODS: Readonly&lt;Record&lt;string, string&gt;&gt; = Object.freeze({
+  "message/send": "SendMessage",
+  "message/stream": "SendStreamingMessage",
+  "tasks/get": "GetTask",
+  "tasks/list": "ListTasks",
+  "tasks/cancel": "CancelTask",
+  "tasks/resubscribe": "SubscribeToTask",
+  "tasks/pushNotificationConfig/set": "CreateTaskPushNotificationConfig",
+  "tasks/pushNotificationConfig/get": "GetTaskPushNotificationConfig",
+  "tasks/pushNotificationConfig/list": "ListTaskPushNotificationConfigs",
+  "tasks/pushNotificationConfig/delete": "DeleteTaskPushNotificationConfig",
+  "agent/getAuthenticatedExtendedCard": "GetExtendedAgentCard",
+});
+
+export function normalizeA2AMethod(method: string): { canonical: string; legacyV03: boolean } {
+  if (Object.hasOwn(LEGACY_V03_TO_V1_METHODS, method)) {
+    return { canonical: LEGACY_V03_TO_V1_METHODS[method], legacyV03: true };
+  }
+  return { canonical: method, legacyV03: false };
+}</code></pre>
+        </div>
+      </article>
+
+      
+    <section class="wiki-mcpb-strip" aria-label="1-Click .mcpb Desktop Bundles">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+        <div>
+          <div class="section-kicker" style="margin-bottom:4px;" data-vi="CÀI ĐẶT 1-CLICK CHO CLAUDE DESKTOP, CURSOR &amp; WINDSURF">1-CLICK .MCPB BUNDLES • MANIFEST V0.3 • ZERO RUNTIME DEPS</div>
+          <h2 class="editorial-title" style="font-size:1.22rem;" data-vi="Tải Trực tiếp 6 Gói Máy chủ A2A &amp; MCP (.mcpb)">Install Companion A2A &amp; MCP Verification Bundles in 1 Click</h2>
+        </div>
+        <a class="btn btn-secondary btn-sm wiki-wrap-btn" href="../../a2a-iq/#panel-mcpb" data-vi="Mở Trung tâm 9 Gói .mcpb →">Full 9-Server .mcpb Hub →</a>
+      </div>
+      <div class="wiki-mcpb-grid">
+            <div class="wiki-mcpb-item" style="">
+              <div>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+                  <code style="font-weight:600; color:var(--text-primary);">a2a-wiki.mcpb</code>
+                  <span class="tag tag-verified">.mcpb v0.3</span>
+                </div>
+                <p style="font-size:0.8rem; color:var(--text-secondary); line-height:1.45; margin:0;">Offline A2A v1.0.1 + MCP encyclopedia search &amp; wire-diff reference server</p>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <a class="btn btn-primary btn-sm wiki-wrap-btn" style="flex:1 1 130px; font-size:0.78rem; padding:7px 10px;" href="https://github.com/khoap1220-hue/a2a-wiki/releases/latest/download/a2a-wiki.mcpb" target="_blank" rel="noopener noreferrer">⬇ 1-Click .mcpb</a>
+                <a class="btn btn-ghost btn-sm wiki-wrap-btn" style="flex:0 0 auto; font-size:0.76rem; padding:7px 10px;" href="https://github.com/khoap1220-hue/a2a-wiki" target="_blank" rel="noopener noreferrer">Repo ↗</a>
+              </div>
+            </div>
+            <div class="wiki-mcpb-item" style="">
+              <div>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+                  <code style="font-weight:600; color:var(--text-primary);">a2a-iq-mcp.mcpb</code>
+                  <span class="tag tag-verified">.mcpb v0.3</span>
+                </div>
+                <p style="font-size:0.8rem; color:var(--text-secondary); line-height:1.45; margin:0;">8-Dimension A2A v1.0.1 &amp; MCP Model IQ Benchmark (IQ 60-160 + SVG radar)</p>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <a class="btn btn-primary btn-sm wiki-wrap-btn" style="flex:1 1 130px; font-size:0.78rem; padding:7px 10px;" href="https://github.com/khoap1220-hue/a2a-iq-mcp/releases/latest/download/a2a-iq-mcp.mcpb" target="_blank" rel="noopener noreferrer">⬇ 1-Click .mcpb</a>
+                <a class="btn btn-ghost btn-sm wiki-wrap-btn" style="flex:0 0 auto; font-size:0.76rem; padding:7px 10px;" href="https://github.com/khoap1220-hue/a2a-iq-mcp" target="_blank" rel="noopener noreferrer">Repo ↗</a>
+              </div>
+            </div>
+            <div class="wiki-mcpb-item" style="">
+              <div>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+                  <code style="font-weight:600; color:var(--text-primary);">mcp-tool-guard.mcpb</code>
+                  <span class="tag tag-verified">.mcpb v0.3</span>
+                </div>
+                <p style="font-size:0.8rem; color:var(--text-secondary); line-height:1.45; margin:0;">7-tool A2A v1.0.1 JCS/JWKS verifier, 11-CVE SCA &amp; 5-layer MCP guard</p>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <a class="btn btn-primary btn-sm wiki-wrap-btn" style="flex:1 1 130px; font-size:0.78rem; padding:7px 10px;" href="https://github.com/khoap1220-hue/mcp-tool-guard/releases/latest/download/mcp-tool-guard.mcpb" target="_blank" rel="noopener noreferrer">⬇ 1-Click .mcpb</a>
+                <a class="btn btn-ghost btn-sm wiki-wrap-btn" style="flex:0 0 auto; font-size:0.76rem; padding:7px 10px;" href="https://github.com/khoap1220-hue/mcp-tool-guard" target="_blank" rel="noopener noreferrer">Repo ↗</a>
+              </div>
+            </div>
+            <div class="wiki-mcpb-item" style="">
+              <div>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+                  <code style="font-weight:600; color:var(--text-primary);">a2a-registry-bridge-mcp.mcpb</code>
+                  <span class="tag tag-verified">.mcpb v0.3</span>
+                </div>
+                <p style="font-size:0.8rem; color:var(--text-secondary); line-height:1.45; margin:0;">Bidirectional A2A v1.0.1 &lt;-&gt; MCP converter &amp; RFC 8032 Ed25519 card signer</p>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <a class="btn btn-primary btn-sm wiki-wrap-btn" style="flex:1 1 130px; font-size:0.78rem; padding:7px 10px;" href="https://github.com/khoap1220-hue/a2a-registry-bridge-mcp/releases/latest/download/a2a-registry-bridge-mcp.mcpb" target="_blank" rel="noopener noreferrer">⬇ 1-Click .mcpb</a>
+                <a class="btn btn-ghost btn-sm wiki-wrap-btn" style="flex:0 0 auto; font-size:0.76rem; padding:7px 10px;" href="https://github.com/khoap1220-hue/a2a-registry-bridge-mcp" target="_blank" rel="noopener noreferrer">Repo ↗</a>
+              </div>
+            </div>
+            <div class="wiki-mcpb-item" style="">
+              <div>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+                  <code style="font-weight:600; color:var(--text-primary);">a2a-x402-guard-mcp.mcpb</code>
+                  <span class="tag tag-verified">.mcpb v0.3</span>
+                </div>
+                <p style="font-size:0.8rem; color:var(--text-secondary); line-height:1.45; margin:0;">HTTP 402 x402 v2 Base USDC EIP-3009, Stacks sBTC &amp; AP2 mandate guard</p>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <a class="btn btn-primary btn-sm wiki-wrap-btn" style="flex:1 1 130px; font-size:0.78rem; padding:7px 10px;" href="https://github.com/khoap1220-hue/a2a-x402-guard-mcp/releases/latest/download/a2a-x402-guard-mcp.mcpb" target="_blank" rel="noopener noreferrer">⬇ 1-Click .mcpb</a>
+                <a class="btn btn-ghost btn-sm wiki-wrap-btn" style="flex:0 0 auto; font-size:0.76rem; padding:7px 10px;" href="https://github.com/khoap1220-hue/a2a-x402-guard-mcp" target="_blank" rel="noopener noreferrer">Repo ↗</a>
+              </div>
+            </div>
+            <div class="wiki-mcpb-item" style="border-color:var(--accent);">
+              <div>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+                  <code style="font-weight:600; color:var(--text-primary);">a2a-task-orchestrator-mcp.mcpb</code>
+                  <span class="tag tag-accent">PRIMARY</span>
+                </div>
+                <p style="font-size:0.8rem; color:var(--text-secondary); line-height:1.45; margin:0;">CAS atomic A2A TaskState FSM, 4-tuple WAL idempotency &amp; BFT quorum</p>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <a class="btn btn-primary btn-sm wiki-wrap-btn" style="flex:1 1 130px; font-size:0.78rem; padding:7px 10px;" href="https://github.com/khoap1220-hue/a2a-task-orchestrator-mcp/releases/latest/download/a2a-task-orchestrator-mcp.mcpb" target="_blank" rel="noopener noreferrer">⬇ 1-Click .mcpb</a>
+                <a class="btn btn-ghost btn-sm wiki-wrap-btn" style="flex:0 0 auto; font-size:0.76rem; padding:7px 10px;" href="https://github.com/khoap1220-hue/a2a-task-orchestrator-mcp" target="_blank" rel="noopener noreferrer">Repo ↗</a>
+              </div>
+            </div>
+      </div>
+    </section>
+
+      <nav class="article-nav-grid" aria-label="Wiki chapter navigation">
+        <a class="article-nav-card" href="../a2a-vs-mcp-bridge/">
+          <span class="article-nav-kicker" data-vi="← Chương 01">← Chapter 01</span>
+          <span class="article-nav-title">A2A vs MCP Architecture, .mcpb v0.3 &amp; Bidirectional Bridge</span>
+        </a>
+        <a class="article-nav-card" href="../agent-card-jws-rfc8785/">
+          <span class="article-nav-kicker" data-vi="Chương 03 tiếp theo →">Next: Chapter 03 →</span>
+          <span class="article-nav-title">Signing agent-card.json: Ed25519 JWKS, RFC 8785 JCS &amp; S4-REJECT-005</span>
+        </a>
+      </nav>
+
+      
+    <section class="spotlight-card" style="margin-top:34px;" aria-label="Fixed-scope A2A and MCP engineering sprints">
+      <div style="min-width:0;">
+        <div class="section-kicker" data-vi="TRIỂN KHAI KỸ THUẬT A2A CỐ ĐỊNH PHẠM VI • 100% VĂN BẢN ASYNC">FIXED-SCOPE A2A &amp; MCP ENGINEERING • 100% WRITTEN WORKFLOW</div>
+        <h2 class="editorial-title" style="font-size:1.34rem; margin-bottom:8px;" data-vi="Cần Kiến trúc Cầu nối A2A/MCP ($145–$290) hoặc Kiểm toán Bảo mật 72h ($450)?">Need Production A2A v1.0.1 / MCP Bridging ($145–$290) or a 72h Security Hardening Audit ($450)?</h2>
+        <p class="card-body" style="margin-bottom:14px;" data-vi="Vận hành kỹ thuật A2A minh bạch 100% qua kênh văn bản (Email, GitHub Specs/PRs — 0 họp trực tuyến), bàn giao Code-First PoC kèm bộ kiểm thử tự động ngay từ đầu và hỗ trợ gói dùng thử $0 trả trước Pay-on-Green-PR-Pass ($145–$250).">
+          I operate a transparent A2A engineering practice strictly via written channels (Email, GitHub Specs/PRs — zero live meetings), leading with Code-First PoCs, deterministic <code>pytest</code>/<code>vitest</code> suites, and $0 upfront Pay-on-Green-PR-Pass first-time trials ($145–$250).
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <a class="btn btn-primary btn-sm wiki-wrap-btn" href="../../services/?ref=a2a-wiki-ch2-migration" data-vi="Xem Bảng giá Sprint Cố định →">Scope Fixed-Price A2A / MCP Sprint →</a>
+          <a class="btn btn-secondary btn-sm wiki-wrap-btn" href="../../mcp/?ref=a2a-wiki-ch2-migration" data-vi="Đặt Gói Kiểm toán 72h ($450) →">72h A2A &amp; MCP Hardening ($450) →</a>
+          <a class="btn btn-ghost btn-sm wiki-wrap-btn" href="../../a2a-iq/?ref=a2a-wiki-ch2-migration" data-vi="Chấm điểm Agent IQ (60–160) →">Test Agent IQ (60–160) →</a>
+        </div>
+      </div>
+      <div class="spotlight-preview" aria-label="Engineering proof summary">
+        <div class="code-line"><span>A2A AGENT CARD</span><strong style="color:var(--verified);">v1.1.0 · VERIFIED_EDDSA</strong></div>
+        <div class="code-line"><span>UPSTREAM TRACK</span><strong>32+ Merged Pull Requests</strong></div>
+        <div class="code-line"><span>SECURITY SUITE</span><strong>mcp-tool-guard v0.7.0 (0 Deps)</strong></div>
+        <div class="code-line"><span>WRITTEN SLA</span><strong style="color:var(--accent);">&lt; 2–4h Initial Async Reply</strong></div>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-editorial">
+      <div>
+        <div class="footer-loop-title" data-i18n="footer_loop">Stay in the loop</div>
+        <p style="max-width:480px;" data-i18n="footer_loop_sub">Follow verified engineering notes, open-source releases, or reach out directly for architecture sprints.</p>
+        <div class="footer-pills">
+          <a class="footer-pill" href="mailto:khoa@khoaphan.dev">Email &nbsp;<code>khoa@khoaphan.dev</code></a>
+          <a class="footer-pill" href="../../llms-full.txt">LLM Corpus &nbsp;<code>/llms-full.txt</code></a>
+          <a class="footer-pill" href="../../.well-known/agent-card.json">AgentCard &nbsp;<code>v1.1.0</code></a>
+          <button type="button" class="footer-pill" data-open-cmdk><span data-vi="Tìm kiếm">Search</span> &nbsp;<code>⌘K</code></button>
+        </div>
+      </div>
+      <div class="footer-right">
+        <div style="display:flex; align-items:center; gap:10px; font-family:var(--font-mono); font-size:0.8rem;">
+          <img src="../../assets/logo-kp-mark.svg" alt="Khoa Phan KP Monogram" width="24" height="24" />
+          <span>&copy; 2026 KHOA PHAN • khoaphan.dev/a2a-wiki</span>
+        </div>
+        <div class="footer-links">
+          <a href="../../">Index</a>
+          <a href="../../services/">Services</a>
+          <a href="../../mcp/">MCP</a>
+          <a href="../">A2A Wiki</a>
+          <a href="../../a2a-iq/">A2A IQ</a>
+          <a href="../../writing/">Writing</a>
+          <a href="../../resume/">Resume</a>
+          <a href="../../privacy/">Privacy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="text/markdown" id="page-llm-markdown">
+# A2A v0.3 to v1.0.1 Migration Guide: JSON-RPC Methods, ProtoJSON Enums & Dual-Card Compatibility
+
+Canonical URL: https://khoaphan.dev/a2a-wiki/v0-3-to-v1-0-migration/
+Author: Khoa Phan (https://khoaphan.dev) | Updated: 2026-12-04
+
+## 1. Breaking Wire Changes from A2A v0.3.0 to v1.0.1
+
+A2A `v1.0.0` / `v1.0.1` unified the protocol around a canonical Protobuf IDL (`a2a.proto`) with strict ProtoJSON serialization. Upgrading an existing v0.3 agent requires updating six wire surfaces:
+
+| Surface | Legacy A2A `v0.3.0` | Canonical A2A `v1.0.1` | Conformance Rule |
+| :--- | :--- | :--- | :--- |
+| **Well-Known Path** | `/.well-known/agent.json` | `/.well-known/agent-card.json` | `CARD-DISC-002` |
+| **Transport / URL** | Top-level `url`, `protocolVersion`, `preferredTransport` | `supportedInterfaces: [{url, protocolBinding, protocolVersion: "1.0"}]` | `CARD-DISC-006` |
+| **Send / Stream** | `message/send`, `message/stream` | `SendMessage`, `SendStreamingMessage` | `RPC-METH-001` |
+| **Task Lifecycle RPCs** | `tasks/get`, `tasks/cancel`, `tasks/resubscribe` | `GetTask`, `ListTasks`, `CancelTask`, `SubscribeToTask` | `RPC-METH-002` |
+| **Extended Card RPC** | `agent/getAuthenticatedExtendedCard` (`supportsAuthenticatedExtendedCard`) | `GetExtendedAgentCard` (`capabilities.extendedAgentCard: true`) | `CARD-EXT-001` |
+| **TaskState & Role** | `"submitted"`, `"working"`, `"input-required"` / `"user"` | `"TASK_STATE_SUBMITTED"`, `"TASK_STATE_WORKING"`, `"ROLE_USER"` | `PROTO-ENUM-001` |
+| **Part Envelope** | `{"kind": "text", "text": "..."}` / `{"kind": "file", ...}` | Flat `oneof`: `{"text": "..."}` or `{"url": "...", "mediaType": "..."}` | `PART-ONEOF-001` |
+| **Security Schemes** | OpenAPI-flat `{"type": "http", "scheme": "bearer"}` | Proto3 `oneof`: `{"httpAuthSecurityScheme": {"scheme": "Bearer"}}` | `SEC-ONEOF-001` |
+
+## 2. Side-by-Side `AgentCard` Wire Diff (`v0.3` vs `v1.0.1`)
+
+```diff
+-// Legacy /.well-known/agent.json (v0.3.0)
+-{
+-  "name": "Order Reconciler",
+-  "url": "https://agent.acme.dev/a2a",
+-  "protocolVersion": "0.3.0",
+-  "preferredTransport": "JSONRPC",
+-  "supportsAuthenticatedExtendedCard": false
+-}
++// Canonical /.well-known/agent-card.json (v1.0.1)
++{
++  "name": "Order Reconciler",
++  "version": "1.1.0",
++  "supportedInterfaces": [
++    {
++      "url": "https://agent.acme.dev/a2a",
++      "protocolBinding": "JSONRPC",
++      "protocolVersion": "1.0"
++    }
++  ],
++  "capabilities": {
++    "streaming": true,
++    "pushNotifications": false,
++    "extendedAgentCard": false
++  },
++  "securitySchemes": {
++    "bearerAuth": {
++      "httpAuthSecurityScheme": { "scheme": "Bearer", "bearerFormat": "JWT" }
++    }
++  },
++  "securityRequirements": [
++    { "schemes": { "bearerAuth": { "list": ["a2a:task.invoke"] } } }
++  ]
++}
+```
+
+## 3. Zero-Downtime Dual-Card & Dual-Method Compatibility Adapter
+
+During ecosystem transition, enterprise gateways serve **both** `/.well-known/agent-card.json` (`v1.0.1`, Ed25519-signed) and a deterministic read-only projection at `/.well-known/agent.json` (`v0.3.0`), while normalizing legacy slash methods at the JSON-RPC ingress:
+
+```typescript
+export const LEGACY_V03_TO_V1_METHODS: Readonly<Record<string, string>> = Object.freeze({
+  "message/send": "SendMessage",
+  "message/stream": "SendStreamingMessage",
+  "tasks/get": "GetTask",
+  "tasks/list": "ListTasks",
+  "tasks/cancel": "CancelTask",
+  "tasks/resubscribe": "SubscribeToTask",
+  "tasks/pushNotificationConfig/set": "CreateTaskPushNotificationConfig",
+  "tasks/pushNotificationConfig/get": "GetTaskPushNotificationConfig",
+  "tasks/pushNotificationConfig/list": "ListTaskPushNotificationConfigs",
+  "tasks/pushNotificationConfig/delete": "DeleteTaskPushNotificationConfig",
+  "agent/getAuthenticatedExtendedCard": "GetExtendedAgentCard",
+});
+
+export const V03_TO_V1_TASK_STATE: Readonly<Record<string, string>> = Object.freeze({
+  "submitted": "TASK_STATE_SUBMITTED",
+  "working": "TASK_STATE_WORKING",
+  "input-required": "TASK_STATE_INPUT_REQUIRED",
+  "auth-required": "TASK_STATE_AUTH_REQUIRED",
+  "completed": "TASK_STATE_COMPLETED",
+  "canceled": "TASK_STATE_CANCELED",
+  "failed": "TASK_STATE_FAILED",
+  "rejected": "TASK_STATE_REJECTED",
+});
+
+export function normalizeJsonRpcMethod(method: string): { canonical: string; isLegacyV03: boolean } {
+  if (Object.hasOwn(LEGACY_V03_TO_V1_METHODS, method)) {
+    return { canonical: LEGACY_V03_TO_V1_METHODS[method], isLegacyV03: true };
+  }
+  return { canonical: method, isLegacyV03: false };
+}
+```
+
+  </script>
+  <script src="https://cdn.counter.dev/script.js" data-id="3b1708c7-4d79-4e25-ae15-eb63a3c45224" data-utcoffset="7" defer></script>
+  <script src="../../js/i18n.js?v=20261204b" defer></script>
+  <script>
+    (() => {
+      "use strict";
+      function copyRaw(text, btn, okLabel) {
+        const restore = (ok) => {
+          if (!btn) return;
+          const orig = btn.getAttribute("data-orig") || btn.textContent;
+          btn.setAttribute("data-orig", orig);
+          btn.textContent = ok ? okLabel : "Copy failed";
+          setTimeout(() => { btn.textContent = orig; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => restore(true)).catch(() => restore(false));
+          return;
+        }
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          restore(Boolean(ok));
+        } catch (_) {
+          restore(false);
+        }
+      }
+      const mdEl = document.getElementById("page-llm-markdown");
+      document.querySelectorAll("[data-copy-llm-md]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const md = mdEl ? mdEl.textContent.trim() : "";
+          const isVi = document.documentElement.lang === "vi";
+          copyRaw(md, btn, isVi ? "✓ Đã chép Markdown cho LLM!" : "✓ Copied Markdown for LLM / @Docs!");
+        });
+      });
+    })();
+</script>
+</body>
+</html>

@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>(function(){try{var t=localStorage.getItem("kp_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);try{if(localStorage.getItem("kp_motion")==="off")document.documentElement.classList.add("motion-reduced");}catch(_){}var l=localStorage.getItem("kp_lang");if(l==="vi"||l==="en")document.documentElement.lang=l;}catch(e){}})();</script>
+  <title>A2A vs MCP (2026): Complete Architecture Comparison, .mcpb v0.3 Bundles &amp; Bidirectional Bridging — Khoa Phan</title>
+  <meta name="description" content="Architectural reference comparing Agent2Agent (A2A v1.0.1) horizontal task delegation against Model Context Protocol (MCP) vertical tool execution, Manifest v0.3 .mcpb desktop bundles, and monotonic A2A &lt;-&gt; MCP bridging." />
+  <meta name="author" content="Khoa Phan (Phan Đăng Khoa)" />
+  <meta name="theme-color" content="#0B1014" />
+  <link rel="canonical" href="https://khoaphan.dev/a2a-wiki/a2a-vs-mcp-bridge/" />
+  <link rel="alternate" type="application/rss+xml" title="Khoa Phan Engineering Notes &amp; A2A Wiki (RSS)" href="https://khoaphan.dev/rss.xml" />
+  <link rel="manifest" href="../../manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://khoaphan.dev/a2a-wiki/a2a-vs-mcp-bridge/" />
+  <meta property="og:title" content="A2A vs MCP (2026): Complete Architecture Comparison, .mcpb v0.3 Bundles &amp; Bidirectional Bridging — Khoa Phan" />
+  <meta property="og:description" content="Architectural reference comparing Agent2Agent (A2A v1.0.1) horizontal task delegation against Model Context Protocol (MCP) vertical tool execution, Manifest v0.3 .mcpb desktop bundles, and monotonic A2A &lt;-&gt; MCP bridging." />
+  <meta property="og:image" content="https://khoaphan.dev/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@KPhan407" />
+  <meta name="twitter:title" content="A2A vs MCP (2026): Complete Architecture Comparison, .mcpb v0.3 Bundles &amp; Bidirectional Bridging — Khoa Phan" />
+  <meta name="twitter:description" content="Architectural reference comparing Agent2Agent (A2A v1.0.1) horizontal task delegation against Model Context Protocol (MCP) vertical tool execution, Manifest v0.3 .mcpb desktop bundles, and monotonic A2A &lt;-&gt; MCP bridging." />
+  <meta name="twitter:image" content="https://khoaphan.dev/og-image.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/tokens.css" />
+  <link rel="stylesheet" href="../../css/main.css" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "A2A vs MCP (2026): Complete Architecture Comparison, .mcpb v0.3 Bundles & Bidirectional Bridging",
+      "description": "Architectural reference comparing Agent2Agent (A2A v1.0.1) horizontal task delegation against Model Context Protocol (MCP) vertical tool execution, Manifest v0.3 .mcpb desktop bundles, and monotonic A2A <-> MCP bridging.",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04",
+      "url": "https://khoaphan.dev/a2a-wiki/a2a-vs-mcp-bridge/",
+      "image": "https://khoaphan.dev/og-image.png",
+      "proficiencyLevel": "Expert",
+      "author": {
+        "@type": "Person",
+        "name": "Khoa Phan",
+        "url": "https://khoaphan.dev/"
+      },
+      "isPartOf": {
+        "@id": "https://khoaphan.dev/a2a-wiki/#collection"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Khoa Phan",
+          "item": "https://khoaphan.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "A2A Protocol Wiki",
+          "item": "https://khoaphan.dev/a2a-wiki/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "A2A vs MCP Architecture, .mcpb v0.3 & Bidirectional Bridge",
+          "item": "https://khoaphan.dev/a2a-wiki/a2a-vs-mcp-bridge/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <style>
+    .wiki-hero {
+      padding: 42px 0 30px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .wiki-breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .wiki-breadcrumb a {
+      color: var(--accent);
+      min-height: 32px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .wiki-breadcrumb a:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .wiki-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      margin-top: 18px;
+      min-width: 0;
+    }
+    .wiki-toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      min-width: 0;
+    }
+    .wiki-wrap-btn {
+      white-space: normal;
+      text-align: center;
+      height: auto;
+      min-height: 44px;
+      padding: 9px 14px;
+      line-height: 1.35;
+      max-width: 100%;
+    }
+    .wiki-search-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-card);
+      min-width: 0;
+    }
+    .wiki-search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .wiki-search-input {
+      flex: 1 1 260px;
+      min-width: 0;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+    }
+    .wiki-cat-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+    .wiki-cat-btn {
+      min-height: 38px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-canvas);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      white-space: normal;
+      text-align: center;
+    }
+    .wiki-cat-btn:hover {
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+    .wiki-cat-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-fg);
+    }
+    .wiki-table-wrap {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 18px 0 24px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+    }
+    .wiki-table {
+      width: 100%;
+      min-width: 580px;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      line-height: 1.52;
+    }
+    .wiki-table th,
+    .wiki-table td {
+      padding: 11px 13px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .wiki-table th {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .wiki-table tr:last-child td {
+      border-bottom: none;
+    }
+    .wiki-term-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .wiki-term-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .wiki-term-card.hidden,
+    .wiki-chapter-card.hidden,
+    .wiki-recipe-card.hidden {
+      display: none !important;
+    }
+    .wiki-mcpb-strip {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin: 28px 0;
+      min-width: 0;
+    }
+    .wiki-mcpb-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .wiki-mcpb-item {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+    .wiki-callout {
+      padding: 15px 18px;
+      border-radius: var(--radius-md);
+      border-left: 3px solid var(--accent);
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-subtle);
+      border-right: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      margin: 18px 0;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      overflow-wrap: anywhere;
+    }
+    .wiki-faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .wiki-faq-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      min-width: 0;
+    }
+    .wiki-faq-item summary {
+      cursor: pointer;
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      overflow-wrap: anywhere;
+    }
+    .wiki-faq-item summary::after {
+      content: "+";
+      font-family: var(--font-mono);
+      color: var(--accent);
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .wiki-faq-item[open] summary::after {
+      content: "−";
+    }
+    .wiki-faq-body {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.62;
+      overflow-wrap: anywhere;
+    }
+    .code-block pre {
+      max-width: 100%;
+    }
+    @media (max-width: 980px) {
+      .wiki-term-grid,
+      .wiki-mcpb-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 680px) {
+      .wiki-term-grid,
+      .wiki-mcpb-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .wiki-toolbar,
+      .wiki-search-box,
+      .wiki-mcpb-strip {
+        padding: 14px 12px;
+      }
+      .wiki-toolbar-actions,
+      .wiki-toolbar-actions .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-vi="Chuyển tới nội dung chính">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-lockup" href="../../" aria-label="Khoa Phan Home">
+        <img class="brand-mark" src="../../assets/logo-kp-mark.svg" alt="KP Monogram" width="34" height="34" />
+        <span class="brand-name">
+          <span class="brand-title">Khoa Phan</span>
+          <span class="brand-sub">khoaphan.dev/a2a-wiki</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="../../" data-i18n="nav_index">Index</a>
+        <a class="nav-link" href="../../services/" data-vi="Dịch vụ">Services</a>
+        <a class="nav-link" href="../../mcp/">MCP</a>
+        <a class="nav-link active" href="../" data-vi="A2A Wiki">A2A Wiki</a>
+        <a class="nav-link" href="../../a2a-iq/">A2A IQ</a>
+        <a class="nav-link" href="../../writing/" data-i18n="nav_writing">Writing</a>
+        <a class="nav-link" href="../../resume/" data-i18n="nav_resume">Resume</a>
+        <a class="nav-link" href="../../links/" data-i18n="nav_links">Links</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" data-open-cmdk aria-label="Search site (Ctrl+K)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="kbd-hint">⌘K</span>
+        </button>
+        <button type="button" class="icon-btn" data-lang-toggle aria-label="Switch language">VI</button>
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle theme"><span data-theme-label>PAPER</span></button>
+        <button type="button" id="mobile-menu-toggle" class="icon-btn mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
+      <a class="nav-link" href="../../" data-i18n="nav_index">Index</a>
+      <a class="nav-link" href="../../services/" data-vi="Dịch vụ">Services</a>
+      <a class="nav-link" href="../../mcp/">MCP &amp; A2A Security</a>
+      <a class="nav-link active" href="../" data-vi="Bách khoa A2A v1.0.1">A2A Protocol Wiki</a>
+      <a class="nav-link" href="../../a2a-iq/" data-vi="A2A IQ &amp; .mcpb Hub">A2A IQ &amp; .mcpb Hub</a>
+      <a class="nav-link" href="../../writing/" data-i18n="nav_writing">Writing</a>
+      <a class="nav-link" href="../../resume/" data-i18n="nav_resume">Resume</a>
+      <a class="nav-link" href="../../links/" data-i18n="nav_links">Links</a>
+      <a class="nav-link" href="../../arcade/" data-vi="Game 3D (60-FPS)">3D Arcade</a>
+      <button type="button" class="btn btn-primary" style="margin-top:8px;" data-open-brief="Defensive Security & FinTech Audit" data-i18n="cta_start">Start a Project</button>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <section class="wiki-hero">
+      <div class="container-narrow">
+        <nav class="wiki-breadcrumb" aria-label="Breadcrumb">
+          <a href="../../" data-vi="Trang chủ">Home</a><span>/</span>
+          <a href="../">A2A Protocol Wiki</a><span>/</span>
+          <span>A2A vs MCP Bridge</span>
+        </nav>
+        <div class="section-kicker" data-vi="CHƯƠNG 01 // KIẾN TRÚC LIÊN GIAO THỨC &amp; GÓI .MCPB V0.3">CHAPTER 01 // PROTOCOL ARCHITECTURE &amp; .MCPB V0.3</div>
+        <h1 class="editorial-h1" style="font-size:clamp(1.9rem,3.8vw,2.75rem); margin-bottom:14px;" data-vi="So sánh Kiến trúc A2A vs MCP (2026): Gói .mcpb v0.3 &amp; Cầu nối Hai chiều">A2A vs MCP (2026): Complete Architecture Comparison, <code>.mcpb</code> v0.3 Bundles &amp; Bidirectional Bridging</h1>
+        <p class="section-desc" style="margin-top:0; max-width:740px;" data-vi="Phân tích trực diện sự khác biệt trực giao giữa giao thức ủy quyền ngang hàng Agent2Agent (A2A v1.0.1) và giao thức công cụ chiều dọc Model Context Protocol (MCP), cấu trúc gói cài đặt 1-click .mcpb v0.3 và mẫu cầu nối thu hẹp quyền đơn điệu.">
+          Engineering reference separating horizontal <strong>Agent2Agent (<code>A2A v1.0.1</code>)</strong> task delegation from vertical <strong>Model Context Protocol (<code>MCP</code>)</strong> tool execution — complete with a 10-layer comparison matrix, <code>.mcpb</code> Manifest v0.3 specification, and copy-paste Python bridging guards.
+        </p>
+        <div class="wiki-toolbar">
+          <span style="font-family:var(--font-mono); font-size:0.76rem; color:var(--text-muted);" data-vi="CHUẨN A2A v1.0.1 • MCP 2025-11-25 • MANIFEST .MCPB v0.3">SPEC ALIGNED: A2A v1.0.1 · MCP · .MCPB v0.3</span>
+          <div class="wiki-toolbar-actions">
+            <button type="button" class="btn btn-primary btn-sm wiki-wrap-btn" data-copy-llm-md>📋 Copy Markdown for LLM / Cursor @Docs</button>
+            <a class="btn btn-secondary btn-sm wiki-wrap-btn" href="../../llms-full.txt" target="_blank" rel="noopener noreferrer">Raw llms-full.txt ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container-narrow" style="padding-top:32px; padding-bottom:76px;">
+      <article class="prose" data-reading-progress>
+        <h2 data-vi="1. Hai Tầng Trực giao: Ủy quyền Ngang (A2A) vs Thực thi Dọc (MCP)">1. Orthogonal Layers: Horizontal Delegation (A2A) vs Vertical Execution (MCP)</h2>
+        <p data-vi-html="Trong kiến trúc AI đa tác tử thực tế, <strong>A2A v1.0.1</strong> và <strong>MCP</strong> không thay thế nhau mà khóa chặt hai mặt phẳng trực giao: MCP nối một mô hình với công cụ/dữ liệu xác định (<code>Agent &rarr; Tool</code>), còn A2A nối các tác tử độc lập qua ranh giới tổ chức (<code>Agent &harr; Agent</code>) mà không làm lộ system prompt hay khóa bí mật nội bộ.">In production agentic systems, <strong>A2A v1.0.1</strong> and <strong>MCP</strong> solve two orthogonal boundaries. <strong>MCP</strong> wires an LLM host vertically to deterministic tools, resources, and prompts (<code>Agent &rarr; Tool</code>) where the caller sees the full JSON Schema. <strong>A2A v1.0.1</strong> connects opaque autonomous peer agents horizontally across services or organizations (<code>Agent &harr; Agent</code>) over stateful <code>Task</code> lifecycles without exposing internal prompts, memory, or downstream credentials.</p>
+
+        <div class="wiki-table-wrap" role="region" aria-label="A2A vs MCP architecture comparison" tabindex="0">
+          <table class="wiki-table">
+            <thead>
+              <tr>
+                <th>Layer / Invariant</th>
+                <th>Model Context Protocol (<code>MCP</code>)</th>
+                <th>Agent2Agent Protocol (<code>A2A v1.0.1</code>)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Topology</strong></td><td>Vertical (<code>Host/Agent &rarr; Tool/DB/Prompt</code>)</td><td>Horizontal (<code>Client Agent &harr; Remote Peer Agent</code>)</td></tr>
+              <tr><td><strong>Primary Unit</strong></td><td>Deterministic RPC call (<code>tools/call</code>)</td><td>Stateful multi-turn <code>Task</code> &amp; <code>Artifact</code></td></tr>
+              <tr><td><strong>Discovery</strong></td><td>Session <code>initialize</code> &rarr; <code>tools/list</code></td><td>HTTPS <code>/.well-known/agent-card.json</code> + <code>jwks.json</code></td></tr>
+              <tr><td><strong>Wire Bindings</strong></td><td><code>stdio</code>, <code>Streamable HTTP</code> (POST + SSE)</td><td><code>JSONRPC</code>, <code>HTTP+JSON</code>, <code>GRPC</code>, custom URI</td></tr>
+              <tr><td><strong>Internal State</strong></td><td>White-box schema; stateless per tool invocation</td><td>Opaque black-box planning; 8-state <code>TaskState</code> FSM</td></tr>
+              <tr><td><strong>Cryptographic Pin</strong></td><td>RFC 8785 JCS SHA-256 lockfile over <code>tools/list</code></td><td>Detached RFC 7515 <code>EdDSA</code> JWS over JCS <code>AgentCard</code></td></tr>
+              <tr><td><strong>Desktop Bundle</strong></td><td><code>.mcpb</code> v0.3 ZIP archive (<code>manifest.json</code>)</td><td>Signed <code>AgentCard</code> + local <code>.mcpb</code> bridge server</td></tr>
+              <tr><td><strong>Payment Rail</strong></td><td>API keys / OAuth 2.1 / tool metadata</td><td><code>x402 v2</code> (<code>HTTP 402</code>) + Google <code>AP2 CartMandate</code></td></tr>
+              <tr><td><strong>Key Threat Surface</strong></td><td>5-layer prompt injection &amp; <code>ToolAnnotations</code> rug-pull</td><td>Unsigned cards, <code>S4-REJECT-005</code> smuggling, webhook SSRF</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 data-vi="2. Đặc tả Gói Cài đặt 1-Click .mcpb Manifest v0.3">2. Inside <code>.mcpb</code> Manifest v0.3 Desktop Bundles</h2>
+        <p data-vi-html="Định dạng <code>.mcpb</code> (MCP Bundle, chuẩn hóa từ <code>.dxt</code>) đóng gói toàn bộ máy chủ <code>stdio</code> cục bộ kèm biểu tượng <code>256×256</code> và cấu hình <code>manifest.json</code> (<code>manifest_version: &quot;0.3&quot;</code>). Quy tắc sống còn khi đóng gói: luôn neo đường dẫn qua <code>${__dirname}</code> vì Claude Desktop và Cursor có thể khởi chạy tiến trình con từ thư mục gốc hệ điều hành.">An <code>.mcpb</code> archive packages a zero-config local <code>stdio</code> MCP server, icon, and <code>manifest.json</code> (<code>manifest_version: "0.3"</code>) for 1-click installation in Claude Desktop, Cursor, and Windsurf. Always anchor script paths with <code>${__dirname}</code> so spawning from an external working directory never breaks module resolution:</p>
+
+        <div class="code-block">
+          <div class="code-block-head"><span>json // manifest.json (.mcpb v0.3 CWD-safe template)</span><button type="button" class="code-copy-btn" data-copy-code data-vi="Chép mã">Copy</button></div>
+          <pre><code>{
+  "manifest_version": "0.3",
+  "name": "a2a-registry-bridge-mcp",
+  "version": "1.0.0",
+  "display_name": "A2A v1.0.1 <-> MCP Registry Bridge & Ed25519 Signer",
+  "description": "Bidirectional A2A v1.0.1 AgentCard <-> MCP tools converter and pure-Python RFC 8032 Ed25519 JCS signer.",
+  "author": { "name": "Khoa Phan", "url": "https://khoaphan.dev" },
+  "icon": "icon.png",
+  "server": {
+    "type": "python",
+    "entry_point": "server/main.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": ["run", "--directory", "${__dirname}", "python", "-B", "${__dirname}/server/main.py"],
+      "env": { "PYTHONDONTWRITEBYTECODE": "1" }
+    }
+  },
+  "tools": [
+    {
+      "name": "bridge_agent_card_to_mcp_tools",
+      "description": "Project verified A2A v1.0.1 AgentSkill entries into typed MCP tool schemas."
+    }
+  ],
+  "license": "MIT"
+}</code></pre>
+        </div>
+
+        <h2 data-vi="3. Cầu nối Hai chiều A2A &harr; MCP Kèm Thu hẹp Quyền Đơn điệu">3. Bidirectional <code>A2A &harr; MCP</code> Bridging with Monotonic Attenuation</h2>
+        <p data-vi-html="Khi một tác tử điều phối A2A ủy quyền nhiệm vụ cho tác tử con gọi công cụ MCP bên dưới, cầu nối bắt buộc kiểm tra <strong>thu hẹp quyền đơn điệu (<code>A2A-06</code>)</strong>: tập công cụ con, hạn mức chi tiêu nguyên minor-unit, danh sách người nhận thanh toán (<code>allowed_payees</code>) và thời hạn <code>expires_at</code> không bao giờ được phép vượt quá quyền của nút cha.">Whenever an A2A coordinator delegates work to a specialist agent backed by internal MCP tools, enforce <strong>monotonic capability attenuation (<code>A2A-06</code>)</strong> at the bridge so no child hop can widen tool permissions, drop <code>allowed_payees</code> constraints, or extend TTLs:</p>
+
+        <div class="code-block">
+          <div class="code-block-head"><span>python // a2a_mcp_bridge_attenuation.py</span><button type="button" class="code-copy-btn" data-copy-code data-vi="Chép mã">Copy</button></div>
+          <pre><code>from dataclasses import dataclass
+from typing import Any
+
+@dataclass(frozen=True)
+class AttenuatedGrant:
+    tenant_id: str
+    allowed_tools: frozenset[str]
+    max_spend_minor_units: int
+    allowed_payees: frozenset[str]
+    expires_at: int
+
+def project_a2a_skills_to_mcp_tools(agent_card: dict[str, Any]) -> list[dict[str, Any]]:
+    if not agent_card.get("supportedInterfaces"):
+        raise ValueError("CARD-DISC-006: A2A v1.0.1 requires non-empty supportedInterfaces[]")
+    endpoint = agent_card["supportedInterfaces"][0]["url"]
+    return [
+        {
+            "name": f"a2a_{skill['id'].replace('-', '_')}",
+            "description": f"[A2A Peer {endpoint}] {skill['description']}",
+            "inputSchema": {
+                "type": "object",
+                "required": ["prompt", "idempotency_key"],
+                "additionalProperties": False,
+                "properties": {
+                    "prompt": {"type": "string", "minLength": 1, "maxLength": 16000},
+                    "context_id": {"type": "string"},
+                    "idempotency_key": {"type": "string", "minLength": 8},
+                },
+            },
+            "annotations": {
+                "title": skill["name"],
+                "readOnlyHint": False,
+                "destructiveHint": False,
+                "idempotentHint": True,
+                "openWorldHint": True,
+            },
+        }
+        for skill in agent_card.get("skills", [])
+    ]
+
+def attenuate_child_grant(
+    parent: AttenuatedGrant,
+    requested_tools: set[str],
+    requested_cap: int,
+    requested_payees: set[str],
+    requested_exp: int,
+) -> AttenuatedGrant:
+    if not requested_tools.issubset(parent.allowed_tools):
+        raise PermissionError(f"A2A_TOOL_PRIVILEGE_ESCALATION: {sorted(requested_tools - parent.allowed_tools)}")
+    if not requested_payees or not requested_payees.issubset(parent.allowed_payees):
+        raise PermissionError("A2A_PAYEE_ALLOWLIST_DROPPED_OR_WIDENED")
+    if requested_cap &lt; 0 or requested_cap &gt; parent.max_spend_minor_units:
+        raise PermissionError("A2A_SPEND_CAP_ESCALATION")
+    if requested_exp &gt; parent.expires_at:
+        raise PermissionError("A2A_EXPIRY_EXTENSION_FORBIDDEN")
+    return AttenuatedGrant(
+        tenant_id=parent.tenant_id,
+        allowed_tools=frozenset(requested_tools),
+        max_spend_minor_units=requested_cap,
+        allowed_payees=frozenset(requested_payees),
+        expires_at=requested_exp,
+    )</code></pre>
+        </div>
+      </article>
+
+      
+    <section class="wiki-mcpb-strip" aria-label="1-Click .mcpb Desktop Bundles">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+        <div>
+          <div class="section-kicker" style="margin-bottom:4px;" data-vi="CÀI ĐẶT 1-CLICK CHO CLAUDE DESKTOP, CURSOR &amp; WINDSURF">1-CLICK .MCPB BUNDLES • MANIFEST V0.3 • ZERO RUNTIME DEPS</div>
+          <h2 class="editorial-title" style="font-size:1.22rem;" data-vi="Tải Trực tiếp 6 Gói Máy chủ A2A &amp; MCP (.mcpb)">Install Companion A2A &amp; MCP Verification Bundles in 1 Click</h2>
+        </div>
+        <a class="btn btn-secondary btn-sm wiki-wrap-btn" href="../../a2a-iq/#panel-mcpb" data-vi="Mở Trung tâm 9 Gói .mcpb →">Full 9-Server .mcpb Hub →</a>
+      </div>
+      <div class="wiki-mcpb-grid">
+            <div class="wiki-mcpb-item" style="">
+              <div>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+                  <code style="font-weight:600; color:var(--text-primary);">a2a-wiki.mcpb</code>
+                  <span class="tag tag-verified">.mcpb v0.3</span>
+                </div>
+                <p style="font-size:0.8rem; color:var(--text-secondary); line-height:1.45; margin:0;">Offline A2A v1.0.1 + MCP encyclopedia search &amp; wire-diff reference server</p>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <a class="btn btn-primary btn-sm wiki-wrap-btn" style="flex:1 1 130px; font-size:0.78rem; padding:7px 10px;" href="https://github.com/khoap1220-hue/a2a-wiki/releases/latest/download/a2a-wiki.mcpb" target="_blank" rel="noopener noreferrer">⬇ 1-Click .mcpb</a>
+                <a class="btn btn-ghost btn-sm wiki-wrap-btn" style="flex:0 0 auto; font-size:0.76rem; padding:7px 10px;" href="https://github.com/khoap1220-hue/a2a-wiki" target="_blank" rel="noopener noreferrer">Repo ↗</a>
+              </div>
+            </div>
+            <div class="wiki-mcpb-item" style="">
+              <div>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+                  <code style="font-weight:600; color:var(--text-primary);">a2a-iq-mcp.mcpb</code>
+                  <span class="tag tag-verified">.mcpb v0.3</span>
+                </div>
+                <p style="font-size:0.8rem; color:var(--text-secondary); line-height:1.45; margin:0;">8-Dimension A2A v1.0.1 &amp; MCP Model IQ Benchmark (IQ 60-160 + SVG radar)</p>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <a class="btn btn-primary btn-sm wiki-wrap-btn" style="flex:1 1 130px; font-size:0.78rem; padding:7px 10px;" href="https://github.com/khoap1220-hue/a2a-iq-mcp/releases/latest/download/a2a-iq-mcp.mcpb" target="_blank" rel="noopener noreferrer">⬇ 1-Click .mcpb</a>
+                <a class="btn btn-ghost btn-sm wiki-wrap-btn" style="flex:0 0 auto; font-size:0.76rem; padding:7px 10px;" href="https://github.com/khoap1220-hue/a2a-iq-mcp" target="_blank" rel="noopener noreferrer">Repo ↗</a>
+              </div>
+            </div>
+            <div class="wiki-mcpb-item" style="">
+              <div>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+                  <code style="font-weight:600; color:var(--text-primary);">mcp-tool-guard.mcpb</code>
+                  <span class="tag tag-verified">.mcpb v0.3</span>
+                </div>
+                <p style="font-size:0.8rem; color:var(--text-secondary); line-height:1.45; margin:0;">7-tool A2A v1.0.1 JCS/JWKS verifier, 11-CVE SCA &amp; 5-layer MCP guard</p>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <a class="btn btn-primary btn-sm wiki-wrap-btn" style="flex:1 1 130px; font-size:0.78rem; padding:7px 10px;" href="https://github.com/khoap1220-hue/mcp-tool-guard/releases/latest/download/mcp-tool-guard.mcpb" target="_blank" rel="noopener noreferrer">⬇ 1-Click .mcpb</a>
+                <a class="btn btn-ghost btn-sm wiki-wrap-btn" style="flex:0 0 auto; font-size:0.76rem; padding:7px 10px;" href="https://github.com/khoap1220-hue/mcp-tool-guard" target="_blank" rel="noopener noreferrer">Repo ↗</a>
+              </div>
+            </div>
+            <div class="wiki-mcpb-item" style="border-color:var(--accent);">
+              <div>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+                  <code style="font-weight:600; color:var(--text-primary);">a2a-registry-bridge-mcp.mcpb</code>
+                  <span class="tag tag-accent">PRIMARY</span>
+                </div>
+                <p style="font-size:0.8rem; color:var(--text-secondary); line-height:1.45; margin:0;">Bidirectional A2A v1.0.1 &lt;-&gt; MCP converter &amp; RFC 8032 Ed25519 card signer</p>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <a class="btn btn-primary btn-sm wiki-wrap-btn" style="flex:1 1 130px; font-size:0.78rem; padding:7px 10px;" href="https://github.com/khoap1220-hue/a2a-registry-bridge-mcp/releases/latest/download/a2a-registry-bridge-mcp.mcpb" target="_blank" rel="noopener noreferrer">⬇ 1-Click .mcpb</a>
+                <a class="btn btn-ghost btn-sm wiki-wrap-btn" style="flex:0 0 auto; font-size:0.76rem; padding:7px 10px;" href="https://github.com/khoap1220-hue/a2a-registry-bridge-mcp" target="_blank" rel="noopener noreferrer">Repo ↗</a>
+              </div>
+            </div>
+            <div class="wiki-mcpb-item" style="">
+              <div>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+                  <code style="font-weight:600; color:var(--text-primary);">a2a-x402-guard-mcp.mcpb</code>
+                  <span class="tag tag-verified">.mcpb v0.3</span>
+                </div>
+                <p style="font-size:0.8rem; color:var(--text-secondary); line-height:1.45; margin:0;">HTTP 402 x402 v2 Base USDC EIP-3009, Stacks sBTC &amp; AP2 mandate guard</p>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <a class="btn btn-primary btn-sm wiki-wrap-btn" style="flex:1 1 130px; font-size:0.78rem; padding:7px 10px;" href="https://github.com/khoap1220-hue/a2a-x402-guard-mcp/releases/latest/download/a2a-x402-guard-mcp.mcpb" target="_blank" rel="noopener noreferrer">⬇ 1-Click .mcpb</a>
+                <a class="btn btn-ghost btn-sm wiki-wrap-btn" style="flex:0 0 auto; font-size:0.76rem; padding:7px 10px;" href="https://github.com/khoap1220-hue/a2a-x402-guard-mcp" target="_blank" rel="noopener noreferrer">Repo ↗</a>
+              </div>
+            </div>
+            <div class="wiki-mcpb-item" style="">
+              <div>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+                  <code style="font-weight:600; color:var(--text-primary);">a2a-task-orchestrator-mcp.mcpb</code>
+                  <span class="tag tag-verified">.mcpb v0.3</span>
+                </div>
+                <p style="font-size:0.8rem; color:var(--text-secondary); line-height:1.45; margin:0;">CAS atomic A2A TaskState FSM, 4-tuple WAL idempotency &amp; BFT quorum</p>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <a class="btn btn-primary btn-sm wiki-wrap-btn" style="flex:1 1 130px; font-size:0.78rem; padding:7px 10px;" href="https://github.com/khoap1220-hue/a2a-task-orchestrator-mcp/releases/latest/download/a2a-task-orchestrator-mcp.mcpb" target="_blank" rel="noopener noreferrer">⬇ 1-Click .mcpb</a>
+                <a class="btn btn-ghost btn-sm wiki-wrap-btn" style="flex:0 0 auto; font-size:0.76rem; padding:7px 10px;" href="https://github.com/khoap1220-hue/a2a-task-orchestrator-mcp" target="_blank" rel="noopener noreferrer">Repo ↗</a>
+              </div>
+            </div>
+      </div>
+    </section>
+
+      <nav class="article-nav-grid" aria-label="Wiki chapter navigation">
+        <a class="article-nav-card" href="../">
+          <span class="article-nav-kicker" data-vi="← Trung tâm Bách khoa">← Encyclopedia Hub</span>
+          <span class="article-nav-title">A2A Protocol Wiki (v1.0.1) Master Index &amp; Live Search</span>
+        </a>
+        <a class="article-nav-card" href="../v0-3-to-v1-0-migration/">
+          <span class="article-nav-kicker" data-vi="Chương 02 tiếp theo →">Next: Chapter 02 →</span>
+          <span class="article-nav-title">A2A v0.3 to v1.0.1 Migration: JSON-RPC Methods &amp; Dual-Card Compatibility</span>
+        </a>
+      </nav>
+
+      
+    <section class="spotlight-card" style="margin-top:34px;" aria-label="Fixed-scope A2A and MCP engineering sprints">
+      <div style="min-width:0;">
+        <div class="section-kicker" data-vi="TRIỂN KHAI KỸ THUẬT A2A CỐ ĐỊNH PHẠM VI • 100% VĂN BẢN ASYNC">FIXED-SCOPE A2A &amp; MCP ENGINEERING • 100% WRITTEN WORKFLOW</div>
+        <h2 class="editorial-title" style="font-size:1.34rem; margin-bottom:8px;" data-vi="Cần Kiến trúc Cầu nối A2A/MCP ($145–$290) hoặc Kiểm toán Bảo mật 72h ($450)?">Need Production A2A v1.0.1 / MCP Bridging ($145–$290) or a 72h Security Hardening Audit ($450)?</h2>
+        <p class="card-body" style="margin-bottom:14px;" data-vi="Vận hành kỹ thuật A2A minh bạch 100% qua kênh văn bản (Email, GitHub Specs/PRs — 0 họp trực tuyến), bàn giao Code-First PoC kèm bộ kiểm thử tự động ngay từ đầu và hỗ trợ gói dùng thử $0 trả trước Pay-on-Green-PR-Pass ($145–$250).">
+          I operate a transparent A2A engineering practice strictly via written channels (Email, GitHub Specs/PRs — zero live meetings), leading with Code-First PoCs, deterministic <code>pytest</code>/<code>vitest</code> suites, and $0 upfront Pay-on-Green-PR-Pass first-time trials ($145–$250).
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <a class="btn btn-primary btn-sm wiki-wrap-btn" href="../../services/?ref=a2a-wiki-ch1-bridge" data-vi="Xem Bảng giá Sprint Cố định →">Scope Fixed-Price A2A / MCP Sprint →</a>
+          <a class="btn btn-secondary btn-sm wiki-wrap-btn" href="../../mcp/?ref=a2a-wiki-ch1-bridge" data-vi="Đặt Gói Kiểm toán 72h ($450) →">72h A2A &amp; MCP Hardening ($450) →</a>
+          <a class="btn btn-ghost btn-sm wiki-wrap-btn" href="../../a2a-iq/?ref=a2a-wiki-ch1-bridge" data-vi="Chấm điểm Agent IQ (60–160) →">Test Agent IQ (60–160) →</a>
+        </div>
+      </div>
+      <div class="spotlight-preview" aria-label="Engineering proof summary">
+        <div class="code-line"><span>A2A AGENT CARD</span><strong style="color:var(--verified);">v1.1.0 · VERIFIED_EDDSA</strong></div>
+        <div class="code-line"><span>UPSTREAM TRACK</span><strong>32+ Merged Pull Requests</strong></div>
+        <div class="code-line"><span>SECURITY SUITE</span><strong>mcp-tool-guard v0.7.0 (0 Deps)</strong></div>
+        <div class="code-line"><span>WRITTEN SLA</span><strong style="color:var(--accent);">&lt; 2–4h Initial Async Reply</strong></div>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-editorial">
+      <div>
+        <div class="footer-loop-title" data-i18n="footer_loop">Stay in the loop</div>
+        <p style="max-width:480px;" data-i18n="footer_loop_sub">Follow verified engineering notes, open-source releases, or reach out directly for architecture sprints.</p>
+        <div class="footer-pills">
+          <a class="footer-pill" href="mailto:khoa@khoaphan.dev">Email &nbsp;<code>khoa@khoaphan.dev</code></a>
+          <a class="footer-pill" href="../../llms-full.txt">LLM Corpus &nbsp;<code>/llms-full.txt</code></a>
+          <a class="footer-pill" href="../../.well-known/agent-card.json">AgentCard &nbsp;<code>v1.1.0</code></a>
+          <button type="button" class="footer-pill" data-open-cmdk><span data-vi="Tìm kiếm">Search</span> &nbsp;<code>⌘K</code></button>
+        </div>
+      </div>
+      <div class="footer-right">
+        <div style="display:flex; align-items:center; gap:10px; font-family:var(--font-mono); font-size:0.8rem;">
+          <img src="../../assets/logo-kp-mark.svg" alt="Khoa Phan KP Monogram" width="24" height="24" />
+          <span>&copy; 2026 KHOA PHAN • khoaphan.dev/a2a-wiki</span>
+        </div>
+        <div class="footer-links">
+          <a href="../../">Index</a>
+          <a href="../../services/">Services</a>
+          <a href="../../mcp/">MCP</a>
+          <a href="../">A2A Wiki</a>
+          <a href="../../a2a-iq/">A2A IQ</a>
+          <a href="../../writing/">Writing</a>
+          <a href="../../resume/">Resume</a>
+          <a href="../../privacy/">Privacy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="text/markdown" id="page-llm-markdown">
+# A2A vs MCP (2026): Complete Architecture Comparison, .mcpb v0.3 Bundles & Bidirectional Bridging
+
+Canonical URL: https://khoaphan.dev/a2a-wiki/a2a-vs-mcp-bridge/
+Author: Khoa Phan (https://khoaphan.dev) | Updated: 2026-12-04
+
+## 1. Orthogonal Protocol Layers: Horizontal Delegation (A2A) vs Vertical Execution (MCP)
+
+Production multi-agent architectures use **Agent2Agent (`A2A v1.0.1`)** and **Model Context Protocol (`MCP 2025-11-25` / Stateless `2026-07-28`)** as complementary, orthogonal layers rather than competing transports:
+
+- **MCP (Vertical `Agent -> Tool / Resource / Prompt`):** Connects a single reasoning runtime (Claude Desktop, Cursor, Windsurf, or an internal orchestrator) to deterministic tools, database connectors, and prompt templates via `JSON-RPC 2.0` over `stdio` or `Streamable HTTP`. The caller inspects exact `inputSchema` / `outputSchema` definitions and supplies explicit parameters.
+- **A2A v1.0.1 (Horizontal `Agent <-> Agent`):** Connects independent, opaque autonomous agents across organizational or trust boundaries. Peers discover signed capabilities via `/.well-known/agent-card.json` and exchange goal-oriented `Message` turns and `Artifact` outputs inside a stateful `Task` lifecycle (`SendMessage`, `SendStreamingMessage`, `GetTask`, `CancelTask`) without revealing internal system prompts, reasoning traces, or downstream API keys.
+
+| Dimension | Model Context Protocol (`MCP`) | Agent2Agent Protocol (`A2A v1.0.1`) |
+| :--- | :--- | :--- |
+| **Topology** | Vertical (`Host/Agent -> Tool/Resource`) | Horizontal (`Client Agent <-> Remote Peer Agent`) |
+| **Abstraction** | Deterministic function call (`tools/call`) | Opaque goal delegation (`SendMessage` -> `Task`) |
+| **Discovery** | Runtime `initialize` -> `tools/list` | HTTPS `/.well-known/agent-card.json` + `jwks.json` |
+| **Wire Bindings** | `stdio`, `Streamable HTTP` (POST + SSE) | `JSONRPC`, `HTTP+JSON` (REST), `GRPC`, custom URI |
+| **State Model** | Stateless per call (or session-scoped stream) | Explicit `TaskState` FSM (`SUBMITTED` -> `WORKING` -> `COMPLETED`) |
+| **Opacity** | White-box JSON Schema inputs/outputs | Black-box internal planning, tools & memory |
+| **Attestation** | JCS SHA-256 `tools/list` lockfile pinning | RFC 8785 JCS + RFC 7515 `EdDSA` JWS (`signatures[]`) |
+| **Desktop Packaging** | `.mcpb` Manifest v0.3 ZIP bundle | Registry `AgentCard` URL + `.mcpb` bridge server |
+| **Payments** | Tool-level `x402` metadata / API keys | `x402 v2` (`HTTP 402`) + Google `AP2` `CartMandate` |
+| **Primary Threats** | 5-layer tool poisoning & `ToolAnnotations` rug-pull | Unsigned card spoofing, `S4-REJECT-005`, webhook SSRF |
+
+## 2. Inside `.mcpb` Manifest v0.3 Desktop Bundles
+
+An `.mcpb` archive (**MCP Bundle**, standardized from Anthropic's `.dxt` specification) packages a local `stdio` server so developers install it in 1 click without global path drift. Critical `manifest_version: "0.3"` invariants:
+
+1. **CWD-Safe Entrypoints (`${__dirname}`):** Desktop hosts spawn servers from `/` or `C:\Windows\System32`; always anchor module paths via `${__dirname}` rather than relative `./`.
+2. **Explicit `ToolAnnotations`:** Declare `readOnlyHint`, `destructiveHint`, `idempotentHint`, and `openWorldHint` so security guards (`mcp-tool-guard`) can pin behavior hashes.
+3. **Zero-Secret `user_config`:** Collect API tokens or workspace paths via OS keychain-backed `user_config` fields (`sensitive: true`) rather than hardcoded `env` values.
+
+```json
+{
+  "manifest_version": "0.3",
+  "name": "a2a-registry-bridge-mcp",
+  "version": "1.0.0",
+  "display_name": "A2A v1.0.1 <-> MCP Registry Bridge & Ed25519 Signer",
+  "description": "Bidirectional A2A v1.0.1 AgentCard <-> MCP tools converter and pure-Python RFC 8032 Ed25519 JCS signer.",
+  "author": { "name": "Khoa Phan", "url": "https://khoaphan.dev" },
+  "icon": "icon.png",
+  "server": {
+    "type": "python",
+    "entry_point": "server/main.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": ["run", "--directory", "${__dirname}", "python", "-B", "${__dirname}/server/main.py"],
+      "env": { "PYTHONDONTWRITEBYTECODE": "1" }
+    }
+  },
+  "tools": [
+    {
+      "name": "bridge_agent_card_to_mcp_tools",
+      "description": "Project verified A2A v1.0.1 AgentSkill entries into typed MCP tool schemas."
+    }
+  ],
+  "license": "MIT"
+}
+```
+
+## 3. Bidirectional Bridging Pattern (`A2A <-> MCP`) with Monotonic Attenuation
+
+When an A2A orchestrator delegates a subtask to a worker agent that calls MCP tools internally, **Confused Deputy** escalation occurs if the worker forwards ambient MCP credentials broader than the caller's A2A grant. Enforce monotonic narrowing (`child <= parent`) at the bridge boundary:
+
+```python
+from dataclasses import dataclass
+from typing import Any
+
+@dataclass(frozen=True)
+class AttenuatedGrant:
+    tenant_id: str
+    allowed_tools: frozenset[str]
+    max_spend_minor_units: int
+    allowed_payees: frozenset[str]
+    expires_at: int
+
+def project_a2a_skills_to_mcp_tools(agent_card: dict[str, Any]) -> list[dict[str, Any]]:
+    """Convert A2A v1.0.1 AgentCard skills[] into read-only-annotated MCP Tool definitions."""
+    if not agent_card.get("supportedInterfaces"):
+        raise ValueError("CARD-DISC-006: A2A v1.0.1 AgentCard requires non-empty supportedInterfaces[]")
+    endpoint = agent_card["supportedInterfaces"][0]["url"]
+    mcp_tools: list[dict[str, Any]] = []
+    for skill in agent_card.get("skills", []):
+        mcp_tools.append({
+            "name": f"a2a_{skill['id'].replace('-', '_')}",
+            "description": f"[A2A Peer {endpoint}] {skill['description']}",
+            "inputSchema": {
+                "type": "object",
+                "required": ["prompt", "idempotency_key"],
+                "additionalProperties": False,
+                "properties": {
+                    "prompt": {"type": "string", "minLength": 1, "maxLength": 16000},
+                    "context_id": {"type": "string"},
+                    "idempotency_key": {"type": "string", "minLength": 8}
+                }
+            },
+            "annotations": {
+                "title": skill["name"],
+                "readOnlyHint": False,
+                "destructiveHint": False,
+                "idempotentHint": True,
+                "openWorldHint": True
+            }
+        })
+    return mcp_tools
+
+def attenuate_child_grant(parent: AttenuatedGrant, requested_tools: set[str], requested_cap: int, requested_payees: set[str], requested_exp: int) -> AttenuatedGrant:
+    """Fail-closed A2A-06 monotonic attenuation across A2A -> MCP hops."""
+    if not requested_tools.issubset(parent.allowed_tools):
+        escalated = sorted(requested_tools - parent.allowed_tools)
+        raise PermissionError(f"A2A_TOOL_PRIVILEGE_ESCALATION: {escalated}")
+    if not requested_payees or not requested_payees.issubset(parent.allowed_payees):
+        raise PermissionError("A2A_PAYEE_ALLOWLIST_DROPPED_OR_WIDENED")
+    if requested_cap < 0 or requested_cap > parent.max_spend_minor_units:
+        raise PermissionError("A2A_SPEND_CAP_ESCALATION")
+    if requested_exp > parent.expires_at:
+        raise PermissionError("A2A_EXPIRY_EXTENSION_FORBIDDEN")
+    return AttenuatedGrant(
+        tenant_id=parent.tenant_id,
+        allowed_tools=frozenset(requested_tools),
+        max_spend_minor_units=requested_cap,
+        allowed_payees=frozenset(requested_payees),
+        expires_at=requested_exp,
+    )
+```
+
+  </script>
+  <script src="https://cdn.counter.dev/script.js" data-id="3b1708c7-4d79-4e25-ae15-eb63a3c45224" data-utcoffset="7" defer></script>
+  <script src="../../js/i18n.js?v=20261204b" defer></script>
+  <script>
+    (() => {
+      "use strict";
+      function copyRaw(text, btn, okLabel) {
+        const restore = (ok) => {
+          if (!btn) return;
+          const orig = btn.getAttribute("data-orig") || btn.textContent;
+          btn.setAttribute("data-orig", orig);
+          btn.textContent = ok ? okLabel : "Copy failed";
+          setTimeout(() => { btn.textContent = orig; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => restore(true)).catch(() => restore(false));
+          return;
+        }
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          restore(Boolean(ok));
+        } catch (_) {
+          restore(false);
+        }
+      }
+      const mdEl = document.getElementById("page-llm-markdown");
+      document.querySelectorAll("[data-copy-llm-md]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const md = mdEl ? mdEl.textContent.trim() : "";
+          const isVi = document.documentElement.lang === "vi";
+          copyRaw(md, btn, isVi ? "✓ Đã chép Markdown cho LLM!" : "✓ Copied Markdown for LLM / @Docs!");
+        });
+      });
+    })();
+</script>
+</body>
+</html>

@@ -2,5 +2,7 @@ User-agent: *
 Allow: /
 
 Sitemap: https://khoaphan.dev/sitemap.xml
-# AI Discovery: https://khoaphan.dev/llms.txt
+# AI Discovery (Summary): https://khoaphan.dev/llms.txt
+# AI Discovery (Full A2A v1.0.1 & MCP Wiki Corpus): https://khoaphan.dev/llms-full.txt
+# A2A Protocol Encyclopedia: https://khoaphan.dev/a2a-wiki/
 # A2A Agent Card: https://khoaphan.dev/.well-known/agent-card.json
