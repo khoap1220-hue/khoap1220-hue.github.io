@@ -173,8 +173,11 @@ def rewrite_baked_values(prev: dict, stats: dict) -> list[str]:
     ]
     if old_m != new_m:
         rules.append((
-            re.compile(rf"(?<![\w#.,/-]){old_m}(?=(?:\s|&nbsp;)+(?:live\s+|verified\s+)?(?:merged\b|PRs?\b))", re.I),
-            str(new_m),
+            re.compile(
+                rf"(?<![\w#.,/-]){old_m}(\+?`?)(?=(?:\s|&nbsp;)+(?:live\s+|verified\s+|upstream\s+)*(?:merged\b|merges\b|PRs?\b|pull\s+requests?\b))",
+                re.I,
+            ),
+            rf"{new_m}\1",
         ))
     if old_c != new_c:
         rules.append((re.compile(rf"(?<![\d,]){re.escape(f'{old_c:,}')}(?![\d,])"), f"{new_c:,}"))
