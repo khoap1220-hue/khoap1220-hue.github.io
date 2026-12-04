@@ -166,7 +166,7 @@ def build_html(spec: dict, avatar_uri: str) -> str:
               <p style="font-size:24px; line-height:1.4; color:#B4C0CC; max-width:650px;">
                 Polyglot Systems, Web3 &amp; Custom MCP Architect.<br/>
                 <span style="color:#F4F7FA; font-weight:500;">
-                  {MERGED} merged upstream PRs, 6 MIT guardkits &amp; Custom MCP.
+                  {MERGED}+ merged upstream PRs, 7 MCP Registry servers &amp; 6 MIT guardkits.
                 </span>
               </p>
               <div class="stack-row">
@@ -233,9 +233,9 @@ def build_html(spec: dict, avatar_uri: str) -> str:
             </div>
             <div style="display:flex; flex-direction:column; gap:12px; min-width:255px;">
               <div class="stat-box">
-                <div class="stat-num" style="font-size:24px;">{MERGED} Merged PRs</div>
+                <div class="stat-num" style="font-size:24px;">{MERGED}+ Merged PRs</div>
                 <div class="stat-lbl" style="font-size:11px; margin-top:2px;">
-                  Externalize • Solana • RevMarket • TLDR
+                  FastA2A • A2A-Adapter • Solana • Anza
                 </div>
               </div>
               <div class="stat-box">

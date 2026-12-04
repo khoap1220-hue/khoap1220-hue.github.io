@@ -1,8 +1,29 @@
 {
-  "generated_at": "2026-12-04T08:34:28Z",
+  "generated_at": "2026-12-04T09:57:16Z",
   "user": "khoap1220-hue",
-  "merged_count": 29,
+  "merged_count": 32,
   "merged_prs": [
+    {
+      "repo": "hybroai/a2a-adapter",
+      "number": 113,
+      "title": "fix(cli): reject option-terminator '--' across all CLI-backed adapters",
+      "merged_at": "2026-12-04T09:33:58Z",
+      "url": "https://github.com/hybroai/a2a-adapter/pull/113"
+    },
+    {
+      "repo": "ai-boost/awesome-a2a",
+      "number": 310,
+      "title": "✨ Add mcp-tool-guard to Tools & Utilities (Security)",
+      "merged_at": "2026-12-04T08:53:15Z",
+      "url": "https://github.com/ai-boost/awesome-a2a/pull/310"
+    },
+    {
+      "repo": "datalayer/fasta2a",
+      "number": 70,
+      "title": "fix: log unhandled exceptions in Worker._handle_task_operation",
+      "merged_at": "2026-12-04T08:49:46Z",
+      "url": "https://github.com/datalayer/fasta2a/pull/70"
+    },
     {
       "repo": "datalayer/fasta2a",
       "number": 69,
@@ -220,7 +241,7 @@
     }
   },
   "contributions": {
-    "total": 8543,
+    "total": 8607,
     "active_days": 50,
     "start": "2025-11-30",
     "end": "2026-12-04",
@@ -275,7 +296,7 @@
       "2026-12-01": 74,
       "2026-12-02": 69,
       "2026-12-03": 64,
-      "2026-12-04": 196
+      "2026-12-04": 260
     }
   }
 }
