@@ -166,7 +166,7 @@ def build_html(spec: dict, avatar_uri: str) -> str:
               <p style="font-size:24px; line-height:1.4; color:#B4C0CC; max-width:650px;">
                 Polyglot Systems, Web3 &amp; Custom MCP Architect.<br/>
                 <span style="color:#F4F7FA; font-weight:500;">
-                  {MERGED}+ merged upstream PRs, 7 MCP Registry servers &amp; 6 MIT guardkits.
+                  {MERGED}+ merged upstream PRs, 8 MCP Registry servers &amp; 6 MIT guardkits.
                 </span>
               </p>
               <div class="stack-row">
@@ -228,19 +228,19 @@ def build_html(spec: dict, avatar_uri: str) -> str:
               <h1 style="{h1_st}">Systems, Web3 &amp; Custom MCP Architect</h1>
               <p style="font-size:{sub_fs}px; color:#B4C0CC; line-height:1.4;">
                 Production primitives in <strong style="color:#F4F7FA;">Rust • Go • TypeScript • Python</strong>
-                — 6 MIT Repos • khoaphan.dev/services • /arcade
+                — 8 MCP Servers • 6 MIT Repos • khoaphan.dev/a2a-iq
               </p>
             </div>
             <div style="display:flex; flex-direction:column; gap:12px; min-width:255px;">
               <div class="stat-box">
                 <div class="stat-num" style="font-size:24px;">{MERGED}+ Merged PRs</div>
                 <div class="stat-lbl" style="font-size:11px; margin-top:2px;">
-                  FastA2A • A2A-Adapter • Solana • Anza
+                  FastA2A • A2A-Adapter • Awesome-A2A • Solana
                 </div>
               </div>
               <div class="stat-box">
-                <div class="stat-num" style="font-size:24px;">14-Day MCP Sprints</div>
-                <div class="stat-lbl" style="font-size:11px; margin-top:2px;">Zero-Zombie • 100% Tested</div>
+                <div class="stat-num" style="font-size:24px;">8 MCP Servers</div>
+                <div class="stat-lbl" style="font-size:11px; margin-top:2px;">mcp-tool-guard v0.6 • a2a-iq-mcp</div>
               </div>
             </div>
           </div>
@@ -267,7 +267,7 @@ def build_html(spec: dict, avatar_uri: str) -> str:
             </div>
             <h1 style="{h1_st}">Khoa Phan — Systems, Web3 &amp; AI/MCP</h1>
             <p style="font-size:15px; color:#B4BBC6; line-height:1.4;">
-              Rust • Go • TypeScript • Python • 6 MIT Toolkits • khoaphan.dev/services • /arcade
+              Rust • Go • TypeScript • Python • 8 MCP Servers • 6 MIT Toolkits • khoaphan.dev/services
             </p>
             <div style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#60A5FA;">
               github.com/khoap1220-hue &nbsp;|&nbsp; khoaphan.dev/links
