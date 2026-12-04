@@ -1,0 +1,137 @@
+{
+  "name": "Khoa Phan — A2A Engineering & Security Practice",
+  "description": "Transparent A2A (AI-Orchestrated Senior Engineering) operation delivering 100% written asynchronous execution (Email, GitHub Specs/PRs — zero live meetings) and Code-First PoCs with automated test suites upfront. Author of 28+ merged upstream pull requests across Rust, Go, TypeScript, and Python, specializing in A2A v1.0 and MCP security hardening, 48-hour idempotent webhook remediation, and UTC+7 follow-the-sun white-label engineering sprints.",
+  "version": "1.0.0",
+  "documentationUrl": "https://khoaphan.dev/services/",
+  "iconUrl": "https://khoaphan.dev/assets/apple-touch-icon.png",
+  "provider": {
+    "organization": "Khoa Phan Engineering",
+    "url": "https://khoaphan.dev/"
+  },
+  "supportedInterfaces": [
+    {
+      "url": "https://khoaphan.dev/services/",
+      "protocolBinding": "HTTP+JSON",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extendedAgentCard": false
+  },
+  "securitySchemes": {
+    "scopedBearer": {
+      "httpAuthSecurityScheme": {
+        "description": "Scoped Bearer JWT issued after written scope confirmation via khoa@khoaphan.dev or https://khoaphan.dev/services/.",
+        "scheme": "Bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "securityRequirements": [
+    {
+      "schemes": {
+        "scopedBearer": {
+          "list": [
+            "a2a:scope.submit"
+          ]
+        }
+      }
+    }
+  ],
+  "defaultInputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "application/json",
+    "text/markdown"
+  ],
+  "skills": [
+    {
+      "id": "a2a-mcp-security-audit",
+      "name": "A2A v1.0 & MCP Security Hardening Audit",
+      "description": "72-hour fixed-scope security audit ($450 fixed, or $150 starter slice with $0 upfront Pay-on-Green-PR-Pass) grounded in mcp-tool-guard v0.4.0 (zero runtime dependencies, 150/150 tests). Covers RFC 8785 JCS and RFC 7515 JWS agent-card.json pinning, A2ABreak 7-vector and 11 SDK CVE checks (webhook SSRF, cross-tenant IDOR, FSM TOCTOU, redirect API-key leak), 5-layer MCP tool-poisoning detection, monotonic A2A-to-MCP capability attenuation, and AP2/x402 payee-bound minor-unit spend caps. Delivered via written findings report plus regression-tested remediation PR (https://khoaphan.dev/mcp/).",
+      "tags": [
+        "a2a",
+        "mcp",
+        "security-audit",
+        "jws",
+        "ssrf",
+        "x402",
+        "hardening"
+      ],
+      "examples": [
+        "Audit our A2A v1.0 /.well-known/agent-card.json, pushNotification webhook validators, and MCP gateway tools/list for SSRF, JWS bypass, and schema drift ($450 / 72h fixed scope).",
+        "{\"engagement\": \"a2a-mcp-security-audit\", \"tier\": \"starter-slice-150\", \"repoUrl\": \"https://github.com/acme/agent-gateway\", \"agentCardUrl\": \"https://agent.acme.example/.well-known/agent-card.json\"}"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/markdown"
+      ]
+    },
+    {
+      "id": "idempotent-webhook-remediation",
+      "name": "48h Idempotent Webhook & API Reliability Remediation",
+      "description": "48-hour fixed-scope remediation ($150 fixed, $0 upfront Pay-on-Green-PR-Pass or Contra Escrow) eliminating duplicate webhook execution, race conditions, and floating-point billing drift across Stripe, HubSpot, Zapier, and n8n pipelines. Ships atomic SQLite WAL or PostgreSQL ON CONFLICT idempotency locks, constant-time HMAC signature verification, bounded retry backoff, integer minor-unit accounting, and deterministic pytest or vitest regression tests via async GitHub PR (https://khoaphan.dev/webhooks/).",
+      "tags": [
+        "webhooks",
+        "idempotency",
+        "stripe",
+        "hubspot",
+        "n8n",
+        "hmac",
+        "reliability"
+      ],
+      "examples": [
+        "Eliminate duplicate Stripe checkout.session.completed credits under 20x concurrent retry bursts and add deterministic pytest WAL locking coverage ($150 / 48h Pay-on-Green-PR-Pass).",
+        "{\"engagement\": \"idempotent-webhook-remediation\", \"priceUsd\": 150, \"slaHours\": 48, \"stack\": [\"FastAPI\", \"PostgreSQL\", \"Stripe\"]}"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/markdown"
+      ]
+    },
+    {
+      "id": "white-label-async-sprint",
+      "name": "UTC+7 White-Label Follow-the-Sun Engineering Sprint",
+      "description": "NDA-friendly white-label asynchronous engineering overflow ($150 Pay-on-Green-PR-Pass trial ticket) operating in UTC+7 across Python, TypeScript, Go, and Rust. Partner agencies and product teams submit a written ticket at 5pm EST/GMT and receive a clean, test-verified staging PR plus an unbranded 60-second screen walkthrough by 8am — 100% written communication (Email, GitHub Specs/PRs, zero live meetings) backed by a 30-day defect warranty (https://khoaphan.dev/whitelabel/).",
+      "tags": [
+        "white-label",
+        "async-engineering",
+        "utc+7",
+        "python",
+        "typescript",
+        "go",
+        "rust"
+      ],
+      "examples": [
+        "Ship an overnight white-label TypeScript MCP connector and staging vitest suite from our written agency ticket before 8am EST ($150 trial ticket).",
+        "{\"engagement\": \"white-label-async-sprint\", \"timezone\": \"UTC+7\", \"languages\": [\"Python\", \"TypeScript\", \"Go\", \"Rust\"], \"ndaRequired\": true}"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/markdown"
+      ]
+    }
+  ],
+  "signatures": [
+    {
+      "protected": "eyJhbGciOiJFZERTQSIsImN0eSI6ImFwcGxpY2F0aW9uL2EyYS1hZ2VudC1jYXJkK2pzb24iLCJraWQiOiJraG9hcGhhbi1kZXYtZWQyNTUxOS0yMDI2LTEyIiwidHlwIjoiSk9TRSJ9",
+      "signature": "p1K25N-w9kvGzOvJxlmpxV04rj84Zj5m1uX_ChnC7MXnYP2GAogIZTrNJRCQqE5qc2agDJTzrqT0FUwNWmNVDQ"
+    }
+  ]
+}

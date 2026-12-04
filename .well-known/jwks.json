@@ -1,0 +1,12 @@
+{
+  "keys": [
+    {
+      "kty": "OKP",
+      "crv": "Ed25519",
+      "kid": "khoaphan-dev-ed25519-2026-12",
+      "use": "sig",
+      "alg": "EdDSA",
+      "x": "hiVh_WiFkWuEXyOjQ54ifHsvXGxB9fO2hF8-4BtuqUc"
+    }
+  ]
+}

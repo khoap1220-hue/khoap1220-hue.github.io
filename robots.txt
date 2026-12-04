@@ -3,3 +3,4 @@ Allow: /
 
 Sitemap: https://khoaphan.dev/sitemap.xml
 # AI Discovery: https://khoaphan.dev/llms.txt
+# A2A Agent Card: https://khoaphan.dev/.well-known/agent-card.json
