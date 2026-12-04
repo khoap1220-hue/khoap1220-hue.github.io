@@ -1,8 +1,15 @@
 {
-  "generated_at": "2026-12-04T02:02:20Z",
+  "generated_at": "2026-12-04T08:34:28Z",
   "user": "khoap1220-hue",
-  "merged_count": 28,
+  "merged_count": 29,
   "merged_prs": [
+    {
+      "repo": "datalayer/fasta2a",
+      "number": 69,
+      "title": "fix: return JSON-RPC 2.0 error responses instead of 500 on malformed requests",
+      "merged_at": "2026-12-04T06:52:56Z",
+      "url": "https://github.com/datalayer/fasta2a/pull/69"
+    },
     {
       "repo": "openaudr/audr",
       "number": 118,
@@ -213,7 +220,7 @@
     }
   },
   "contributions": {
-    "total": 8379,
+    "total": 8543,
     "active_days": 50,
     "start": "2025-11-30",
     "end": "2026-12-04",
@@ -228,7 +235,7 @@
       "2026-10-15": 1,
       "2026-10-16": 287,
       "2026-10-17": 50,
-      "2026-10-25": 139,
+      "2026-10-25": 125,
       "2026-10-26": 408,
       "2026-10-27": 142,
       "2026-10-28": 90,
@@ -268,7 +275,7 @@
       "2026-12-01": 74,
       "2026-12-02": 69,
       "2026-12-03": 64,
-      "2026-12-04": 18
+      "2026-12-04": 196
     }
   }
 }
