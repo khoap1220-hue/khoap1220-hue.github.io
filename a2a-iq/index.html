@@ -497,8 +497,10 @@
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
             <a class="tag tag-accent" href="../a2a-wiki/">A2A Protocol Wiki (6 Guides) →</a>
+            <a class="tag tag-verified" href="https://a2a-live-node.p-khoa90.workers.dev/.well-known/agent-card.json" target="_blank" rel="noopener noreferrer">Live A2A v1.0.1 + x402 Node ↗</a>
+            <a class="tag tag-accent" href="https://github.com/khoap1220-hue/mcp-tool-guard/releases/download/v0.7.0/mcp-tool-guard-a2a-x402-demo-90s.mp4" target="_blank" rel="noopener noreferrer">▶ 90s 1080p Security Demo ↗</a>
+            <a class="tag tag-verified" href="https://khoapster1.gumroad.com/l/a2a-mcpb-x402-blueprint" target="_blank" rel="noopener noreferrer">KIT-04 Blueprint ($29) ↗</a>
             <a class="tag tag-accent" href="https://github.com/khoap1220-hue/a2a-wiki" target="_blank" rel="noopener noreferrer">a2a-wiki v1.0.0 ↗</a>
-            <a class="tag tag-accent" href="https://github.com/khoap1220-hue/a2a-iq-mcp" target="_blank" rel="noopener noreferrer">a2a-iq-mcp v1.1.0 ↗</a>
             <a class="tag tag-verified" href="https://github.com/khoap1220-hue/mcp-tool-guard" target="_blank" rel="noopener noreferrer">mcp-tool-guard v0.7.0 ↗</a>
             <a class="tag" href="../.well-known/agent-card.json" target="_blank" rel="noopener noreferrer">agent-card.json v1.1.0 ↗</a>
           </div>
@@ -1264,84 +1266,84 @@
           registryId: "io.github.khoap1220-hue/a2a-wiki",
           badge: "v1.0.0 • CONTEXT7 FOR A2A",
           desc: "6-Tool offline Okapi BM25 A2A v1.0.1 & MCP encyclopedia (<10ms .mcpb boot), v0.3->v1.0.1 migration diff, CVE lookup & wire hallucination linter.",
-          config: { command: "uvx", args: ["a2a-wiki"] }
+          config: { command: "uvx", args: ["--from", "https://github.com/khoap1220-hue/a2a-wiki/releases/latest/download/a2a_wiki-1.0.0-py3-none-any.whl", "a2a-wiki"] }
         },
         {
           repo: "a2a-iq-mcp",
           registryId: "io.github.khoap1220-hue/a2a-iq-mcp",
           badge: "v1.1.0 • A2A IQ BENCHMARK",
           desc: "8-Tool A2A v1.0.1 & MCP Model IQ Benchmark (0.2ms .mcpb boot), multi-agent head-to-head leaderboard, remediation generator & SVG certificate.",
-          config: { command: "uvx", args: ["a2a-iq-mcp"] }
+          config: { command: "uvx", args: ["--from", "https://github.com/khoap1220-hue/a2a-iq-mcp/releases/latest/download/a2a_iq_mcp-1.1.0-py3-none-any.whl", "a2a-iq-mcp"] }
         },
         {
           repo: "mcp-tool-guard",
           registryId: "io.github.khoap1220-hue/mcp-tool-guard",
           badge: "v0.7.0 • AWESOME-A2A 716+ ⭐",
           desc: "7-Tool A2A v1.0.1 & MCP security suite: 5-layer tool-poisoning guard, 11-CVE lockfile SCA, scope attenuation, x402 mandate & Ed25519 JCS verifier.",
-          config: { command: "uvx", args: ["mcp-tool-guard"] }
+          config: { command: "uvx", args: ["--from", "https://github.com/khoap1220-hue/mcp-tool-guard/releases/latest/download/mcp_tool_guard-0.7.0-py3-none-any.whl", "mcp-tool-guard"] }
         },
         {
           repo: "a2a-registry-bridge-mcp",
           registryId: "io.github.khoap1220-hue/a2a-registry-bridge-mcp",
           badge: "v1.0.0 • A2A <-> MCP BRIDGE",
           desc: "Zero-dep bidirectional A2A v1.0.1 <-> MCP schema bridge, multi-registry agent search, JSON-RPC v1.0 builder & pure-Python RFC 8032 Ed25519 AgentCard signer.",
-          config: { command: "uvx", args: ["a2a-registry-bridge-mcp"] }
+          config: { command: "uvx", args: ["--from", "https://github.com/khoap1220-hue/a2a-registry-bridge-mcp/releases/latest/download/a2a_registry_bridge_mcp-1.0.0-py3-none-any.whl", "a2a-registry-bridge-mcp"] }
         },
         {
           repo: "a2a-x402-guard-mcp",
           registryId: "io.github.khoap1220-hue/a2a-x402-guard-mcp",
           badge: "v1.0.0 • x402 & AP2 GUARD",
           desc: "6-Tool integer minor-unit x402 HTTP 402 Base USDC EIP-3009, Stacks sBTC & AP2 CartMandate/PaymentMandate spend & replay guard (13.6ms boot).",
-          config: { command: "uvx", args: ["a2a-x402-guard-mcp"] }
+          config: { command: "uvx", args: ["--from", "https://github.com/khoap1220-hue/a2a-x402-guard-mcp/releases/latest/download/a2a_x402_guard_mcp-1.0.0-py3-none-any.whl", "a2a-x402-guard-mcp"] }
         },
         {
           repo: "a2a-task-orchestrator-mcp",
           registryId: "io.github.khoap1220-hue/a2a-task-orchestrator-mcp",
           badge: "v1.0.0 • SQLITE-WAL TASK FSM",
           desc: "7-Tool SQLite-WAL A2A v1.0.1 optimistic CAS TaskState FSM, Kahn DAG validator, BFT quorum & SSRF webhook guard (18.4ms boot).",
-          config: { command: "uvx", args: ["a2a-task-orchestrator-mcp"] }
+          config: { command: "uvx", args: ["--from", "https://github.com/khoap1220-hue/a2a-task-orchestrator-mcp/releases/latest/download/a2a_task_orchestrator_mcp-1.0.0-py3-none-any.whl", "a2a-task-orchestrator-mcp"] }
         },
         {
           repo: "caido-mcp",
           registryId: "io.github.khoap1220-hue/caido-mcp",
           badge: "v0.1.2 • APPSEC PROXY",
           desc: "Typed AppSec HTTP proxy inspection, GraphQL request history query, scope governance, and finding automation for Caido.",
-          config: { command: "npx", args: ["-y", "@khoap1220-hue/caido-mcp"], env: { CAIDO_API_URL: "http://127.0.0.1:8080/graphql" } }
+          config: { command: "npx", args: ["-y", "@khoaphan1220/caido-mcp"], env: { CAIDO_API_URL: "http://127.0.0.1:8080/graphql" } }
         },
         {
           repo: "anythingllm-mcp",
           registryId: "io.github.khoap1220-hue/anythingllm-mcp",
           badge: "v0.1.2 • RAG WORKSPACES",
           desc: "Workspace orchestration, document embedding management, vector pinning, and scoped RAG chat for self-hosted AnythingLLM.",
-          config: { command: "npx", args: ["-y", "@khoap1220-hue/anythingllm-mcp"], env: { ANYTHINGLLM_BASE_URL: "http://127.0.0.1:3001/api/v1" } }
+          config: { command: "npx", args: ["-y", "@khoaphan1220/anythingllm-mcp"], env: { ANYTHINGLLM_BASE_URL: "http://127.0.0.1:3001/api/v1" } }
         },
         {
           repo: "blender-mcp-suite",
           registryId: "io.github.khoap1220-hue/blender-mcp-suite",
           badge: "v1.0.2 • 3D & GLB PIPELINE",
           desc: "Deterministic 3D scene inspection, mesh/UV normal auditing, material lookdev, and automated GLB/FBX export for Blender.",
-          config: { command: "uvx", args: ["blender-mcp-suite"] }
+          config: { command: "uvx", args: ["--from", "https://github.com/khoap1220-hue/blender-mcp-suite/releases/latest/download/blender_mcp_suite-1.0.2-py3-none-any.whl", "blender-mcp-suite"] }
         },
         {
           repo: "shopnex-mcp",
           registryId: "io.github.khoap1220-hue/shopnex-mcp",
           badge: "v0.1.2 • HEADLESS COMMERCE",
           desc: "Schema-validated catalog, order fulfillment, customer lookup, and inventory operations for headless ShopNex storefronts.",
-          config: { command: "npx", args: ["-y", "@khoap1220-hue/shopnex-mcp"], env: { SHOPNEX_API_URL: "https://api.example.com" } }
+          config: { command: "npx", args: ["-y", "@khoaphan1220/shopnex-mcp"], env: { SHOPNEX_API_URL: "https://api.example.com" } }
         },
         {
           repo: "wakatime-mcp",
           registryId: "io.github.khoap1220-hue/wakatime-mcp",
           badge: "v0.1.2 • DEV TELEMETRY",
           desc: "Read-only engineering time summaries, language/project breakdowns, heartbeats, and daily sprint analytics from WakaTime.",
-          config: { command: "uvx", args: ["wakatime-mcp"] }
+          config: { command: "uvx", args: ["--from", "https://github.com/khoap1220-hue/wakatime-mcp/releases/latest/download/wakatime_mcp-0.1.2-py3-none-any.whl", "wakatime-mcp"] }
         },
         {
           repo: "trefle-mcp",
           registryId: "io.github.khoap1220-hue/trefle-mcp",
           badge: "v0.1.2 • BOTANICAL DATA",
           desc: "Scientific plant taxonomy, growth traits, distribution zones, and species search powered by the Trefle botanical API.",
-          config: { command: "uvx", args: ["trefle-mcp"] }
+          config: { command: "uvx", args: ["--from", "https://github.com/khoap1220-hue/trefle-mcp/releases/latest/download/trefle_mcp-0.1.2-py3-none-any.whl", "trefle-mcp"] }
         }
       ];
 

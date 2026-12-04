@@ -16,17 +16,20 @@
 
 - Live Zero-Backend Web Playground: https://khoaphan.dev/a2a-iq/
 - Capabilities: 8-Dimension A2A v1.0.1 & MCP Model IQ Exam (`IQ 60–160` across Protocol Discovery, RFC 8785 JCS/JWKS, 5-Layer Tool-Poisoning Immunity, Task FSM Isolation, Scope Attenuation, `x402/AP2` Minor-Unit Math, JSON-RPC Dual-Case Smuggling, and Byzantine Quorum) with live 8-axis SVG radar chart & signed SVG scorecard download, 1-click `.mcpb` v0.3 desktop bundle hub for all 12 Official Anthropic MCP Registry servers, and instant client-side `agent-card.json` + WebCrypto Ed25519 JWS validator.
-- Companion MCP Server (`io.github.khoap1220-hue/a2a-iq-mcp` • `v1.1.0` • `MIT` • `0` Runtime Deps • `106/106` pytest): https://github.com/khoap1220-hue/a2a-iq-mcp (`uvx a2a-iq-mcp`) | https://github.com/khoap1220-hue/a2a-iq-mcp/releases/latest/download/a2a-iq-mcp.mcpb
+- Companion MCP Server (`io.github.khoap1220-hue/a2a-iq-mcp` • `v1.1.0` • `MIT` • `0` Runtime Deps • `106/106` pytest): https://github.com/khoap1220-hue/a2a-iq-mcp (`uvx --from https://github.com/khoap1220-hue/a2a-iq-mcp/releases/latest/download/a2a_iq_mcp-1.1.0-py3-none-any.whl a2a-iq-mcp`) | https://github.com/khoap1220-hue/a2a-iq-mcp/releases/latest/download/a2a-iq-mcp.mcpb
+- Live Stateless A2A `v1.0.1` JSON-RPC + HTTP+JSON + `x402 v2` Base Mainnet USDC Edge Node (`0ms` cold start, `58/58` pytest): https://a2a-live-node.p-khoa90.workers.dev (`POST /a2a`, `POST /x402/audit`, `GET /.well-known/agent-card.json`) | https://github.com/khoap1220-hue/a2a-live-node
 
 ## Flagship Open-Source Security Package: `mcp-tool-guard` & `a2a-card-guard` (`v0.7.0`)
 
 - Repository & Release (`MIT` • `0` Runtime Dependencies • Featured in [`ai-boost/awesome-a2a`](https://github.com/ai-boost/awesome-a2a) `716+` ⭐): https://github.com/khoap1220-hue/mcp-tool-guard
+- 90-Second 1080p CLI Security Demo Video (`+faststart`): https://github.com/khoap1220-hue/mcp-tool-guard/releases/download/v0.7.0/mcp-tool-guard-a2a-x402-demo-90s.mp4
 - Core Capabilities: Official Anthropic MCP Registry 7-tool `stdio` server + 1-click `.mcpb` v0.3 desktop bundle, live `/.well-known/agent-card.json` + `/.well-known/jwks.json` RFC 8785 JCS & Ed25519/ES256/PS256 signature verification, cross-SDK JCS divergence check, 11-CVE multi-language A2A SDK lockfile scanner (`uv.lock`, `poetry.lock`, `pyproject.toml`, `package-lock.json`, `pnpm-lock.yaml`, `go.mod`, `Cargo.lock`, `pom.xml`), 5-layer MCP tool-poisoning & SHA-256 schema pinning, `AP2/x402` payee-bound spend guard, and drop-in SARIF v2.1.0 GitHub Action.
 - 1-Line Zero-Install `uvx` Quickstart:
-  `uvx --from git+https://github.com/khoap1220-hue/mcp-tool-guard a2a-card-guard audit https://khoaphan.dev --auto-jwks --strict-v1 --json`
+  `uvx --from https://github.com/khoap1220-hue/mcp-tool-guard/releases/latest/download/mcp_tool_guard-0.7.0-py3-none-any.whl a2a-card-guard audit https://khoaphan.dev --auto-jwks --strict-v1 --json`
 
 ## Instant Self-Serve Toolkits (Gumroad — Instant Download, $19–$39)
 
+- [KIT-04 — Production A2A v1.0.1, .mcpb v0.3 & x402 Security Blueprint ($29)](https://khoapster1.gumroad.com/l/a2a-mcpb-x402-blueprint): Drop-in dual-card A2A v1.0.1 + v0.3 server, pure-stdlib RFC 8785 JCS & Ed25519 signer, zero-crash `< 200ms` `.mcpb` v0.3 bundler, SQLite-WAL 4-tuple `x402`/AP2 minor-unit payment guard, SARIF v2.1.0 CI gate, and `79/79` passing `pytest` suite.
 - [KIT-01 — Auto-Fulfillment Shop Kit ($39)](https://khoapster1.gumroad.com/l/auto-fulfillment-shop-kit): Production TypeScript + SQLite WAL payment-to-delivery engine with replay-safe webhook locks, constant-time HMAC verification, atomic inventory decrement, and automated warranty replacement.
 - [PACK-02 — n8n SMB Automation Pack ($29)](https://khoapster1.gumroad.com/l/n8n-smb-automation-pack): Import-ready n8n workflow bundle for SMB & agency ops covering idempotent webhook intake, B2B lead enrichment, invoice reconciliation, and dead-letter alerts.
 - [KIT-03 — EAA / WCAG 2.2 Auditor API ($19)](https://khoapster1.gumroad.com/l/eaa-wcag-auditor-api): Self-hosted Docker + FastAPI Directive (EU) 2019/882 & WCAG 2.2 AA accessibility scanner with SSRF guards and unlimited JSON + Markdown compliance reports.
@@ -70,7 +73,7 @@
 - Apify Store Auditor #1 — A2A v1.0 & MCP Security Conformance Auditor: https://apify.com/khoaphan/a2a-mcp-security-auditor
 - Apify Store Auditor #2 — EAA & WCAG 2.2 Storefront Auditor: https://apify.com/khoaphan/eaa-accessibility-auditor | Live Task Example (Shopify EU Storefront): https://apify.com/khoaphan/eaa-accessibility-auditor/examples/audit-shopify-eu-storefront-eaa-wcag22
 - Apify Store Auditor #3 — B2B Contact & Tech-Stack Auditor: https://apify.com/khoaphan/b2b-contact-auditor | Live Task Example (B2B Agency Domain): https://apify.com/khoaphan/b2b-contact-auditor/examples/verify-b2b-agency-domain-contacts-tech-stack
-- Global A2A Registry Listing (`dev.khoaphan.khoa_phan`): https://www.a2a-registry.org/agent/dev.khoaphan.khoa_phan | https://a2aregistry.org/api/agents/6f67c7c0-620d-4dba-9ddc-12f23fa33651
+- Global A2A Registry Listings (`dev.khoaphan.khoa_phan` + Live `WORKING` RPC Node `e52d1504`): https://www.a2a-registry.org/agent/dev.khoaphan.khoa_phan | https://a2aregistry.org/api/agents/6f67c7c0-620d-4dba-9ddc-12f23fa33651 | https://a2aregistry.org/api/agents/e52d1504-a740-4a98-bf7c-fbcffb446262
 
 ## Technical Architecture Articles
 
@@ -90,7 +93,7 @@
 - A2A Model IQ Playground (60–160), 12 `.mcpb` Bundles & RFC 8785 Validator: https://khoaphan.dev/a2a-iq/
 - Agency Overnight Overflow ($150 Trial): https://khoaphan.dev/whitelabel/
 - Vietnam Packages (VietQR): https://khoaphan.dev/vn/
-- Gumroad Instant Self-Serve Toolkits ($19–$39): https://khoapster1.gumroad.com/l/auto-fulfillment-shop-kit | https://khoapster1.gumroad.com/l/n8n-smb-automation-pack | https://khoapster1.gumroad.com/l/eaa-wcag-auditor-api
+- Gumroad Instant Self-Serve Toolkits ($19–$39): https://khoapster1.gumroad.com/l/a2a-mcpb-x402-blueprint | https://khoapster1.gumroad.com/l/auto-fulfillment-shop-kit | https://khoapster1.gumroad.com/l/n8n-smb-automation-pack | https://khoapster1.gumroad.com/l/eaa-wcag-auditor-api
 - GitHub (`33+` Merged Upstream PRs): https://github.com/khoap1220-hue
 - A2A v1.0.1 Signed AgentCard: https://khoaphan.dev/.well-known/agent-card.json
 - A2A Public Ed25519 JWKS: https://khoaphan.dev/.well-known/jwks.json
