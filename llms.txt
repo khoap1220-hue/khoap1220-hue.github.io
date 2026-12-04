@@ -1,6 +1,6 @@
 # Khoa Phan (khoaphan.dev) — Custom MCP Servers, Agent-Native Python CLIs & Distributed Systems
 
-> Senior Polyglot Systems, Web3 & Custom Model Context Protocol (MCP) Architect (Rust, Go, TypeScript, Python). Former Head of R&D at APECGLOBAL Economic Group (2020–2023, past role). Author of 24+ pull requests merged into international open-source repositories (including decover-tech/kosha#611 zero-dep AsyncKoshaClient merged 2026-11-29 by DecoverAI CEO at b97914250f with 21/21 CI green, Lelu-ai/lelu#185 Go engine MCP tool-definition SHA-256 pinning & 5-layer injection guard merged 2026-11-29 at 5a76dada90, Miracle656/veil#1350 merged 2026-11-28, Lelu-ai/lelu#160 merged into main by founder in 30 minutes with 122/122 tests, Solana Foundation, Anza, Altacon-Labs RevMarket, ZkPayroll, Wraith Protocol, SoroBeacon, and Wayfare), official organization Python SDK PR SendDock/senddock-python#1 (invited by founder, Python 3.9–3.13 CI green), 5 active Official Anthropic MCP Registry & Glama servers, 2 live Apify Store Actors with ready-to-run Task Examples, 3 instant-download Gumroad toolkits ($19–$39), and 6 MIT-licensed defensive engineering GuardKits (4 GPG-signed core kits). 100% async written-spec + GPG-signed GitHub PR workflow (no live meetings).
+> Senior Polyglot Systems, Web3 & Custom Model Context Protocol (MCP) Architect (Rust, Go, TypeScript, Python). Former Head of R&D at APECGLOBAL Economic Group (2020–2023). Author of 24+ pull requests merged into international open-source repositories (including decover-tech/kosha#611 zero-dep AsyncKoshaClient merged 2026-11-29 by DecoverAI CEO at b97914250f with 21/21 CI green, Lelu-ai/lelu#185 Go engine MCP tool-definition SHA-256 pinning & 5-layer injection guard merged 2026-11-29 at 5a76dada90, Miracle656/veil#1350 merged 2026-11-28, Lelu-ai/lelu#160 merged into main by founder in 30 minutes with 122/122 tests, Solana Foundation, Anza, Altacon-Labs RevMarket, ZkPayroll, Wraith Protocol, SoroBeacon, and Wayfare), official organization Python SDK PR SendDock/senddock-python#1 (invited by founder, Python 3.9–3.13 CI green), 5 active Official Anthropic MCP Registry & Glama servers, 2 live Apify Store Actors with ready-to-run Task Examples, 3 instant-download Gumroad toolkits ($19–$39), and 6 MIT-licensed defensive engineering GuardKits (4 GPG-signed core kits). 100% async written-spec + GPG-signed GitHub PR workflow (no live meetings).
 
 ## Instant Self-Serve Toolkits (Gumroad — Instant Download, $19–$39)
 
@@ -8,14 +8,15 @@
 - [PACK-02 — n8n SMB Automation Pack ($29)](https://khoapster1.gumroad.com/l/n8n-smb-automation-pack): Import-ready n8n workflow bundle for SMB & agency ops covering idempotent webhook intake, B2B lead enrichment, invoice reconciliation, and dead-letter alerts.
 - [KIT-03 — EAA / WCAG 2.2 Auditor API ($19)](https://khoapster1.gumroad.com/l/eaa-wcag-auditor-api): Self-hosted Docker + FastAPI Directive (EU) 2019/882 & WCAG 2.2 AA accessibility scanner with SSRF guards and unlimited JSON + Markdown compliance reports.
 
-## Core Commercial Engineering Services & 48h Scope Estimator ($65–$350+)
+## Core Commercial Engineering Services & Fixed-Scope Sprints ($65–$450)
 
-- [Interactive 48h Scope & Price Estimator](https://khoaphan.dev/services/#scope-estimator): Instant fixed-scope selector across `48h Starter Slice — $65 (0% Fee Contra)`, `EU EAA/WCAG 2.2 Storefront Fix — $145`, `Custom MCP Server / Python-TS SDK — $165–$280`, and `n8n / VietQR / Zalo OA / CRM Webhook Pipeline — $145–$320`.
+- [Fixed-Scope Backend, Webhook & MCP Sprints](https://khoaphan.dev/services/): Entry flagship sprints (`48h Webhook & API Reliability Fix — $150`, `Custom MCP Server — $145 / $290`, `A2A v1.0 & MCP Security Hardening — $450 / 72h`) with `$0` upfront Pay-on-Green-PR-Pass first-time trials (`$150–$250`) or Contra Escrow, `< 2–4h` initial async reply, and 30-day defect warranty.
+- [48h Webhook & API Reliability Fix — $150](https://khoaphan.dev/webhooks/): Replay-safe idempotency locks, constant-time HMAC verification, bounded retries, and automated `pytest`/`vitest` tests for Stripe, HubSpot, Zapier, and n8n pipelines (`< 2–4h` initial async reply, `$0` upfront Pay-on-Green-PR-Pass).
+- [Custom MCP Servers ($145–$290) & A2A v1.0 Security Hardening ($450)](https://khoaphan.dev/mcp/): Typed Python/TypeScript MCP servers (`stdio`, Streamable HTTP, JSON-RPC 2.0) for Claude Desktop, Cursor, and Windsurf, plus 72h security hardening grounded in `mcp-tool-guard v0.4.0` (`150/150` tests, JWS `agent-card.json` pinning, 5-layer tool-poisoning scan, `x402/AP2` idempotency).
+- [Agency Overnight Overflow Engineering — $150 Trial](https://khoaphan.dev/whitelabel/): NDA-friendly white-label UTC+7 follow-the-sun engineering overflow for HubSpot, n8n, Shopify, and AI agencies (`5pm EST/GMT` ticket -> tested staging PR + 60s walkthrough by `8am`, `< 2–4h` initial async reply).
 - [48h Starter Milestone — $65 (0% Commission Escrow on Contra)](https://contra.com/s/lUkcc27W-48-hour-starter-milestone-2-tool-mcp-api-or-webhook-fix): Bounded 2-tool MCP endpoint, Python/TS SDK slice, webhook idempotency fix, or HTML/ARIA remediation delivered as a test-verified GitHub PR within 48 hours.
-- [Custom MCP Server & Agent-Native CLI Engineering](https://khoaphan.dev/services/#custom-mcp): Production Model Context Protocol (MCP) servers (`stdio`, Streamable HTTP, JSON-RPC 2.0) with Windows Job Objects / POSIX cgroups containment, plus stateful `--json` + Undo/Redo Python CLI harnesses (`CLI-Anything` 7-phase architecture) for desktop suites and internal SaaS APIs (`$145 – $480` fixed packages & `$5,000+` enterprise sprints).
-- [EAA / WCAG 2.2 E-Commerce Accessibility & Checkout Fix Sprint](https://khoaphan.dev/services/#eaa-audit): 48-hour HTML, ARIA, form-label, and mobile checkout compliance remediation for Shopify, WooCommerce, and EU-facing stores under Directive (EU) 2019/882, backed by the live public scanner at https://apify.com/khoaphan/eaa-accessibility-auditor (`$65 – $145`).
-- [Apify Actors, n8n, VietQR, Zalo OA & CRM Webhook Pipelines](https://khoaphan.dev/services/#business-automation): Custom Apify Store scrapers (https://apify.com/khoaphan/b2b-contact-auditor), n8n workflows, VietQR / Zalo OA / CRM webhook pipelines, exact-cent PDF invoice reconciliation, and idempotent auto-fulfillment (`$65 – $320`).
-- [Payment Webhook Idempotency & Smart Contract Audits](https://khoaphan.dev/services/#security-audits): Deterministic `HTTP 402 / x402` nonce guards, Stripe/VietQR TOCTOU race audits, minor-unit integer accounting, and Clarity (`sBTC`) / Stellar Soroban (`wasm32v1-none`) / Solana Anchor smart contract verification.
+- [Vietnam VietQR & SePay Automation Packages (490,000đ – 1,650,000đ)](https://khoaphan.dev/vn/): Self-install `PACK-02`/`KIT-03` (`490.000đ`), 24h Telegram VietQR/SePay Shop Bot (`990.000đ`), and 48h Agency/SMB Haravan/Sapo/Shopify <-> Lark Base/ERP Pilot (`1.650.000đ`, pay after live demo).
+- [Apify Store Public Scanners](https://apify.com/khoaphan/eaa-accessibility-auditor): Live public Apify Actors (`https://apify.com/khoaphan/eaa-accessibility-auditor` & `https://apify.com/khoaphan/b2b-contact-auditor`) with ready-to-run Task Examples.
 - [Printable Senior Engineer CV & Proof-of-Work](https://khoaphan.dev/resume/): Full technical resume, GPG-verified upstream commit hashes, and open-source track record.
 
 ## Recent Verified Upstream Merges & Commercial SDK Deliveries
@@ -47,7 +48,11 @@
 ## Verified Profiles & Direct Async Booking
 
 - Website: https://khoaphan.dev/
-- Services & 48h Scope Estimator: https://khoaphan.dev/services/
+- Fixed-Scope Engineering Sprints: https://khoaphan.dev/services/
+- 48h Webhook & API Reliability Fix ($150): https://khoaphan.dev/webhooks/
+- Custom MCP ($145–$290) & A2A v1.0 Hardening ($450): https://khoaphan.dev/mcp/
+- Agency Overnight Overflow ($150 Trial): https://khoaphan.dev/whitelabel/
+- Vietnam Packages (VietQR): https://khoaphan.dev/vn/
 - Gumroad Instant Self-Serve Toolkits ($19–$39): https://khoapster1.gumroad.com/l/auto-fulfillment-shop-kit | https://khoapster1.gumroad.com/l/n8n-smb-automation-pack | https://khoapster1.gumroad.com/l/eaa-wcag-auditor-api
 - GitHub (`24+` Merged Upstream PRs): https://github.com/khoap1220-hue
 - Contra (`0%` Commission Escrow): https://contra.com/khoa_phan_abmwtndn
