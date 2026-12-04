@@ -2,11 +2,7 @@
   "name": "Khoa Phan — A2A Engineering & Security Practice",
   "description": "Transparent A2A (AI-Orchestrated Senior Engineering) operation delivering 100% written asynchronous execution (Email, GitHub Specs/PRs — zero live meetings) and Code-First PoCs with automated test suites upfront. Author of 32+ merged upstream pull requests across Rust, Go, TypeScript, and Python, creator of mcp-tool-guard v0.6.0 (featured in awesome-a2a), a2a-iq-mcp (8-Dimension A2A Model IQ Benchmark), and 8 Official Anthropic MCP Registry servers, specializing in A2A v1.0.1 and MCP security hardening, 48-hour idempotent webhook remediation, and UTC+7 follow-the-sun white-label engineering sprints.",
   "version": "1.1.0",
-  "homepage": "https://khoaphan.dev/",
   "documentationUrl": "https://khoaphan.dev/a2a-iq/",
-  "repository": "https://github.com/khoap1220-hue/mcp-tool-guard",
-  "license": "MIT",
-  "contact": "khoa@khoaphan.dev",
   "iconUrl": "https://khoaphan.dev/assets/apple-touch-icon.png",
   "provider": {
     "organization": "Khoa Phan Engineering",
@@ -161,8 +157,8 @@
   ],
   "signatures": [
     {
-      "protected": "eyJhbGciOiJFZERTQSIsImN0eSI6ImFwcGxpY2F0aW9uL2EyYS1hZ2VudC1jYXJkK2pzb24iLCJraWQiOiJraG9hcGhhbi1kZXYtZWQyNTUxOS0yMDI2LTEyLXYyIiwidHlwIjoiSk9TRSJ9",
-      "signature": "VhxGdTKb9dz0PVgOMk51oPVJ7Ia13fdsyLtfuja_06pw_hDNvhCL0ID4Zj0V-O29BpCQkULB72UEABbQweu2BA"
+      "protected": "eyJhbGciOiJFZERTQSIsImN0eSI6ImFwcGxpY2F0aW9uL2EyYS1hZ2VudC1jYXJkK2pzb24iLCJraWQiOiJraG9hcGhhbi1kZXYtZWQyNTUxOS0yMDI2LTEyLXYzIiwidHlwIjoiSk9TRSJ9",
+      "signature": "4gdfDL-JNLY3SC_AagBiGbYsnz3iwuqAVumw2jUsBlp7wm6u97o07X9Wm8lnSFGZh1vD4JS25SevZpemjwLnCQ"
     }
   ]
 }

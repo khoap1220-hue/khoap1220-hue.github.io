@@ -3,6 +3,14 @@
     {
       "kty": "OKP",
       "crv": "Ed25519",
+      "kid": "khoaphan-dev-ed25519-2026-12-v3",
+      "use": "sig",
+      "alg": "EdDSA",
+      "x": "ObJQtN4bAh-lUQA-ZRamrZARZtKvPGmRcnwiCUpuKvo"
+    },
+    {
+      "kty": "OKP",
+      "crv": "Ed25519",
       "kid": "khoaphan-dev-ed25519-2026-12-v2",
       "use": "sig",
       "alg": "EdDSA",
