@@ -186,7 +186,7 @@
       hero_h1_html:
         "Building on <em>distributed systems</em>, <em>cryptography</em>, and <em>custom MCP</em> — verified in public code.",
       hero_lead:
-        "Former Head of R&D at APECGLOBAL (2020–2023), now independent systems & AI architect — backed by 32+ merged upstream pull requests (incl. datalayer/fasta2a#69/#70, hybroai/a2a-adapter#113, ai-boost/awesome-a2a#310, decover-tech/kosha#611, Lelu-ai/lelu#185 & #160, Miracle656/veil#1350, solana-foundation#760), flagship mcp-tool-guard v0.6.0, 7 Official Anthropic MCP Registry servers, 3 Apify Store Auditors, and 6 MIT guardkits.",
+        "Former Head of R&D at APECGLOBAL (2020–2023), now independent systems & AI architect — backed by 32+ merged upstream pull requests (incl. datalayer/fasta2a#69/#70, hybroai/a2a-adapter#113, ai-boost/awesome-a2a#310, decover-tech/kosha#611, Lelu-ai/lelu#185 & #160, Miracle656/veil#1350, solana-foundation#760), flagship mcp-tool-guard v0.6.0, a2a-iq-mcp, 8 Official Anthropic MCP Registry servers, 3 Apify Store Auditors, and 6 MIT guardkits.",
       cta_proof: "Inspect Verified Proof",
       cta_writing: "Read Engineering Notes",
       cta_arcade: "3D Arcade",
@@ -248,9 +248,9 @@
       f_ts: "TypeScript & Node",
       f_open: "Open In Review",
       sec_kits_kicker: "02 // OPEN-SOURCE PACKAGES, OFFICIAL REGISTRIES & GUARDKITS",
-      sec_kits_h2: "Flagship A2A/MCP Security, 7 Registry Servers & 6 MIT Guardkits",
+      sec_kits_h2: "Flagship A2A/MCP Security, 8 Registry Servers & 6 MIT Guardkits",
       sec_kits_desc:
-        "Zero-dependency security tooling featured in awesome-a2a (716+ ⭐), 7 active Official Anthropic MCP Registry & Glama servers, 3 public Apify Store Auditors, and 6 MIT-licensed repositories (4 GPG-signed core guardkits).",
+        "Zero-dependency security tooling featured in awesome-a2a (716+ ⭐), 8 active Official Anthropic MCP Registry & Glama servers (.mcpb hub at /a2a-iq/), 3 public Apify Store Auditors, and 6 MIT-licensed repositories (4 GPG-signed core guardkits).",
       sec_prod_kicker: "03 // PROPRIETARY PLATFORMS & INTERACTIVE CRAFT",
       sec_prod_h2: "Custom MCP Suites, Agent CLIs & 3D Web",
       sec_prod_desc:
@@ -324,7 +324,7 @@
       hero_h1_html:
         "Xây dựng <em>hệ thống phân tán</em>, <em>mật mã học</em> và <em>Custom MCP</em> — kiểm chứng trên mã nguồn mở.",
       hero_lead:
-        "Cựu Trưởng Phòng R&D tại APECGLOBAL (2020–2023), hiện là kiến trúc sư hệ thống & AI độc lập — với 32+ PR đã merge tại các dự án quốc tế (gồm datalayer/fasta2a#69/#70, hybroai/a2a-adapter#113, ai-boost/awesome-a2a#310, decover-tech/kosha#611, Lelu-ai/lelu#185 & #160, Miracle656/veil#1350, solana-foundation#760), gói chủ lực mcp-tool-guard v0.6.0, 7 máy chủ trên Official Anthropic MCP Registry, 3 Apify Auditors và 6 kho MIT.",
+        "Cựu Trưởng Phòng R&D tại APECGLOBAL (2020–2023), hiện là kiến trúc sư hệ thống & AI độc lập — với 32+ PR đã merge tại các dự án quốc tế (gồm datalayer/fasta2a#69/#70, hybroai/a2a-adapter#113, ai-boost/awesome-a2a#310, decover-tech/kosha#611, Lelu-ai/lelu#185 & #160, Miracle656/veil#1350, solana-foundation#760), gói chủ lực mcp-tool-guard v0.6.0, a2a-iq-mcp, 8 máy chủ trên Official Anthropic MCP Registry, 3 Apify Auditors và 6 kho MIT.",
       cta_proof: "Xem Bằng chứng Thực chiến",
       cta_writing: "Đọc Bài Kỹ thuật",
       cta_arcade: "Game 3D",
@@ -386,9 +386,9 @@
       f_ts: "TypeScript & Node",
       f_open: "Đang chờ Review",
       sec_kits_kicker: "02 // GÓI MÃ NGUỒN MỞ, REGISTRY CHÍNH THỨC & GUARDKITS",
-      sec_kits_h2: "Bảo mật A2A/MCP Chủ lực, 7 Registry Server & 6 Kho MIT",
+      sec_kits_h2: "Bảo mật A2A/MCP Chủ lực, 8 Registry Server & 6 Kho MIT",
       sec_kits_desc:
-        "Bộ bảo mật 0 phụ thuộc được vinh danh trên awesome-a2a (716+ ⭐), 7 máy chủ Official Anthropic MCP Registry & Glama, 3 Apify Store Auditors và 6 kho mã nguồn mở MIT (4 guardkits ký số GPG).",
+        "Bộ bảo mật 0 phụ thuộc được vinh danh trên awesome-a2a (716+ ⭐), 8 máy chủ Official Anthropic MCP Registry & Glama (cổng .mcpb tại /a2a-iq/), 3 Apify Store Auditors và 6 kho mã nguồn mở MIT (4 guardkits ký số GPG).",
       sec_prod_kicker: "03 // NỀN TẢNG VẬN HÀNH & TRẢI NGHIỆM TƯƠNG TÁC",
       sec_prod_h2: "Bộ Custom MCP, Agent CLI & 3D Web",
       sec_prod_desc:
@@ -480,6 +480,7 @@ VERIFIED OPEN-SOURCE & PRODUCTION HIGHLIGHTS:
     { group: "Articles", title: "Zero-Zombie MCP Servers & Sub-210ms TCP Recovery", viTitle: "Zero-Zombie MCP Servers & Tự phục hồi TCP RST dưới 210ms", kw: "bài viết mcp windows job object socket tiến trình", sub: "10 MIN • MCP", url: "writing/zero-zombie-mcp-servers/" },
     { group: "Articles", title: "Stopping 20x Concurrent Payment Webhook Storms with WAL Locks", viTitle: "Chặn Bão 20x Webhook Thanh toán Đồng thời bằng Khóa In-Flight & WAL", kw: "bài viết thanh toán fintech webhook idempotency wal", sub: "9 MIN • FINTECH", url: "writing/idempotent-webhook-wal/" },
     { group: "Articles", title: "RFC 4506 Binary Stellar XDR Verification & Cross-Chunk SSE DLP", viTitle: "Xác thực Mật mã Stellar XDR (RFC 4506) & Chống Rò rỉ Bí mật SSE", kw: "bài viết mật mã học bảo mật xdr sse dlp jpy", sub: "11 MIN • CRYPTO", url: "writing/soroban-xdr-and-sse-dlp/" },
+    { group: "Pages", title: "A2A IQ Playground & 1-Click .mcpb Hub (8 Servers • IQ 60–160)", viTitle: "Phòng Thử nghiệm A2A Model IQ (60–160) & Cổng Tải .mcpb (8 Server)", kw: "a2a iq benchmark mcpb claude desktop cursor jcs jwks ed25519 radar", sub: "/a2a-iq/", url: "a2a-iq/" },
     { group: "Pages", title: "Index — Flagship Engineering Hub", viTitle: "Trang chủ — Trung tâm Bằng chứng & Kiến trúc", kw: "trang chủ home index bằng chứng", sub: "/", url: "" },
     { group: "Pages", title: "Resume / CV — Printable Senior Engineer Sheet & PDF", viTitle: "Hồ sơ CV — Bản in A4 & Tải PDF Kỹ sư Senior", kw: "hồ sơ cv resume tuyển dụng pdf a4", sub: "/resume/", url: "resume/" },
     { group: "Pages", title: "Now — Current Focus & Availability", viTitle: "Hiện tại (/now) — Trọng tâm & Lịch nhận dự án", kw: "hiện tại đang làm gì trạng thái lịch", sub: "/now/", url: "now/" },
