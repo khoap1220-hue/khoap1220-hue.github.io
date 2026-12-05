@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="dark" data-root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>(function(){try{var t=localStorage.getItem("kp_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);try{if(localStorage.getItem("kp_motion")==="off")document.documentElement.classList.add("motion-reduced");}catch(_){}}catch(e){}})();</script>
+  <title>日本企業・開発チーム向け A2A v1.0.1 / MCP セキュリティ監査・カスタムMCP開発 — Khoa Phan (khoaphan.dev/jp)</title>
+  <meta name="description" content="完全非同期・テキスト完結型開発（ビデオ会議ゼロ / 仕様書・検証済みPR駆動）。JST（UTC+9）と2時間差のリアルタイム日中稼働で、カスタムMCPサーバー構築（$145〜$290）および A2A v1.0.1 / MCP セキュリティ監査・RFC 8785 JCS / Ed25519 署名検証（$450・72時間）を提供。37件以上のOSSマージ実績・12個のAnthropic公式MCPレジストリ登録サーバー。" />
+  <meta name="author" content="Khoa Phan (Phan Đăng Khoa)" />
+  <meta name="theme-color" content="#0B1014" />
+  <link rel="canonical" href="https://khoaphan.dev/jp/" />
+  <link rel="alternate" hreflang="ja" href="https://khoaphan.dev/jp/" />
+  <link rel="alternate" hreflang="en" href="https://khoaphan.dev/services/" />
+  <link rel="alternate" hreflang="vi" href="https://khoaphan.dev/vn/" />
+  <link rel="alternate" hreflang="x-default" href="https://khoaphan.dev/services/" />
+  <link rel="alternate" type="application/rss+xml" title="Khoa Phan Engineering Notes &amp; A2A Wiki (RSS)" href="https://khoaphan.dev/rss.xml" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:url" content="https://khoaphan.dev/jp/" />
+  <meta property="og:title" content="日本企業・開発チーム向け A2A v1.0.1 / MCP セキュリティ監査・カスタムMCP開発 — Khoa Phan" />
+  <meta property="og:description" content="完全非同期・テキスト完結型開発（ビデオ会議ゼロ / 仕様書・検証済みPR駆動）。JST（UTC+9）と2時間差のリアルタイム日中稼働・37件以上のOSSマージ実績・12個のAnthropic公式MCPレジストリ登録サーバー。" />
+  <meta property="og:image" content="https://khoaphan.dev/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@KPhan407" />
+  <meta name="twitter:title" content="A2A v1.0.1 / MCP セキュリティ監査・カスタムMCP開発（日本企業向け）— Khoa Phan" />
+  <meta name="twitter:description" content="JST（UTC+9）と2時間差のリアルタイム日中稼働 • 37件以上のOSSマージ実績 • 12個のAnthropic公式MCPレジストリ登録サーバー • CI通過後払い対応。" />
+  <meta name="twitter:image" content="https://khoaphan.dev/og-image.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/main.css" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://khoaphan.dev/jp/#webpage",
+      "url": "https://khoaphan.dev/jp/",
+      "name": "日本企業・開発チーム向け A2A v1.0.1 / MCP セキュリティ監査・カスタムMCP開発 — Khoa Phan",
+      "inLanguage": "ja",
+      "description": "完全非同期・テキスト完結型開発（ビデオ会議ゼロ / 仕様書・検証済みPR駆動）。JST（UTC+9）と2時間差のリアルタイム日中稼働でカスタムMCPサーバー開発および A2A v1.0.1 / MCP セキュリティ監査・RFC 8785 JCS / Ed25519 署名検証を提供。",
+      "datePublished": "2026-12-05",
+      "dateModified": "2026-12-05",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Khoa Phan Engineering",
+        "url": "https://khoaphan.dev/"
+      }
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://khoaphan.dev/jp/#service",
+      "name": "Khoa Phan — A2A v1.0.1 & MCP Security Engineering (Japan / APAC Desk)",
+      "url": "https://khoaphan.dev/jp/",
+      "image": "https://khoaphan.dev/og-image.png",
+      "email": "mailto:khoa@khoaphan.dev",
+      "priceRange": "$145 - $1,500 USD",
+      "areaServed": ["JP", "SG", "AU", "KR"],
+      "availableLanguage": ["en", "ja", "vi"],
+      "founder": {
+        "@type": "Person",
+        "name": "Khoa Phan",
+        "alternateName": "Phan Đăng Khoa",
+        "url": "https://khoaphan.dev/",
+        "jobTitle": "Polyglot Systems, A2A v1.0.1 & Custom MCP Security Architect",
+        "description": "Former Head of R&D at APECGLOBAL Economic Group (2020-2023). Author of mcp-tool-guard v0.7.0, a2a-iq-mcp, 37+ merged upstream PRs, and 12 Official Anthropic MCP Registry servers."
+      }
+    }
+  ]
+}
+  </script>
+
+  <style>
+    body {
+      font-family: "Inter", "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      font-feature-settings: "palt" 1;
+    }
+    .editorial-h1, .editorial-h2, h2, h3, .card-title {
+      font-family: "Space Grotesk", "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+      line-height: 1.32;
+    }
+    .jp-pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 28px;
+      align-items: stretch;
+    }
+    .jp-tier-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      box-shadow: var(--shadow-card);
+      transition: border-color var(--dur-std) var(--ease), transform var(--dur-std) var(--ease);
+    }
+    .jp-tier-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+    .jp-tier-featured {
+      border-color: rgba(51, 246, 246, 0.48);
+      background: linear-gradient(180deg, rgba(51, 246, 246, 0.05) 0%, var(--bg-surface) 38%);
+    }
+    [data-theme="light"] .jp-tier-featured {
+      border-color: rgba(14, 116, 144, 0.45);
+      background: linear-gradient(180deg, rgba(14, 116, 144, 0.06) 0%, var(--bg-surface) 38%);
+    }
+    .jp-price-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .jp-price-usd {
+      font-family: var(--font-display);
+      font-size: 1.82rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--accent);
+    }
+    .jp-price-jpy {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .jp-guarantee-banner {
+      margin-top: 24px;
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(16, 185, 129, 0.36);
+      background: var(--verified-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .jp-guarantee-text {
+      font-size: 0.93rem;
+      color: var(--text-primary);
+      line-height: 1.65;
+      max-width: 790px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .jp-cta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+    }
+    .jp-cta-stack .btn {
+      width: 100%;
+      white-space: normal;
+      text-align: center;
+      line-height: 1.4;
+      padding: 10px 14px;
+      height: auto;
+    }
+    .jp-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+    .jp-step-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .jp-step-num {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .jp-proof-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+    }
+    .jp-arch-table-wrap {
+      margin-top: 24px;
+      overflow-x: auto;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+    }
+    .jp-arch-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      line-height: 1.55;
+    }
+    .jp-arch-table th,
+    .jp-arch-table td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
+      overflow-wrap: anywhere;
+    }
+    .jp-arch-table th {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--accent);
+      background: var(--bg-elevated);
+      letter-spacing: 0.03em;
+    }
+    .jp-arch-table tr:last-child td {
+      border-bottom: none;
+    }
+    .jp-brief-box {
+      background: var(--bg-surface);
+      border: 1px solid rgba(51, 246, 246, 0.36);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-top: 24px;
+      box-shadow: var(--shadow-card);
+    }
+    [data-theme="light"] .jp-brief-box {
+      border-color: rgba(14, 116, 144, 0.36);
+    }
+    .jp-brief-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .jp-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .jp-chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 4px 10px;
+      border-radius: 5px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      font-family: var(--font-mono);
+      font-size: 0.77rem;
+      color: var(--accent);
+      overflow-wrap: anywhere;
+    }
+    .jp-chip:hover {
+      border-color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    @media (max-width: 980px) {
+      .jp-pricing-grid,
+      .jp-steps-grid,
+      .jp-proof-grid,
+      .jp-brief-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .jp-arch-table,
+      .jp-arch-table thead,
+      .jp-arch-table tbody,
+      .jp-arch-table tr,
+      .jp-arch-table td {
+        display: block;
+        width: 100%;
+      }
+      .jp-arch-table thead {
+        display: none;
+      }
+      .jp-arch-table tr {
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+      .jp-arch-table td {
+        padding: 4px 0;
+        border-bottom: none;
+      }
+    }
+    @media (max-width: 480px) {
+      .editorial-h1, .metric-card, .status-pill, .tag, .jp-guarantee-text {
+        overflow-wrap: anywhere;
+        word-break: break-word;
+        min-width: 0;
+      }
+      .status-pill, .tag {
+        max-width: 100%;
+        white-space: normal;
+        height: auto;
+        line-height: 1.35;
+      }
+      .jp-tier-card,
+      .jp-brief-box {
+        padding: 18px 14px;
+      }
+      .hero-cta-row .btn {
+        white-space: normal;
+        height: auto;
+        padding: 10px 14px;
+        line-height: 1.4;
+        flex: 1 1 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">メインコンテンツへ移動</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-lockup" href="../" aria-label="Khoa Phan ホーム">
+        <img class="brand-mark" src="../assets/logo-kp-mark.svg" alt="KP ロゴマーク" width="34" height="34" />
+        <span class="brand-name">
+          <span class="brand-title">Khoa Phan</span>
+          <span class="brand-sub">khoaphan.dev/jp</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="メインナビゲーション">
+        <a class="nav-link" href="../">ホーム</a>
+        <a class="nav-link" href="../services/">Services (EN)</a>
+        <a class="nav-link active" href="./">日本向け案内</a>
+        <a class="nav-link" href="../a2a-wiki/">A2A Wiki</a>
+        <a class="nav-link" href="../a2a-iq/">A2A IQ</a>
+        <a class="nav-link" href="../writing/">技術記事</a>
+        <a class="nav-link" href="../resume/">経歴書</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" data-open-cmdk aria-label="サイト内検索 (Ctrl+K)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="kbd-hint">⌘K</span>
+        </button>
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="テーマ切り替え"><span data-theme-label>PAPER</span></button>
+        <a class="btn btn-primary btn-sm header-cta-desktop" href="#jp-scope-intake">仕様相談（無料）</a>
+        <button type="button" id="mobile-menu-toggle" class="icon-btn mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="モバイルメニューを開く">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-drawer" class="mobile-drawer" aria-label="モバイルナビゲーション">
+      <a class="nav-link" href="../">ホーム (Index)</a>
+      <a class="nav-link" href="../services/">Services (English)</a>
+      <a class="nav-link active" href="./">日本企業向け A2A / MCP 開発</a>
+      <a class="nav-link" href="../a2a-wiki/">A2A v1.0.1 プロトコル辞典</a>
+      <a class="nav-link" href="../a2a-iq/">A2A IQ ベンチマーク &amp; .mcpb</a>
+      <a class="nav-link" href="../writing/">技術記事アーカイブ</a>
+      <a class="nav-link" href="../resume/">経歴書 / Resume PDF</a>
+      <a class="btn btn-primary" style="margin-top:8px;" href="#jp-scope-intake">テキスト仕様書を送る</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-eyebrow">
+          <span class="status-pill"><span class="status-dot"></span><span>JST（UTC+9）と2時間差のリアルタイム日中稼働</span></span>
+          <span class="tag tag-accent">完全非同期・テキスト完結型開発（ビデオ会議ゼロ / 仕様書・検証済みPR駆動）</span>
+        </div>
+
+        <h1 class="editorial-h1" style="max-width:940px;">
+          日本企業・AI開発チーム向け <em>A2A v1.0.1 / MCP セキュリティ監査</em>・<em>カスタムMCPサーバー</em> &amp; <em>冪等Webhook基盤</em> 実装パートナー
+        </h1>
+
+        <p class="hero-lead" style="max-width:820px;">
+          東京・大阪・福岡のプロダクト開発組織、AIスタートアップ、SIer・開発エージェンシー向けに、<strong>A2A v1.0.1 / MCP セキュリティ監査・RFC 8785 JCS / Ed25519 署名検証</strong>、型安全なカスタムMCPサーバー構築、および決済・業務Webhookの二重実行防止を固定スコープで提供します。担当エンジニアの <strong>Khoa Phan</strong>（元 APECGLOBAL 経済グループ R&amp;D部門責任者 2020–2023）はベトナム（UTC+7）拠点のため、<strong>日本標準時（JST / UTC+9）とわずか2時間差で平日の日中コアタイム（11:00〜19:00 JST）が完全に重なり</strong>、初回非同期レスポンスは <strong>2〜4時間以内</strong> にお返しします。
+        </p>
+
+        <div class="hero-cta-row">
+          <a class="btn btn-primary" href="#jp-packages">固定スコープ料金プランを見る ↓</a>
+          <a class="btn btn-secondary" href="#jp-oss-proof">37件以上のOSSマージ実績を確認</a>
+          <a class="btn btn-secondary" href="../a2a-iq/">A2A IQ 診断 &amp; .mcpb ハブ →</a>
+          <a class="btn btn-ghost" href="../services/">English Scope ($145+) →</a>
+        </div>
+
+        <div class="metrics-strip" aria-label="公開コードで検証可能なエンジニアリング実績">
+          <div class="metric-card">
+            <div class="metric-val">37+ PR</div>
+            <div class="metric-label">37件以上のOSSマージ実績</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">12 MCP</div>
+            <div class="metric-label">12個のAnthropic公式MCPレジストリ登録サーバー</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">時差 2h</div>
+            <div class="metric-label">JST（UTC+9）と2時間差の日中稼働</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">48–72h</div>
+            <div class="metric-label">検証済みPR納品 + 30日間保証</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 // 固定スコープ 3プラン -->
+    <section id="jp-packages" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">01 // FIXED-SCOPE PACKAGES FOR JAPAN &amp; APAC TEAMS</div>
+            <h2>明朗な固定スコープ 3プラン — <em>CI通過後払い &amp; Contraエスクロー対応</em></h2>
+            <p class="section-desc" style="max-width:800px;">
+              すべての開発・監査は<strong>完全非同期・テキスト完結型開発（ビデオ会議ゼロ / 仕様書・検証済みPR駆動）</strong>で進行します。英語または日本語でのテキスト仕様やり取りに対応し、成果物は自動テスト（<code>pytest</code> / <code>vitest</code> / <code>cargo test</code>）および60〜120秒の動作確認キャプチャ動画とセットで GitHub PR にて納品します。
+            </p>
+          </div>
+        </div>
+
+        <div class="jp-pricing-grid">
+          <!-- Plan 1: Custom MCP Server -->
+          <article class="jp-tier-card" id="plan-custom-mcp">
+            <div class="card-top">
+              <div>
+                <h3 class="card-title">1. カスタム MCP サーバー構築</h3>
+                <div class="card-subtitle">Claude Desktop / Cursor / 社内API連携 • 2〜5営業日</div>
+              </div>
+              <span class="tag tag-verified">後払いトライアル可</span>
+            </div>
+            <div class="jp-price-row">
+              <span class="jp-price-usd">$145 / $290</span>
+              <span class="jp-price-jpy">USD（目安 約2.2万〜4.4万円）</span>
+            </div>
+            <p class="card-body">
+              貴社 SaaS API・社内DB・業務ツールを Claude Desktop、Cursor、Windsurf、または自社AIエージェントから安全に呼び出せる本番仕様の Python / TypeScript 製 MCP サーバーを実装します。
+            </p>
+            <ul class="check-list">
+              <li><span><code>stdio</code> または Streamable HTTP トランスポート対応、厳密な JSON-Schema 入力検証と未知パラメータ拒否</span></li>
+              <li><span>マルチテナント冪等キー設計（<code>tenant_id, token_id, tool_name, client_key</code>）およびゾンビプロセス防止ガード</span></li>
+              <li><span>オフライン疎通テスト一式・<code>.mcpb v0.3</code> マニフェスト対応・導入手順書・30日間の不具合保証</span></li>
+            </ul>
+            <div class="jp-cta-stack">
+              <a class="btn btn-primary" href="#jp-scope-intake" data-select-pkg="mcp_290">このプランで仕様相談する ↓</a>
+              <a class="btn btn-secondary" href="https://contra.com/s/Ll3krLoU-custom-mcp-server-for-claude-desktop-cursor-and-ai-agents" target="_blank" rel="noopener noreferrer">Contra エスクローで発注（手数料0%）↗</a>
+            </div>
+          </article>
+
+          <!-- Plan 2: A2A v1.0.1 / MCP Security Hardening -->
+          <article class="jp-tier-card jp-tier-featured" id="plan-a2a-security">
+            <div class="card-top">
+              <div>
+                <h3 class="card-title">2. A2A v1.0.1 / MCP セキュリティ監査</h3>
+                <div class="card-subtitle">RFC 8785 JCS / Ed25519 署名検証 • 72時間スプリント</div>
+              </div>
+              <span class="tag tag-accent">エンタープライズ推奨</span>
+            </div>
+            <div class="jp-price-row">
+              <span class="jp-price-usd">$450</span>
+              <span class="jp-price-jpy">USD（目安 約6.8万円 • 72h納品）</span>
+            </div>
+            <p class="card-body">
+              <code>awesome-a2a</code>（716+ ⭐）掲載の <code>mcp-tool-guard v0.7.0</code> および <code>a2a-card-guard</code> 作者本人が、マルチエージェント基盤・MCPツールの脆弱性を診断し、修正PRと回帰テストまで一貫納品します。
+            </p>
+            <ul class="check-list">
+              <li><span><strong>A2A v1.0.1 / MCP セキュリティ監査・RFC 8785 JCS / Ed25519 署名検証</strong>：<code>/.well-known/agent-card.json</code> の JWKS 鍵ローテーションと <code>S4-REJECT-005</code> 二重ケース密輸ブロック</span></li>
+              <li><span>5層プロンプトインジェクション／ツール定義改ざん（Rug-Pull）検知、SSRF Webhook 検証、既知11件のMCP/A2A SDK CVE スキャン</span></li>
+              <li><span><code>A2A → MCP</code> 権限減衰（Scope Attenuation）・<code>x402 / AP2</code> 整数単位決済キャップの実装PRと CI 自動ゲート構築</span></li>
+            </ul>
+            <div class="jp-cta-stack">
+              <a class="btn btn-primary" href="#jp-scope-intake" data-select-pkg="a2a_450">72h セキュリティ監査を相談する ↓</a>
+              <a class="btn btn-secondary" href="../a2a-wiki/">A2A v1.0.1 技術仕様Wiki（全6章）→</a>
+            </div>
+          </article>
+
+          <!-- Plan 3: Idempotent Webhook & Agency White-Label -->
+          <article class="jp-tier-card" id="plan-webhook-whitelabel">
+            <div class="card-top">
+              <div>
+                <h3 class="card-title">3. 冪等 Webhook 改修 / NDA 開発支援</h3>
+                <div class="card-subtitle">決済重複防止・SIer / 開発会社向け外注 • 48h</div>
+              </div>
+              <span class="tag tag-verified">48H パイロット</span>
+            </div>
+            <div class="jp-price-row">
+              <span class="jp-price-usd">$150 – $250</span>
+              <span class="jp-price-jpy">USD（目安 約2.3万〜3.8万円）</span>
+            </div>
+            <p class="card-body">
+              Stripe・決済API・EC／基幹連携の Webhook 再送バーストによる二重計上バグの根治、または日本の受託開発会社・AIエージェンシー向けの NDA 準拠ホワイトレーベル実装スプリントです。
+            </p>
+            <ul class="check-list">
+              <li><span><code>SELECT-then-INSERT</code> 競合を排除する <code>INSERT ... ON CONFLICT</code> + SQLite WAL / PostgreSQL アトミック排他ロックと HMAC 署名検証</span></li>
+              <li><span>JST 夕方にチケット共有 → 翌営業日午前までに単体テスト通過済み PR と 60秒解説動画を納品する高速サイクル</span></li>
+              <li><span>初回トライアル（$145〜$250）は <strong>着手金 $0・CIおよび単体テスト通過確認後の後払い</strong> に対応</span></li>
+            </ul>
+            <div class="jp-cta-stack">
+              <a class="btn btn-primary" href="#jp-scope-intake" data-select-pkg="pilot_150">48h パイロットを相談する ↓</a>
+              <a class="btn btn-secondary" href="https://contra.com/s/lUkcc27W-48-hour-starter-milestone-2-tool-mcp-api-or-webhook-fix" target="_blank" rel="noopener noreferrer">Contra 48h マイルストーン ($65〜) ↗</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="jp-guarantee-banner" role="note" aria-label="品質保証および支払い条件">
+          <div class="jp-guarantee-text">
+            <strong>発注リスク最小化ポリシー（Pay-on-Green-PR-Pass）：</strong> 初回スモールトライアル（$145〜$250）では着手金不要。事前に合意した入出力仕様・単体テスト・CIチェックがすべてグリーンになったことを確認いただいてから、<strong>Contra エスクロー（クレジットカード / 請求書対応・手数料0%）</strong> または国際決済にてご精算いただけます。全納品物に30日間の無償バグ修正保証が付帯します。
+          </div>
+          <span class="tag tag-verified">初回レスポンス 2〜4時間</span>
+        </div>
+
+        <div class="jp-steps-grid" aria-label="完全非同期4ステップ進行フロー">
+          <div class="jp-step-card">
+            <div class="jp-step-num">STEP 01 // テキスト共有</div>
+            <h3 class="card-title" style="font-size:1rem;">課題・対象URLの送付</h3>
+            <p class="card-body" style="margin-top:6px;">対象リポジトリやAPI仕様、期待する動作をテキストで送信。日程調整やビデオ会議は一切不要です。</p>
+          </div>
+          <div class="jp-step-card">
+            <div class="jp-step-num">STEP 02 // 2〜4時間以内</div>
+            <h3 class="card-title" style="font-size:1rem;">固定見積・受入条件の確定</h3>
+            <p class="card-body" style="margin-top:6px;">JST 日中帯に1ページの明確な作業範囲（SOW）、テスト項目、固定金額と納期をご提示します。</p>
+          </div>
+          <div class="jp-step-card">
+            <div class="jp-step-num">STEP 03 // 48〜72時間</div>
+            <h3 class="card-title" style="font-size:1rem;">検証済みPR + 動画納品</h3>
+            <p class="card-body" style="margin-top:6px;">クリーンな差分コード、自動回帰テスト、および60〜120秒の動作確認スクリーンキャストを提出します。</p>
+          </div>
+          <div class="jp-step-card">
+            <div class="jp-step-num">STEP 04 // 検収・保証</div>
+            <h3 class="card-title" style="font-size:1rem;">CI通過確認後にご精算</h3>
+            <p class="card-body" style="margin-top:6px;">貴社環境でのテスト通過を確認後にエスクロー解放または後払い精算。納品後30日間の不具合保証付き。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 // 公開OSS実績・セキュリティ技術基盤 -->
+    <section id="jp-oss-proof" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">02 // VERIFIED UPSTREAM PROOF-OF-WORK &amp; PROTOCOL ARCHITECTURE</div>
+            <h2>公開コードで今すぐ検証できる <em>実績とセキュリティ設計基準</em></h2>
+            <p class="section-desc" style="max-width:800px;">
+              抽象的な自己PRではなく、世界中のOSSメンテナー・創業者によってレビュー＆マージされた実コードと、公開稼働中の公式レジストリ登録パッケージが技術品質の証明です。
+            </p>
+          </div>
+        </div>
+
+        <div class="jp-proof-grid">
+          <article class="card">
+            <div class="card-top">
+              <div>
+                <h3 class="card-title">37件以上のOSSマージ実績（Python / Go / Rust / TS）</h3>
+                <div class="card-subtitle">GitHub @khoap1220-hue にて全コミット・CIログを公開中</div>
+              </div>
+              <span class="tag tag-verified">37+ MERGED</span>
+            </div>
+            <p class="card-body">
+              A2A / MCP エコシステムの主要リポジトリにて <strong>37件以上のOSSマージ実績</strong> を保有。<code>datalayer/fasta2a#69/#70/#71</code>（JSON-RPC 2.0 異常系ハンドリング・Worker例外ロギング）、<code>hybroai/a2a-adapter#113/#115</code> および <code>hybroai/hybro#315</code>（CLI引数インジェクション防止・認証情報リダクション）、<code>Lelu-ai/lelu#185</code>（Go製 MCP ツール定義 SHA-256 ピン留め＆5層インジェクション検知）、<code>Softeria/ms-365-mcp-server#868</code>（<code>--strict-params</code> 実装）、<code>solana-foundation#760</code> など多言語で本番マージ済みです。
+            </p>
+            <div class="jp-chip-row">
+              <a class="jp-chip" href="https://github.com/hybroai/hybro/pull/315" target="_blank" rel="noopener noreferrer">hybroai/hybro#315 ↗</a>
+              <a class="jp-chip" href="https://github.com/datalayer/fasta2a/pull/69" target="_blank" rel="noopener noreferrer">datalayer/fasta2a#69 ↗</a>
+              <a class="jp-chip" href="https://github.com/hybroai/a2a-adapter/pull/113" target="_blank" rel="noopener noreferrer">hybroai/a2a-adapter#113 ↗</a>
+              <a class="jp-chip" href="https://github.com/Lelu-ai/lelu/pull/185" target="_blank" rel="noopener noreferrer">Lelu-ai/lelu#185 ↗</a>
+              <a class="jp-chip" href="https://github.com/Softeria/ms-365-mcp-server/pull/868" target="_blank" rel="noopener noreferrer">ms-365-mcp-server#868 ↗</a>
+              <a class="jp-chip" href="https://github.com/decover-tech/kosha/pull/611" target="_blank" rel="noopener noreferrer">decover-tech/kosha#611 ↗</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <div>
+                <h3 class="card-title">12個のAnthropic公式MCPレジストリ登録サーバー</h3>
+                <div class="card-subtitle">mcp-tool-guard v0.7.0 • a2a-iq-mcp • .mcpb v0.3 バンドル</div>
+              </div>
+              <span class="tag tag-accent">OFFICIAL REGISTRY</span>
+            </div>
+            <p class="card-body">
+              <strong>12個のAnthropic公式MCPレジストリ登録サーバー</strong> および Glama 公開サーバーを設計・運用。ゼロ依存のセキュリティ監査パッケージ <code>mcp-tool-guard v0.7.0</code>（<code>ai-boost/awesome-a2a#310</code>・<code>TensorBlock/awesome-mcp-servers#8082</code> 掲載）と、8軸でエージェントの防御力を定量測定する <code>a2a-iq-mcp</code>、3種の公開 Apify Store Auditor を開発しています。
+            </p>
+            <div class="jp-chip-row">
+              <a class="jp-chip" href="https://github.com/khoap1220-hue/mcp-tool-guard" target="_blank" rel="noopener noreferrer">mcp-tool-guard v0.7.0 ↗</a>
+              <a class="jp-chip" href="../a2a-iq/">A2A IQ &amp; 12 .mcpb Hub →</a>
+              <a class="jp-chip" href="../a2a-wiki/agent-card-jws-rfc8785/">RFC 8785 JCS 署名解説 →</a>
+              <a class="jp-chip" href="https://khoaphan.dev/.well-known/agent-card.json" target="_blank" rel="noopener noreferrer">署名済み agent-card.json ↗</a>
+              <a class="jp-chip" href="https://github.com/khoap1220-hue/ts-idempotent-webhook-guard" target="_blank" rel="noopener noreferrer">Webhook Guard (MIT) ↗</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="jp-arch-table-wrap" aria-label="日本企業向け開発・セキュリティ品質基準マトリクス">
+          <table class="jp-arch-table">
+            <thead>
+              <tr>
+                <th>監査・実装レイヤー</th>
+                <th>適用する技術標準・防御メカニズム</th>
+                <th>納品エビデンス</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>コミュニケーション・稼働体制</strong></td>
+                <td>完全非同期・テキスト完結型開発（ビデオ会議ゼロ / 仕様書・検証済みPR駆動）。JST（UTC+9）と2時間差のリアルタイム日中稼働（初回返信 2〜4時間以内）。</td>
+                <td>書面SOW・GitHub PR・60〜120秒実演動画</td>
+              </tr>
+              <tr>
+                <td><strong>AgentCard 暗号署名・真正性</strong></td>
+                <td>A2A v1.0.1 / MCP セキュリティ監査・RFC 8785 JCS / Ed25519 署名検証、JWKS 鍵ローテーション、<code>S4-REJECT-005</code> ProtoJSON 二重ケース密輸遮断。</td>
+                <td>WebCrypto / Python 検証テスト &amp; JWS 証明書</td>
+              </tr>
+              <tr>
+                <td><strong>MCP ツール境界・CVE対策</strong></td>
+                <td>SHA-256 ツール定義ピン留め、5層プロンプトインジェクション検知、SSRF プライベートIP遮断、既知11件のSDK CVE検査。</td>
+                <td><code>mcp-tool-guard</code> JSON監査レポート &amp; CI YAML</td>
+              </tr>
+              <tr>
+                <td><strong>決済・Webhook 冪等性</strong></td>
+                <td><code>(tenant_id, token_id, tool_name, client_key)</code> 4タプル主キー、<code>x402 / AP2</code> 整数マイナー単位計算（IEEE-754 浮動小数点誤差ゼロ）。</td>
+                <td>並列20リクエスト負荷・重複ゼロ自動テスト</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 // 15秒 テキスト仕様書ジェネレーター -->
+    <section id="jp-scope-intake" class="section">
+      <div class="container">
+        <div class="section-header" style="margin-bottom:12px;">
+          <div>
+            <div class="section-kicker">03 // ASYNC WRITTEN SCOPE GENERATOR • REPLY WITHIN 2–4H</div>
+            <h2>テキスト仕様相談を作成 <em>（ビデオ会議ゼロ • 日本語 / 英語対応）</em></h2>
+            <p class="section-desc" style="max-width:760px;">
+              ご希望のプランと対象システムを入力すると、<code>khoa@khoaphan.dev</code> 宛ての構造化された相談メールをワンクリックで作成・コピーできます。
+            </p>
+          </div>
+        </div>
+
+        <div class="jp-brief-box">
+          <div class="jp-brief-grid">
+            <div class="form-field">
+              <label for="jp-pkg">1. ご希望のプラン</label>
+              <select id="jp-pkg" class="form-select">
+                <option value="a2a_450">A2A v1.0.1 / MCP セキュリティ監査・ハードニング — $450 USD（72h）</option>
+                <option value="mcp_290">カスタム MCP サーバー構築（Production）— $290 USD（3〜5営業日）</option>
+                <option value="mcp_145">カスタム MCP サーバー構築（Starter / 後払いトライアル可）— $145 USD</option>
+                <option value="pilot_150">冪等 Webhook 改修 / NDA ホワイトレーベル開発 — $150〜$250 USD（48h）</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="jp-stack">2. 対象リポジトリ / API / 技術スタック</label>
+              <input id="jp-stack" class="form-input" type="text" placeholder="例: FastAPI + Claude MCP, Next.js / Stripe Webhook, A2A agent-card.json..." />
+            </div>
+          </div>
+          <div class="form-field" style="margin-top:4px;">
+            <label for="jp-notes">3. 解決したい課題・期待する成果物（箇条書きで構いません）</label>
+            <textarea id="jp-notes" class="form-textarea" style="min-height:88px;" placeholder="例: 社内SaaS API向けの型安全なMCPサーバー構築と単体テスト一式、またはマルチエージェント基盤のRFC 8785 JCS / Ed25519署名監査を依頼したいです。"></textarea>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-top:12px;">
+            <span id="jp-summary-line" style="font-family:var(--font-mono); font-size:0.8rem; color:var(--verified);">
+              ✔ A2A v1.0.1 / MCP セキュリティ監査 • $450 USD（72h）• 初回返信 2〜4時間以内（JST日中稼働）
+            </span>
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <a id="jp-gmail-btn" class="btn btn-primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=khoa@khoaphan.dev" target="_blank" rel="noopener noreferrer">Gmail Web で開く ↗</a>
+              <a id="jp-mailto-btn" class="btn btn-secondary" href="mailto:khoa@khoaphan.dev?subject=%5Bkhoaphan.dev%2Fjp%5D%20A2A%20%2F%20MCP%20%E4%BB%95%E6%A7%98%E7%9B%B8%E8%AB%87">メールアプリで送る ↗</a>
+              <button type="button" id="jp-copy-btn" class="btn btn-secondary">相談文をコピー</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-editorial">
+      <div>
+        <div class="footer-loop-title">JST 日中コアタイムで迅速に検証済みPRを納品します</div>
+        <p style="max-width:520px;">完全非同期・テキスト完結型開発（ビデオ会議ゼロ / 仕様書・検証済みPR駆動）。初回トライアルの CI 通過後払いおよび Contra エスクローに対応しています。</p>
+        <div class="footer-pills">
+          <a class="footer-pill" href="mailto:khoa@khoaphan.dev">Email &nbsp;<code>khoa@khoaphan.dev</code></a>
+          <a class="footer-pill" href="https://github.com/khoap1220-hue" target="_blank" rel="noopener noreferrer">GitHub &nbsp;<code>@khoap1220-hue</code></a>
+          <a class="footer-pill" href="../services/">English Services &nbsp;<code>$145+</code></a>
+          <button type="button" class="footer-pill" data-open-cmdk>検索 &nbsp;<code>⌘K</code></button>
+        </div>
+      </div>
+      <div class="footer-right">
+        <div style="display:flex; align-items:center; gap:10px; font-family:var(--font-mono); font-size:0.8rem;">
+          <img src="../assets/logo-kp-mark.svg" alt="Khoa Phan KP Monogram" width="24" height="24" />
+          <span>&copy; 2026 KHOA PHAN • khoaphan.dev/jp</span>
+        </div>
+        <div class="footer-links">
+          <a href="../">ホーム</a>
+          <a href="../services/">Services (EN)</a>
+          <a href="./">日本向け (JP)</a>
+          <a href="../a2a-wiki/">A2A Wiki</a>
+          <a href="../a2a-iq/">A2A IQ</a>
+          <a href="../resume/">経歴書</a>
+          <a href="../privacy/">プライバシー</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.counter.dev/script.js" data-id="3b1708c7-4d79-4e25-ae15-eb63a3c45224" data-utcoffset="7" defer></script>
+  <script src="../js/i18n.js?v=20261204b" defer></script>
+  <script>
+    (function () {
+      "use strict";
+      document.documentElement.lang = "ja";
+      window.addEventListener("DOMContentLoaded", function () {
+        document.documentElement.lang = "ja";
+      });
+
+      var PKGS = {
+        a2a_450: {
+          title: "A2A v1.0.1 / MCP セキュリティ監査・ハードニング — $450 USD (72h)",
+          summary: "✔ A2A v1.0.1 / MCP セキュリティ監査 • $450 USD（72h）• 初回返信 2〜4時間以内（JST日中稼働）"
+        },
+        mcp_290: {
+          title: "カスタム MCP サーバー構築 (Production) — $290 USD (3〜5営業日)",
+          summary: "✔ カスタム MCP サーバー構築 (Production) • $290 USD • 単体テスト・.mcpb対応・30日間保証"
+        },
+        mcp_145: {
+          title: "カスタム MCP サーバー構築 (Starter) — $145 USD (後払いトライアル対応)",
+          summary: "✔ カスタム MCP サーバー (Starter) • $145 USD • CI・単体テスト通過後の後払い対応"
+        },
+        pilot_150: {
+          title: "冪等 Webhook 改修 / NDA ホワイトレーベル開発 — $150〜$250 USD (48h)",
+          summary: "✔ 48h パイロット • $150〜$250 USD • CI通過後払いまたは Contra エスクロー対応"
+        }
+      };
+
+      var pkgEl = document.getElementById("jp-pkg");
+      var stackEl = document.getElementById("jp-stack");
+      var notesEl = document.getElementById("jp-notes");
+      var summaryEl = document.getElementById("jp-summary-line");
+      var gmailBtn = document.getElementById("jp-gmail-btn");
+      var mailBtn = document.getElementById("jp-mailto-btn");
+      var copyBtn = document.getElementById("jp-copy-btn");
+      if (!pkgEl || !mailBtn) return;
+
+      function getRefTag() {
+        var a = window.__kpAttribution || null;
+        if (a && (a.lastRef || a.firstSource) && (a.lastRef || a.firstSource) !== "direct") {
+          return String(a.lastRef || a.firstSource).replace(/[^a-zA-Z0-9._/-]+/g, "-").slice(0, 36);
+        }
+        try {
+          var sp = new URLSearchParams(window.location.search || "");
+          var r = sp.get("ref") || sp.get("utm_source") || "";
+          if (r) return r.replace(/[^a-zA-Z0-9._/-]+/g, "-").slice(0, 36);
+        } catch (_) {}
+        return "";
+      }
+
+      function buildPayload() {
+        var p = PKGS[pkgEl.value] || PKGS.a2a_450;
+        var stack = stackEl && stackEl.value.trim() ? stackEl.value.trim() : "(対象リポジトリURL / API / 技術スタックをご記入ください)";
+        var notes = notesEl && notesEl.value.trim() ? notesEl.value.trim() : "(実装したいMCPツール、セキュリティ監査範囲、または解決したい課題をご記入ください)";
+        var ref = getRefTag();
+        return {
+          subject: "[khoaphan.dev/jp] " + p.title + (ref ? " [via " + ref + "]" : ""),
+          body: [
+            "Khoa Phan 様",
+            "",
+            "希望プラン: " + p.title,
+            "進行方式: 完全非同期・テキスト完結型開発（ビデオ会議ゼロ / 仕様書・検証済みPR駆動）",
+            "稼働時間帯: JST（UTC+9）日中帯連携",
+            ref ? "参照元: " + ref : "参照元: khoaphan.dev/jp",
+            "対象システム / スタック: " + stack,
+            "",
+            "ご相談内容・期待する成果物:",
+            notes
+          ].join("\n"),
+          summary: p.summary
+        };
+      }
+
+      function sync() {
+        document.documentElement.lang = "ja";
+        var payload = buildPayload();
+        if (summaryEl) summaryEl.textContent = payload.summary;
+        var encSub = encodeURIComponent(payload.subject);
+        var encBody = encodeURIComponent(payload.body);
+        mailBtn.setAttribute("href", "mailto:khoa@khoaphan.dev?subject=" + encSub + "&body=" + encBody);
+        if (gmailBtn) {
+          gmailBtn.setAttribute(
+            "href",
+            "https://mail.google.com/mail/?view=cm&fs=1&to=khoa@khoaphan.dev&su=" + encSub + "&body=" + encBody
+          );
+        }
+      }
+
+      document.querySelectorAll("[data-select-pkg]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var targetVal = btn.getAttribute("data-select-pkg");
+          if (targetVal && PKGS[targetVal]) {
+            pkgEl.value = targetVal;
+            sync();
+          }
+        });
+      });
+
+      pkgEl.addEventListener("change", sync);
+      if (stackEl) stackEl.addEventListener("input", sync);
+      if (notesEl) notesEl.addEventListener("input", sync);
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+          var payload = buildPayload();
+          var text = payload.subject + "\n\n" + payload.body;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              copyBtn.textContent = "コピー完了 ✓";
+              setTimeout(function () { copyBtn.textContent = "相談文をコピー"; }, 2200);
+            }).catch(function () {});
+          }
+        });
+      }
+      window.addEventListener("DOMContentLoaded", sync);
+      sync();
+    })();
+  </script>
+</body>
+</html>

@@ -48,6 +48,13 @@
 - [Vietnam VietQR & Napas 24/7 Automation Packages (490,000đ – 1,650,000đ)](https://khoaphan.dev/vn/): Self-install `PACK-02`/`KIT-03` (`490.000đ`), 24h Telegram VietQR Shop Bot (`990.000đ`), and 48h Agency/SMB Haravan/Sapo/Shopify <-> Lark Base/ERP Pilot (`1.650.000đ`, pay after live demo).
 - [Printable Senior Engineer CV & Proof-of-Work](https://khoaphan.dev/resume/): Full technical resume, GPG-verified upstream commit hashes, and open-source track record.
 
+## Global Timezone, Currency & Compliance Operations (UTC+7 • 100% Written A2A — Zero Live Meetings)
+
+- Operating Model: Serving engineering teams worldwide from `UTC+7` via a `100%` written A2A workflow (GitHub Specs/PRs, direct email, and 60-second screen walkthroughs — `zero live meetings`) with `< 2–4h` initial async reply and Code-First PoCs upfront.
+- Europe & UK (`CET / GMT`): Live afternoon written overlap `07:00–16:00 CET` (`13:00–22:00 UTC+7`), EU EAA (Directive 2019/882 WCAG 2.2 AA), NIS2 & GDPR zero-PII ready, `EUR`/`GBP` international invoice settlement.
+- Asia-Pacific (`SGT / JST / KST / AEDT`): Full daytime same-timezone parity (`08:00–18:00 UTC+7` = `09:00–19:00 SGT` / `10:00–20:00 JST`), `SGD`/`AUD`/`JPY`/`VND` (VietQR) invoice settlement.
+- Americas & Global Web3 (`PST / EST / BRT`): Overnight follow-the-sun PR delivery + evening overlap (`19:00–01:00 UTC+7`), `USD` wire/card & Base/Solana `USDC` (`x402`) settlement, zero US W-2/visa overhead.
+
 ## Recent Verified Upstream Merges & Same-Day A2A Proof-of-Work (37+ Merged PRs)
 
 - Datalayer FastA2A JSON-RPC 2.0 & Worker Exception Hardening (`datalayer/fasta2a#69` & `datalayer/fasta2a#70` — Merged same-day `2026-12-04` by Founder `@echarles`): https://github.com/datalayer/fasta2a/pull/69 | https://github.com/datalayer/fasta2a/pull/70
