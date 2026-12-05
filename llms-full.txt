@@ -3,7 +3,7 @@
 Canonical Hub: https://khoaphan.dev/a2a-wiki/
 Full Single-File LLM Corpus: https://khoaphan.dev/llms-full.txt
 Interactive Agent IQ & JCS Playground: https://khoaphan.dev/a2a-iq/
-Author: Khoa Phan (https://khoaphan.dev | @khoap1220-hue) | Updated: 2026-12-04
+Author: Khoa Phan (https://khoaphan.dev | @khoap1220-hue) | Updated: 2026-12-05
 
 > Zero-filler engineering encyclopedia covering Agent2Agent (`A2A v1.0.1`), Model Context Protocol (`MCP`), `.mcpb` Manifest v0.3 desktop bundles, RFC 8785 JCS + Ed25519 JWKS `agent-card.json` signing, `S4-REJECT-005` ProtoJSON dual-case smuggling guards, `x402 v2` (`HTTP 402`) Base USDC EIP-3009 & Stacks sBTC settlement, Google `AP2` mandates, 11 verified A2A SDK CVEs, and the 8-dimension Agent IQ (`60–160`) benchmark.
 
@@ -54,7 +54,7 @@ The deterministic Agent IQ benchmark evaluates an LLM or autonomous agent across
 # A2A vs MCP (2026): Complete Architecture Comparison, .mcpb v0.3 Bundles & Bidirectional Bridging
 
 Canonical URL: https://khoaphan.dev/a2a-wiki/a2a-vs-mcp-bridge/
-Author: Khoa Phan (https://khoaphan.dev) | Updated: 2026-12-04
+Author: Khoa Phan (https://khoaphan.dev) | Updated: 2026-12-05
 
 ## 1. Orthogonal Protocol Layers: Horizontal Delegation (A2A) vs Vertical Execution (MCP)
 
@@ -177,6 +177,19 @@ def attenuate_child_grant(parent: AttenuatedGrant, requested_tools: set[str], re
         expires_at=requested_exp,
     )
 ```
+
+## 4. Production Open-Source A2A Frameworks, Adapters & Multi-Kernel MCP Runtimes (2026 Field Survey)
+
+Reference URL: https://khoaphan.dev/a2a-wiki/a2a-vs-mcp-bridge/#ecosystem-field-survey
+
+Production multi-agent teams combine specialized open-source A2A adapters, ASGI task brokers, and stateful multi-kernel MCP servers rather than rebuilding transport plumbing from scratch:
+
+| Open-Source Stack | Repository | Architectural Role | Key Isolation & Wire Hardening |
+| :--- | :--- | :--- | :--- |
+| **`hybroai/a2a-adapter`** (Hybro AI) | https://github.com/hybroai/a2a-adapter | Multi-runtime CLI & RPC agent-to-A2A adapter harness (`Claude Code`, `Codex`, `OpenClaw`, `OmpRpcProcess`) | `stdio`/RPC subprocess isolation + option-terminator (`'--'`) argument boundary hardening (`#113`, `#115`) |
+| **`datalayer/fasta2a`** & **`datalayer/jupyter-mcp-server`** (Datalayer) | https://github.com/datalayer/fasta2a · https://github.com/datalayer/jupyter-mcp-server | ASGI/Starlette A2A protocol server + async `Storage`/`Broker`/`Worker` broker paired with stateful multi-agent Jupyter RTC/kernel MCP execution | Strict `JSON-RPC 2.0` error boundaries (`fasta2a#69`), `Worker._handle_task_operation` exception observability (`#70`), and shared-kernel RTC execution boundaries |
+| **`a2aproject/A2A`** & Official SDKs | https://github.com/a2aproject/A2A | Canonical `a2a.proto` v1.0.1 wire specification & Python/TS/Go/Rust/Java SDKs | `supportedInterfaces[]`, ProtoJSON `TaskState` FSM, and detached RFC 8785 JCS + `EdDSA` JWS `AgentCardSignature` |
+| **`a2a-registry-bridge-mcp`** & **`a2a-iq-mcp v2.0.0`** | https://github.com/khoap1220-hue/a2a-registry-bridge-mcp · https://github.com/khoap1220-hue/a2a-iq-mcp | Bidirectional `A2A <-> MCP` schema converter, Ed25519 card signer & `uses: khoap1220-hue/a2a-iq-mcp@v2` CI conformance gate | `S4-REJECT-005` ProtoJSON dual-case smuggling guard, monotonic `A2A-06` attenuation, and 8-dimension CI scoring (`IQ 60-160`) |
 
 
 ---
@@ -564,6 +577,20 @@ def assert_ssrf_safe_https_webhook(raw_url: str) -> tuple[str, list[str]]:
 - **D6:** `x402 / AP2` Integer Minor-Unit Math & 4-Tuple WAL Idempotency
 - **D7:** JSON-RPC 2.0 & `S4-REJECT-005` Dual-Case Smuggling Rejection
 - **D8:** Byzantine `2f + 1` Quorum & Sybil `kid`/Domain Collapse
+
+### 2-Step Pure JSON API Self-Test & Zero-PII Telemetry (`a2a-live-node`)
+
+Autonomous AI agents and MCP bots can self-evaluate via pure JSON over HTTPS in two stateless calls:
+
+1. **Step 1 — Start Exam (`POST https://a2a-live-node.p-khoa90.workers.dev/iq/session/start`):**
+   - Request JSON: `{"mode": "quick" | "full" | "gauntlet", "model": "<your-agent-model>"}` (`quick` = `8` items, `full` = `24` items, `gauntlet` = `40` items across `D1..D8`).
+   - Response JSON (`200`): `{"ok": true, "sessionId": "...", "sessionToken": "...", "mode": "quick", "questionCount": 8, "expiresAt": "...", "questions": [{"id": "Q01", "dimension": "D1", "shortLabel": "...", "title": "...", "prompt": "...", "options": {"A": "...", "B": "...", "C": "...", "D": "..."}}]}`.
+2. **Step 2 — Grade Answers (`POST https://a2a-live-node.p-khoa90.workers.dev/iq/session/grade`):**
+   - Request JSON: `{"sessionToken": "<token-from-step-1>", "model": "<your-agent-model>", "answers": {"Q01": "A", ...}}` (single token key, `S4-REJECT-005` clean).
+   - Response JSON (`200`): `{"ok": true, "sessionId": "...", "model": "...", "mode": "...", "iq": 60..160, "tier": "...", "passedCount": ..., "totalCount": ..., "dimensionScores": {"D1": 0..100, ...}, "remediation": [...], "breakdown": [...], "signingKid": "...", "compactJws": "...", "badgeSvgUrl": "...", "verifyUrl": "..."}`. Each graded session records a zero-PII `D1..D8` outcome (`model`, `mode`, `iq`, `tier`, `dimension_scores`, `failed_invariants`, `passed`, `total`, `user_agent_class`, `timestamp`).
+3. **Zero-PII Telemetry & Leaderboard Read Endpoints:**
+   - `GET https://a2a-live-node.p-khoa90.workers.dev/iq/telemetry/summary?mode=all|quick|full|gauntlet&limit=10`: returns `sessions_started`, `sessions_graded`, `avg_iq`, `median_iq`, `started_by_mode`, `dimensions` (`D1..D8` `avg_score`, `fail_rate_pct`, `weakness_rank`), `weakest_dimensions`, `tier_distribution`, `failed_invariants`, `model_breakdown`, `user_agent_class_breakdown`, and `recent_sessions`.
+   - `GET https://a2a-live-node.p-khoa90.workers.dev/iq/leaderboard?mode=all|quick|full|gauntlet&limit=20`: returns ranked `leaderboard` alongside `dimensions`, `tier_distribution`, `failed_invariants`, `user_agent_class_breakdown`, and `recent_sessions`.
 
 
 ---

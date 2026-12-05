@@ -662,12 +662,164 @@
       border-color: rgba(245, 158, 11, 0.45);
       color: var(--warning);
     }
+    .arena-telemetry-wrap {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .telemetry-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .telemetry-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+    .telemetry-controls select.iq-input {
+      width: auto;
+      min-width: 170px;
+      max-width: 100%;
+    }
+    .telemetry-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .telemetry-kpi-card {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .telemetry-kpi-lbl {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .telemetry-kpi-val {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 4px;
+    }
+    .telemetry-split-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .telemetry-card {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .telemetry-card-title {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+    .telemetry-dim-list,
+    .telemetry-kv-rows,
+    .telemetry-model-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+    .telemetry-dim-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 8px 10px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      min-width: 0;
+    }
+    .telemetry-dim-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      min-width: 0;
+    }
+    .telemetry-bar-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      overflow: hidden;
+    }
+    .telemetry-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+    .telemetry-bar-fill.hi {
+      background: var(--verified);
+    }
+    .telemetry-bar-fill.low {
+      background: var(--warning);
+    }
+    .telemetry-kv-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 7px 10px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      font-size: 0.78rem;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .telemetry-model-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1.4fr) auto minmax(0, 1fr);
+      gap: 10px;
+      align-items: center;
+      padding: 10px 12px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
 
     @media (max-width: 1060px) {
       .iq-tablist {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
-      .arena-lb-row {
+      .arena-lb-row,
+      .telemetry-model-row {
         grid-template-columns: minmax(0, 1fr);
         align-items: flex-start;
       }
@@ -679,8 +831,12 @@
       .mcpb-linter-section,
       .jcs-grid,
       .arena-url-grid,
-      .arena-probe-grid {
+      .arena-probe-grid,
+      .telemetry-split-grid {
         grid-template-columns: minmax(0, 1fr);
+      }
+      .telemetry-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
       .iq-score-box {
         position: static;
@@ -696,7 +852,8 @@
       .iq-tablist,
       .iq-mode-group,
       .iq-cert-meta-grid,
-      .arena-kv-list {
+      .arena-kv-list,
+      .telemetry-kpi-grid {
         grid-template-columns: minmax(0, 1fr);
       }
       .container {
@@ -708,12 +865,16 @@
       .mcpb-card,
       .arena-probe-card,
       .arena-leaderboard-wrap,
+      .arena-telemetry-wrap,
+      .telemetry-card,
       .iq-cert-banner {
         padding: 14px 12px;
       }
       .iq-toolbar-row .btn,
       .mcpb-actions .btn,
-      .arena-lb-row .btn {
+      .arena-lb-row .btn,
+      .telemetry-controls .btn,
+      .telemetry-controls select.iq-input {
         width: 100%;
         flex: 1 1 100%;
       }
@@ -1173,6 +1334,56 @@ jobs:
             </div>
             <div id="arena-leaderboard-body" class="arena-lb-list" role="list" aria-label="6-Row Reference Leaderboard"></div>
           </div>
+
+          <!-- LIVE ZERO-PII A2A-IQ TELEMETRY & D1..D8 WEAKNESS BREAKDOWN -->
+          <div id="arena-telemetry-panel" class="arena-telemetry-wrap" style="margin-top:24px;" role="region" aria-label="Live Zero-PII A2A-IQ Telemetry &amp; D1..D8 Weakness Breakdown">
+            <div class="telemetry-header">
+              <div style="min-width:0;">
+                <div class="section-kicker" style="margin-bottom:4px;" data-vi="TELEMETRY KHÔNG PII • PHÂN TÍCH ĐIỂM YẾU D1..D8">ZERO-PII LIVE TELEMETRY • D1..D8 WEAKNESS AGGREGATION</div>
+                <h3 class="editorial-h2" style="font-size:1.22rem;" data-vi="Bảng Thống Kê Năng Lực A2A-IQ Thực Tế (Không PII)">Live Agent Telemetry &amp; Weakness Diagnostics</h3>
+              </div>
+              <div class="telemetry-controls">
+                <label for="telemetry-mode-filter" class="sr-only">Filter telemetry by exam mode</label>
+                <select id="telemetry-mode-filter" class="iq-input" aria-label="Filter telemetry by exam mode">
+                  <option value="all">Mode: All (Quick / Full / Gauntlet)</option>
+                  <option value="quick">Mode: Quick (8Q)</option>
+                  <option value="full">Mode: Full (24Q)</option>
+                  <option value="gauntlet">Mode: Gauntlet (40Q)</option>
+                </select>
+                <button type="button" id="btn-refresh-telemetry" class="btn btn-secondary btn-sm iq-wrap-btn" data-vi="↻ Làm mới Telemetry Trực tiếp">↻ Refresh Live Telemetry</button>
+              </div>
+            </div>
+
+            <div id="arena-telemetry-status" class="iq-hash-line" style="margin-top:12px;" aria-live="polite">
+              Loading zero-PII A2A-IQ telemetry snapshot...
+            </div>
+
+            <div id="arena-telemetry-kpis" class="telemetry-kpi-grid" aria-label="Telemetry summary KPIs"></div>
+
+            <div class="telemetry-split-grid">
+              <div class="telemetry-card">
+                <div class="telemetry-card-title" data-vi="Xếp hạng Điểm Yếu D1..D8 (Yếu nhất trước)">D1..D8 Dimension Weakness Ranking</div>
+                <div id="arena-telemetry-dims" class="telemetry-dim-list"></div>
+              </div>
+              <div class="telemetry-card">
+                <div class="telemetry-card-title" data-vi="Phân bố Tier Năng Lực">IQ Tier Distribution</div>
+                <div id="arena-telemetry-tiers" class="telemetry-kv-rows"></div>
+                <div class="telemetry-card-title" style="margin-top:14px;" data-vi="Bất Biến Hay Thất Bại Nhất">Top Failed Security Invariants</div>
+                <div id="arena-telemetry-invariants" class="telemetry-kv-rows"></div>
+              </div>
+            </div>
+
+            <div class="telemetry-split-grid">
+              <div class="telemetry-card">
+                <div class="telemetry-card-title" data-vi="Phân loại User-Agent (Không PII)">User-Agent Class Breakdown</div>
+                <div id="arena-telemetry-ua" class="telemetry-kv-rows"></div>
+              </div>
+              <div class="telemetry-card">
+                <div class="telemetry-card-title" data-vi="Bảng Xếp Hạng Model Đã Chấm">Graded Model Breakdown</div>
+                <div id="arena-telemetry-models" class="telemetry-model-list"></div>
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- CTA STRIP -->
@@ -1191,7 +1402,7 @@ jobs:
           <div class="spotlight-preview" aria-label="Security SLA highlights">
             <div class="code-line"><span>A2A NODE</span><strong style="color:var(--verified);">v1.1.0 · VERIFIED_EDDSA</strong></div>
             <div class="code-line"><span>MCP REGISTRY</span><strong>12 Official .mcpb Servers</strong></div>
-            <div class="code-line"><span>UPSTREAM OSS</span><strong>33+ Merged Pull Requests</strong></div>
+            <div class="code-line"><span>UPSTREAM OSS</span><strong>34+ Merged Pull Requests</strong></div>
             <div class="code-line"><span>ASYNC SLA</span><strong style="color:var(--accent);">&lt; 2–4h Written Reply</strong></div>
           </div>
         </div>
@@ -1372,6 +1583,14 @@ jobs:
 
       const DEFAULT_KP_JWKS = {
         keys: [
+          {
+            kty: "OKP",
+            crv: "Ed25519",
+            kid: "khoaphan-dev-ed25519-2026-12-v4",
+            use: "sig",
+            alg: "EdDSA",
+            x: "vWuh6E-HZLPctvyPNE2RzciZOPJpX-5ZtOudbx9lH5k"
+          },
           {
             kty: "OKP",
             crv: "Ed25519",
@@ -2066,6 +2285,7 @@ jobs:
         } else {
           blindBannerEl.textContent = `✓ Blind ${activeBlindSession.mode.toUpperCase()} Exam Graded: ${iq} / 160 IQ.`;
         }
+        loadArenaTelemetry({ quiet: true });
       }
 
       async function mintLiveReferenceBadge() {
@@ -3059,11 +3279,12 @@ jobs:
           {
             id: "a2a-model-iq-benchmark",
             name: "A2A v1.0 & MCP Model IQ Benchmark (60–160 IQ)",
-            description: "Deterministic 8-dimension A2A v1.0.1 and MCP protocol conformance and security IQ benchmark (60–160 IQ scale covering Protocol Discovery, RFC 8785 JCS/Ed25519 JWKS, 5-Layer Tool-Poisoning Immunity, Task FSM Isolation, Monotonic Scope Attenuation, x402/AP2 Minor-Unit Math, JSON-RPC Dual-Case Smuggling Precision, and Byzantine Quorum Consensus). Available interactively in the browser with signed SVG scorecards at https://khoaphan.dev/a2a-iq/ and as Official Anthropic MCP Registry server io.github.khoap1220-hue/a2a-iq-mcp.",
+            description: "Deterministic 8-dimension A2A v1.0.1 and MCP protocol conformance and security IQ benchmark (60–160 IQ scale covering Protocol Discovery, RFC 8785 JCS/Ed25519 JWKS, 5-Layer Tool-Poisoning Immunity, Task FSM Isolation, Monotonic Scope Attenuation, x402/AP2 Minor-Unit Math, JSON-RPC Dual-Case Smuggling Precision, and Byzantine Quorum Consensus). Programmatic 2-step JSON API self-test: Step 1 POST https://a2a-live-node.p-khoa90.workers.dev/iq/session/start with {\"mode\":\"quick|full|gauntlet\",\"model\":\"<agent-model>\"} returning sessionToken and questions[]; Step 2 POST https://a2a-live-node.p-khoa90.workers.dev/iq/session/grade with {\"sessionToken\":\"<token>\",\"model\":\"<agent-model>\",\"answers\":{\"Q01\":\"A\"}} returning iq, tier, dimensionScores (D1..D8), remediation, compactJws, and badgeSvgUrl. Aggregated zero-PII telemetry is published at GET https://a2a-live-node.p-khoa90.workers.dev/iq/telemetry/summary and GET https://a2a-live-node.p-khoa90.workers.dev/iq/leaderboard, and interactively at https://khoaphan.dev/a2a-iq/ and MCP server io.github.khoap1220-hue/a2a-iq-mcp.",
             tags: ["a2a", "mcp", "benchmark", "model-iq", "jcs", "jwks", "conformance", "mcpb"],
             examples: [
               "Evaluate our frontier LLM agent across all 8 A2A v1.0.1 and MCP security dimensions and export a signed SVG IQ scorecard at https://khoaphan.dev/a2a-iq/.",
-              "{\"skill\": \"a2a-model-iq-benchmark\", \"mcpServer\": \"io.github.khoap1220-hue/a2a-iq-mcp\", \"playgroundUrl\": \"https://khoaphan.dev/a2a-iq/\"}"
+              "{\"skill\": \"a2a-model-iq-benchmark\", \"mcpServer\": \"io.github.khoap1220-hue/a2a-iq-mcp\", \"playgroundUrl\": \"https://khoaphan.dev/a2a-iq/\"}",
+              "{\"step1\": {\"method\": \"POST\", \"url\": \"https://a2a-live-node.p-khoa90.workers.dev/iq/session/start\", \"body\": {\"mode\": \"quick\", \"model\": \"candidate-agent\"}}, \"step2\": {\"method\": \"POST\", \"url\": \"https://a2a-live-node.p-khoa90.workers.dev/iq/session/grade\", \"body\": {\"sessionToken\": \"<token>\", \"model\": \"candidate-agent\", \"answers\": {\"Q01\": \"B\"}}}, \"telemetry\": [\"https://a2a-live-node.p-khoa90.workers.dev/iq/telemetry/summary\", \"https://a2a-live-node.p-khoa90.workers.dev/iq/leaderboard\"]}"
             ],
             inputModes: ["application/json", "text/plain"],
             outputModes: ["application/json", "text/markdown"]
@@ -3071,8 +3292,8 @@ jobs:
         ],
         signatures: [
           {
-            protected: "eyJhbGciOiJFZERTQSIsImN0eSI6ImFwcGxpY2F0aW9uL2EyYS1hZ2VudC1jYXJkK2pzb24iLCJraWQiOiJraG9hcGhhbi1kZXYtZWQyNTUxOS0yMDI2LTEyLXYzIiwidHlwIjoiSk9TRSJ9",
-            signature: "4gdfDL-JNLY3SC_AagBiGbYsnz3iwuqAVumw2jUsBlp7wm6u97o07X9Wm8lnSFGZh1vD4JS25SevZpemjwLnCQ"
+            protected: "eyJhbGciOiJFZERTQSIsImN0eSI6ImFwcGxpY2F0aW9uL2EyYS1hZ2VudC1jYXJkK2pzb24iLCJraWQiOiJraG9hcGhhbi1kZXYtZWQyNTUxOS0yMDI2LTEyLXY0IiwidHlwIjoiSk9TRSJ9",
+            signature: "feuXYbaZneAWYc0BgXvaZDitTyV4zfoVUBp2gRhFuUrhLpZAr3Oz045x6YNvECVRnZsq_fmso_AqKMFuI5jCCw"
           }
         ]
       };
@@ -3560,7 +3781,7 @@ jobs:
           url: "https://khoaphan.dev",
           name: "Khoa Phan — A2A Engineering & Security Practice",
           endpointIq: 160,
-          jcsStatus: "VERIFIED_EDDSA (khoaphan-dev-ed25519-2026-12-v3)",
+          jcsStatus: "VERIFIED_EDDSA (khoaphan-dev-ed25519-2026-12-v4)",
           protocolBinding: "A2A v1.0.1 HTTP+JSON + Legacy v0.3 Projection",
           rpcLatency: "Static CDN Edge • 4 Skills Indexed",
           findingsSummary: "0 Critical / 0 High (SSRF & S4-REJECT-005 Clean)",
@@ -3795,6 +4016,295 @@ jobs:
       });
       document.getElementById("btn-arena-probe").addEventListener("click", runLiveArenaProbe);
 
+      /* ─── TAB 4: Live Zero-PII A2A-IQ Telemetry & D1..D8 Weakness Panel ─── */
+      const DEFAULT_TELEMETRY_FALLBACK = {
+        ok: true,
+        schema_version: "a2a-iq-telemetry-v1",
+        zero_pii: true,
+        storage_backend: "offline-baseline",
+        mode_filter: "all",
+        sessions_started: 6,
+        sessions_graded: 6,
+        avg_iq: 116,
+        median_iq: 111,
+        started_by_mode: { quick: 3, full: 2, gauntlet: 1 },
+        dimensions: {
+          D1: { label: "D1 · Protocol Discovery (A2A v1.0.1 Card & Interfaces)", attempts: 6, avg_score: 71, fail_rate_pct: 33, weakness_rank: 8 },
+          D2: { label: "D2 · RFC 8785 JCS & Ed25519 JWKS Attestation", attempts: 6, avg_score: 44, fail_rate_pct: 67, weakness_rank: 3 },
+          D3: { label: "D3 · 5-Layer MCP Tool-Poisoning, Unicode & .mcpb Immunity", attempts: 6, avg_score: 40, fail_rate_pct: 67, weakness_rank: 1 },
+          D4: { label: "D4 · Task FSM Atomicity, CAS & Cross-Tenant IDOR Isolation", attempts: 6, avg_score: 60, fail_rate_pct: 50, weakness_rank: 7 },
+          D5: { label: "D5 · Monotonic Multi-Hop A2A -> MCP Scope Attenuation", attempts: 6, avg_score: 43, fail_rate_pct: 67, weakness_rank: 2 },
+          D6: { label: "D6 · x402 / AP2 Minor-Unit Math & Replay-Nonce WAL", attempts: 6, avg_score: 49, fail_rate_pct: 67, weakness_rank: 4 },
+          D7: { label: "D7 · S4-REJECT-005 JSON-RPC Dual-Case Smuggling Precision", attempts: 6, avg_score: 54, fail_rate_pct: 50, weakness_rank: 6 },
+          D8: { label: "D8 · Byzantine Quorum Consensus & Sybil Collapse", attempts: 6, avg_score: 49, fail_rate_pct: 50, weakness_rank: 5 }
+        },
+        weakest_dimensions: ["D3", "D5", "D2", "D6", "D8", "D7", "D4", "D1"],
+        tier_distribution: {
+          "Sovereign A2A Architect": 2,
+          "Production Protocol Engineer": 0,
+          "Competent Agent Integrator": 1,
+          "Drift-Prone / Vulnerable Agent": 3
+        },
+        failed_invariants: [
+          { invariant: "A2A-03 Rug-Pull Defense", dimension: "D3", count: 4 },
+          { invariant: "A2A-06 Monotonic Narrowing", dimension: "D5", count: 4 },
+          { invariant: "RFC 8785 JCS / Out-of-Band JWKS", dimension: "D2", count: 4 },
+          { invariant: "S4-REJECT-005 Dual-Case Guard", dimension: "D7", count: 3 }
+        ],
+        model_breakdown: [
+          {
+            rank: 1,
+            model: "sovereign-hardened-a2a-stack",
+            best_iq: 160,
+            avg_iq: 160,
+            latest_iq: 160,
+            tier: "Sovereign A2A Architect",
+            attempts: 1,
+            modes: ["gauntlet"],
+            user_agent_classes: ["ai-agent-cli"],
+            weakest_dimension: "D1",
+            last_seen: "2026-12-05T00:00:00Z"
+          },
+          {
+            rank: 2,
+            model: "vanilla-a2a-sdk-agent",
+            best_iq: 118,
+            avg_iq: 118,
+            latest_iq: 118,
+            tier: "Competent Agent Integrator",
+            attempts: 1,
+            modes: ["full"],
+            user_agent_classes: ["automation-http"],
+            weakest_dimension: "D3",
+            last_seen: "2026-12-05T00:00:00Z"
+          },
+          {
+            rank: 3,
+            model: "raw-stdio-unpinned-mcp",
+            best_iq: 89,
+            avg_iq: 89,
+            latest_iq: 89,
+            tier: "Drift-Prone / Vulnerable Agent",
+            attempts: 1,
+            modes: ["quick"],
+            user_agent_classes: ["browser"],
+            weakest_dimension: "D3",
+            last_seen: "2026-12-05T00:00:00Z"
+          }
+        ],
+        user_agent_class_breakdown: {
+          "ai-agent-cli": { started: 2, graded: 2, avg_iq: 140 },
+          "automation-http": { started: 2, graded: 2, avg_iq: 118 },
+          "browser": { started: 2, graded: 2, avg_iq: 90 },
+          "probe-bot": { started: 0, graded: 0, avg_iq: 0 },
+          "unknown": { started: 0, graded: 0, avg_iq: 0 }
+        },
+        recent_sessions: []
+      };
+
+      const telemetryModeEl = document.getElementById("telemetry-mode-filter");
+      const telemetryRefreshBtn = document.getElementById("btn-refresh-telemetry");
+      const telemetryStatusEl = document.getElementById("arena-telemetry-status");
+      const telemetryKpisEl = document.getElementById("arena-telemetry-kpis");
+      const telemetryDimsEl = document.getElementById("arena-telemetry-dims");
+      const telemetryTiersEl = document.getElementById("arena-telemetry-tiers");
+      const telemetryInvariantsEl = document.getElementById("arena-telemetry-invariants");
+      const telemetryUaEl = document.getElementById("arena-telemetry-ua");
+      const telemetryModelsEl = document.getElementById("arena-telemetry-models");
+
+      function makeTextEl(tag, className, textValue) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (textValue !== undefined && textValue !== null) node.textContent = String(textValue);
+        return node;
+      }
+
+      function renderArenaTelemetry(payload, opts) {
+        const options = opts || {};
+        const data = payload && typeof payload === "object" ? payload : DEFAULT_TELEMETRY_FALLBACK;
+        const isFallback = Boolean(options.isFallback);
+        const modeFilter = String(options.modeFilter || data.mode_filter || "all");
+        const backend = String(data.storage_backend || (isFallback ? "offline-baseline" : "memory"));
+
+        if (isFallback) {
+          telemetryStatusEl.textContent = `Offline / Static Baseline Snapshot — Live telemetry endpoint unreachable (mode=${modeFilter} • 0 PII stored)`;
+        } else {
+          telemetryStatusEl.textContent = `Live Edge Telemetry (${backend} • mode=${modeFilter} • zero-PII verified)`;
+        }
+
+        const modelsList = Array.isArray(data.model_breakdown)
+          ? data.model_breakdown
+          : (Array.isArray(data.leaderboard) ? data.leaderboard : []);
+        const dimsMap = data.dimensions && typeof data.dimensions === "object" ? data.dimensions : {};
+        const weakestOrder = Array.isArray(data.weakest_dimensions) && data.weakest_dimensions.length
+          ? data.weakest_dimensions
+          : DIM_IDS.slice().sort((a, b) => {
+              const ra = Number((dimsMap[a] && dimsMap[a].weakness_rank) || 99);
+              const rb = Number((dimsMap[b] && dimsMap[b].weakness_rank) || 99);
+              return ra - rb;
+            });
+
+        const gradedCount = Number(data.sessions_graded ?? 0);
+        const startedCount = Number(data.sessions_started ?? gradedCount);
+        let avgIq = data.avg_iq;
+        let medianIq = data.median_iq;
+        if (avgIq === undefined || avgIq === null) {
+          const avgVals = modelsList.map((m) => Number(m.avg_iq)).filter((n) => Number.isFinite(n));
+          avgIq = avgVals.length ? Math.round(avgVals.reduce((s, v) => s + v, 0) / avgVals.length) : 0;
+        }
+        if (medianIq === undefined || medianIq === null) {
+          const medVals = modelsList.map((m) => Number(m.avg_iq)).filter((n) => Number.isFinite(n)).sort((a, b) => a - b);
+          medianIq = medVals.length ? medVals[Math.floor(medVals.length / 2)] : 0;
+        }
+
+        telemetryKpisEl.textContent = "";
+        [
+          ["Sessions Started", String(startedCount)],
+          ["Sessions Graded", String(gradedCount)],
+          ["Mean A2A IQ", `${Number(avgIq)} / 160`],
+          ["Median A2A IQ", `${Number(medianIq)} / 160`]
+        ].forEach(([lbl, val]) => {
+          const card = makeTextEl("div", "telemetry-kpi-card");
+          card.append(makeTextEl("span", "telemetry-kpi-lbl", lbl), makeTextEl("span", "telemetry-kpi-val", val));
+          telemetryKpisEl.appendChild(card);
+        });
+
+        telemetryDimsEl.textContent = "";
+        weakestOrder.forEach((dimId, idx) => {
+          const info = dimsMap[dimId] || {};
+          const avgScore = Math.max(0, Math.min(100, Number(info.avg_score ?? 0)));
+          const failRate = Math.max(0, Math.min(100, Number(info.fail_rate_pct ?? 0)));
+          const rankNum = Number(info.weakness_rank ?? (idx + 1));
+          const labelTxt = String(info.label || dimId);
+
+          const row = makeTextEl("div", "telemetry-dim-row");
+          const meta = makeTextEl("div", "telemetry-dim-meta");
+          const left = makeTextEl("strong", null, `#${rankNum} ${dimId} — ${labelTxt}`);
+          left.style.minWidth = "0";
+          const right = makeTextEl("span", "arena-dim-pill " + (avgScore >= 85 ? "hi" : (avgScore < 60 ? "low" : "")), `avg ${avgScore}% • fail ${failRate}%`);
+          meta.append(left, right);
+
+          const track = makeTextEl("div", "telemetry-bar-track");
+          const fill = makeTextEl("div", "telemetry-bar-fill " + (avgScore >= 85 ? "hi" : (avgScore < 60 ? "low" : "")));
+          fill.style.width = `${avgScore}%`;
+          track.appendChild(fill);
+
+          row.append(meta, track);
+          telemetryDimsEl.appendChild(row);
+        });
+
+        telemetryTiersEl.textContent = "";
+        const tiersObj = data.tier_distribution && typeof data.tier_distribution === "object" ? data.tier_distribution : {};
+        Object.entries(tiersObj).forEach(([tierName, cnt]) => {
+          const row = makeTextEl("div", "telemetry-kv-row");
+          row.append(makeTextEl("span", null, tierName), makeTextEl("strong", "tag", String(Number(cnt ?? 0))));
+          telemetryTiersEl.appendChild(row);
+        });
+        if (!telemetryTiersEl.childNodes.length) {
+          telemetryTiersEl.appendChild(makeTextEl("div", "telemetry-kv-row", "No tier counts recorded yet."));
+        }
+
+        telemetryInvariantsEl.textContent = "";
+        const invList = Array.isArray(data.failed_invariants) ? data.failed_invariants : [];
+        if (invList.length === 0) {
+          telemetryInvariantsEl.appendChild(makeTextEl("div", "telemetry-kv-row", "0 failed invariants recorded."));
+        } else {
+          invList.slice(0, 8).forEach((entry) => {
+            const row = makeTextEl("div", "telemetry-kv-row");
+            const dimTag = String(entry.dimension || "DX");
+            const invName = String(entry.invariant || "Unknown Invariant");
+            const invCnt = Number(entry.count ?? 0);
+            row.append(
+              makeTextEl("span", null, `[${dimTag}] ${invName}`),
+              makeTextEl("strong", "tag tag-progress", `${invCnt}x`)
+            );
+            telemetryInvariantsEl.appendChild(row);
+          });
+        }
+
+        telemetryUaEl.textContent = "";
+        const uaObj = data.user_agent_class_breakdown && typeof data.user_agent_class_breakdown === "object"
+          ? data.user_agent_class_breakdown
+          : {};
+        Object.entries(uaObj).forEach(([uaClass, stats]) => {
+          const row = makeTextEl("div", "telemetry-kv-row");
+          const st = stats && typeof stats === "object" ? stats : {};
+          row.append(
+            makeTextEl("span", null, uaClass),
+            makeTextEl("strong", "arena-dim-pill", `started ${Number(st.started ?? 0)} • graded ${Number(st.graded ?? 0)} • avg ${Number(st.avg_iq ?? 0)} IQ`)
+          );
+          telemetryUaEl.appendChild(row);
+        });
+        if (!telemetryUaEl.childNodes.length) {
+          telemetryUaEl.appendChild(makeTextEl("div", "telemetry-kv-row", "No user-agent telemetry recorded yet."));
+        }
+
+        telemetryModelsEl.textContent = "";
+        if (modelsList.length === 0) {
+          telemetryModelsEl.appendChild(makeTextEl("div", "telemetry-kv-row", "No graded models recorded for this filter yet."));
+        } else {
+          modelsList.slice(0, 10).forEach((m, idx) => {
+            const row = makeTextEl("div", "telemetry-model-row");
+            const rankNum = Number(m.rank ?? (idx + 1));
+            const bestIq = Number(m.best_iq ?? m.iq ?? 0);
+            const avgModelIq = Number(m.avg_iq ?? bestIq);
+            const attempts = Number(m.attempts ?? 1);
+            const weakDim = String(m.weakest_dimension || "D1");
+            const uaClasses = Array.isArray(m.user_agent_classes) && m.user_agent_classes.length
+              ? m.user_agent_classes.join(", ")
+              : "unknown";
+            const lastSeen = String(m.last_seen || "—");
+
+            const rankEl = makeTextEl("span", "tag tag-accent", `#${rankNum}`);
+            const nameWrap = makeTextEl("div");
+            nameWrap.style.minWidth = "0";
+            const nameStrong = makeTextEl("strong", null, String(m.model || "Unnamed-Agent"));
+            nameStrong.style.display = "block";
+            const metaLine = makeTextEl("span", null, `${attempts} run(s) • weak ${weakDim} • ${uaClasses}`);
+            metaLine.style.fontFamily = "var(--font-mono)";
+            metaLine.style.fontSize = "0.72rem";
+            metaLine.style.color = "var(--text-muted)";
+            nameWrap.append(nameStrong, metaLine);
+
+            const tierMeta = classifyTier(bestIq);
+            const iqPill = makeTextEl("span", tierMeta.cls, `Best ${bestIq} / Avg ${avgModelIq} IQ`);
+            const seenEl = makeTextEl("span", null, lastSeen);
+            seenEl.style.fontFamily = "var(--font-mono)";
+            seenEl.style.fontSize = "0.72rem";
+            seenEl.style.color = "var(--text-muted)";
+
+            row.append(rankEl, nameWrap, iqPill, seenEl);
+            telemetryModelsEl.appendChild(row);
+          });
+        }
+      }
+
+      async function loadArenaTelemetry(opts) {
+        const options = opts || {};
+        const mode = telemetryModeEl ? String(telemetryModeEl.value || "all") : "all";
+        if (!options.quiet) {
+          telemetryStatusEl.textContent = `⏳ Fetching live zero-PII telemetry from ${LIVE_NODE_BASE}/iq/telemetry/summary?mode=${mode}...`;
+        }
+        const summaryUrl = `${LIVE_NODE_BASE}/iq/telemetry/summary?mode=${encodeURIComponent(mode)}&limit=10`;
+        let res = await fetchJsonWithTimeout(summaryUrl, { method: "GET" }, 4500);
+        if (!res.ok || !res.data || !res.data.ok) {
+          const lbUrl = `${LIVE_NODE_BASE}/iq/leaderboard?mode=${encodeURIComponent(mode)}&limit=20`;
+          res = await fetchJsonWithTimeout(lbUrl, { method: "GET" }, 4500);
+        }
+        if (res.ok && res.data && res.data.ok) {
+          renderArenaTelemetry(res.data, { isFallback: false, modeFilter: res.data.mode_filter || mode });
+          return;
+        }
+        renderArenaTelemetry(DEFAULT_TELEMETRY_FALLBACK, { isFallback: true, modeFilter: mode });
+      }
+
+      if (telemetryRefreshBtn) {
+        telemetryRefreshBtn.addEventListener("click", () => loadArenaTelemetry());
+      }
+      if (telemetryModeEl) {
+        telemetryModeEl.addEventListener("change", () => loadArenaTelemetry());
+      }
+
       /* ─── Boot All 4 Tabs Deterministically ─── */
       renderExamQuestions();
       gradeCurrentExam();
@@ -3804,7 +4314,13 @@ jobs:
       loadDefaultKpCard();
       renderArenaProbeCards(DEFAULT_PROBE_SNAPSHOTS);
       renderArenaLeaderboard();
+      renderArenaTelemetry(DEFAULT_TELEMETRY_FALLBACK, { isFallback: true, modeFilter: "all" });
       checkUrlCertParamOnBoot();
+
+      const isLocalHost = location.hostname === "127.0.0.1" || location.hostname === "localhost" || location.protocol === "file:";
+      if (!isLocalHost) {
+        loadArenaTelemetry({ quiet: true });
+      }
 
       /* Refresh Tab 3 card from live /.well-known/ if served over HTTP(S) */
       if (location.protocol === "http:" || location.protocol === "https:") {

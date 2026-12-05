@@ -110,7 +110,7 @@
     {
       "id": "a2a-model-iq-benchmark",
       "name": "A2A v1.0 & MCP Model IQ Benchmark (60–160 IQ)",
-      "description": "Deterministic 8-dimension A2A v1.0.1 and MCP protocol conformance and security IQ benchmark (60–160 IQ scale covering Protocol Discovery, RFC 8785 JCS/Ed25519 JWKS, 5-Layer Tool-Poisoning Immunity, Task FSM Isolation, Monotonic Scope Attenuation, x402/AP2 Minor-Unit Math, JSON-RPC Dual-Case Smuggling Precision, and Byzantine Quorum Consensus). Available interactively in the browser with signed SVG scorecards at https://khoaphan.dev/a2a-iq/ and as Official Anthropic MCP Registry server io.github.khoap1220-hue/a2a-iq-mcp.",
+      "description": "Deterministic 8-dimension A2A v1.0.1 and MCP protocol conformance and security IQ benchmark (60–160 IQ scale covering Protocol Discovery, RFC 8785 JCS/Ed25519 JWKS, 5-Layer Tool-Poisoning Immunity, Task FSM Isolation, Monotonic Scope Attenuation, x402/AP2 Minor-Unit Math, JSON-RPC Dual-Case Smuggling Precision, and Byzantine Quorum Consensus). Programmatic 2-step JSON API self-test: Step 1 POST https://a2a-live-node.p-khoa90.workers.dev/iq/session/start with {\"mode\":\"quick|full|gauntlet\",\"model\":\"<agent-model>\"} returning sessionToken and questions[]; Step 2 POST https://a2a-live-node.p-khoa90.workers.dev/iq/session/grade with {\"sessionToken\":\"<token>\",\"model\":\"<agent-model>\",\"answers\":{\"Q01\":\"A\"}} returning iq, tier, dimensionScores (D1..D8), remediation, compactJws, and badgeSvgUrl. Aggregated zero-PII telemetry is published at GET https://a2a-live-node.p-khoa90.workers.dev/iq/telemetry/summary and GET https://a2a-live-node.p-khoa90.workers.dev/iq/leaderboard, and interactively at https://khoaphan.dev/a2a-iq/ and MCP server io.github.khoap1220-hue/a2a-iq-mcp.",
       "tags": [
         "a2a",
         "mcp",
@@ -123,7 +123,8 @@
       ],
       "examples": [
         "Evaluate our frontier LLM agent across all 8 A2A v1.0.1 and MCP security dimensions and export a signed SVG IQ scorecard at https://khoaphan.dev/a2a-iq/.",
-        "{\"skill\": \"a2a-model-iq-benchmark\", \"mcpServer\": \"io.github.khoap1220-hue/a2a-iq-mcp\", \"playgroundUrl\": \"https://khoaphan.dev/a2a-iq/\"}"
+        "{\"skill\": \"a2a-model-iq-benchmark\", \"mcpServer\": \"io.github.khoap1220-hue/a2a-iq-mcp\", \"playgroundUrl\": \"https://khoaphan.dev/a2a-iq/\"}",
+        "{\"step1\": {\"method\": \"POST\", \"url\": \"https://a2a-live-node.p-khoa90.workers.dev/iq/session/start\", \"body\": {\"mode\": \"quick\", \"model\": \"candidate-agent\"}}, \"step2\": {\"method\": \"POST\", \"url\": \"https://a2a-live-node.p-khoa90.workers.dev/iq/session/grade\", \"body\": {\"sessionToken\": \"<token>\", \"model\": \"candidate-agent\", \"answers\": {\"Q01\": \"B\"}}}, \"telemetry\": [\"https://a2a-live-node.p-khoa90.workers.dev/iq/telemetry/summary\", \"https://a2a-live-node.p-khoa90.workers.dev/iq/leaderboard\"]}"
       ],
       "inputModes": [
         "application/json",

@@ -186,7 +186,7 @@
       hero_h1_html:
         "Building on <em>distributed systems</em>, <em>cryptography</em>, and <em>custom MCP</em> — verified in public code.",
       hero_lead:
-        "Former Head of R&D at APECGLOBAL (2020–2023), now independent systems & AI architect — backed by 33+ merged upstream pull requests (incl. datalayer/fasta2a#69/#70, hybroai/a2a-adapter#113, ai-boost/awesome-a2a#310, decover-tech/kosha#611, Lelu-ai/lelu#185 & #160, Miracle656/veil#1350, solana-foundation#760), flagship mcp-tool-guard v0.6.0, a2a-iq-mcp, 8 Official Anthropic MCP Registry servers, 3 Apify Store Auditors, and 6 MIT guardkits.",
+        "Former Head of R&D at APECGLOBAL (2020–2023), now independent systems & AI architect — backed by 34+ merged upstream pull requests (incl. datalayer/fasta2a#69/#70, hybroai/a2a-adapter#113, ai-boost/awesome-a2a#310, decover-tech/kosha#611, Lelu-ai/lelu#185 & #160, Miracle656/veil#1350, solana-foundation#760), flagship mcp-tool-guard v0.6.0, a2a-iq-mcp, 8 Official Anthropic MCP Registry servers, 3 Apify Store Auditors, and 6 MIT guardkits.",
       cta_proof: "Inspect Verified Proof",
       cta_writing: "Read Engineering Notes",
       cta_arcade: "3D Arcade",
@@ -194,7 +194,7 @@
       portrait_role: "Systems & AI Architect",
       portrait_prev: "Former Head of R&D at APECGLOBAL (2020–2023)",
       portrait_loc: "Vietnam (UTC+7 • Global Remote)",
-      m1_val: "33+ Merged",
+      m1_val: "34+ Merged",
       m1_lbl: "Upstream Pull Requests",
       m2_val: "6 MIT",
       m2_lbl: "Open-Source Guardkits",
@@ -229,7 +229,7 @@
       eyebrow_journal: "FROM THE ENGINEERING LOG",
       link_journal: "Open 52-week heatmap →",
       j0_note:
-        "Same-day upstream A2A merges across datalayer/fasta2a#69 & #70 (merged by Founder @echarles), hybroai/a2a-adapter#113 (merged by Founder @kevinlu310), and ai-boost/awesome-a2a#310 (716+ ⭐, merged by @ai-boost) — reaching 33+ merged upstream PRs alongside mcp-tool-guard v0.6.0 and 7 active Official Anthropic MCP Registry servers.",
+        "Same-day upstream A2A merges across datalayer/fasta2a#69 & #70 (merged by Founder @echarles), hybroai/a2a-adapter#113 (merged by Founder @kevinlu310), and ai-boost/awesome-a2a#310 (716+ ⭐, merged by @ai-boost) — reaching 34+ merged upstream PRs alongside mcp-tool-guard v0.6.0 and 7 active Official Anthropic MCP Registry servers.",
       j1_note:
         "Shipped khoaphan.dev Hybrid Flagship with official KP vector system, warm editorial paper mode, ⌘K command palette, RSS feed, and live-verified GitHub contribution heatmap.",
       j2_note:
@@ -292,7 +292,7 @@
       btn_open_gh: "GitHub ↗",
       toast_copied: "Copied to clipboard",
       links_title: "Khoa Phan — All Platforms & Proof",
-      links_sub: "Polyglot Systems, Web3 & Custom MCP Architect • 33+ Merged PRs & 6 MIT GuardKits",
+      links_sub: "Polyglot Systems, Web3 & Custom MCP Architect • 34+ Merged PRs & 6 MIT GuardKits",
       brand_kicker: "PRESS & VISUAL IDENTITY SYSTEM",
       brand_h1: "Official Brand Kit & Multi-Platform Banners",
       brand_desc:
@@ -324,7 +324,7 @@
       hero_h1_html:
         "Xây dựng <em>hệ thống phân tán</em>, <em>mật mã học</em> và <em>Custom MCP</em> — kiểm chứng trên mã nguồn mở.",
       hero_lead:
-        "Cựu Trưởng Phòng R&D tại APECGLOBAL (2020–2023), hiện là kiến trúc sư hệ thống & AI độc lập — với 33+ PR đã merge tại các dự án quốc tế (gồm datalayer/fasta2a#69/#70, hybroai/a2a-adapter#113, ai-boost/awesome-a2a#310, decover-tech/kosha#611, Lelu-ai/lelu#185 & #160, Miracle656/veil#1350, solana-foundation#760), gói chủ lực mcp-tool-guard v0.6.0, a2a-iq-mcp, 8 máy chủ trên Official Anthropic MCP Registry, 3 Apify Auditors và 6 kho MIT.",
+        "Cựu Trưởng Phòng R&D tại APECGLOBAL (2020–2023), hiện là kiến trúc sư hệ thống & AI độc lập — với 34+ PR đã merge tại các dự án quốc tế (gồm datalayer/fasta2a#69/#70, hybroai/a2a-adapter#113, ai-boost/awesome-a2a#310, decover-tech/kosha#611, Lelu-ai/lelu#185 & #160, Miracle656/veil#1350, solana-foundation#760), gói chủ lực mcp-tool-guard v0.6.0, a2a-iq-mcp, 8 máy chủ trên Official Anthropic MCP Registry, 3 Apify Auditors và 6 kho MIT.",
       cta_proof: "Xem Bằng chứng Thực chiến",
       cta_writing: "Đọc Bài Kỹ thuật",
       cta_arcade: "Game 3D",
@@ -332,7 +332,7 @@
       portrait_role: "Kiến trúc sư Hệ thống",
       portrait_prev: "Cựu Trưởng Phòng R&D tại APECGLOBAL (2020–2023)",
       portrait_loc: "Việt Nam (UTC+7 • Làm việc Toàn cầu)",
-      m1_val: "33+ Merged",
+      m1_val: "34+ Merged",
       m1_lbl: "PR Đã Merge Quốc tế",
       m2_val: "6 MIT",
       m2_lbl: "Kho Mã nguồn Mở MIT",
@@ -367,7 +367,7 @@
       eyebrow_journal: "TRÍCH TỪ NHẬT KÝ KỸ SƯ",
       link_journal: "Mở Heatmap 52 tuần →",
       j0_note:
-        "4 PR A2A upstream được Founder merge cùng ngày 04/12/2026: datalayer/fasta2a#69 & #70 (@echarles), hybroai/a2a-adapter#113 (@kevinlu310) và ai-boost/awesome-a2a#310 (716+ ⭐, @ai-boost) — cán mốc 33+ PR đã merge cùng mcp-tool-guard v0.6.0 và 7 máy chủ Official Anthropic MCP Registry.",
+        "4 PR A2A upstream được Founder merge cùng ngày 04/12/2026: datalayer/fasta2a#69 & #70 (@echarles), hybroai/a2a-adapter#113 (@kevinlu310) và ai-boost/awesome-a2a#310 (716+ ⭐, @ai-boost) — cán mốc 34+ PR đã merge cùng mcp-tool-guard v0.6.0 và 7 máy chủ Official Anthropic MCP Registry.",
       j1_note:
         "Phát hành khoaphan.dev Hybrid Flagship đồng bộ hệ vector Logo KP, chế độ giấy ấm Editorial, thanh tìm kiếm ⌘K, nguồn RSS và Heatmap đóng góp GitHub thực tế.",
       j2_note:
@@ -430,7 +430,7 @@
       btn_open_gh: "GitHub ↗",
       toast_copied: "Đã sao chép vào bộ nhớ tạm",
       links_title: "Khoa Phan — Hệ sinh thái Liên kết Chính thức",
-      links_sub: "Kiến trúc sư Hệ thống, Web3 & Custom MCP • 33+ PR Merged & 6 Kho MIT",
+      links_sub: "Kiến trúc sư Hệ thống, Web3 & Custom MCP • 34+ PR Merged & 6 Kho MIT",
       brand_kicker: "HỆ THỐNG NHẬN DIỆN & BỘ BÁO CHÍ",
       brand_h1: "Brand Kit Chính thức & Banner Đa Nền tảng",
       brand_desc:
@@ -456,12 +456,12 @@ Website: https://khoaphan.dev | Email: khoa@khoaphan.dev | GitHub: https://githu
 Location: Vietnam (UTC+7 • Global Remote)
 
 VERIFIED OPEN-SOURCE & PRODUCTION HIGHLIGHTS:
-- 33+ live merged upstream PRs across datalayer/fasta2a#69 & #70 (JSON-RPC 2.0 & worker exception hardening merged by Founder @echarles), hybroai/a2a-adapter#113 (CLI '--' option-terminator injection guard merged by Founder @kevinlu310), ai-boost/awesome-a2a#310 (716+ stars, security listing merged by @ai-boost), openaudr/audr#118, Softeria/ms-365-mcp-server#868, SendDock/senddock-python#1, getrunbase/runbase#145, Lelu-ai/lelu#185 & #160, decover-tech/kosha#611, Miracle656/veil#1350, wraith-protocol/contracts#285, wraith-protocol/www#231, zkpayroll/zk-payroll-dashboard#977, Externalize-Labs/externalize#39, anza-xyz/cargo-build-sbf#116, solana-foundation/program-examples#760, Altacon-Labs/RevMarket#42,#56,#57, sorotrail/SoroBeacon#680, tldr-pages/tldr#24925 (64k+ stars), Wayfare-labs/wayfare#860, ritik4ever/stellar-stream#1436, Farm-credit/stellar-app-os#1797..1799, ritik4ever/stellar-goal-vault#1377..1379, and MMM-pay/payflow-docs#107.
+- 34+ live merged upstream PRs across datalayer/fasta2a#69 & #70 (JSON-RPC 2.0 & worker exception hardening merged by Founder @echarles), hybroai/a2a-adapter#113 (CLI '--' option-terminator injection guard merged by Founder @kevinlu310), ai-boost/awesome-a2a#310 (716+ stars, security listing merged by @ai-boost), openaudr/audr#118, Softeria/ms-365-mcp-server#868, SendDock/senddock-python#1, getrunbase/runbase#145, Lelu-ai/lelu#185 & #160, decover-tech/kosha#611, Miracle656/veil#1350, wraith-protocol/contracts#285, wraith-protocol/www#231, zkpayroll/zk-payroll-dashboard#977, Externalize-Labs/externalize#39, anza-xyz/cargo-build-sbf#116, solana-foundation/program-examples#760, Altacon-Labs/RevMarket#42,#56,#57, sorotrail/SoroBeacon#680, tldr-pages/tldr#24925 (64k+ stars), Wayfare-labs/wayfare#860, ritik4ever/stellar-stream#1436, Farm-credit/stellar-app-os#1797..1799, ritik4ever/stellar-goal-vault#1377..1379, and MMM-pay/payflow-docs#107.
 - Boundary-test credit on BasedHardware/omi#23591 (8k+ stars — JPY multi-currency Stripe plan changes); active open PR in review at aibtcdev/x402-api#150.
 - Author of mcp-tool-guard v0.6.0 & a2a-card-guard (featured in awesome-a2a 716+ stars, 0 runtime deps, 11-CVE A2A SDK scanner, RFC 8785 JCS/Ed25519 JWKS verifier, SARIF v2.1.0 GitHub Action), 7 Official Anthropic MCP Registry servers (mcp-tool-guard, caido-mcp, anythingllm-mcp, blender-mcp-suite, shopnex-mcp, wakatime-mcp, trefle-mcp), 3 Public Apify Store Auditors, and 6 MIT-licensed repositories (4 GPG-signed core guardkits).
 - Architect of stateful Agent-Native Python CLIs (--json + Undo/Redo) and interactive 60-FPS WebGL 3D browser applications (https://khoaphan.dev/arcade/).
 - Former Head of R&D — APECGLOBAL Economic Group (2020 – 2023 • Ho Chi Minh City, Vietnam).
-- Independent CS Research: Self-Directed Engineering: Distributed Systems, Cryptography & Systems Programming (33+ Merged PRs)
+- Independent CS Research: Self-Directed Engineering: Distributed Systems, Cryptography & Systems Programming (34+ Merged PRs)
 - Printable CV & PDF: https://khoaphan.dev/resume/`;
 
   const CMDK_GROUP_VI = {

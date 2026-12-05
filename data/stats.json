@@ -1,8 +1,15 @@
 {
-  "generated_at": "2026-12-04T16:39:44Z",
+  "generated_at": "2026-12-05T02:13:25Z",
   "user": "khoap1220-hue",
-  "merged_count": 33,
+  "merged_count": 34,
   "merged_prs": [
+    {
+      "repo": "datalayer/fasta2a",
+      "number": 71,
+      "title": "fix: update [project.urls] in pyproject.toml to datalayer/fasta2a",
+      "merged_at": "2026-12-05T02:09:42Z",
+      "url": "https://github.com/datalayer/fasta2a/pull/71"
+    },
     {
       "repo": "hybroai/a2a-adapter",
       "number": 115,
