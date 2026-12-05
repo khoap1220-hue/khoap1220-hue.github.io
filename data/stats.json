@@ -1,8 +1,15 @@
 {
-  "generated_at": "2026-12-05T09:09:32Z",
+  "generated_at": "2026-12-05T09:46:52Z",
   "user": "khoap1220-hue",
-  "merged_count": 35,
+  "merged_count": 36,
   "merged_prs": [
+    {
+      "repo": "TensorBlock/awesome-mcp-servers",
+      "number": 8082,
+      "title": "Add mcp-tool-guard to Security",
+      "merged_at": "2026-12-05T09:23:47Z",
+      "url": "https://github.com/TensorBlock/awesome-mcp-servers/pull/8082"
+    },
     {
       "repo": "ai-boost/awesome-a2a",
       "number": 314,
@@ -262,7 +269,7 @@
     }
   },
   "contributions": {
-    "total": 9308,
+    "total": 9337,
     "active_days": 51,
     "start": "2025-11-30",
     "end": "2026-12-05",
@@ -318,7 +325,7 @@
       "2026-12-02": 69,
       "2026-12-03": 64,
       "2026-12-04": 568,
-      "2026-12-05": 415
+      "2026-12-05": 444
     }
   }
 }
