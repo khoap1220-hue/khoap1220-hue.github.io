@@ -75,7 +75,7 @@
         "alternateName": "Phan Đăng Khoa",
         "url": "https://khoaphan.dev/",
         "jobTitle": "Polyglot Systems, A2A v1.0.1 & Custom MCP Security Architect",
-        "description": "Former Head of R&D at APECGLOBAL Economic Group (2020-2023). Author of mcp-tool-guard v0.7.0, a2a-iq-mcp, 37+ merged upstream PRs, and 12 Official Anthropic MCP Registry servers."
+        "description": "Former Head of R&D at APECGLOBAL Economic Group (2020-2023). Author of mcp-tool-guard v0.8.0 (NIST FIPS 205 SLH-DSA-SHA2-128f PQC Guard), a2a-iq-mcp, 37+ merged upstream PRs, and 12 Official Anthropic MCP Registry servers."
       }
     }
   ]
@@ -424,7 +424,7 @@
             <div class="eu-exec-badge">🇫🇷 🇧🇪 🇨🇭 FRANÇAIS // SYNTHÈSE EXÉCUTIVE</div>
             <div class="eu-exec-headline">Ingénierie A2A 100 % écrite sans réunions vidéo · Conformité EAA / NIS2 / RGPD Zero-PII · Facturation EUR/CHF/GBP</div>
             <p class="card-body">
-              Pour les CTO et équipes techniques en France, Belgique et Suisse romande : remédiation déterministe <strong>Directive (UE) 2019/882 (EAA / EN 301 549 / WCAG 2.2 AA)</strong>, durcissement <strong>NIS2</strong> des serveurs MCP/A2A (<code>mcp-tool-guard v0.7.0</code>) et garde-fous CI <strong>AI Act Art. 15</strong> (<code>SARIF v2.1.0</code>). Créneau direct <code>07h00–16h00 CET</code>, livraison par PR testée + vidéo CLI 90s et facturation B2B claire.
+              Pour les CTO et équipes techniques en France, Belgique et Suisse romande : remédiation déterministe <strong>Directive (UE) 2019/882 (EAA / EN 301 549 / WCAG 2.2 AA)</strong>, durcissement <strong>NIS2</strong> et post-quantique des serveurs MCP/A2A (<code>mcp-tool-guard v0.8.0</code> • <code>NIST FIPS 205 SLH-DSA-SHA2-128f</code>) et garde-fous CI <strong>AI Act Art. 15</strong> (<code>SARIF v2.1.0</code>). Créneau direct <code>07h00–16h00 CET</code>, livraison par PR testée + vidéo CLI 90s et facturation B2B claire.
             </p>
           </article>
         </div>
@@ -471,22 +471,22 @@
           <article class="eu-pillar-card eu-featured" id="pillar-nis2">
             <div class="card-top">
               <div>
-                <h3 class="card-title">2. NIS2 Supply-Chain &amp; Protocol Integrity</h3>
-                <div class="card-subtitle">Directive (EU) 2022/2555 Art. 21 • .mcpb v0.3 • RFC 8785 JCS + Ed25519</div>
+                <h3 class="card-title">2. NIS2 Supply-Chain &amp; Post-Quantum Protocol Integrity</h3>
+                <div class="card-subtitle">Directive (EU) 2022/2555 Art. 21 • Ed25519 + NIST FIPS 205 SLH-DSA-SHA2-128f</div>
               </div>
-              <span class="tag tag-accent">NIS2 HARDENED</span>
+              <span class="tag tag-accent">NIS2 + PQC READY</span>
             </div>
             <p class="card-body">
-              AI agent toolchains introduce unpinned npm/PyPI supply-chain exposure, MCP rug-pull tool mutations, and forged A2A peer cards. We lock down agentic supply chains using zero-dependency cryptographic verification (`dependencies = []`).
+              AI agent toolchains introduce unpinned npm/PyPI supply-chain exposure, MCP rug-pull tool mutations, and classical-only JWS keys exposed to sub-million-qubit quantum factoring/DLP (Gidney 2025). We lock down agentic supply chains using zero-dependency hybrid cryptographic verification (`dependencies = []`).
             </p>
             <ul class="check-list">
               <li><span>Offline <code>.mcpb v0.3</code> bundle integrity checks, multi-language OSV lockfile CVE scanning (Python, TS, Go, Rust, Java), and SHA-256 MCP tool-schema pinning</span></li>
-              <li><span><strong>RFC 8785 JCS + RFC 7515 Ed25519 <code>AgentCard</code> pinning</strong> with JWKS key-rotation verification and <code>S4-REJECT-005</code> ProtoJSON dual-case smuggling rejection via <strong><code>mcp-tool-guard v0.7.0</code></strong></span></li>
+              <li><span><strong>Dual Hybrid <code>Ed25519 + NIST FIPS 205 SLH-DSA-SHA2-128f</code> <code>AgentCard</code> pinning</strong> (RFC 8785 JCS + RFC 9864 <code>AKP</code> JWKS, <code>7.5ms</code> pure-Python verify) and <code>S4-REJECT-005</code> smuggling defense via <strong><code>mcp-tool-guard v0.8.0</code></strong></span></li>
             </ul>
             <div class="eu-chip-row">
-              <a class="eu-chip" href="https://github.com/khoap1220-hue/mcp-tool-guard" target="_blank" rel="noopener noreferrer">mcp-tool-guard v0.7.0 ↗</a>
+              <a class="eu-chip" href="https://github.com/khoap1220-hue/mcp-tool-guard" target="_blank" rel="noopener noreferrer">mcp-tool-guard v0.8.0 ↗</a>
               <a class="eu-chip" href="../a2a-wiki/agent-card-jws-rfc8785/">RFC 8785 JCS Spec →</a>
-              <a class="eu-chip" href="https://khoaphan.dev/.well-known/agent-card.json" target="_blank" rel="noopener noreferrer">Live Signed AgentCard ↗</a>
+              <a class="eu-chip" href="https://khoaphan.dev/.well-known/agent-card.json" target="_blank" rel="noopener noreferrer">Live Hybrid PQC AgentCard ↗</a>
             </div>
           </article>
 
@@ -653,7 +653,7 @@
             <div class="card-top">
               <div>
                 <h3 class="card-title">2. NIS2 &amp; EU AI Act Art. 15 Security Hardening</h3>
-                <div class="card-subtitle">RFC 8785 JCS / Ed25519 + SARIF v2.1.0 CI Gate • 72h Sprint</div>
+                <div class="card-subtitle">Hybrid Ed25519 + SLH-DSA-SHA2-128f + SARIF v2.1.0 CI Gate • 72h Sprint</div>
               </div>
               <span class="tag tag-accent">ENTERPRISE RECOMMENDED</span>
             </div>
@@ -662,10 +662,10 @@
               <span class="eu-price-sub">(£355 • CHF 395 • $450 USD)</span>
             </div>
             <p class="card-body">
-              End-to-end cryptographic and supply-chain hardening for production A2A v1.0.1 and MCP fleets by the author of <code>mcp-tool-guard v0.7.0</code> and <code>a2a-iq-mcp@v2</code>.
+              End-to-end cryptographic, post-quantum, and supply-chain hardening for production A2A v1.0.1 and MCP fleets by the author of <code>mcp-tool-guard v0.8.0</code> and <code>a2a-iq-mcp@v2</code>.
             </p>
             <ul class="check-list">
-              <li><span>Ed25519 + RFC 8785 JCS <code>agent-card.json</code> signing, JWKS rotation, and <code>S4-REJECT-005</code> smuggling defense</span></li>
+              <li><span>Dual Hybrid <code>Ed25519 + NIST FIPS 205 SLH-DSA-SHA2-128f</code> <code>agent-card.json</code> signing, JWKS rotation, and <code>S4-REJECT-005</code> smuggling defense</span></li>
               <li><span>11-CVE lockfile audit, SHA-256 tool pinning, monotonic scope attenuation &amp; GitHub Code Scanning SARIF gate</span></li>
             </ul>
             <div class="eu-cta-stack">

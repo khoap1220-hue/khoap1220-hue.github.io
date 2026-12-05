@@ -1,33 +1,24 @@
 {
-  "name": "Khoa Phan — A2A Engineering & Security Practice",
+  "capabilities": {
+    "extendedAgentCard": false,
+    "pushNotifications": false,
+    "streaming": false
+  },
+  "defaultInputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "application/json",
+    "text/markdown"
+  ],
   "description": "Transparent A2A (AI-Orchestrated Senior Engineering) operation delivering 100% written asynchronous execution (Email, GitHub Specs/PRs — zero live meetings) and Code-First PoCs with automated test suites upfront. Author of 32+ merged upstream pull requests across Rust, Go, TypeScript, and Python, creator of mcp-tool-guard v0.6.0 (featured in awesome-a2a), a2a-iq-mcp (8-Dimension A2A Model IQ Benchmark), and 8 Official Anthropic MCP Registry servers, specializing in A2A v1.0.1 and MCP security hardening, 48-hour idempotent webhook remediation, and UTC+7 follow-the-sun white-label engineering sprints.",
-  "version": "1.1.0",
   "documentationUrl": "https://khoaphan.dev/a2a-iq/",
   "iconUrl": "https://khoaphan.dev/assets/apple-touch-icon.png",
+  "name": "Khoa Phan — A2A Engineering & Security Practice",
   "provider": {
     "organization": "Khoa Phan Engineering",
     "url": "https://khoaphan.dev/"
-  },
-  "supportedInterfaces": [
-    {
-      "url": "https://khoaphan.dev/services/",
-      "protocolBinding": "HTTP+JSON",
-      "protocolVersion": "1.0"
-    }
-  ],
-  "capabilities": {
-    "streaming": false,
-    "pushNotifications": false,
-    "extendedAgentCard": false
-  },
-  "securitySchemes": {
-    "scopedBearer": {
-      "httpAuthSecurityScheme": {
-        "description": "Scoped Bearer JWT issued after written scope confirmation via khoa@khoaphan.dev or https://khoaphan.dev/services/.",
-        "scheme": "Bearer",
-        "bearerFormat": "JWT"
-      }
-    }
   },
   "securityRequirements": [
     {
@@ -40,19 +31,45 @@
       }
     }
   ],
-  "defaultInputModes": [
-    "application/json",
-    "text/plain"
-  ],
-  "defaultOutputModes": [
-    "application/json",
-    "text/markdown"
+  "securitySchemes": {
+    "scopedBearer": {
+      "httpAuthSecurityScheme": {
+        "bearerFormat": "JWT",
+        "description": "Scoped Bearer JWT issued after written scope confirmation via khoa@khoaphan.dev or https://khoaphan.dev/services/.",
+        "scheme": "Bearer"
+      }
+    }
+  },
+  "signatures": [
+    {
+      "protected": "eyJhbGciOiJFZERTQSIsImN0eSI6ImFwcGxpY2F0aW9uL2EyYS1hZ2VudC1jYXJkK2pzb24iLCJraWQiOiJraG9hcGhhbi1kZXYtZWQyNTUxOS0yMDI2LTEyLXY0IiwidHlwIjoiSk9TRSJ9",
+      "signature": "feuXYbaZneAWYc0BgXvaZDitTyV4zfoVUBp2gRhFuUrhLpZAr3Oz045x6YNvECVRnZsq_fmso_AqKMFuI5jCCw"
+    },
+    {
+      "protected": "eyJhbGciOiJTTEgtRFNBLVNIQTItMTI4ZiIsImN0eSI6ImFwcGxpY2F0aW9uL2EyYS1hZ2VudC1jYXJkK2pzb24iLCJraWQiOiJraG9hcGhhbi1kZXYtc2xoZHNhLXNoYTItMTI4Zi0yMDI2LTEyLXYxIiwidHlwIjoiSk9TRSJ9",
+      "signature": "7JGZOVWdR07l0KpkD1GethwdLl2yRHD5hV1yUag8CxyV9iEmbdtD68Ye_Tms42ww89-DCx7yOLMa0UKBgSCCkNiG1j_3-WBXT3QKWyVKuSLleVKkmxxSqkDkKKTQcjG4Tm63Y6BmOZVXkQ4sPQ4IUPZxMkf-qUdcGbZESwneOiNR3Grf2N3raWCNUjAWGdP_tKJGfWJtRk75DxCP6k26Kl8DoiYWO9NFltltVUo1o1ZztJ7gDtxMkJBLo6RZGldofW52ouS9Ds_IAYSMt9YyBnhv47-QX5LlaJF1RgdQpKKIy0ThbePrcUGY5cxxsOfqYxu4sQ1RGkihq0W1LdLR61NP21xvL7g26gXVHivGnCzeKdPgfMpeukPKCNIl-pbMu78iqA_2_N49kPnYOqdbwyHcfAHLv3XPyNSy_5h4dDBzHlrTLTFR8YTXzSjsJdnpeYUF7O-2V8d3xZsO7xyp6seuDNwjF9xBUJP3JAGToSCQrRtra7clSBU5L6-BpQGXXZAnHw9zxDrhP3IQIuIGvdxRqX-TmIeQnu1tndD-WeCzZ0Hda8Wf768YAycuw61J78K5H90qgITwK9mhnloWdlMJ35mdvqdQIhmsbXjYWbLt8PIgYXRqT_EoaZ1_ViLMn_mgsuC_QMALuc4SyUn111w5zYnoamtBiJwGMYVX1eXN4Foa-c3GU4vzdrGYSSulIDlH5fdLydsN3lagbwqkp-IpPQMsmSkYbCLxjeOtYzBS9H-9JXWHj3bBKOrlFzlRSWUCBSbUN-IPp56f4TA9m5n8JdUdWe3hPRqCL-MfSZvc_AMWO7i4LeWRHZ6hShvyY9VgeyXeNhaxRRFTcBn9xs577OgtRUGzdM_lGqa276EqPfgcLGuFsJ4WVwM-Eys5PrJHZy55PZDqUo8lVqh9-YkN4-bhvAJJKhUWwx9XUpcyyrHboFJcBULDiB2G8SctZbvsrJAQONcUZzb3bG7PNGGtAxIVVeOfr9HBj9OIjkGu88DNgE9IOjKXkeEHpNSEs6iYt3A5r-0lLjL2pAOWxR2ADkOKYP-YncpkuegxaZAL2-jAyfcufA_JPMt9LMJWpd4dyc-W2PBpoACUb1xxQL9vAJ5YhHANzaL8V5y84mABXeIBEWsu23yIYxjPKVqC5dsP8f_elCTnAkYoWEZdaOU84nqOfZ1TY5S02sC6ekThaM7kNJOX0-MVv834_D7MvMDUUwAQhDFeVFvvS_Y7em8nvTKXRL93OU0W3NK8Cnfnaeq1FBNW1nynGi5da5iGVNgcmtW503TogKEV87dSkYg-P2NO6usn8QqSYmUTn0FtK_XeNz03CHB3TSE87pgCCQgyR3ttncTlNSgfytYIZMvT3PEeIOe6l-Z80Spzm5hTVlMr4uUU-rCXTIeNkaZNztEG9PJw4JCcwF-nWb7kLSiIro8tTMiCIQ6bnLLQQn54vTExCk3MkGHuX0WDCwDs09NnyYpf-td_eI3eCcvoWK23Z0Qx1pyusob8eUwWF2gjE2_h5ry_2ngWarLBEhhRb7LrKxXl8MDeQACmhzfYoij-_enjFIdYr3jKx_UgYdXfbbegkOuYUGHsCsjeADzqXr3TX8a8z9bwB5ag45AU5iFpOlNfGCrrVayELBdxxG0XlwycC6_8CCJMcnCzE3vytQjx29kJIT7JV0r2gPvJtVHPHzredxNnjfDW7gKDOZtNKvU_08w2PphC10_g5UhHQrqU6nWR6cSeWTWHv-nBBYF88eKUQeT4R52TjXf_NzRIg4RWqXykYjtHM3TOLx2kHoRCBCvoZxCHoV38Pd4TuYJpOU23-s3nQC8qLdSH2ZZSxDPOemIyDmm3wefMDekzcVhRpikyuCp-r2K2oCJRsGkqUUhLFQZckehg-flLLNRsBp3wizvW-2LK4eL2B2MgQmzq_F2GmJRYEpCAcR-04QsoyXo75t7W3Kg3nFpPBIUoLwL-4Tp0tOagcvWKtGCwcH_9KPo4hyapjBNlfXndRBaZ8uUn7n7-WQtfXg9Od0avAVJS_-SQf1YKCNfoZVcJ1tBhtQxbAMUYGQReBkTcHIeph6mPN3JhtfWVlf2ul_LnSbi_9YTJo0Q9PH42uZiOIZv6_iDB4J2FqtVsvCdG7DuJKTHNI5S_xFsDhWzdLCILppbCf8i-eXrpdJUWM9aGA33ldOGdwhr21hF93--jPV9jeH9R5197bI5LBPfCBkO-3GvXMy7uTsR7Yjs5CyB4HYjwD3Ej_CBPzKQdxxZWhnxxleyoFNFLIdwGPPloBm_Rq35MBd8JfQEAEIogamGKCQ6jjmiXouebAv4uXqjQCiVbJttSkam30e6A3_iaj9tLY_WAywJRcT3mn0PZHKCG-ii1FLVF5M-iqG2sjOPcmn3Eo8Uam7rTzuODrx4hpkV5nw6miAs8DO1Hg9QuYbOhlHqfGieTcZMFnNlq7--3m1qRnW3M7C_0soovHcjLfv2PmTjlmOdFkCpblPEXP5VP-7uxMG0ljVYkt40ZQi5rC4tV9PrjGuDb_T4Lfix0eXF49xJE4hFslFO6QXXboxMWKXLdjwDtA7QLqhcF1r_7xRwrz0Z3gXrRv5QcvtFs3sFNQvI5BtHKUUYzIMj9u_DbBjDlq0kCubYPHstCrDyRKqJtI_tAAmzXUr8KqTAsoRP1MY3mZzQFPR4riQz3KHl5ZRH3w82fdJDRhCCApd2KbnD0Zc9SMDuk5mtWOaPyBZ9ge_yq2R5SPlQyKvZ4NCOw0C326evS0vog1aVMdRr7D2FSXBLJjGGKrZjnz_rpS2byCgL83aPAFcyVH3AvpqoWXIkNNLb3xys4uVFh0dzcGAllb81FwZ1eL_IaJqVL03cvioCwWAapiCo_7m7wr4A62HTpnE9J2YHs8YeKqvBjhV-PeFXi8UxJNDmOcMmVQeyOZpDuoPXtp8Jqv3oSGtcUye45hZy4x6p2mlHFY4bQfBtitjPwzidwE6T531g2YRy5yJ7gR3CDlzGQsObo-c69tgcTQNA0GQi8W682Cmw6SYSfuxo-0qCF_tQCTXi-_YvgjOvSfBYZVxm8zkmeCGbB2Uv9akumdSbG8_DqZzWDih5kdPcpggXN8ZBTvwPrRBXB7MhiI94rZmZOT3dBCJvM9ZR47yH6gL4mUIzseA-Dz4YI4N9a0rAcsc1MJHDlAX8MRnjo-ekky4gGpFG6Bn4T4bbLbrUgJ6cMwDKz0BrOB4mgRogQdhg_Ss7tsEznAeA7znn86DWH3fbtonR2omVy6roZINJ_Az9pKck556mrMry_xFyywnVARXjP7ZmxSbBJFJQP0NU6YvcbKR_GazJrS8QXFR_DOk606QpIDRajbcr46KO_URX6TewFxpv6P6ZHoxRXmJ-2u5awDw5DLSdqrXLMNJOI5JdDBJzj9l3HAV4TSJblB8vbZApzxSaasx8sr0RkuAq8n54t2uBV8b7c8BL4yEcGU8x0VPCdTzbe_WGCUSD-o-WDBe07mVmOwS4xikCQi1J10YC_XZOoRrRPoVgKxjLUgyIJFRkTImt7NLP26Mei9xccuxRDM_b0kXLMV_w12TZVK4poqjamo9DlNisznya_pHXUCmQZ-I3V3MBT-7BjlVSS2ERuWoRmjxz_F3oVl83jorbAyS9st-kefUaJohOAQaD2nknsiQ_GKuXET6jdKIoQ_e_ch1Ylxd7TK2QQfEpnsaVTGa8iyuT4PSvAw6aUaHrvqwGOe3ZNeGK6_NoBpgg8sgC7MYSKDIx9k-cvEKYRtKTLLNGnGbSUwTt1LpSNbLyabEHZeynAJROhMYDZtYxAbSitHNT2HhFJDuZ1D6QN6QfRw9l_92KOxWFLq3l8lDoZIeL9XHxab2LOtg2krDtp5rlI0KdrSfrdo9LANTlEqASbUKBLTCISUdN_U4AH2wLt3YbKyTq-MrZb77Ux74pfTQD226x-gQrQVq9tkvBp488LQqubYulw8rX_9UyP8GHdLCA5TGTc-IaBFTkNPcsiAK77q9zVt3unUH-pnC0X43hZ5I8pyZXg2Q2VOGgaDbLKQ5ghLXwMuPR5VBI6v_TVG6ZnlwATB_8IfncaL96sQHxgT3D7NGwrazsA07GMw0IncVbkWuQBi3HDnZjxWBc07m5IU71Ruh4Ss5ptNeCZOjNmD2uxpzw8ICg3lQOyOO4JvfjHTnjAaoB2ZCDzFl04w3ZTBR1vZNjYRGkskCWhENZC4KFTnrVUX6D37b01L4HH49Ff6W61M_iEKpFm4he1x4PWcyeLp_jI0YbOFO1Pt9bnZp9eYhuxrD5fqHV8-foB12V7XBQVHDALAj8rJq7hUmsWu3ca3wGKQhIngr97psvrMbDkg9CHk3GpG1C3u6MwRi2-YvpqGzg_RkHztIfg2mZtQCwQZ4or6nOmXZ1JaYtyrM7vWKwPTaKYT92OmgG2eo0T2YaCOWFYZTJL-7HjL3ZeMeDOu1fq_a2eu12xP1aiQKO7fiR5QmiEMR8D8j9ezDkz6-no8VSKva982R6t01N4G-Qf5J5dhuAcAaLd0sug-RLyAyuboM7M1vMuWbXNIYPrUePoyTSxKzLlwv6ZFR43ix32y77VVEsoJHTFEvMYXFUyrGkYmwslKU8ioOLVy3mOrgEqzezC1LlV8RFE-f1RNEPMbd_Plza1VravxFZb0-C9FB-XPej-ibVcJCX-Tivc5wYcoyMlDXMHBTy5mEkOZqHPFQwX1mi7vRyrPC4zsNO7WC0w8tGIgnqExWkhl_AdcAoV4JYi8gkYddegQGdgGe9KcmNaXI_Ccr9Sz3mFtplxjUYq1Tc9aMhjCiWiKDcRnFOZiQtqzxSTdzMDjo_F2bJ6Se8RPF2Q99sGwMpIiq-rccik0bG_YYcT0E6H587uxPMSMa-mYb4-vHK1MqYFl-0cNJLCtHvZSmNyRKeLSNN9C1GNcdK2gmsITPU5VvkX9t0RcBGHQKn3T6ul9sVPh03mIfexjV_xM778MzbAwaWTQH4AfIvneupm26U5ljhraFtaGZu5dDFvNr4VIrC3cnNJ_3qY35eXgO_x2uTVgq8tqkEjj-ibTdlklXp4jpBcj2ZEscbhQ-D0bKjZje-3L0_0c8k0ZDJLkxuYG3e-y5eSOZqzsYTTGV0JLfZUWwjprPeW_oNzKaWp3rxNVUDreEA9pg09MUdntYQUIVGMrFXmkjHGpKYzgB4e2Tjsauh0RIacPs1pTGbVpZf35ycALMywilYsrC6SJ8rFp6HWnL3vbitmCUFkqy8qbs8VseYGd5yZZhsI32sdZKewG-fvfPgoyk53Z88xBDNGEfGKiRtdkmFhITeCqBHBKXhpvrjq6p9qL5Ye_gUlKzJmo5axKfmHn2C900u70fUOvymCqRK4uKLHgq9aZnCSDpAApXJywqQ3W6hJodoMZ6MWUou0mtMJTEfhZtGjIEu1Yl4GvB8WQB5es-B_YU9YLLVCmg_I8DZh1WnbCobBS3ZV1aRUuIKN7LsaKQTM-9akW6kjiz51mWMr47vOuAHgV-SUmdodhyEO1oXwkWJaL5TZP3Thl9mFGij69O4Zkr2leGBKOvsRbOhIGSGd54-r3GFbhQTjUyeIohd3TA2TvcECNAyZ8Z_xYjgHyMPRBRs0GrncqXIzK8sZuFMOG1tro6OcPGtp6seLLiu8jKTA1BLa_n7ggr-n0C0zlr8dYOL7E_P6g456z_vJggVLKLgeUVRp6QOQchrA6dP8zIP9867VhpoO5LBgTwIStbLRIKWYGzmdJthSPZpgkyBZ8ZogNDqAa5wH6aVvZKIEZ2UmSzpKHaJEOoWhpws1XFu0FFdu6jbfArrFp7MOX1u2ZCcA7iJ6J9qwHei-1S1vByKhvtAVYWJcoi1ZGyO-gUwY43dYGIKOibRUkgn2WcAEexrnh3AABY1Zs-q9_9tWul3th12_4CXZ5lRpys6SFTooMWb2ZdX7TY18QL0JpQgx894tFeAwYAjUD98y_30S3KyUNBqsAPNEtj9R3c3zr6lcIz_OSQHcDSAx1vqL9RxPQs5ZlxM61O8_MXIFeF1OvKjiVUMJLD8QtbgNCcTMTAvn5lnX1jG_s8TAFQQP0Qrqze4BGVsCSUNWOMiqI3ZUetIVHhag6hAtImipW8QvBCCnaL8YKtaP1DGpDwgeSy5CE084BvgzW4HAdje3dVlc_a1OiFkvGif4gyD2OKiIHqMT2T5uu6eH7Tf-6Cww-f0eTTPQfT_52WSQbAQRgFwVfHLrbQuCCI_4A_iBMoMEP1q8vkO2Xdq7uK3V1aAIJqTpQ580YVl1B5VnIV-ykcmJ2hsx4xJ2VYNYIR9DGNsEi8voeXvn69FdS9tBU1HoxzU6kU_lAhRnHgIzZvohF3s06rwlUifklgo46m-Aa6yA69wIWfNHWoF99t_3eJ9zsE_67OCciCLMDgTl3UXVjqXPkLfFac5bE18x2DMS5hZkAbsYbq6P-6U4wqJYLdWF17d6aorw3sphftKOOAbNSYqJxcsWLelIJSCZ6LOST7FtaHEA6G-6l8GnGcv2udsJHEfxWEg5p_-GnLXTYgzutUTKkyq9K2D9bGWi8Xql1_ex2yfKm46f0Bg9sigjRlqoOWSSwlU1ueG5GBhi7btSCdUTN3HxsB4pQbzpdJIbPvYdedyQOOTOyfVIblrMllXh49DWIUxqkYz3tYhuKo-DggP_zaGo4EMgQ813GNQiVJSnaqHK2lNkCqWQyq2ymVIHEvE6HgRN_xRu_pb5Z5WD3xD9jZngGE0Gx0Abr-iHeJY2_h-Iti_C5omNrcu3rHFCWLVzDosy2o0PfB0xhUdsHYj0m25qaLOk2FName_mYbJAzT7tU3Q4IBJ92FigmKy8djA0wtMm4_j8z_P_XGJHr-7IDQEDCf0STNXczbMfQtFhbSBTOTqzffdpFzM9g32olLeyKlAvWddI9ytYCTjJxjs6JIWW9FhM7282gzYaDLuvE5WYb8yNOEYPvKIIP-mh9j_gU7irYjrV8oWSSmlyaWBGOrUDNTIgYzFCqakpvI4W4EdvI7a9RNTeAqkjTWW6EevBrzjjlbtMRYNwL4bEU9JHZfJe3taE_8pxfWa-KVOfqBp9HVSKhal71a6Scei9NBSg3HTa8c5CFvIh2SN_r7Txo58d_pJukc8QqRgEOtfJ9wgjvzvqcWq6Zt10WIcJxC3-Wl4CR8fKkeUi22I9nMuTMS12rNF14_lKAYVCgJmj8k9SDJQUyO8OSh-FTdFYMenCbeW9CU6yD1em65FOZhZFhW7Kpubodci6b1JWg0ulA-SjBEcMHwch9o2Ac7Qc36ot_p63iuEGQMAqk5c99vHD5GNVwbOF3DJ0uBrzrjMyScn8YTOnn1DTAkCUdLvWq8M0uDZEWKtlD4a6smgW82UdMBOgIXfNjJjljYgx_7fNMNASefiLLN9LtcvvQ-Fo22depO50U-C2fIQ9izmexCHIxuLKE7StsLq5tKLk7ZlOJP3zBxPxbO7BDLXzK_vbQddI90ebOjFqgthDqIUfhqUgaa7WBgkTscRbvJLht7U_pnFCsR19AsJRDwVv98EikL7J4q4rEclnnqkcFMEHtd8lpPWftM7i6usYJI7Ab7xt7PXARj3uxPyGoOSLZJ6itM6jwcm1csvLijZkRdU3cm_UWF1rerwrEfwPC3FlPU1wxnYTZNpVi62gFW2DFsDk7qNjDmZrcoPRyUEg-MmWHMT8FRhSP67xSI2XX3evqqgzB7xqFQyo2bkuqDQsa9E1SVoJOmNdfQErrp-24paAwTt6EL9Ace-ELyJvFtSq0VHVAUHBcSB7f017Nns85ahFPFln_F7kq2L7D094x9UB6at9n4cB5EGYXeKrqvQDPege_pjqUznwdyq18r_h5__Yc8Q3rA6Hd3dOPDZ3hpczH6VDDioDf7YnIef4kT9NjVCnM6lvFbnuyl_Ada4ocZ-DqFhmLlwJrt1ukT_zqm4T7npb1m0pAHf5po1u4CsFeYq4Kq_4WmGmeZ6q2MUIeQnsysFDiXmV9HelJM1mYemsQzLlHT3csbj8mC8tbGpurGUYe7DCibl1Y_PpzluvUk53Fh5K265TiiEM1eIpoTTQ1sSFA3mTxYL1Iqcd_dlA0Vh3hXkqRypqr1SdnGxEYFzAT5tkkSDTHBa-DD4VUQ_PqSAfkDd8rC_Tp71xSiYWxfQGGUc5a190UG-MgmX2YSmFVJFECq2xezZclqAY1kg2l8xNoEfSpKJiyzNnE0Cb4E9fE6Pr5jPSWQquE9uMmx7YRgs-XZd63ZgxLuumPdOz0crJldaFIttqbQWytauNcxpybiOaTrRVrSXgqhjYCVma7z0t6vDNEgzHBeHJIwxeO6xFOBv7aSjhbuQ2gp_qDnZpql7_sKqJaKmNqqTdSWzaUN-IutTodgQWFgbiEVSZFBf_pQmm81Bw0uaj-4i4kVF0CY-H93PlVclZmTLsP6C_fr_kgjPJ5AtwREF4Ge6t5pKd4ucB7UBpxEfmvT0Lp25I3HLZeCG8x3tgo3UX_SUmVJoVPJHkTcH1g3yR2QzixbQOMWZw9voNCVxLbH6t_2dqOOZ0Nmw1CjktUrwKt4l0USPGNz_uoJu53NwIJSxzKWeGWcEzU2HuIp0liqsOYVs04K4YgLfXt9DrEnA0B3uTGSzn4mwvS6fFoNeUAE4XyqD0uwowc3GwCuwFqFV1k2ePk-LOk524dg2f_4LJAjRchIgtjxAIU8U6h4fwdjINna2lY664x6eD69XFg3EzntEgG043MMp_5PA-ZgboWs_zLoh24ooMy1BNch2bO4W49J_HvVq-4YmQQ2-dBSmxgdNVuO-MYxdz_wMw028W1-4jHjZ3beRFZWefgGt-UihjBL75aHjylbh9DhogeH2RFENKIiQQC4yvFd1fH1XPhvkY2D8sf_TmAhL3gHGbs5mJNFCmY940VWpNMgH_5mOSUzqMlT4gRR6CXkLeDFQJzzqaoVDtg3QUaf4GmmtLPgwQWthFUxI9HUvrauEdRPdnIRKymCvKBwtXYDcfzGCvDsJSTF38ebc36wJSc--JRciASWEkyw3OvtpA3VwgfDeMZlkESssOtSKQinJVRFC3mgETY9hOQ7loDrarvycOSgPZ5L-EDCrNsLodLZ5gg6FyH5SGxX10X6ulGlsbtJM_hkh62mjUJLm9tGGiUbw6gzCEq7r0RY2WpFy7cJeTEmWqMZFlhzFbhqS1JS6gI2-on7JDu7UBLQJDpN9Rh2iJmTTHnZvVS3yjnny7dCH9IRI2z-pko-InXqtAd2Mg2d3FnW8FPcST3f-t0aVOqq5FWNGFYG-DgWxO1PFtIGKJmTa79IVMobxrkjUU-GD6CiDwSbs8lS9Q9k0XJeCdOphoHrSZ_hMy1jHC2qaOJuKLyJFiRWGx0299Bno9lZoJzi3b_F1WG58e4bJJTmsVSExr7XrpE8ABHQqouPa9WZz1_3oDW4b3rHrNCpltJmZLXg6mO8StEIaA_08B4TWzFylRoZY9ra_F-burSTB-lA8dzvESygAQAFP_nU_FUubR03NinjM0FpJtrZJEtAtmhLrOy17dRpBAkxzTE_dqfAU8FIXxCOD1_aU0ATx9gDmPBOitzhDvhtt9iE53TOEzvaQ-rifw2cQ7KsJ6wIYlwYCnX-o3ubNCFEU8u3cwjIlEBJArTMeUxaXvLltzP6vFPNggmpCbFp_JdLiOZktDjKaOAKbY462-c7WZY0a1YBEB46v8BZztnkL5vDuRQDD2qXP7Hh3uFZa8MpTxlaNgfxmZBahHV-ypmVG5K34sIX-Fc2K6RfaLIQpXQuwSsxWT-BU692fZ8ntd2YCQ4CdUqHDW6rPAjn0iz4kpa2bvZUhDsWez2CcUJ6fsgTmx7qKJ15jKe0DLtT7IgKlNB3t9tHDECOVw7aKFKRRH5i0ApaQRiXEWC3oJLQ7ZS9_4zjgvn_q4ioh_3J9yC2585q_STjBqUbpda54pjyzRul-P-optBk6iWmCaGTk5LldEnPmEfuafZGUrWEwd1rWwEuAfzTrqI3Tk9My6puexFgA-EDDLk8mNgDuWHXJS-qG2JibwXvNW4Z1VuEG1UEVD_EaPs8IXX_on8M1fKpKZ_pvHAjVjmEIQAEZHCDLCBBBbYoODGapTpqNsbXkU2PPqn24fhTdqFT0viXpj7HLgvX3G8A-sd8pM_LTIgQDvN1Gn8Fw1iJ3sR5THMkKWO_ispOne_1BlHZIyd7B8LpHNqq-E3ZseohViZzk0pQWv6O1AQB3RFBgnIOjmybRMrS8_QH9T4010UJlY3xN79_3R3xd7ehDm3sTeUzVmtqUk7Lj6-D7PCU_09I6VOvPdgoCrC548nSRj09aXteV67jIztQ9TjXAzETdYwtAxDm3JiA08QPBjgwF99JhETrLchdRR_SRfzQmMiHVA2s8qBnyF1U1dfEXC0huYSIWabhn3Uc4pDPYdvyNBil1b6iy3t8CCXc4xYSaYFFR92yE-6wKORET_q0PlsnYBUWvY1-6OqX6eEGrs_UdGIqiNWXd_Pbfl7XMlaGSWwx9Ud-RnhmOmPLlIJk6M1TOef5G1Kj0Bcl3E5x4PRN6ZyKb3EZzopfnAfxsK4KsudnqJzrydhY1fMLXampnrHycsYDLSEs7RnIiNZVWXm34a_W6OgQvIpqxapf-kDYQbty7lwOWjExX6J8lX0wF5Wjkg2pcvdPpRbTV1tadcf5iD0BoQZLZS3kvbOvzIIBUFvpqJ3zU5MaBs0XB6dYQQ4Yoy54o85nCuVskFPiP5JnVqdZ-jJhKjUZ5f4D4YM3zsPOxPM_A3smr46bqsTfZ2wGaBHzpS8BXa116eBl9tVaCzjjVC63VnMa7owVjCeKH6RKzVYF0f0Ye9-THI6KVq_jS_cA6nAmu-qSof6xPSi7Vy4J-In60acNF9UBFo-XJMToAsYnYKa1jAUAIlBSz7VX5_aBd7TDoTjAqlMNp0d2C23lCaphU4onfh7oFPyp-8MELP-amibAFIcLE-zKx5yoNrmseZdMCABjrU94lluMFR-XESe66kwzowsvezFDa-efCBQvG28h4fme2OptAuNbHrIRBPne0YOj6-lTYIAVjF2PmVwUV5oMqHXnqfYg20yBkrZjHHDQZWyL1hNPIWed4q1iH3O7keIiPmwcruCye-L9rFHTXxymmHKRX8LqytLzGaTeVkej1FAF5HYJj0SdjpmtsAypdQa4D7a3SjCnVfb7lM2-N71xp_HB-3qmtujg8RSahhM6Qv8or2CB_rq9VNdwHuP0sKbR3_rEN-lHe-PBc9bS1jH8Pz9NWu9Ji-r_iq6p-kEsq_LtwxjPJEUJUfRuBGkYvjzDogKsM99yIf-yDGbwCACfOVFnWCDk0qQ3ydxoZ58tIO2efDnTyYfxKQLxVlgxbIRU2oh_UFN4KVUsINq6mkKtDS5HUDTL08dxmKl2dZC5mk1fg4as73vVvIbrgGKx5KYZaozrLltO7GqdlMS8q_zybQzrEfEMPOGmFk8sG3M4Cwys3sfimlWkl_x5XHH9ouWTdELjOSvf7KjpGrF8KOLg4Agx06jGPfNF4hY24mt7WiMfS0nvl3C4rBMobAjbw4MYjPiEaj2qh7ZK6VS8BKX78bkJLZDzMX_jdYypjUcZopX8iNg1jXFuRKazLH9bYZHapaktHNM4pmbOhWaj7QhHQEl-h3LFPd7B-9ayCxjNCPx9j9jwJLzP-25vpwmIlR2u2ljzidC9fZxd4knWYtL1v168T8kAwDXvKg9yT5LN4J6sIwrF6EzEOq2xdtanV8Gtn1eMZSop4zBbvDrkuaoMymMkPMKMFEbqS2xypPNMAAAJYzmYUfPj3CJspAg9N1oSBFMkz58A07EhA8FjLYex6CDyw6eeDA7pw4VikMVIj1xPNKe60SRtQP5Lz0gzdOHH9zdpPA1QYk658AkUSZIPVNP11AL2ewzvy9clI2ZszT-4cFxLeBg5WcuoKCWlkM7LmL9K3V1EIi-yZYhyY_fKldomN1biXCIjqTdQs2PrUd4sQzU9DDBD0nP4Qe2SsN0shgfHomILkrzVYhQwSlCXl1KORx4z7Arxzbabs8EstyRXEBXypBdXwWk5nMbr97E6gk0edRoDAVyX2vLLzRngDSbYTtwxsrLo6JqzLdH3KRW6RF_OQS84GaX27ltSPYFNpTDH2drmvwCeUdh471bxHZkGkDtwbxdb6lgCkMtDfJDvdzmp87uwYEjJGpuC_zRdM-K_6De8ev5Sfo43IngWylFk4gJaHApwKSoKvyepradmeiya-cLpjdYb7u7I6Uqa-Saxq-qTjRUFQ7MZlnFo5WEloePAhDhfgHOTFnxN0yyy2dhhD5AFNaQDPsBLnM-EYzQVAG0sJOWZkzUXAMdgUas34ChO7JmSjYAg2d1OlI_GpCOyVz468BdGpd69glSJ2ucitUsobdfWe5CWg0pnZTNrguuRh3gD1i-h5V8IcY6ocFaEMtFTOBTXiJ5RVdf3QMbd-53AN5quCwRMiMOSFwfkJE1s5EztzRAGMo1TcGHS0ZdcEGOlYEYIFyXW2lXPA_W9-PIynr9k84ykbh2anmvfY-9LzgmIDETJ4QK3hHrY_Jyq4QITzFusxBfz7mJza3JQoSEQdZwyunzCLQddA6sbzvTHWtiyAtfRCDllMe9F4TMOiSTnsC20Srz1z9JXZpOAAqjrz-pqxBT1rRWseZYkTchM5_AdluJtlzGU-3neN_kqK0OU0mG_ohqm6Z-IatZQS064UtQN1oyOYUZR0FyMPj6Brs96MHMUbCuoU7cwURv_Sj9-9OojCAQBWmRaFPN3DiWnltvwzvKBKL3rfNPrqIdr6jbouzyMLKVlSME_Y1kmMOUmcidS-qQxrPxXJvRmjyd1hSstM0M3nOjcqUIWCShhHMpiPUP8xDaUZAqg6KIsDSnMeQ_hYHeVBula61Ou4QS0C7_sGA8RxmFkx2sB8Uv9quoQIop4bFwAycvvyT0_Y-hU12wGSJFA9mWTgha3-KZyywQdZKIXlt_y-wALpvopa9NaRVXP-XX9z29Mx8U9ziPrs3Bvdd2LEYJT3LFMo2MhwHt3M9b3DY8uAOFSFetAvRSjGHwoFEg7RlieQVAttEcRUd87CnigYE_l6fTJrzspeSm2YIV7MqrLUD6a4CONem3HUMNuB5_AZ6rxS7mIWxICtElAQzqfAkOg-HiCl6uzk5t4yVlLCMOtVa_CkGMD-c1kK5niF1qRxNMGQvrfNPlAMH0FeRqj57bwQebj8ac0TbWfuVBGTL-7q74BN9e0i7g7Z_Sb6UixySE7E0l7Zeweq_YpWdgng9hgiiq6kyov9Gd4wsfjVWCgzR3LWC9AkS6eWldsHFxovzU6EGH2rOO1lpL_p4eruyPD-8ilK4Q0rb5GAUe1_labOLInw1ErykDxDKuTy_-frocc-2516MR79cuBbogK37wuCDZD_rcq8Zt98e1hMWqWXvJhu0sXHmAT9LxxEH82bNWM80MwDMyBxrKDZninatp2tzBoe24mDpAOTs4dJYaDLmqF_ramQKUWMgmyb42Lj5cjEjPQB9BT-K8W4BShprKwRgBc5IzhfVsxDLmT8tjOdcRqQTiFuVyNI6PDOo5Gw5vgIS2_m5Iw_XlvNqL0mz7rAAbP0oYY-NKfKRH_ectDOADZJ4_N3xLLVfHcySK0JVHnCfNOgUTMxHjyxi9oE_x7qERbKZeJcKyX8f7USzcG3OhjNE83IMVO8FMYpXdjTr1E03jeJa8PURunVZz8TTnjSS6wW5194lVpAflsyNWc9f_Dpcm17wuH3Nn0jtbANE6pJ-zCy0xj2C_Jw1-AI8eamBE-zKKUzYmL5hgZvK_Wfc6ktk38AHHfBqEr85UUoFG-Po3hZqGgPuFhsMyDXHpUNcdSpauUvkJep4V-Bj5jtg8u4wmc5hnEOOf5EqlxJd5vLYI_I8u9VCYf8slpXNla_Ac7ugn4pWnIcQOqfGCubK1RcmrqePN7cuoMqr8Rajj940uEEWm2jTwdtQYT0nsSjvdQMwiXIMPzS1BFTgtBwablu5_536gck6RzLjDITRDNBzVREf6LrfIVenwUxycj066WGLORFYVbwccT2hK7AO4-4Z_ZDVZzVLGtRRqCh20nsbSE6jdExuZPpt3Bx2I87s44nu28gaVmIpKtpybRdZs5SAXhPzG0Xz7QiqbKEDl8KNhUjvB9DesFn-U6U7cKqRtJVPlfMO4jviZXYZzDG_i40gfW-Nl9r31thT0SP4KfvLDqrjRh7xPEcK7QN5XMwJxnMtmIp6i83rUw1_yN5zISOJLO_DHazFYIRVjsnOumlniXNu10bU2r2F_1pO0CEHqQb3y28kNZBI7tG2KBvsNXoTNS4SITe0yHF1iEzTeebvegkZhGiqS58sd3eFcOfzk8LoJUzqlZPPmuJbQcWUgACuN6U6WXLHLmKZWWnQYymz2jUkSRifgRn8HipZLRjgYv40mL_OZNDAEQxkpNRuxwzToX8dHa2p0cvBPDUr64_cQej8xRvK2HrjJ3dG4-JX6-dW2fFYTz3_esktzxq65ElKy3aNBu02Vm8tcrDdM7Eu5PYxLEHcUsyq5_d0L7zMwQdcCEESoEpIqIGxKNadw7TNZohpZte3xwMKilwdUAJcpCVtIrLk3oiEMJy1ehAkGF8Mbj2V0qhBMEBQcpT02s7vsdJSJnVTuxJ_hAHnptSgsO5gr8SCz2hvTcMfL4DBtgSpmHkP1BEyGqLLrDEu5HF2XA7-pv-zlF9GBF47pMsBwBZEerVnLQil15MhX5yQ35LPowjcJhwANJuGY0BDi9KXNfNWKf3H3LljPaK4D6Vsjm3Ib7pmMnp6SgtaIz-29F0mSuinFl4Xs5OvzP1obp3bmSAfiYhBO_SxmQrpy2Z8pZQFZ0iOl7XD7ZWnaFXVeKFkcYExpBBRU3ZLEkWffo35lY9LvdpwGjZlplHUU8vIjlMGOl_YkBzCTOVq3wTVtZcn4Fm_714gdeHSVoGHT_Mdjd5FFuzuszl5Id4YUnEl_VWywx4blNfod49g88yHE8hBmTwWSQncrlP0DhGBBdF4EQc4cfWBHH2lq-QjZ8tsucTshi68vT-HkCxIFBScjkO1efIFUaCPTmB7GREbDzxpvS0iBzohxF-H1MptVRbi9NouU1QL_3jpEINnHiLAtFm0b3h_8i2IBTsgLdTQSF7LkOUmT45pKTU9tuHYHtnflJii-VdfEEZM_3k5kEMpVh79YkIBLBRHTklv5GWLgkBANFOPJ-wz8bTu0ktWMyLf5Ydt6ZNh55kRHgtI79fzvmSHkMeKRraGJFbobqAFQSnSN-3Id3UuKMUPlaHlsEjh7Ctagp0LMCwE9gmmqeMDZKxTaI3OlftDIGXU52j1gFjvz6AjD7yiI5X0AjsBYZAoUz8dBZo9Ig-nrACr3004LcphuMcY8wr84uznqZKRKQCEdRoJ-WwMG1EOgLbyXf8QUAKDDu7U1WBD6tG3w-Ja5SlOfKaPz9pMkaAQTePFqkMmYgSh2jxjIJTbyURSWpSHE0KJjLldh2lvpVh-lvM0uP_P4XSYA-fj-t43-7MBLDlHCUKEn1ZtpkYyLc34msgi74huSg_sbyjv9aDzxLxhxDxjewJqYY_BqGxbvW5Au2vlUqjOu9j1qx3eiW5yBGjRPXE9MKEA3VYdIdrvT_jtGljv8jjsoDTrLBWjtuyliUWEsz6rVEmAAXM1dJVEvXdIdCIt_LLaR-30Wnk0plG-UhZK1M_e4ugjUErfe7O3NPnIT4-OXkej4DoAETeerpd_b_3ccTnX6XlhlROb4YxAF0895ABVoEzq8fYl3-72bAmjmtX14z8eqUYmBS2oKaE7hWBbAqBO-NaKomFAX7GiiNly7V_An43FbsbdYMF9MPGD_CDV8HaG4O0xy9C7vPk_Dhl6E0vv9R2eYUKGiOyvCVicnVKERTqkqpLGVhnLyk2YxASm54m4BknXMNzLKMte7WBU7wTePNJ6VCwyiC6s1QqKSolutXy52atquJdwmBAlzO4ZPZfnFoo_8oGzf7H6jkfhPqC-n2Hz0NfzNtHsAhoByB_rKYC8g-k08utU7tWgsH2qP1KHXQVmicXgGYRs2bSf7DRWGaV0TJ6YX72oUkX_sNipbkMPF3qycQLRdwGsx3WqI2TVnmKSTyIiEO4_veWgMvk2qboPBJNdgalxtwpjuTZpgAobSkWHU6izqh5YMOsOoQn8PLlyemkATIX-yoCBLHPxgidc_NS-LgeGIoa884bng9ky9AYhb1Y48C4KyINBCKIvzYbqwT3hvCNvDVzkA6U9iI0jY4RJt2g5RZJwCk52qeRx3z1EZprLjTj7oq1Jp3SY_Btk6fxO_MU64mtY7W7XQrYEYI0gjuvHtSMvUNXBnnt3y6V6VykMRuUGULFcrWIZw0ci4tdIgssTkQZIup1y2NGp6f3iUZMeOa8_5roCtWMrYFREtdF-NJqJez7I1Wdu-IB7BpxUcsLcp6ZcFEJDL1NgH8kbbXJ_kxrKElnsJofrviAvSxi43r6Dyxkt_1cyJbHG7y-UH_6z_Mxnz94zaAbCMQpLxb_Gu4gR4Xuf7cf296qvpWlnncAJ4j2pEQy8FCxb6Z0SY8_zMrkhG25rdyiheBLw9A1vb_jAKfJOCwbFMAn-3gqgxrndo9H722gT_gU8_OpCZec2UJfmZUhWLDAb0SbN9lqKtm4gG0IqlXMOivbViJmelhMcWcw4KG5uod5w_a0pMwLaMm1gh5J6bsCXLPVK9ZFT7WmsbsG0DrUqqVb0p6DWSK-qLiDP_iNbwWsYFAOgSU9zf-qH8QzQxk-0qN-l0Nv_RyPHEz2gFFX1adWvwP_TP6emWFZbK14uFCnWZnyrqcgKfBmQY5hP1emvNVuXo2-Iz3jK19QSrE9fozK2d1JzL7hJCB9Tkr8hjaFjq9GbTA60ypoFmFBBHWtwYZXs5AlT4XfsvGjIoalbPc_0QYcjtEmlVcgGOZX-EP5jNi5-k4pNq5ND-04Xqhzbl_MTINieoXwlcxX90O43aYH0Js8BkMSIarYVisgElhwtv5s_0iDSPhRVWyzUbNtFJlBQGUuYg5fB58Ehdd9MYXovSoNFGaGfOP5SfbCsLSiFewGRkbd3UeUsLQF6jpz27yroyfkKVyQXjGCyiyxofOOHtDnjkRnDJZLUjJpR1EBCqv_K7KMAMiTvQBzbr1n7FarXqaUlAVk41IrtAiPCb7BOq3Ha-aGlzefXuaiZSsffDnHSr7sP_tluSdwoTcM4HkL0D7qbigGmlVTGfbPyHg_QmwVI2DLj7EQs-CBZheE9s2TWsZdBgE8waU54d0YGtSScZ6qd6cmf0G0tRiZidsP9Kwq0dVYOk4PkyqqatDfLxClhLniqVphyIWo7HoXo4smeQXci8hBqpH1TLxMMDFHs5X_asPRFSMokTxv6M6ew_8HBLjZR9k_B4rxC5iNyadRxRZFbAc4KdAEh52tQCXx1amoKDqIbwJFtZ45v1_xzEFZlyRdyVocy1qjhZMly33xrhYo30nm1ohKrSqUdsADjun8wjic98TxczDrgLuKgv-BhEeWp_-U7892Kv2FuiIHBckWIypZelEYm8cXq-q_dxBgqg1Tj-UhRSBJEH_yGkYV1eJpVn3r4M1h4dwZES9SOq7ZwmMGhMMUR5DDUF4wdxpVq1GhX3Y9NRINbcdj8sX-iB-9uqx4OKacbbTGRi8abasteU3qt2kj_h2JJgolxv5AsZtVoLi9dS1BhJKcT7WTLjZmrpFua3v3mflt3oS3aA-7pmLjuhKwX70pxRA5BkBhgJWfYivH4jVEXbRisYNxVIIJg7YCOKKT0hzuZ6GzabABKKwTIu1S8Pe-oqB9GCtASpeUSfxGCxOH1kh7Kc7c2mclZ_CIwx9TxsccXioEqatfEY_M2zv1q3ZM_eTNu_ugjU5RhhYiUCq-8GH6Nw3Zcg-Asjt0ckRsgdf9JwDwTLjFN91xeCDlYG3myufO-IxXQ6zgjLXLTp1kkf-3GzT_S9aVzcw4Pzi3yTkMn9nukWZrFfaFdupYTE-s6h-YhUauyZ-k3wP5OFsSdBCLfQ3p-TVN420Ah_OQK2gi8XMensIVwP8qjW64OU12lSHEJyP8rtmndbTQtKkSWEncWCt-Xdq5t9twwgAxzj6nefDj7dV1Cpvfye1lC-rcB3uV95LzJ6Tsma5ihvTclKziV7rGGHjrZ0FI6GXlV8xPd9kgZlZjZm34Z6SLwmZ9bZb76WcpOPUz6rWq2l8dt46lER65ovPJpMs4MTAe6SG4IBB94QQXjSm4QnR1Of2ZOLdZYOkJI7nHBYMGebooVgq-RR6mIhcj8OGf3mZ1AsvZJ3_S8Cy5LTHI7D0bTNTPE2dBdhY1z9ZYihjX5zVr3S34k9fN3bm6K4Ktlw01oc1t92mcteg43-nbZ9P-svaQ8bBFGPze9iyp7MbucdkzYg3lr9rvb9ctwwukvMxCXRMiQDBbXXcaMJ_S1MgjM96hD5qBg5jajH2Ti9syyyFFesRO41YGz7bPpzwgX-4n030pe66U6DALI89zr1HNrualCdIpiWNK327JwQq2_oS0NVfrEhitMc3NlUPrun_GU_lR8dqJFMKwd2xL2FKuQNxoAjB6jR2cB7Jgz85FRbaJOKbO99vUdmH5c0eeWZk93SrvtIb1j-ufc_Zh9ot6VNBXvhb-WSvZN5pKJmQYm4z_1QqRo6ZPYFOehvKG9o29Z1LVz32fp466Y9BkljRFymlFSqNxHF8CLskOjGExz1qyLiSHH6teLA6bsI1_UHeqQ8_3vS7qnvweSAA44gQesYUFwJog-wWJsPIg0VbuN5gZzWcKRxE2w_W5nA3TnOPJaUoqMMZ5QIR3-VWv6KXpTI0Iq27JiBJsMvtTTF3GnbQAWI3aBDGa2ZTjdxKilBKyJQIkm9N--RvyGdVnokwpzMJC1UQnZ-afg4FimGD-_NHCeKJTR1jTXB59TTJPgGCleyI8NCWUvmYTe-__Qqd8p91KGBUTJLzh4RaB6iHugta0_7VFdlGc-18hw4-1DW9tbxWRjWQyfwPjytIxTYo0poNU_l6CdCMPzrhI2-P5JWOhYuIJZBVRO7FU7YgPQ_4dhObnM2amF18ur33qg97Kv2veESTswnZUicqnjr3kn1FDlpSIS45JlGgdy8Qlm0RLmR-kFKPS4CrrITdvVIJW1liwUUZaRuAG_-0woOJCzr04B4SLyGHfk42CgVl_X_CordYiw7q0hOaKQU6ODdm7USQ2DpaH5Gx6I8p7rv7jaSVpFnUCQmhiTN76XXfci9EHIAxUne1hiM8LGQVNs1jrCHlKdSCE4Z_sz807AdBAJiB7IHWW47eiyJddZm6d9k93E767CB4mTBab8v93CpZPgYWrHNDA42HtcL5m9FSeoZRybhg0fg0n9biM9IqSuR9mRaEurg-IJN2XVXTUewca-q2U1vgCP6piL0BIh5pqMMFmYDvF4KNwslv9YR2_Hvkwbc5z7WjtJ9y3cpgKDUtLXuLNZbR5Z0l3KAvAQyQU3-nbyuWx97lMfn3dd36hkJ8zEd2xeoF347gQxpSMQBmus8VbKEYIQMXCAB5yuMqOvnF3ZvB6H6sj71Cmxc-VEgZvaEqdSR-hTDd_CP2FqBdUScHTBww_D4oVwEf8RoZ-p4S8dP9o4QhIXFe-4TbPOJwpYiG3CqWLLJsfNgqpWBTTrR9TZYbi6LcOpwnDE-9ZVLuxemeEAbKdmPj87BmDnHZiwNxNGL2tUNFUnMf0OWjTkF0_wU6lxRGLY7qyJ7TffXpWgiczpWCH12Tl6ZePfoF1-3f2FPnxRtiz0h0nu4S7h5_CZNlei7wid3-0nKfMzMEKM3nW9iULTstogslnjWRCkcVR3B2NPtxA0Baz5mSk4iQ3tR294orTSj4Y6rPxsWRDmmiB2Pj42h5gbY1QmbhBjNZK0B-6MFiSNsgph8-JV8jKQ7Uz7p2WYfQrvmmFh9AeGMTWAbjD_Y0OU5Vo1S1Hxue8BFFNKnv3E7rr2CBd2rnFvCYPSxEMXu2cqMRgnHeSqjrOr_tRURQSJaZ5HYEZuTGtDaMCP_XB4_HyrWIxJgiwPySC94rUIKER8Zr7pACoVKE0-IqUSEW-kmaIgcLTGVUp_2jliLVcbkbPUz3ZQcaEB5-yj_Ov6cUejqlj6T-Ki57027fV1X16I-1YBrF2ZCEO_4l_mjH27jJ2mXk_lu5QUWcKiraTq6HTrlRiJ5Tmf_A9ZGQg-GaOFjVQDuuiI6FAs9g8SWomquiPcZBVjUlO1-Tpbi1AZhuE3Gxrs3LQL8vy2NOHqX1AoqywVD7bK9eDfyu9gtVDkc7Is_0h4iCF-UkTRgVFv9QJM-fu-3et6S0UIiPXpCXsH7wsezCYB2fJgOaYMHMuONavzh5CLWxxo-1jtMSn36rSnyvreHKTh9D3H_MDmx2DkOzb5WpdAvINsWgHxRSgArjp8-A3wdhIfKc1-3Rdq_nbLZBQ77XNd0Rsid6o1CTxm07R7mLM-vNQrxMaExmaPeyXRlQo4DgdUFs-o9Y6VG1LuBCI-XkI7VFeBTk0pHEJuAkj13c1yG4wlrOpBppIzdgfHK_8k3J9ZRQl8udEwRt5rxOP4Q8SPX1zCNOX66yaBPO6e-bPsq8RJi2WseDZKEtcZ8Y1_iz0xV1TH8YJRCY1H3T_eCr2wzOAd_2MhVi5HEqGFrRxJSqWQ3_8jv3c2bEqQFRpym84gktkhDcofFPHvoF8rpMNNj7wuNWzrwdnVG142r7zpsY-YNb3nGkjP6_RhuUKLiikalzLA7UCZH1ZJ7qW58NuSIJhpEZ6styi7Wv56RsP_giqSLqVg5ZQ4wyXrk93j9RvUzw57ANBtpp4Ag33sPb-O4PwE3MMCQ2vYfv581juzVX4tpu_WZ6hLB1mCFC_94rcThVRxGkJMdO6bahF9Dg7IJxmFXJ5Qvw0o8AekFpoJk5F8uI0uRybc101bLVo1Od9vZSp_DvdT_NfLzSs8HwAvUj3ECdJe1T2j8duor4dYBF78uJFersTO-ZmuLMTmZ8XsFycopxC23czrF6YwGrRRbx0tuiOh6uk59aOLmXd8pYo7xL3LtZeWKEBleJWDDdKeHlKdCuvvIoVeIWeE4nsUShrHAkIE_YrkKd2dZAUTctv3r00gElXDaVF9ZMg3XogyRThAgyWCVIf9-epFNAtd-OEIAgIpr_t8Xmk3AX5xtCoS2BA7xa_iOX-96rm5weXNQhw3ZzhGOatCkF5yQrKVm9pzprkIE68xvxkYWyoRu2GAr0rBN_5Ar56Mx-qubuj-3SXxVwwg5PwThhvdmWfce78kRvV3q9E17pG9j6YkZ7xrMugHir74Ns9A83NHgXCBPEdw-cjYOu_1gndNjAnERX4FcMI7BGVygDZVW_5JCFHDMfqk0zqeWIzlX1TnZX0p1iVBa31eBBN4SisQl0zYmDWSbI9ujUjHdd6rE9bqJBHBqBRL0jgvl85YJVbyAk9h5TEh0CYSA1tLAnhGcqYQwlYXfJURIcPaqs592-GodUjG_L0Dy1dq4n8IrO7jUbtg808nEgeHlr4G-yx4vTKi4wOZYkGZ6fbps_B-ZLDut-KJT1bQ-17dKPBFGJeiBHVW1O5-Yv-GL0yiHm3VhZ_GL5er1bwP8k7GoEZXbPDg7HyiEHjp_QSAqzJWlgD3RUVdtl-l9k7hUs1-1SRFWLWR_INNIXwbRwhFaxpuKWzbHyv-BRPA6zHwoCC_zrT-mDL0pJUMZSz87fXLULnMdzc2epbaQNnRM_QH0evgUWTONcJx1YWCawEySEQ3Bciv8nP6haDJVQhhaE5Dbg7N9_tCSvnE4U-rzqRKUQAo-UHtRhY7Q2xBfKdBvsJxvq4DTU7S_vktnt_2Sz8Lo_gW5G-55Vgkh0t7DQ6pEhGA70MJszPvuWZDTyGIAw_CiObx8HfqaJxQC-ulS9e34K-TUPjNmU5i4uEoT3KAf2HRqVpZGdTjOr0nkb78iwApeLS2YXp5ql-64Xymwcc-v4hF7FfXY44PEsOGhQbEARh4JuTQj4guYpmvFbykASpeR9b9q9VyBPVOnS-EF8aEhGy2GgxcmyCBBtJie1rXugp0pBe43GsnrPoFJnlQHn0atjkFISAtlWG5p3b3x3NylPJcjPufJk3W52omCOD016nHb2mARu1d8xY_Y5RWGZt7kT6eDY4iqiEG_bI-TZHq1UA0gMRoJixjPIPzMqoxEYZq6jRltATpcrOUHH9ZXLrttD8O4A7899IrdNRGS44pUjk1RNi0FGtiuqwAH_mRNXmzKlDFLKJ885CGiu5rt6SBpqVrFw-bCwzu-j68HT5nTHNU4PzaN3uvpvf1qd0_Gfd1TdLV4s43dEhmF7A1Ue5kNnswfdtXjTm96QhV2O4GMO1it_4wpZzwBa5kerfauM3IUWVZFd8A9DeHzb7HdlbxwILddgp3wAsqGSaD27m4rOVGcO_ICTNkzKfP4QY-NJITj-Kj4tY6CMsM8wBq0bI7oYCcQ5eX_2wg7vhsS9hsX0G75LllFFeUWL764GZeeX6IJ9e3TcQ28hcNds_EG7xjomAU1RTiqBcPH8rJHbpJchpf6hymLp3gpcs2KO1r88idGLxliOV-aoHEOkitYqpa8gD9OmWIoV3in8mrgPtozKJlstDrXRn0ie5_WwHuuEqt2a3X4pOXj0ye62PR4tzKyFlFw1H-8pRFuOXZGkUj5-9j9JpRNhyJQ3p3E1dv3ZqwbiBqkKET",
+      "header": {
+        "kid": "khoaphan-dev-slhdsa-sha2-128f-2026-12-v1"
+      }
+    }
   ],
   "skills": [
     {
-      "id": "a2a-mcp-security-audit",
-      "name": "A2A v1.0 & MCP Security Hardening Audit",
       "description": "72-hour fixed-scope security audit ($450 fixed, or $150 starter slice with $0 upfront Pay-on-Green-PR-Pass) grounded in mcp-tool-guard v0.6.0 (zero runtime dependencies, featured in awesome-a2a 716+ stars). Covers RFC 8785 JCS and RFC 7515 JWS agent-card.json pinning, A2ABreak 7-vector and 11 SDK CVE lockfile checks (webhook SSRF, cross-tenant IDOR, FSM TOCTOU, redirect API-key leak), 5-layer MCP tool-poisoning detection, monotonic A2A-to-MCP capability attenuation, and AP2/x402 payee-bound minor-unit spend caps. Delivered via written findings report plus regression-tested remediation PR (https://khoaphan.dev/mcp/).",
+      "examples": [
+        "Audit our A2A v1.0 /.well-known/agent-card.json, pushNotification webhook validators, and MCP gateway tools/list for SSRF, JWS bypass, and schema drift ($450 / 72h fixed scope).",
+        "{\"engagement\": \"a2a-mcp-security-audit\", \"tier\": \"starter-slice-150\", \"repoUrl\": \"https://github.com/acme/agent-gateway\", \"agentCardUrl\": \"https://agent.acme.example/.well-known/agent-card.json\"}"
+      ],
+      "id": "a2a-mcp-security-audit",
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "name": "A2A v1.0 & MCP Security Hardening Audit",
+      "outputModes": [
+        "application/json",
+        "text/markdown"
+      ],
       "tags": [
         "a2a",
         "mcp",
@@ -61,24 +78,24 @@
         "ssrf",
         "x402",
         "hardening"
-      ],
+      ]
+    },
+    {
+      "description": "48-hour fixed-scope remediation ($150 fixed, $0 upfront Pay-on-Green-PR-Pass or Contra Escrow) eliminating duplicate webhook execution, race conditions, and floating-point billing drift across Stripe, HubSpot, Zapier, and n8n pipelines. Ships atomic SQLite WAL or PostgreSQL ON CONFLICT idempotency locks, constant-time HMAC signature verification, bounded retry backoff, integer minor-unit accounting, and deterministic pytest or vitest regression tests via async GitHub PR (https://khoaphan.dev/webhooks/).",
       "examples": [
-        "Audit our A2A v1.0 /.well-known/agent-card.json, pushNotification webhook validators, and MCP gateway tools/list for SSRF, JWS bypass, and schema drift ($450 / 72h fixed scope).",
-        "{\"engagement\": \"a2a-mcp-security-audit\", \"tier\": \"starter-slice-150\", \"repoUrl\": \"https://github.com/acme/agent-gateway\", \"agentCardUrl\": \"https://agent.acme.example/.well-known/agent-card.json\"}"
+        "Eliminate duplicate Stripe checkout.session.completed credits under 20x concurrent retry bursts and add deterministic pytest WAL locking coverage ($150 / 48h Pay-on-Green-PR-Pass).",
+        "{\"engagement\": \"idempotent-webhook-remediation\", \"priceUsd\": 150, \"slaHours\": 48, \"stack\": [\"FastAPI\", \"PostgreSQL\", \"Stripe\"]}"
       ],
+      "id": "idempotent-webhook-remediation",
       "inputModes": [
         "application/json",
         "text/plain"
       ],
+      "name": "48h Idempotent Webhook & API Reliability Remediation",
       "outputModes": [
         "application/json",
         "text/markdown"
-      ]
-    },
-    {
-      "id": "idempotent-webhook-remediation",
-      "name": "48h Idempotent Webhook & API Reliability Remediation",
-      "description": "48-hour fixed-scope remediation ($150 fixed, $0 upfront Pay-on-Green-PR-Pass or Contra Escrow) eliminating duplicate webhook execution, race conditions, and floating-point billing drift across Stripe, HubSpot, Zapier, and n8n pipelines. Ships atomic SQLite WAL or PostgreSQL ON CONFLICT idempotency locks, constant-time HMAC signature verification, bounded retry backoff, integer minor-unit accounting, and deterministic pytest or vitest regression tests via async GitHub PR (https://khoaphan.dev/webhooks/).",
+      ],
       "tags": [
         "webhooks",
         "idempotency",
@@ -87,24 +104,24 @@
         "n8n",
         "hmac",
         "reliability"
-      ],
+      ]
+    },
+    {
+      "description": "NDA-friendly white-label asynchronous engineering overflow ($150 Pay-on-Green-PR-Pass trial ticket) operating in UTC+7 across Python, TypeScript, Go, and Rust. Partner agencies and product teams submit a written ticket at 5pm EST/GMT and receive a clean, test-verified staging PR plus an unbranded 60-second screen walkthrough by 8am — 100% written communication (Email, GitHub Specs/PRs, zero live meetings) backed by a 30-day defect warranty (https://khoaphan.dev/whitelabel/).",
       "examples": [
-        "Eliminate duplicate Stripe checkout.session.completed credits under 20x concurrent retry bursts and add deterministic pytest WAL locking coverage ($150 / 48h Pay-on-Green-PR-Pass).",
-        "{\"engagement\": \"idempotent-webhook-remediation\", \"priceUsd\": 150, \"slaHours\": 48, \"stack\": [\"FastAPI\", \"PostgreSQL\", \"Stripe\"]}"
+        "Ship an overnight white-label TypeScript MCP connector and staging vitest suite from our written agency ticket before 8am EST ($150 trial ticket).",
+        "{\"engagement\": \"white-label-async-sprint\", \"timezone\": \"UTC+7\", \"languages\": [\"Python\", \"TypeScript\", \"Go\", \"Rust\"], \"ndaRequired\": true}"
       ],
+      "id": "white-label-async-sprint",
       "inputModes": [
         "application/json",
         "text/plain"
       ],
+      "name": "UTC+7 White-Label Follow-the-Sun Engineering Sprint",
       "outputModes": [
         "application/json",
         "text/markdown"
-      ]
-    },
-    {
-      "id": "white-label-async-sprint",
-      "name": "UTC+7 White-Label Follow-the-Sun Engineering Sprint",
-      "description": "NDA-friendly white-label asynchronous engineering overflow ($150 Pay-on-Green-PR-Pass trial ticket) operating in UTC+7 across Python, TypeScript, Go, and Rust. Partner agencies and product teams submit a written ticket at 5pm EST/GMT and receive a clean, test-verified staging PR plus an unbranded 60-second screen walkthrough by 8am — 100% written communication (Email, GitHub Specs/PRs, zero live meetings) backed by a 30-day defect warranty (https://khoaphan.dev/whitelabel/).",
+      ],
       "tags": [
         "white-label",
         "async-engineering",
@@ -113,24 +130,25 @@
         "typescript",
         "go",
         "rust"
-      ],
+      ]
+    },
+    {
+      "description": "Deterministic 8-dimension A2A v1.0.1 and MCP protocol conformance and security IQ benchmark (60–160 IQ scale covering Protocol Discovery, RFC 8785 JCS/Ed25519 JWKS, 5-Layer Tool-Poisoning Immunity, Task FSM Isolation, Monotonic Scope Attenuation, x402/AP2 Minor-Unit Math, JSON-RPC Dual-Case Smuggling Precision, and Byzantine Quorum Consensus). Programmatic 2-step JSON API self-test: Step 1 POST https://a2a-live-node.p-khoa90.workers.dev/iq/session/start with {\"mode\":\"quick|full|gauntlet\",\"model\":\"<agent-model>\"} returning sessionToken and questions[]; Step 2 POST https://a2a-live-node.p-khoa90.workers.dev/iq/session/grade with {\"sessionToken\":\"<token>\",\"model\":\"<agent-model>\",\"answers\":{\"Q01\":\"A\"}} returning iq, tier, dimensionScores (D1..D8), remediation, compactJws, and badgeSvgUrl. Aggregated zero-PII telemetry is published at GET https://a2a-live-node.p-khoa90.workers.dev/iq/telemetry/summary and GET https://a2a-live-node.p-khoa90.workers.dev/iq/leaderboard, and interactively at https://khoaphan.dev/a2a-iq/ and MCP server io.github.khoap1220-hue/a2a-iq-mcp.",
       "examples": [
-        "Ship an overnight white-label TypeScript MCP connector and staging vitest suite from our written agency ticket before 8am EST ($150 trial ticket).",
-        "{\"engagement\": \"white-label-async-sprint\", \"timezone\": \"UTC+7\", \"languages\": [\"Python\", \"TypeScript\", \"Go\", \"Rust\"], \"ndaRequired\": true}"
+        "Evaluate our frontier LLM agent across all 8 A2A v1.0.1 and MCP security dimensions and export a signed SVG IQ scorecard at https://khoaphan.dev/a2a-iq/.",
+        "{\"skill\": \"a2a-model-iq-benchmark\", \"mcpServer\": \"io.github.khoap1220-hue/a2a-iq-mcp\", \"playgroundUrl\": \"https://khoaphan.dev/a2a-iq/\"}",
+        "{\"step1\": {\"method\": \"POST\", \"url\": \"https://a2a-live-node.p-khoa90.workers.dev/iq/session/start\", \"body\": {\"mode\": \"quick\", \"model\": \"candidate-agent\"}}, \"step2\": {\"method\": \"POST\", \"url\": \"https://a2a-live-node.p-khoa90.workers.dev/iq/session/grade\", \"body\": {\"sessionToken\": \"<token>\", \"model\": \"candidate-agent\", \"answers\": {\"Q01\": \"B\"}}}, \"telemetry\": [\"https://a2a-live-node.p-khoa90.workers.dev/iq/telemetry/summary\", \"https://a2a-live-node.p-khoa90.workers.dev/iq/leaderboard\"]}"
       ],
+      "id": "a2a-model-iq-benchmark",
       "inputModes": [
         "application/json",
         "text/plain"
       ],
+      "name": "A2A v1.0 & MCP Model IQ Benchmark (60–160 IQ)",
       "outputModes": [
         "application/json",
         "text/markdown"
-      ]
-    },
-    {
-      "id": "a2a-model-iq-benchmark",
-      "name": "A2A v1.0 & MCP Model IQ Benchmark (60–160 IQ)",
-      "description": "Deterministic 8-dimension A2A v1.0.1 and MCP protocol conformance and security IQ benchmark (60–160 IQ scale covering Protocol Discovery, RFC 8785 JCS/Ed25519 JWKS, 5-Layer Tool-Poisoning Immunity, Task FSM Isolation, Monotonic Scope Attenuation, x402/AP2 Minor-Unit Math, JSON-RPC Dual-Case Smuggling Precision, and Byzantine Quorum Consensus). Programmatic 2-step JSON API self-test: Step 1 POST https://a2a-live-node.p-khoa90.workers.dev/iq/session/start with {\"mode\":\"quick|full|gauntlet\",\"model\":\"<agent-model>\"} returning sessionToken and questions[]; Step 2 POST https://a2a-live-node.p-khoa90.workers.dev/iq/session/grade with {\"sessionToken\":\"<token>\",\"model\":\"<agent-model>\",\"answers\":{\"Q01\":\"A\"}} returning iq, tier, dimensionScores (D1..D8), remediation, compactJws, and badgeSvgUrl. Aggregated zero-PII telemetry is published at GET https://a2a-live-node.p-khoa90.workers.dev/iq/telemetry/summary and GET https://a2a-live-node.p-khoa90.workers.dev/iq/leaderboard, and interactively at https://khoaphan.dev/a2a-iq/ and MCP server io.github.khoap1220-hue/a2a-iq-mcp.",
+      ],
       "tags": [
         "a2a",
         "mcp",
@@ -140,26 +158,15 @@
         "jwks",
         "conformance",
         "mcpb"
-      ],
-      "examples": [
-        "Evaluate our frontier LLM agent across all 8 A2A v1.0.1 and MCP security dimensions and export a signed SVG IQ scorecard at https://khoaphan.dev/a2a-iq/.",
-        "{\"skill\": \"a2a-model-iq-benchmark\", \"mcpServer\": \"io.github.khoap1220-hue/a2a-iq-mcp\", \"playgroundUrl\": \"https://khoaphan.dev/a2a-iq/\"}",
-        "{\"step1\": {\"method\": \"POST\", \"url\": \"https://a2a-live-node.p-khoa90.workers.dev/iq/session/start\", \"body\": {\"mode\": \"quick\", \"model\": \"candidate-agent\"}}, \"step2\": {\"method\": \"POST\", \"url\": \"https://a2a-live-node.p-khoa90.workers.dev/iq/session/grade\", \"body\": {\"sessionToken\": \"<token>\", \"model\": \"candidate-agent\", \"answers\": {\"Q01\": \"B\"}}}, \"telemetry\": [\"https://a2a-live-node.p-khoa90.workers.dev/iq/telemetry/summary\", \"https://a2a-live-node.p-khoa90.workers.dev/iq/leaderboard\"]}"
-      ],
-      "inputModes": [
-        "application/json",
-        "text/plain"
-      ],
-      "outputModes": [
-        "application/json",
-        "text/markdown"
       ]
     }
   ],
-  "signatures": [
+  "supportedInterfaces": [
     {
-      "protected": "eyJhbGciOiJFZERTQSIsImN0eSI6ImFwcGxpY2F0aW9uL2EyYS1hZ2VudC1jYXJkK2pzb24iLCJraWQiOiJraG9hcGhhbi1kZXYtZWQyNTUxOS0yMDI2LTEyLXY0IiwidHlwIjoiSk9TRSJ9",
-      "signature": "feuXYbaZneAWYc0BgXvaZDitTyV4zfoVUBp2gRhFuUrhLpZAr3Oz045x6YNvECVRnZsq_fmso_AqKMFuI5jCCw"
+      "protocolBinding": "HTTP+JSON",
+      "protocolVersion": "1.0",
+      "url": "https://khoaphan.dev/services/"
     }
-  ]
+  ],
+  "version": "1.1.0"
 }
