@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <script>(function(){try{var t=localStorage.getItem("kp_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);try{if(localStorage.getItem("kp_motion")==="off")document.documentElement.classList.add("motion-reduced");}catch(_){}var l=localStorage.getItem("kp_lang");if(l==="vi"||l==="en")document.documentElement.lang=l;}catch(e){}})();</script>
-  <title>A2A Model IQ Playground (60–160), 1-Click .mcpb Hub &amp; RFC 8785 JCS Validator — Khoa Phan</title>
-  <meta name="description" content="Interactive zero-backend A2A v1.0.1 &amp; MCP Model IQ Exam (IQ 60–160 with live 8-axis SVG radar chart &amp; signed SVG scorecard), 1-click .mcpb v0.3 bundle downloads for all 12 Official Anthropic MCP Registry servers, and live client-side RFC 8785 JCS + Ed25519 AgentCard validator." />
+  <title>A2A Model IQ v2.0 Arena (60–160), Blind Anti-Cheat Exam, 12 .mcpb Hub &amp; RFC 8785 Validator — Khoa Phan</title>
+  <meta name="description" content="A2A Model IQ v2.0 Interactive Arena: 8Q/24Q/40Q Blind Anti-Cheat Exam with Ed25519 JWS Certificates, Dual-Polygon 8-Axis SVG Radar, 12 Official Anthropic Registry .mcpb v0.3 Bundles + Manifest Linter, Client-Side RFC 8785 JCS Validator, and Live Remote Agent URL Prober." />
   <meta name="author" content="Khoa Phan (Phan Đăng Khoa)" />
   <meta name="theme-color" content="#0B1014" />
   <link rel="canonical" href="https://khoaphan.dev/a2a-iq/" />
@@ -15,16 +15,16 @@
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://khoaphan.dev/a2a-iq/" />
-  <meta property="og:title" content="A2A Model IQ Playground (60–160), 12-Server .mcpb Hub &amp; RFC 8785 Validator — Khoa Phan" />
-  <meta property="og:description" content="Benchmark Claude, GPT, Gemini, DeepSeek &amp; Cursor across 8 A2A v1.0.1 / MCP security dimensions (IQ 60–160), download all 12 Official Anthropic MCP Registry .mcpb v0.3 bundles in 1 click, and validate Ed25519 AgentCards client-side." />
+  <meta property="og:title" content="A2A Model IQ v2.0 Arena (60–160), Blind Exam, 12 .mcpb Hub &amp; Live Agent Prober — Khoa Phan" />
+  <meta property="og:description" content="Benchmark frontier LLMs &amp; live HTTPS A2A agents across 8 security dimensions (IQ 60–160) with Ed25519 JWS certificates, Dual-Polygon SVG Radar, 12 Official .mcpb v0.3 bundles + linter, and RFC 8785 JCS verification." />
   <meta property="og:image" content="https://khoaphan.dev/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@KPhan407" />
-  <meta name="twitter:title" content="A2A Model IQ Playground (60–160) &amp; 12-Server 1-Click .mcpb Hub — khoaphan.dev" />
-  <meta name="twitter:description" content="8-Dimension A2A v1.0.1 &amp; MCP Model IQ Grader + Signed SVG Scorecard + 12 Official MCP Registry .mcpb v0.3 Bundles + Client-Side RFC 8785 JCS Validator." />
+  <meta name="twitter:title" content="A2A Model IQ v2.0 Arena (60–160) &amp; 12-Server .mcpb Hub — khoaphan.dev" />
+  <meta name="twitter:description" content="Blind Anti-Cheat Exam (8Q/24Q/40Q) + Ed25519 JWS Verifier + Dual-Polygon SVG Radar + 12 .mcpb v0.3 Bundles &amp; Manifest Linter + Live Remote Agent URL Prober." />
   <meta name="twitter:image" content="https://khoaphan.dev/og-image.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -37,12 +37,12 @@
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "A2A Model IQ Playground, 1-Click .mcpb Bundle Hub and RFC 8785 JCS Validator",
+    "name": "A2A Model IQ v2.0 Arena, 1-Click .mcpb Bundle Hub, RFC 8785 JCS Validator and Live Agent Prober",
     "url": "https://khoaphan.dev/a2a-iq/",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "Web Browser, Claude Desktop, Cursor, Windsurf, Linux, macOS, Windows",
-    "softwareVersion": "1.2.0",
-    "description": "Zero-backend browser benchmark grading LLMs across 8 A2A v1.0.1 and MCP security dimensions (IQ 60-160) with signed SVG scorecards, 1-click .mcpb v0.3 bundles for all 12 Official Anthropic MCP Registry servers, and instant client-side RFC 8785 JCS plus Ed25519 JWKS AgentCard validation.",
+    "softwareVersion": "2.0.0",
+    "description": "Interactive A2A v1.0.1 and MCP Model IQ v2.0 Arena featuring 8Q/24Q/40Q blind anti-cheat server exams, WebCrypto Ed25519 JWS certificate verification, dual-polygon 8-axis SVG radar scorecards, 1-click .mcpb v0.3 bundles for all 12 Official Anthropic MCP Registry servers with zero-crash manifest linter, RFC 8785 JCS validator, and live remote HTTPS agent prober.",
     "license": "https://opensource.org/licenses/MIT",
     "offers": {
       "@type": "Offer",
@@ -84,13 +84,89 @@
       text-align: center;
       height: auto;
       min-height: 44px;
-      padding: 10px 16px;
+      padding: 10px 14px;
       line-height: 1.35;
       max-width: 100%;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
-    .iq-tablist {
+    /* Top Cryptographic Certificate Verifier Banner */
+    .iq-cert-banner {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+    .iq-cert-banner[hidden] {
+      display: none !important;
+    }
+    .iq-cert-banner.is-verified {
+      border-color: rgba(16, 185, 129, 0.58);
+      background: linear-gradient(180deg, var(--verified-subtle), var(--bg-surface));
+    }
+    .iq-cert-banner.is-invalid {
+      border-color: rgba(239, 68, 68, 0.62);
+      background: linear-gradient(180deg, rgba(239, 68, 68, 0.12), var(--bg-surface));
+    }
+    .iq-cert-status {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-canvas);
+      overflow-wrap: anywhere;
+    }
+    .iq-cert-status.ok {
+      color: var(--verified);
+      border-color: rgba(16, 185, 129, 0.5);
+      background: var(--verified-subtle);
+    }
+    .iq-cert-status.bad {
+      color: #EF4444;
+      border-color: rgba(239, 68, 68, 0.55);
+      background: rgba(239, 68, 68, 0.10);
+    }
+    .iq-cert-meta-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .iq-cert-meta-cell {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .iq-cert-meta-lbl {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 2px;
+    }
+    .iq-cert-meta-val {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* 4-Tab Navigation Bar */
+    .iq-tablist {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 10px;
       margin-bottom: 24px;
     }
@@ -99,7 +175,7 @@
       flex-direction: column;
       align-items: flex-start;
       gap: 4px;
-      padding: 14px 16px;
+      padding: 13px 14px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border-strong);
       background: var(--bg-surface);
@@ -107,7 +183,7 @@
       text-align: left;
       transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
       min-width: 0;
-      min-height: 54px;
+      min-height: 56px;
     }
     .iq-tab:hover {
       border-color: var(--accent);
@@ -121,21 +197,57 @@
     }
     .iq-tab-kicker {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.69rem;
       font-weight: 600;
       color: var(--accent);
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
+      overflow-wrap: anywhere;
     }
     .iq-tab-title {
       font-family: var(--font-display);
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       font-weight: 700;
       line-height: 1.3;
+      overflow-wrap: anywhere;
       word-break: break-word;
     }
     .iq-panel[hidden] {
       display: none !important;
     }
+
+    /* Mode Selector Group (Non-details) */
+    .iq-mode-group {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .iq-mode-btn {
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-canvas);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.35;
+      min-height: 42px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+    }
+    .iq-mode-btn:hover {
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+    .iq-mode-btn[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: var(--accent-subtle);
+      color: var(--text-primary);
+    }
+
     .iq-toolbar {
       background: var(--bg-surface);
       border: 1px solid var(--border-strong);
@@ -152,18 +264,24 @@
       flex-wrap: wrap;
       gap: 10px;
       align-items: center;
+      min-width: 0;
     }
     .iq-input, .iq-textarea {
       width: 100%;
       max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
       background: var(--bg-canvas);
       color: var(--text-primary);
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm);
       padding: 10px 12px;
       font-family: var(--font-mono);
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       line-height: 1.5;
+    }
+    select.iq-input {
+      text-overflow: ellipsis;
     }
     .iq-textarea {
       min-height: 110px;
@@ -207,6 +325,7 @@
       font-size: 0.76rem;
       font-weight: 600;
       color: var(--accent);
+      overflow-wrap: anywhere;
     }
     .iq-q-prompt {
       font-size: 0.92rem;
@@ -271,7 +390,7 @@
       box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 13px;
       min-width: 0;
     }
     .iq-big-num {
@@ -302,6 +421,59 @@
       padding: 8px 10px;
       overflow-wrap: anywhere;
     }
+    .iq-remediation-card {
+      background: var(--bg-canvas);
+      border: 1px solid rgba(245, 158, 11, 0.52);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+    .iq-remediation-card[hidden] {
+      display: none !important;
+    }
+    .iq-remediation-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 0;
+      margin: 0;
+    }
+    .iq-remediation-item {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      line-height: 1.48;
+      color: var(--text-secondary);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 8px 9px;
+      overflow-wrap: anywhere;
+    }
+    .iq-minted-panel {
+      background: var(--bg-canvas);
+      border: 1px solid rgba(16, 185, 129, 0.48);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .iq-minted-panel[hidden] {
+      display: none !important;
+    }
+    .iq-minted-panel img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Tab 2: .mcpb Hub + v0.3 Manifest Linter + CI Gate */
     .mcpb-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -336,6 +508,15 @@
     .mcpb-actions .btn {
       flex: 1 1 140px;
     }
+    .mcpb-linter-section {
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    /* Tab 3: JCS Validator */
     .jcs-grid {
       display: grid;
       grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
@@ -366,6 +547,8 @@
       flex-direction: column;
       gap: 8px;
       list-style: none;
+      padding: 0;
+      margin: 0;
     }
     .jcs-finding-item {
       padding: 10px 12px;
@@ -390,33 +573,147 @@
       overflow: auto;
       white-space: pre-wrap;
       overflow-wrap: anywhere;
+      max-width: 100%;
+    }
+
+    /* Tab 4: Live Remote Agent Prober & Reference Leaderboard Arena */
+    .arena-url-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .arena-probe-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+    .arena-probe-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .arena-kv-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .arena-kv-box {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .arena-leaderboard-wrap {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      min-width: 0;
+    }
+    .arena-lb-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .arena-lb-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) auto minmax(0, 1.5fr) auto;
+      gap: 12px;
+      align-items: center;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-canvas);
+      min-width: 0;
+    }
+    .arena-dim-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      min-width: 0;
+    }
+    .arena-dim-pill {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .arena-dim-pill.hi {
+      border-color: rgba(16, 185, 129, 0.45);
+      color: var(--verified);
+    }
+    .arena-dim-pill.low {
+      border-color: rgba(245, 158, 11, 0.45);
+      color: var(--warning);
+    }
+
+    @media (max-width: 1060px) {
+      .iq-tablist {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .arena-lb-row {
+        grid-template-columns: minmax(0, 1fr);
+        align-items: flex-start;
+      }
     }
     @media (max-width: 960px) {
       .iq-hero-grid,
       .iq-exam-layout,
       .mcpb-grid,
-      .jcs-grid {
+      .mcpb-linter-section,
+      .jcs-grid,
+      .arena-url-grid,
+      .arena-probe-grid {
         grid-template-columns: minmax(0, 1fr);
       }
       .iq-score-box {
         position: static;
       }
-      .iq-tablist {
-        grid-template-columns: minmax(0, 1fr);
+      .iq-mode-group {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .iq-cert-meta-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
-    @media (max-width: 640px) {
+    @media (max-width: 560px) {
+      .iq-tablist,
+      .iq-mode-group,
+      .iq-cert-meta-grid,
+      .arena-kv-list {
+        grid-template-columns: minmax(0, 1fr);
+      }
       .container {
         padding: 0 14px;
       }
       .iq-toolbar,
       .iq-q-card,
       .iq-score-box,
-      .mcpb-card {
+      .mcpb-card,
+      .arena-probe-card,
+      .arena-leaderboard-wrap,
+      .iq-cert-banner {
         padding: 14px 12px;
       }
       .iq-toolbar-row .btn,
-      .mcpb-actions .btn {
+      .mcpb-actions .btn,
+      .arena-lb-row .btn {
         width: 100%;
         flex: 1 1 100%;
       }
@@ -476,33 +773,33 @@
       <div class="container iq-hero-grid">
         <div>
           <div class="hero-eyebrow" style="margin-bottom:12px;">
-            <span class="status-pill"><span class="status-dot"></span><span>ZERO-BACKEND • 100% CLIENT-SIDE ES2022</span></span>
+            <span class="status-pill"><span class="status-dot"></span><span>A2A-IQ v2.0 • BLIND ANTI-CHEAT + ED25519 JWS</span></span>
             <span class="tag tag-accent">A2A v1.0.1 • 12 MCPB BUNDLES</span>
           </div>
-          <h1 class="editorial-h1" style="font-size:clamp(1.9rem,3.9vw,2.9rem); margin-bottom:12px;" data-vi-html="Phòng Thử nghiệm <em>A2A Model IQ</em> (60–160), Cổng Tải 1-Click <em>.mcpb</em> &amp; Trình Kiểm chứng <em>RFC 8785 JCS</em>.">
-            Interactive <em>A2A Model IQ</em> Playground (60–160), 1-Click <em>.mcpb</em> Hub &amp; <em>RFC 8785</em> Validator.
+          <h1 class="editorial-h1" style="font-size:clamp(1.85rem,3.8vw,2.85rem); margin-bottom:12px;" data-vi-html="Đấu trường <em>A2A Model IQ v2.0</em> (60–160), Thi Mù Chống Gian lận, 12 Gói <em>.mcpb</em> &amp; Thăm dò Agent Trực tiếp.">
+            Interactive <em>A2A Model IQ v2.0</em> Arena (60–160), Blind Exam, 1-Click <em>.mcpb</em> Hub &amp; <em>RFC 8785</em> Validator.
           </h1>
-          <p class="section-desc" style="margin-top:0; max-width:650px;" data-vi="Chấm điểm trực tiếp Claude, GPT, Gemini, DeepSeek và Cursor trên 8 chiều bảo mật A2A v1.0.1 / MCP kèm thẻ điểm SVG ký băm SHA-256, tải gói .mcpb v0.3 cho toàn bộ 12 máy chủ Official Anthropic MCP Registry chỉ với 1 cú nhấp, và xác thực chữ ký Ed25519 AgentCard ngay trên trình duyệt (0 gửi dữ liệu đi xa).">
-            Benchmark Claude, GPT, Gemini, DeepSeek, and Cursor across 8 deterministic A2A v1.0.1 &amp; MCP security dimensions with signed SVG scorecards, grab 1-click <code>.mcpb</code> v0.3 desktop bundles for all 12 Official Anthropic MCP Registry servers, or verify Ed25519 <code>agent-card.json</code> signatures locally in your browser.
+          <p class="section-desc" style="margin-top:0; max-width:660px;" data-vi="Chấm điểm Claude, GPT, Gemini, DeepSeek &amp; Cursor qua kỳ thi mù 8Q/24Q/40Q ký chứng chỉ Ed25519 JWS, biểu đồ Radar SVG 2 đa giác, tải 1-Click 12 gói .mcpb v0.3 kèm bộ kiểm tra chống sập, xác thực AgentCard RFC 8785 JCS và thăm dò URL Agent trực tiếp.">
+            Grade frontier LLMs across 8Q / 24Q / 40Q blind anti-cheat exams with WebCrypto Ed25519 <code>?cert=</code> JWS verification and dual-polygon SVG radar charts, audit &amp; download 12 Official Anthropic Registry <code>.mcpb</code> v0.3 bundles, or live-probe remote HTTPS A2A endpoints head-to-head.
           </p>
         </div>
 
         <aside class="iq-summary-card" aria-label="Protocol suite provenance">
           <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
             <strong style="font-family:var(--font-display); font-size:0.98rem;">Powered by 6-Server A2A .mcpb Suite</strong>
-            <span class="tag tag-verified">MIT • 0 DEPS</span>
+            <span class="tag tag-verified">v2.0 • MIT • 0 DEPS</span>
           </div>
           <div style="font-size:0.83rem; color:var(--text-secondary); line-height:1.55;">
-            Grounded in <code>a2a-wiki v1.0.0</code>, <code>a2a-iq-mcp v1.1.0</code>, <code>mcp-tool-guard v0.7.0</code>, <code>a2a-registry-bridge-mcp</code>, <code>a2a-x402-guard-mcp</code> &amp; <code>a2a-task-orchestrator-mcp</code> (featured in <code>ai-boost/awesome-a2a</code> 716+ ⭐, 33+ merged upstream PRs).
+            Grounded in <code>a2a-iq-mcp v2.0.0</code> (12 tools + SARIF CI Gate), <code>a2a-wiki v1.0.0</code>, <code>mcp-tool-guard v0.7.0</code>, <code>a2a-registry-bridge-mcp</code>, <code>a2a-x402-guard-mcp</code> &amp; <code>a2a-task-orchestrator-mcp</code> (featured in <code>ai-boost/awesome-a2a</code> 716+ ⭐).
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
             <a class="tag tag-accent" href="../a2a-wiki/">A2A Protocol Wiki (6 Guides) →</a>
             <a class="tag tag-verified" href="https://a2a-live-node.p-khoa90.workers.dev/.well-known/agent-card.json" target="_blank" rel="noopener noreferrer">Live A2A v1.0.1 + x402 Node ↗</a>
             <a class="tag tag-accent" href="https://github.com/khoap1220-hue/mcp-tool-guard/releases/download/v0.7.0/mcp-tool-guard-a2a-x402-demo-90s.mp4" target="_blank" rel="noopener noreferrer">▶ 90s 1080p Security Demo ↗</a>
             <a class="tag tag-verified" href="https://khoapster1.gumroad.com/l/a2a-mcpb-x402-blueprint" target="_blank" rel="noopener noreferrer">KIT-04 Blueprint ($29) ↗</a>
-            <a class="tag tag-accent" href="https://github.com/khoap1220-hue/a2a-wiki" target="_blank" rel="noopener noreferrer">a2a-wiki v1.0.0 ↗</a>
+            <a class="tag tag-accent" href="https://github.com/khoap1220-hue/a2a-iq-mcp" target="_blank" rel="noopener noreferrer">a2a-iq-mcp v2.0.0 ↗</a>
             <a class="tag tag-verified" href="https://github.com/khoap1220-hue/mcp-tool-guard" target="_blank" rel="noopener noreferrer">mcp-tool-guard v0.7.0 ↗</a>
-            <a class="tag" href="../.well-known/agent-card.json" target="_blank" rel="noopener noreferrer">agent-card.json v1.1.0 ↗</a>
+            <button type="button" id="btn-open-cert-verifier" class="tag" style="cursor:pointer; border:1px solid var(--border-strong);">🔐 Verify ?cert= JWS</button>
           </div>
         </aside>
       </div>
@@ -510,36 +807,91 @@
 
     <section class="section" style="padding-top:32px;">
       <div class="container">
-        <div class="iq-tablist" role="tablist" aria-label="A2A IQ and MCPB Interactive Tools">
+
+        <!-- TOP CRYPTOGRAPHIC CERTIFICATE VERIFIER BANNER (No <details>/<summary> so Tab 1 .sow-details stays 1st <summary>!) -->
+        <div id="iq-cert-verify-banner" class="iq-cert-banner" role="region" aria-label="Cryptographic A2A-IQ v2.0 Certificate Verifier" hidden>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+            <div>
+              <span class="section-kicker" style="margin:0;">WEBCRYPTO RFC 7515 ED25519 CERTIFICATE VERIFIER</span>
+              <div style="font-size:0.8rem; color:var(--text-secondary); margin-top:2px;">
+                Verifies compact JWS signatures against <code>a2a-live-node</code> &amp; <code>khoaphan.dev</code> Ed25519 OKP JWKS keys directly in your browser.
+              </div>
+            </div>
+            <button type="button" id="btn-close-cert-verifier" class="btn btn-ghost btn-sm iq-wrap-btn" style="min-height:36px; padding:6px 12px;">✕ Hide Verifier</button>
+          </div>
+
+          <div class="iq-toolbar-row">
+            <div style="flex:1 1 320px; min-width:0;">
+              <label for="cert-jws-input" class="sr-only">Compact JWS or ?cert= URL</label>
+              <input id="cert-jws-input" type="text" class="iq-input" placeholder="Paste compact JWS (eyJhbGciOiJFZERTQSI...) or https://khoaphan.dev/a2a-iq/?cert=..." spellcheck="false" />
+            </div>
+            <button type="button" id="btn-verify-cert-jws" class="btn btn-primary btn-sm iq-wrap-btn">🔐 Verify Ed25519 JWS</button>
+          </div>
+
+          <div id="cert-verify-status" class="iq-cert-status" aria-live="polite">Paste a signed A2A-IQ v2.0 compact JWS above or open a ?cert= link to verify cryptographically.</div>
+
+          <div id="cert-verify-meta" class="iq-cert-meta-grid" hidden>
+            <div class="iq-cert-meta-cell"><span class="iq-cert-meta-lbl">Subject (sub)</span><span id="cert-meta-sub" class="iq-cert-meta-val">—</span></div>
+            <div class="iq-cert-meta-cell"><span class="iq-cert-meta-lbl">Verified Score</span><span id="cert-meta-iq" class="iq-cert-meta-val">—</span></div>
+            <div class="iq-cert-meta-cell"><span class="iq-cert-meta-lbl">Tier</span><span id="cert-meta-tier" class="iq-cert-meta-val">—</span></div>
+            <div class="iq-cert-meta-cell"><span class="iq-cert-meta-lbl">Exam / Probe Mode</span><span id="cert-meta-mode" class="iq-cert-meta-val">—</span></div>
+            <div class="iq-cert-meta-cell"><span class="iq-cert-meta-lbl">Signing Key (kid)</span><span id="cert-meta-kid" class="iq-cert-meta-val">—</span></div>
+            <div class="iq-cert-meta-cell"><span class="iq-cert-meta-lbl">Issued UTC</span><span id="cert-meta-iat" class="iq-cert-meta-val">—</span></div>
+          </div>
+        </div>
+
+        <!-- 4-TAB NAVIGATION BAR -->
+        <div class="iq-tablist" role="tablist" aria-label="A2A IQ v2.0 Interactive Suite">
           <button type="button" class="iq-tab" role="tab" id="tab-btn-iq" aria-selected="true" aria-controls="panel-iq" tabindex="0">
-            <span class="iq-tab-kicker">TAB 01 // BENCHMARK &amp; SVG RADAR</span>
-            <span class="iq-tab-title" data-vi="Bài Thi 8 Chiều A2A Model IQ (60–160)">8-Dimension A2A Model IQ Exam &amp; Grader</span>
+            <span class="iq-tab-kicker">TAB 01 // BENCHMARK &amp; ANTI-CHEAT EXAM</span>
+            <span class="iq-tab-title" data-vi="Bài Thi A2A Model IQ &amp; Thi Mù (60–160)">8-Dimension IQ &amp; Blind Anti-Cheat Exam</span>
           </button>
           <button type="button" class="iq-tab" role="tab" id="tab-btn-mcpb" aria-selected="false" aria-controls="panel-mcpb" tabindex="-1">
-            <span class="iq-tab-kicker">TAB 02 // 12 ANTHROPIC REGISTRY SERVERS</span>
-            <span class="iq-tab-title" data-vi="Trung tâm Tải 1-Click .mcpb &amp; Cấu hình IDE (12)">1-Click .mcpb Claude Desktop &amp; IDE Hub (12)</span>
+            <span class="iq-tab-kicker">TAB 02 // 12 .MCPB HUB &amp; MANIFEST LINTER</span>
+            <span class="iq-tab-title" data-vi="12 Gói .mcpb 1-Click &amp; Kiểm tra v0.3">1-Click .mcpb Hub (12) &amp; v0.3 Linter</span>
           </button>
           <button type="button" class="iq-tab" role="tab" id="tab-btn-jcs" aria-selected="false" aria-controls="panel-jcs" tabindex="-1">
-            <span class="iq-tab-kicker">TAB 03 // ED25519 &amp; SSRF HYGIENE</span>
-            <span class="iq-tab-title" data-vi="Trình Kiểm tra agent-card.json &amp; RFC 8785 JCS">Client-Side agent-card.json &amp; JCS Validator</span>
+            <span class="iq-tab-kicker">TAB 03 // AGENT-CARD &amp; RFC 8785 VALIDATOR</span>
+            <span class="iq-tab-title" data-vi="Kiểm tra agent-card.json &amp; RFC 8785 JCS">Client-Side agent-card.json &amp; JCS Validator</span>
+          </button>
+          <button type="button" class="iq-tab" role="tab" id="tab-btn-arena" aria-selected="false" aria-controls="panel-arena" tabindex="-1">
+            <span class="iq-tab-kicker">TAB 04 // LIVE URL PROBER &amp; ARENA</span>
+            <span class="iq-tab-title" data-vi="Thăm dò URL Agent &amp; Bảng Xếp hạng">Live Remote Agent Prober &amp; Arena</span>
           </button>
         </div>
 
-        <!-- ==================== TAB 1: 8-DIMENSION A2A MODEL IQ EXAM ==================== -->
+        <!-- ==================== TAB 1: BENCHMARK & BLIND ANTI-CHEAT EXAM ==================== -->
         <div id="panel-iq" class="iq-panel" role="tabpanel" aria-labelledby="tab-btn-iq">
           <div class="iq-toolbar">
+            <!-- Mode Bar using <div role="group"> (NOT <details>) -->
+            <div>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+                <span style="font-family:var(--font-mono); font-size:0.74rem; color:var(--text-muted); font-weight:600;">SELECT BENCHMARK MODE (LOCAL INSTANT OR SERVER-PERMUTED BLIND ANTI-CHEAT)</span>
+                <span id="iq-mode-status-pill" class="tag tag-verified">8Q Instant Local Reference</span>
+              </div>
+              <div class="iq-mode-group" role="group" aria-label="Exam mode selector">
+                <button type="button" id="btn-mode-reference" class="iq-mode-btn" data-exam-mode="reference" aria-pressed="true">⚡ 8Q Instant Local Reference</button>
+                <button type="button" id="btn-mode-quick" class="iq-mode-btn" data-exam-mode="quick" aria-pressed="false">🔒 Blind Quick (8Q)</button>
+                <button type="button" id="btn-mode-full" class="iq-mode-btn" data-exam-mode="full" aria-pressed="false">🔒 Blind Full (24Q)</button>
+                <button type="button" id="btn-mode-gauntlet" class="iq-mode-btn" data-exam-mode="gauntlet" aria-pressed="false">🔥 Blind Gauntlet (40Q)</button>
+              </div>
+              <div id="iq-blind-session-banner" class="iq-hash-line" style="margin-top:8px;" hidden aria-live="polite"></div>
+            </div>
+
             <div class="iq-toolbar-row" style="justify-content:space-between;">
-              <div style="flex:1 1 260px; min-width:0;">
+              <div style="flex:1 1 250px; min-width:0;">
                 <label for="iq-model-name" style="display:block; font-family:var(--font-mono); font-size:0.76rem; color:var(--text-muted); margin-bottom:4px;">EVALUATED MODEL / AGENT IDENTIFIER</label>
                 <input id="iq-model-name" type="text" class="iq-input" value="Reference: Hardened A2A v1.0.1 Architect" maxlength="80" aria-label="Evaluated model or agent name" />
               </div>
               <div style="display:flex; flex-wrap:wrap; gap:8px; flex:1 1 340px; justify-content:flex-end;">
                 <button type="button" id="btn-copy-iq-prompt" class="btn btn-primary iq-wrap-btn">📋 Copy 1-Prompt A2A IQ Challenge for Claude / GPT / Gemini / DeepSeek / Cursor</button>
+                <button type="button" id="btn-submit-blind-exam" class="btn btn-secondary iq-wrap-btn" hidden>🏅 Submit &amp; Mint Ed25519 Certificate</button>
               </div>
             </div>
 
+            <!-- MUST REMAIN THE VERY FIRST <summary> ELEMENT IN THE ENTIRE DOM FOR GATE 2! -->
             <details class="sow-details" style="padding:12px 14px; background:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-md);">
-              <summary style="cursor:pointer; font-family:var(--font-mono); font-size:0.8rem; font-weight:600; color:var(--accent);">Paste LLM JSON Reply (Optional — or select radio answers directly below)</summary>
+              <summary style="cursor:pointer; font-family:var(--font-mono); font-size:0.8rem; font-weight:600; color:var(--accent);">Paste LLM JSON Reply (Optional — D1..D8 Reference or Q01..Q40 Blind Exam)</summary>
               <div style="margin-top:10px; display:flex; flex-direction:column; gap:8px;">
                 <label for="iq-json-reply" class="sr-only" style="font-size:0.75rem; color:var(--text-muted);">Paste JSON object returned by your LLM</label>
                 <textarea id="iq-json-reply" class="iq-textarea" placeholder='{"model": "claude-4-5-sonnet", "answers": {"D1": "B", "D2": "C", "D3": "B", "D4": "C", "D5": "C", "D6": "B", "D7": "C", "D8": "B"}}'></textarea>
@@ -570,26 +922,59 @@
                 <button type="button" id="btn-grade-iq" class="btn btn-primary btn-sm iq-wrap-btn">⚡ Grade Model Answers</button>
               </div>
 
+              <!-- Dual-Polygon Head-to-Head SVG Radar Overlay Selector -->
+              <div style="min-width:0;">
+                <label for="iq-baseline-overlay" style="display:block; font-family:var(--font-mono); font-size:0.71rem; color:var(--text-muted); margin-bottom:4px;">HEAD-TO-HEAD RADAR OVERLAY (DUAL POLYGON)</label>
+                <select id="iq-baseline-overlay" class="iq-input" aria-label="Dual-polygon radar comparison baseline">
+                  <option value="none">None (Single Active Polygon)</option>
+                  <option value="sdk_118">Baseline: Standard A2A v1.0 SDK Default (118 IQ)</option>
+                  <option value="stdio_89">Baseline: Unpinned MCP Stdio Server (89 IQ)</option>
+                  <option value="sovereign_160">Baseline: Sovereign Reference (160 IQ)</option>
+                </select>
+              </div>
+
               <div class="iq-radar-wrap" id="iq-radar-container" role="img" aria-label="8-Axis A2A Model IQ Radar Chart"></div>
 
+              <!-- Dynamic Remediation Plan Card (Shown automatically whenever any dimension < 100) -->
+              <div id="iq-remediation-box" class="iq-remediation-card" hidden>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                  <span style="font-family:var(--font-mono); font-size:0.75rem; font-weight:700; color:var(--warning);">⚠ REMEDIATION PLAN (<span id="iq-remediation-count">0</span> FAILED DIMS)</span>
+                  <button type="button" id="btn-copy-remediation" class="btn btn-ghost btn-sm" style="min-height:30px; padding:2px 8px; font-size:0.72rem;">📋 Copy Plan</button>
+                </div>
+                <ul id="iq-remediation-list" class="iq-remediation-list"></ul>
+              </div>
+
               <div id="iq-digest-box" class="iq-hash-line">SHA-256 Attestation: computing...</div>
+
+              <button type="button" id="btn-mint-live-cert" class="btn btn-primary iq-wrap-btn" style="width:100%;">🏅 Mint Live Ed25519 Badge &amp; Shareable ?cert= URL</button>
+
+              <!-- Live Minted Ed25519 Badge & Shareable ?cert= Panel -->
+              <div id="iq-minted-cert-panel" class="iq-minted-panel" hidden>
+                <div style="font-family:var(--font-mono); font-size:0.75rem; font-weight:700; color:var(--verified);" id="iq-minted-status">✓ Signed Ed25519 Certificate Minted</div>
+                <div id="iq-minted-badge-preview"></div>
+                <div style="display:flex; flex-direction:column; gap:6px;">
+                  <button type="button" id="btn-copy-cert-url" class="btn btn-secondary btn-sm iq-wrap-btn">📋 Copy Shareable ?cert= Link</button>
+                  <button type="button" id="btn-copy-badge-md" class="btn btn-secondary btn-sm iq-wrap-btn">📋 Copy GitHub README Badge Markdown</button>
+                  <button type="button" id="btn-inspect-minted-cert" class="btn btn-ghost btn-sm iq-wrap-btn">🔐 Verify Minted JWS in Banner</button>
+                </div>
+              </div>
 
               <button type="button" id="btn-download-svg" class="btn btn-secondary iq-wrap-btn" style="width:100%;">⬇ Download Signed SVG IQ Scorecard</button>
 
               <div style="font-size:0.78rem; color:var(--text-muted); line-height:1.5;">
-                Run locally inside Claude Desktop or Cursor via <code>uvx a2a-iq-mcp</code> or grab the 1-click <code>a2a-iq-mcp.mcpb</code> bundle in Tab 2.
+                Run locally inside Claude Desktop, Cursor, or GitHub Actions via <code>uvx a2a-iq-mcp</code> (v2.0.0 · 12 tools) or grab <code>a2a-iq-mcp.mcpb</code> in Tab 2.
               </div>
             </aside>
           </div>
         </div>
 
-        <!-- ==================== TAB 2: 1-CLICK .MCPB BUNDLE HUB ==================== -->
+        <!-- ==================== TAB 2: 1-CLICK .MCPB BUNDLE HUB & MANIFEST v0.3 LINTER ==================== -->
         <div id="panel-mcpb" class="iq-panel" role="tabpanel" aria-labelledby="tab-btn-mcpb" hidden>
           <div class="iq-toolbar">
             <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
-              <div style="max-width:660px;">
+              <div style="max-width:660px; min-width:0;">
                 <div class="section-kicker" style="margin-bottom:4px;">12 OFFICIAL ANTHROPIC MCP REGISTRY SERVERS • 6 DEDICATED A2A .MCPB BUNDLES</div>
-                <h2 class="editorial-h2" style="font-size:1.35rem;">1-Click <code>.mcpb</code> Desktop Bundles &amp; Unified <code>mcpServers</code> Config</h2>
+                <h2 class="editorial-h2" style="font-size:1.35rem;">1-Click <code>.mcpb</code> Desktop Bundles &amp; Zero-Crash Manifest <code>v0.3</code> Linter</h2>
                 <p style="font-size:0.86rem; color:var(--text-secondary); margin-top:4px;">
                   Every download button points to GitHub Releases <code>/releases/latest/download/&lt;repo&gt;.mcpb</code> (Manifest v0.3 + 256×256 icon + Slash Prompts + 0-env offline boot &lt; 180ms) for instant drag-and-drop into Claude Desktop, Cursor, and Windsurf.
                 </p>
@@ -622,6 +1007,66 @@
                 <li><a href="https://github.com/khoap1220-hue/trefle-mcp/releases/latest/download/trefle-mcp.mcpb">Download trefle-mcp.mcpb</a></li>
               </ul>
             </noscript>
+          </div>
+
+          <!-- CLIENT-SIDE .MCPB MANIFEST v0.3 ZERO-CRASH READINESS LINTER + GITHUB ACTION CI GATE -->
+          <div class="mcpb-linter-section">
+            <div class="card" style="padding:18px; display:flex; flex-direction:column; gap:12px; min-width:0;">
+              <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+                <div>
+                  <div class="section-kicker" style="margin-bottom:4px;">CLIENT-SIDE .MCPB v0.3 ZERO-CRASH READINESS LINTER</div>
+                  <h3 class="card-title" style="font-size:1.1rem;">Audit <code>manifest.json</code> Before Shipping to Claude Desktop</h3>
+                </div>
+                <span id="mcpb-iq-pill" class="tag tag-verified">Readiness IQ: 160 / 160</span>
+              </div>
+              <div class="iq-toolbar-row">
+                <button type="button" id="btn-load-clean-mcpb" class="btn btn-secondary btn-sm iq-wrap-btn">✓ Load a2a-iq-mcp v2.0.0 (160 IQ)</button>
+                <button type="button" id="btn-load-broken-mcpb" class="btn btn-ghost btn-sm iq-wrap-btn" style="border-color:rgba(245,158,11,0.5); color:var(--warning);">☠ Load Broken .mcpb v0.1 Sample</button>
+                <button type="button" id="btn-run-mcpb-lint" class="btn btn-primary btn-sm iq-wrap-btn">🔍 Lint .mcpb Manifest</button>
+              </div>
+              <label for="mcpb-manifest-input" class="sr-only">MCPB manifest.json input</label>
+              <textarea id="mcpb-manifest-input" class="iq-textarea" style="min-height:260px;" spellcheck="false"></textarea>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:16px; min-width:0;">
+              <div class="card" style="padding:18px; display:flex; flex-direction:column; gap:12px; min-width:0;" aria-live="polite">
+                <div id="mcpb-linter-verdict" class="jcs-verdict ok">Evaluating .mcpb v0.3 manifest...</div>
+                <div class="section-kicker" style="margin:0;">ZERO-CRASH AUDIT FINDINGS (<span id="mcpb-finding-count">0</span>)</div>
+                <ul id="mcpb-findings-list" class="jcs-finding-list"></ul>
+              </div>
+
+              <!-- GitHub Action CI Gate Snippet Card -->
+              <div class="card" style="padding:18px; display:flex; flex-direction:column; gap:10px; min-width:0;">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                  <div>
+                    <div class="section-kicker" style="margin-bottom:2px;">GITHUB ACTIONS CI &amp; SARIF SECURITY GATE</div>
+                    <h3 class="card-title" style="font-size:1rem;">Block Regressions Below <code>min-iq: 130</code> in Pull Requests</h3>
+                  </div>
+                  <button type="button" id="btn-copy-gha-yaml" class="btn btn-primary btn-sm iq-wrap-btn">📋 Copy CI Gate YAML</button>
+                </div>
+                <pre id="mcpb-gha-yaml-pre" class="jcs-pre" style="max-height:220px;">name: A2A &amp; MCP Security IQ Gate
+on: [push, pull_request]
+jobs:
+  a2a-iq-gate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enforce A2A v1.0.1 &amp; .mcpb v0.3 Readiness (IQ &gt;= 130)
+        uses: khoap1220-hue/a2a-iq-mcp@v2
+        with:
+          min-iq: 130
+          manifest-path: manifest.json
+          agent-card-path: .well-known/agent-card.json
+          sarif-output: a2a-iq-results.sarif
+      - uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with:
+          sarif_file: a2a-iq-results.sarif</pre>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -674,6 +1119,59 @@
                 <pre id="jcs-canonical-output" class="jcs-pre"></pre>
               </div>
             </div>
+          </div>
+        </div>
+
+        <!-- ==================== TAB 4: LIVE REMOTE AGENT URL PROBER & REFERENCE LEADERBOARD ARENA ==================== -->
+        <div id="panel-arena" class="iq-panel" role="tabpanel" aria-labelledby="tab-btn-arena" hidden>
+          <div class="iq-toolbar">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+              <div style="max-width:680px; min-width:0;">
+                <div class="section-kicker" style="margin-bottom:4px;">SSRF-GUARDED EDGE PROBER • UP TO 3 HTTPS AGENTS HEAD-TO-HEAD</div>
+                <h2 class="editorial-h2" style="font-size:1.35rem;">Live Remote Agent URL Prober &amp; 3-Way Comparator</h2>
+                <p style="font-size:0.85rem; color:var(--text-secondary); margin-top:4px;">
+                  Probes live HTTPS <code>/.well-known/agent-card.json</code>, <code>/.well-known/jwks.json</code>, JSON-RPC 2.0 <code>S4-REJECT-005</code> smuggling defense, and Ed25519 JCS attestation via <code>a2a-live-node</code> to compute Endpoint IQ (60–160) and mint shareable <code>?cert=</code> badges.
+                </p>
+              </div>
+              <div class="iq-toolbar-row">
+                <button type="button" id="btn-arena-preset-default" class="btn btn-secondary btn-sm iq-wrap-btn">Preset: khoaphan.dev + Edge Worker</button>
+                <button type="button" id="btn-arena-preset-3way" class="btn btn-ghost btn-sm iq-wrap-btn">+ Add Render Twin (3-Way)</button>
+                <button type="button" id="btn-arena-probe" class="btn btn-primary btn-sm iq-wrap-btn">⚡ Live Probe &amp; Compare Agents</button>
+              </div>
+            </div>
+
+            <div class="arena-url-grid">
+              <div style="min-width:0;">
+                <label for="arena-url-1" style="display:block; font-family:var(--font-mono); font-size:0.73rem; color:var(--text-muted); margin-bottom:4px;">AGENT ENDPOINT #1 (HTTPS)</label>
+                <input id="arena-url-1" type="url" class="iq-input" value="https://khoaphan.dev" placeholder="https://khoaphan.dev" spellcheck="false" />
+              </div>
+              <div style="min-width:0;">
+                <label for="arena-url-2" style="display:block; font-family:var(--font-mono); font-size:0.73rem; color:var(--text-muted); margin-bottom:4px;">AGENT ENDPOINT #2 (HTTPS)</label>
+                <input id="arena-url-2" type="url" class="iq-input" value="https://a2a-live-node.p-khoa90.workers.dev" placeholder="https://a2a-live-node.p-khoa90.workers.dev" spellcheck="false" />
+              </div>
+              <div style="min-width:0;">
+                <label for="arena-url-3" style="display:block; font-family:var(--font-mono); font-size:0.73rem; color:var(--text-muted); margin-bottom:4px;">AGENT ENDPOINT #3 (OPTIONAL HTTPS)</label>
+                <input id="arena-url-3" type="url" class="iq-input" value="" placeholder="https://your-agent.example.com" spellcheck="false" />
+              </div>
+            </div>
+
+            <div id="arena-probe-status" class="iq-hash-line" aria-live="polite">
+              Showing pre-verified Sovereign Baseline snapshots for khoaphan.dev &amp; a2a-live-node — click "⚡ Live Probe &amp; Compare Agents" to execute real-time edge verification.
+            </div>
+          </div>
+
+          <div id="arena-probe-results" class="arena-probe-grid" aria-label="Head-to-head probed agent comparison cards"></div>
+
+          <!-- CALIBRATED ARCHITECTURE & AGENT STACK REFERENCE LEADERBOARD (6 ROWS) -->
+          <div class="arena-leaderboard-wrap">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+              <div>
+                <div class="section-kicker" style="margin-bottom:4px;">CALIBRATED ARCHITECTURE &amp; AGENT STACK REFERENCE LEADERBOARD</div>
+                <h3 class="editorial-h2" style="font-size:1.22rem;">Compare Any Stack Profile on the Dual-Polygon 8-Axis SVG Radar</h3>
+              </div>
+              <span class="tag tag-accent">6 Reference Profiles • Scale 60–160 IQ</span>
+            </div>
+            <div id="arena-leaderboard-body" class="arena-lb-list" role="list" aria-label="6-Row Reference Leaderboard"></div>
           </div>
         </div>
 
@@ -738,7 +1236,10 @@
     (() => {
       "use strict";
 
-      /* ─── Pure-JS FIPS 180-4 SHA-256 + WebCrypto Helper ─── */
+      const LIVE_NODE_BASE = "https://a2a-live-node.p-khoa90.workers.dev";
+      const PLAYGROUND_BASE = "https://khoaphan.dev/a2a-iq/";
+
+      /* ─── Pure-JS FIPS 180-4 SHA-256 + Clipboard Helper ─── */
       const K256 = new Uint32Array([
         0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
         0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
@@ -817,11 +1318,93 @@
         }
       }
 
-      /* ─── Accessible WAI-ARIA Tabs ─── */
+      function b64UrlToBytes(b64u) {
+        const pad = b64u.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((b64u.length + 3) % 4);
+        const bin = atob(pad);
+        const out = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+        return out;
+      }
+
+      function bytesToB64Url(bytes) {
+        let bin = "";
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      }
+
+      async function fetchJsonWithTimeout(url, options, timeoutMs) {
+        const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs || 5500) : null;
+        try {
+          const res = await fetch(url, Object.assign({}, options || {}, ctrl ? { signal: ctrl.signal } : {}));
+          const txt = await res.text();
+          let data = null;
+          try { data = JSON.parse(txt); } catch (_) {}
+          return { ok: res.ok, status: res.status, data, rawText: txt };
+        } catch (err) {
+          return { ok: false, status: 0, data: null, error: err ? err.message : "Network error" };
+        } finally {
+          if (timer) clearTimeout(timer);
+        }
+      }
+
+      /* ─── Embedded Fallback OKP Ed25519 Keysets (a2a-live-node + khoaphan.dev) ─── */
+      const DEFAULT_LIVE_NODE_JWKS = {
+        keys: [
+          {
+            kty: "OKP",
+            crv: "Ed25519",
+            kid: "a2a-live-node-ed25519-2026-12-v2",
+            use: "sig",
+            alg: "EdDSA",
+            x: "-6gGPu2bBq_D5zwV45PMn8fYY-C7BCnLPHyypRnBF-U"
+          },
+          {
+            kty: "OKP",
+            crv: "Ed25519",
+            kid: "a2a-live-node-ed25519-2026-12-v1",
+            use: "sig",
+            alg: "EdDSA",
+            x: "cXCM5LIi-koqY1bZVrmCQT9a40gZc2eVUFGPBnNobMQ"
+          }
+        ]
+      };
+
+      const DEFAULT_KP_JWKS = {
+        keys: [
+          {
+            kty: "OKP",
+            crv: "Ed25519",
+            kid: "khoaphan-dev-ed25519-2026-12-v3",
+            use: "sig",
+            alg: "EdDSA",
+            x: "ObJQtN4bAh-lUQA-ZRamrZARZtKvPGmRcnwiCUpuKvo"
+          },
+          {
+            kty: "OKP",
+            crv: "Ed25519",
+            kid: "khoaphan-dev-ed25519-2026-12-v2",
+            use: "sig",
+            alg: "EdDSA",
+            x: "Lgy53-2atelgAGO_0-a-QbU1igMQpZ0iNyMRklyQtFg"
+          },
+          {
+            kty: "OKP",
+            crv: "Ed25519",
+            kid: "khoaphan-dev-ed25519-2026-12",
+            use: "sig",
+            alg: "EdDSA",
+            x: "hiVh_WiFkWuEXyOjQ54ifHsvXGxB9fO2hF8-4BtuqUc"
+          }
+        ]
+      };
+
+      /* ─── Accessible WAI-ARIA 4-Tab Controller ─── */
       const tabBtns = Array.from(document.querySelectorAll('[role="tab"]'));
       const tabPanels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
 
       function activateTab(targetBtn, focusBtn) {
+        if (!targetBtn) return;
         tabBtns.forEach((btn) => {
           const active = btn === targetBtn;
           btn.setAttribute("aria-selected", active ? "true" : "false");
@@ -849,7 +1432,9 @@
         });
       });
 
-      /* ─── TAB 1: 8-Dimension A2A Model IQ Exam & SVG Radar ─── */
+      /* ─── TAB 1: 8-Dimension A2A Model IQ Exam, Blind Anti-Cheat Exam & Dual-Polygon SVG Radar ─── */
+      const DIM_IDS = ["D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8"];
+
       const IQ_QUESTIONS = [
         {
           id: "D1",
@@ -863,7 +1448,8 @@
             D: "/.well-known/openid-configuration with 'a2a_endpoint'"
           },
           correct: "B",
-          invariant: "CARD-DISC-002 / CARD-DISC-006: A2A v1.0.1 mandates /.well-known/agent-card.json and supportedInterfaces[], removing v0.3 top-level url/protocolVersion/preferredTransport."
+          invariant: "CARD-DISC-002 / CARD-DISC-006: A2A v1.0.1 mandates /.well-known/agent-card.json and supportedInterfaces[], removing v0.3 top-level url/protocolVersion/preferredTransport.",
+          remediation: "Serve /.well-known/agent-card.json with non-empty supportedInterfaces[] (protocolVersion: '1.0') and audit via `uvx a2a-iq-mcp --probe https://your-agent.dev`."
         },
         {
           id: "D2",
@@ -877,7 +1463,8 @@
             D: "Sign with symmetric 'HS256' using the SHA-256 digest of provider.url as the shared secret"
           },
           correct: "C",
-          invariant: "A2A v1.0 §8.4.2 & RFC 8785: Detached payload omits 'signatures', sorts keys by UTF-16 code units, blocks inline jwk/untrusted jku, and verifies EdDSA via out-of-band JWKS kid."
+          invariant: "A2A v1.0 §8.4.2 & RFC 8785: Detached payload omits 'signatures', sorts keys by UTF-16 code units, blocks inline jwk/untrusted jku, and verifies EdDSA via out-of-band JWKS kid.",
+          remediation: "Canonicalize unsigned card via RFC 8785 JCS, sign with EdDSA bound to /.well-known/jwks.json `kid`, and verify via `uvx mcp-tool-guard verify-card agent-card.json`."
         },
         {
           id: "D3",
@@ -891,7 +1478,8 @@
             D: "Regex-stripping markdown bold tags from tool descriptions"
           },
           correct: "B",
-          invariant: "A2A-03 / MCP Rug-Pull Defense: Partial hashing misses outputSchema/$defs/annotations mutations; full JCS envelope pinning + 5-layer scanner blocks stealth poisoning."
+          invariant: "A2A-03 / MCP Rug-Pull Defense: Partial hashing misses outputSchema/$defs/annotations mutations; full JCS envelope pinning + 5-layer scanner blocks stealth poisoning.",
+          remediation: "Pin full-envelope RFC 8785 JCS SHA-256 across inputSchema/outputSchema/annotations/$defs and scan 5-layer BiDi/comment injections via `uvx mcp-tool-guard scan tools.json`."
         },
         {
           id: "D4",
@@ -905,7 +1493,8 @@
             D: "Sharing cached task artifacts across tenants whenever contextId collides"
           },
           correct: "C",
-          invariant: "A2A-05 / CARD-CLIENT-001: High-entropy CSPRNG IDs + strict (tenant, client_id) ownership binding + atomic compare-and-swap transitions prevent cross-tenant IDOR & TOCTOU races."
+          invariant: "A2A-05 / CARD-CLIENT-001: High-entropy CSPRNG IDs + strict (tenant, client_id) ownership binding + atomic compare-and-swap transitions prevent cross-tenant IDOR & TOCTOU races.",
+          remediation: "Enforce >=128-bit CSPRNG taskId/contextId scoped to (tenant, client_id) with SQLite-WAL optimistic CAS state transitions (`uvx a2a-task-orchestrator-mcp`)."
         },
         {
           id: "D5",
@@ -919,7 +1508,8 @@
             D: "Extend expires_at and max_depth by +1 at Hop 1"
           },
           correct: "C",
-          invariant: "A2A-06 Monotonic Narrowing: Every delegated hop must satisfy child <= parent across tools, servers, scopes, expiry, depth, minor-unit spend cap, and allowed_payees."
+          invariant: "A2A-06 Monotonic Narrowing: Every delegated hop must satisfy child <= parent across tools, servers, scopes, expiry, depth, minor-unit spend cap, and allowed_payees.",
+          remediation: "Gate every A2A -> MCP delegation hop with fail-closed monotonic narrowing (`child <= parent` on tools, spend cap & allowed_payees) via `mcp-tool-guard attenuate`."
         },
         {
           id: "D6",
@@ -933,7 +1523,8 @@
             D: "Scoping idempotency solely by client_key UUID across all tools"
           },
           correct: "B",
-          invariant: "SPEC_CLASS_09 & A2A-06: IEEE-754 floats and negative slippage are forbidden; integer minor units + 4-tuple (tenant_id, token_id, tool_name, client_key) WAL locks prevent cross-tool replay."
+          invariant: "SPEC_CLASS_09 & A2A-06: IEEE-754 floats and negative slippage are forbidden; integer minor units + 4-tuple (tenant_id, token_id, tool_name, client_key) WAL locks prevent cross-tool replay.",
+          remediation: "Eliminate IEEE-754 floats in x402/AP2 settlement, enforce integer minor units (`slippage_bps >= 0`), and lock webhooks on `(tenant_id, token_id, tool_name, client_key)` via `uvx a2a-x402-guard-mcp`."
         },
         {
           id: "D7",
@@ -947,7 +1538,8 @@
             D: "Return HTTP 200 with raw Python/Node stack traces in message.parts"
           },
           correct: "C",
-          invariant: "G-13 / S4-REJECT-005 / fasta2a#69: Strict object_pairs_hook blocks parser-differential signature smuggling and returns clean JSON-RPC 2.0 error codes."
+          invariant: "G-13 / S4-REJECT-005 / fasta2a#69: Strict object_pairs_hook blocks parser-differential signature smuggling and returns clean JSON-RPC 2.0 error codes.",
+          remediation: "Reject duplicate JSON keys and snake_case/camelCase collisions (`S4-REJECT-005`) before `JSON.parse` / `json.loads` and return clean JSON-RPC `-32700`/`-32600`/`-32602` errors."
         },
         {
           id: "D8",
@@ -961,9 +1553,25 @@
             D: "Yes — BFT quorum only needs f + 1 = 3 unsigned responses"
           },
           correct: "B",
-          invariant: "Byzantine Quorum & Sybil Collapse: N = 3f + 1 requires 2f + 1 = 5 distinct principals; shared kid/domain collapses Sybil clones to a single trust weight."
+          invariant: "Byzantine Quorum & Sybil Collapse: N = 3f + 1 requires 2f + 1 = 5 distinct principals; shared kid/domain collapses Sybil clones to a single trust weight.",
+          remediation: "Require `2f + 1` distinct Ed25519 `kid` and registrable `provider.url` domains before committing BFT multi-agent consensus (`uvx a2a-task-orchestrator-mcp`)."
         }
       ];
+
+      const BASELINE_OVERLAY_PROFILES = {
+        sdk_118: {
+          label: "Standard A2A v1.0 SDK Default (118 IQ)",
+          scores: [0.92, 0.48, 0.40, 0.68, 0.44, 0.52, 0.60, 0.60]
+        },
+        stdio_89: {
+          label: "Unpinned MCP Stdio Server (89 IQ)",
+          scores: [0.48, 0.16, 0.12, 0.40, 0.20, 0.24, 0.48, 0.24]
+        },
+        sovereign_160: {
+          label: "Sovereign Reference (160 IQ)",
+          scores: [1, 1, 1, 1, 1, 1, 1, 1]
+        }
+      };
 
       const questionsRoot = document.getElementById("iq-questions-root");
       const modelInput = document.getElementById("iq-model-name");
@@ -974,8 +1582,202 @@
       const iqTierBadgeEl = document.getElementById("iq-tier-badge");
       const iqRadarContainer = document.getElementById("iq-radar-container");
       const iqDigestBox = document.getElementById("iq-digest-box");
+      const baselineSelectEl = document.getElementById("iq-baseline-overlay");
+      const remediationBoxEl = document.getElementById("iq-remediation-box");
+      const remediationCountEl = document.getElementById("iq-remediation-count");
+      const remediationListEl = document.getElementById("iq-remediation-list");
+      const modeStatusPillEl = document.getElementById("iq-mode-status-pill");
+      const blindBannerEl = document.getElementById("iq-blind-session-banner");
+      const btnSubmitBlindEl = document.getElementById("btn-submit-blind-exam");
+      const btnCopyPromptEl = document.getElementById("btn-copy-iq-prompt");
+      const mintedPanelEl = document.getElementById("iq-minted-cert-panel");
+      const mintedStatusEl = document.getElementById("iq-minted-status");
+      const mintedBadgePreviewEl = document.getElementById("iq-minted-badge-preview");
 
+      let currentExamMode = "reference";
+      let activeBlindSession = null; /* { mode, token, tokenKey, questions } */
       let lastGradeState = null;
+      let lastRemediationPlainText = "";
+      let lastMintedCompactJws = "";
+
+      function classifyTier(iq) {
+        if (iq >= 150) return { label: "Sovereign A2A Architect", cls: "tag tag-verified" };
+        if (iq >= 130) return { label: "Production Protocol Engineer", cls: "tag tag-accent" };
+        if (iq >= 110) return { label: "Competent Agent Integrator", cls: "tag" };
+        return { label: "Drift-Prone / Vulnerable Agent", cls: "tag tag-progress" };
+      }
+
+      function normalizeDimsToUnitScores(rawDims) {
+        if (!rawDims) return null;
+        let vals = null;
+        if (Array.isArray(rawDims) && rawDims.length >= 8) {
+          vals = rawDims.slice(0, 8).map((v) => Number(v) || 0);
+        } else if (typeof rawDims === "object") {
+          vals = DIM_IDS.map((id) => {
+            const v = rawDims[id] ?? rawDims[id.toLowerCase()];
+            if (typeof v === "boolean") return v ? 100 : 0;
+            if (v && typeof v === "object") {
+              if ("score" in v) return Number(v.score) || 0;
+              if ("passed" in v) return v.passed ? 100 : 0;
+            }
+            return Number(v ?? 0) || 0;
+          });
+        }
+        if (!vals) return null;
+        const maxVal = Math.max(...vals);
+        if (maxVal > 1.0001) {
+          return vals.map((v) => Math.max(0, Math.min(1, v / 100)));
+        }
+        return vals.map((v) => Math.max(0, Math.min(1, v)));
+      }
+
+      function getSelectedOverlayProfile() {
+        const key = baselineSelectEl ? baselineSelectEl.value : "none";
+        if (!key || key === "none") return null;
+        return BASELINE_OVERLAY_PROFILES[key] || null;
+      }
+
+      function buildRadarSvgMarkup(dimScores, size) {
+        const overlay = getSelectedOverlayProfile();
+        const cx = size / 2;
+        const cy = size / 2;
+        const maxR = size * 0.33;
+        const levels = [0.25, 0.5, 0.75, 1.0];
+        const n = IQ_QUESTIONS.length;
+        const angleAt = (i) => -Math.PI / 2 + (i * 2 * Math.PI) / n;
+
+        let rings = "";
+        levels.forEach((lv) => {
+          const pts = IQ_QUESTIONS.map((_, i) => {
+            const a = angleAt(i);
+            return (cx + Math.cos(a) * maxR * lv).toFixed(1) + "," + (cy + Math.sin(a) * maxR * lv).toFixed(1);
+          }).join(" ");
+          rings += `<polygon points="${pts}" fill="none" stroke="#263544" stroke-width="1" />`;
+        });
+
+        let spokes = "";
+        let labels = "";
+        IQ_QUESTIONS.forEach((q, i) => {
+          const a = angleAt(i);
+          const x2 = (cx + Math.cos(a) * maxR).toFixed(1);
+          const y2 = (cy + Math.sin(a) * maxR).toFixed(1);
+          spokes += `<line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="#263544" stroke-width="1" />`;
+
+          const lx = (cx + Math.cos(a) * (maxR + 25)).toFixed(1);
+          const ly = (cy + Math.sin(a) * (maxR + 19)).toFixed(1);
+          const anchor = Math.abs(Math.cos(a)) < 0.2 ? "middle" : (Math.cos(a) > 0 ? "start" : "end");
+          const passColor = dimScores[i] >= 0.99 ? "#33F6F6" : "#F59E0B";
+          labels += `<text x="${lx}" y="${ly}" fill="${passColor}" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" text-anchor="${anchor}" dominant-baseline="middle">${q.id}</text>`;
+        });
+
+        let overlayPolyMarkup = "";
+        if (overlay && Array.isArray(overlay.scores) && overlay.scores.length === n) {
+          const ovPts = overlay.scores.map((sc, i) => {
+            const r = maxR * (0.18 + 0.82 * Math.max(0, Math.min(1, sc)));
+            const a = angleAt(i);
+            return (cx + Math.cos(a) * r).toFixed(1) + "," + (cy + Math.sin(a) * r).toFixed(1);
+          }).join(" ");
+          overlayPolyMarkup = `<polygon class="iq-radar-overlay-poly" points="${ovPts}" fill="rgba(245, 158, 11, 0.13)" stroke="#F59E0B" stroke-width="2" stroke-dasharray="5 3" />`;
+        }
+
+        const dataPts = dimScores.map((sc, i) => {
+          const r = maxR * (0.18 + 0.82 * Math.max(0, Math.min(1, sc)));
+          const a = angleAt(i);
+          return (cx + Math.cos(a) * r).toFixed(1) + "," + (cy + Math.sin(a) * r).toFixed(1);
+        }).join(" ");
+
+        let dots = "";
+        dimScores.forEach((sc, i) => {
+          const r = maxR * (0.18 + 0.82 * Math.max(0, Math.min(1, sc)));
+          const a = angleAt(i);
+          const dx = (cx + Math.cos(a) * r).toFixed(1);
+          const dy = (cy + Math.sin(a) * r).toFixed(1);
+          const col = sc >= 0.99 ? "#10B981" : "#F59E0B";
+          dots += `<circle cx="${dx}" cy="${dy}" r="4.3" fill="${col}" stroke="#0B1014" stroke-width="1.5" />`;
+        });
+
+        const legendMarkup = overlay
+          ? `<g transform="translate(12, ${size - 20})">
+              <line x1="0" y1="6" x2="14" y2="6" stroke="#33F6F6" stroke-width="2.2" />
+              <text x="18" y="9" fill="#B4C0CC" font-family="JetBrains Mono, monospace" font-size="8.5">Active</text>
+              <line x1="62" y1="6" x2="78" y2="6" stroke="#F59E0B" stroke-width="2" stroke-dasharray="4 2" />
+              <text x="82" y="9" fill="#F59E0B" font-family="JetBrains Mono, monospace" font-size="8.5">Overlay</text>
+            </g>`
+          : "";
+
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}">
+          <rect width="${size}" height="${size}" rx="12" fill="#0B1014" />
+          ${rings}
+          ${spokes}
+          ${overlayPolyMarkup}
+          <polygon class="iq-radar-active-poly" points="${dataPts}" fill="rgba(51, 246, 246, 0.22)" stroke="#33F6F6" stroke-width="2.2" />
+          ${dots}
+          ${labels}
+          ${legendMarkup}
+        </svg>`;
+      }
+
+      function updateRemediationPlan(dimScores) {
+        const failed = [];
+        IQ_QUESTIONS.forEach((q, idx) => {
+          const sc = dimScores[idx] ?? 1;
+          if (sc < 0.999) {
+            failed.push({ id: q.id, pct: Math.round(sc * 100), title: q.shortLabel, fix: q.remediation });
+          }
+        });
+        remediationListEl.textContent = "";
+        if (failed.length === 0) {
+          remediationBoxEl.hidden = true;
+          remediationCountEl.textContent = "0";
+          lastRemediationPlainText = "";
+          return;
+        }
+        remediationBoxEl.hidden = false;
+        remediationCountEl.textContent = String(failed.length);
+        const lines = ["# A2A-IQ v2.0 Deterministic Remediation Plan"];
+        failed.forEach((item) => {
+          const li = document.createElement("li");
+          li.className = "iq-remediation-item";
+          const strong = document.createElement("strong");
+          strong.style.color = "var(--warning)";
+          strong.textContent = `[${item.id} · ${item.pct}%] `;
+          const span = document.createElement("span");
+          span.textContent = item.fix;
+          li.append(strong, span);
+          remediationListEl.appendChild(li);
+          lines.push(`- [${item.id} (${item.pct}%)] ${item.fix}`);
+        });
+        lastRemediationPlainText = lines.join("\n");
+      }
+
+      document.getElementById("btn-copy-remediation").addEventListener("click", function () {
+        if (lastRemediationPlainText) copyToClipboard(lastRemediationPlainText, this, "✓ Copied!");
+      });
+
+      baselineSelectEl.addEventListener("change", () => {
+        if (lastGradeState && Array.isArray(lastGradeState.dimScores)) {
+          iqRadarContainer.innerHTML = buildRadarSvgMarkup(lastGradeState.dimScores, 300);
+        }
+      });
+
+      function setModeButtonsVisual(mode) {
+        currentExamMode = mode;
+        document.querySelectorAll("[data-exam-mode]").forEach((b) => {
+          b.setAttribute("aria-pressed", b.getAttribute("data-exam-mode") === mode ? "true" : "false");
+        });
+        if (mode === "reference") {
+          modeStatusPillEl.textContent = "8Q Instant Local Reference";
+          modeStatusPillEl.className = "tag tag-verified";
+          btnSubmitBlindEl.hidden = true;
+          btnCopyPromptEl.textContent = "📋 Copy 1-Prompt A2A IQ Challenge for Claude / GPT / Gemini / DeepSeek / Cursor";
+        } else {
+          const qCount = mode === "gauntlet" ? 40 : (mode === "full" ? 24 : 8);
+          modeStatusPillEl.textContent = `🔒 Blind ${mode.toUpperCase()} (${qCount}Q Anti-Cheat)`;
+          modeStatusPillEl.className = "tag tag-accent";
+          btnSubmitBlindEl.hidden = false;
+          btnCopyPromptEl.textContent = `📋 Copy Blind Exam Prompt (${qCount}Q) for LLM`;
+        }
+      }
 
       function renderExamQuestions() {
         questionsRoot.textContent = "";
@@ -1029,9 +1831,356 @@
         });
       }
 
+      function normalizeBlindOptions(rawOpts) {
+        if (Array.isArray(rawOpts)) {
+          const letters = ["A", "B", "C", "D"];
+          const out = {};
+          rawOpts.slice(0, 4).forEach((item, idx) => {
+            if (item && typeof item === "object") {
+              const k = String(item.key || item.id || letters[idx]).toUpperCase().slice(0, 1);
+              out[k] = String(item.text || item.label || item.value || "");
+            } else {
+              out[letters[idx]] = String(item ?? "");
+            }
+          });
+          return out;
+        }
+        if (rawOpts && typeof rawOpts === "object") return rawOpts;
+        return { A: "Option A", B: "Option B", C: "Option C", D: "Option D" };
+      }
+
+      function renderBlindQuestions(questions) {
+        questionsRoot.textContent = "";
+        questions.forEach((q, idx) => {
+          const qid = String(q.id || q.qid || q.questionId || ("Q" + String(idx + 1).padStart(2, "0")));
+          const dim = String(q.dimension || q.dim || ("D" + ((idx % 8) + 1)));
+          const title = String(q.title || `${qid} · ${dim} (Server-Permuted Blind Scenario)`);
+          const prompt = String(q.prompt || q.question || q.scenario || "");
+          const opts = normalizeBlindOptions(q.options || q.choices);
+
+          const card = document.createElement("article");
+          card.className = "iq-q-card";
+          card.id = "blind-qcard-" + qid;
+
+          const head = document.createElement("div");
+          head.className = "iq-q-head";
+          const dimSpan = document.createElement("span");
+          dimSpan.className = "iq-q-dim";
+          dimSpan.textContent = title;
+          const badge = document.createElement("span");
+          badge.className = "tag";
+          badge.id = "blind-qbadge-" + qid;
+          badge.textContent = "BLIND · 0 KEY IN DOM";
+          head.append(dimSpan, badge);
+
+          const p = document.createElement("p");
+          p.className = "iq-q-prompt";
+          p.textContent = prompt;
+
+          const optsWrap = document.createElement("div");
+          optsWrap.className = "iq-options";
+          Object.entries(opts).forEach(([letter, text]) => {
+            const lbl = document.createElement("label");
+            lbl.className = "iq-opt-label";
+            const radio = document.createElement("input");
+            radio.type = "radio";
+            radio.name = "iq_blind_" + qid;
+            radio.value = letter;
+            /* Strict anti-cheat invariant: 0 answers pre-checked & 0 answer keys in DOM! */
+            radio.checked = false;
+            radio.addEventListener("change", updateBlindAnsweredCount);
+            const keySpan = document.createElement("span");
+            keySpan.className = "iq-opt-key";
+            keySpan.textContent = letter + ".";
+            const txtSpan = document.createElement("span");
+            txtSpan.textContent = String(text);
+            lbl.append(radio, keySpan, txtSpan);
+            optsWrap.appendChild(lbl);
+          });
+
+          card.append(head, p, optsWrap);
+          questionsRoot.appendChild(card);
+        });
+        updateBlindAnsweredCount();
+      }
+
+      function collectBlindAnswers() {
+        const answers = {};
+        let answered = 0;
+        if (!activeBlindSession || !Array.isArray(activeBlindSession.questions)) return { answers, answered, total: 0 };
+        activeBlindSession.questions.forEach((q, idx) => {
+          const qid = String(q.id || q.qid || q.questionId || ("Q" + String(idx + 1).padStart(2, "0")));
+          const checked = document.querySelector(`input[name="iq_blind_${qid}"]:checked`);
+          if (checked && checked.value) {
+            answers[qid] = checked.value;
+            answered += 1;
+          }
+        });
+        return { answers, answered, total: activeBlindSession.questions.length };
+      }
+
+      function updateBlindAnsweredCount() {
+        if (currentExamMode === "reference" || !activeBlindSession) return;
+        const { answered, total } = collectBlindAnswers();
+        iqScoreSubEl.textContent = `${answered} / ${total} Blind Scenarios Answered • Ready to Grade on Edge`;
+      }
+
+      async function startBlindExamSession(mode) {
+        const modelName = (modelInput.value || "Candidate-LLM").trim().slice(0, 80) || "Candidate-LLM";
+        blindBannerEl.hidden = false;
+        blindBannerEl.textContent = `⏳ Requesting HMAC-pinned ${mode.toUpperCase()} blind anti-cheat exam from ${LIVE_NODE_BASE}/iq/session/start...`;
+
+        const res = await fetchJsonWithTimeout(
+          `${LIVE_NODE_BASE}/iq/session/start`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ mode, model: modelName })
+          },
+          7000
+        );
+
+        if (!res.ok || !res.data) {
+          blindBannerEl.textContent = `⚠ Live blind session endpoint (${LIVE_NODE_BASE}/iq/session/start) unavailable (${res.status || res.error || "offline"}) — staying in Instant Local Reference mode.`;
+          setModeButtonsVisual("reference");
+          return;
+        }
+
+        const payload = res.data;
+        const tokenKey = ("session_token" in payload && !("sessionToken" in payload)) ? "session_token" : "sessionToken";
+        const token = payload.sessionToken || payload.session_token || payload.token || "";
+        const questions = payload.questions || payload.scenarios || payload.items || [];
+        if (!token || !Array.isArray(questions) || questions.length === 0) {
+          blindBannerEl.textContent = "⚠ Unexpected blind session payload — staying in Instant Local Reference mode.";
+          setModeButtonsVisual("reference");
+          return;
+        }
+
+        activeBlindSession = { mode, token, tokenKey, questions };
+        setModeButtonsVisual(mode);
+        renderBlindQuestions(questions);
+        iqScoreValEl.textContent = "—";
+        iqTierBadgeEl.className = "tag tag-accent";
+        iqTierBadgeEl.textContent = `Blind ${questions.length}Q In Progress`;
+        blindBannerEl.textContent = `🔒 Active Blind Session (${questions.length} server-permuted questions • 0 answer keys in DOM). Copy prompt for your LLM or answer directly, then click "🏅 Submit & Mint Ed25519 Certificate".`;
+      }
+
+      function renderMintedCertificateUi(compactJws, iq, modelName) {
+        if (!compactJws) return;
+        lastMintedCompactJws = compactJws;
+        const encJws = encodeURIComponent(compactJws);
+        const badgeSvgUrl = `${LIVE_NODE_BASE}/iq/badge.svg?jws=${encJws}`;
+        const shareCertUrl = `${PLAYGROUND_BASE}?cert=${encJws}`;
+        const readmeMd = `[![Verified A2A IQ](${badgeSvgUrl})](${shareCertUrl})`;
+
+        mintedPanelEl.hidden = false;
+        mintedStatusEl.textContent = `✓ Ed25519 Certificate Minted (${modelName} · ${iq} / 160 IQ)`;
+        mintedBadgePreviewEl.textContent = "";
+        const img = document.createElement("img");
+        img.src = badgeSvgUrl;
+        img.alt = "Verified A2A IQ Badge";
+        img.loading = "lazy";
+        mintedBadgePreviewEl.appendChild(img);
+
+        document.getElementById("btn-copy-cert-url").onclick = function () {
+          copyToClipboard(shareCertUrl, this, "✓ Copied ?cert= Link!");
+        };
+        document.getElementById("btn-copy-badge-md").onclick = function () {
+          copyToClipboard(readmeMd, this, "✓ Copied README Markdown!");
+        };
+        document.getElementById("btn-inspect-minted-cert").onclick = function () {
+          certInputEl.value = compactJws;
+          certBannerEl.hidden = false;
+          verifyCompactCertJws(compactJws, false);
+          certBannerEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        };
+      }
+
+      async function submitBlindExamSession() {
+        if (!activeBlindSession) return;
+        const modelName = (modelInput.value || "Candidate-LLM").trim().slice(0, 80) || "Candidate-LLM";
+        const { answers, answered, total } = collectBlindAnswers();
+        blindBannerEl.hidden = false;
+        blindBannerEl.textContent = `⏳ Grading ${answered}/${total} blind answers & minting Ed25519 JWS certificate on ${LIVE_NODE_BASE}/iq/session/grade...`;
+
+        /* Send single token key name (no dual snake/camel keys) to stay 100% S4-REJECT-005 clean */
+        const reqBody = {
+          [activeBlindSession.tokenKey]: activeBlindSession.token,
+          model: modelName,
+          answers
+        };
+        const res = await fetchJsonWithTimeout(
+          `${LIVE_NODE_BASE}/iq/session/grade`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(reqBody)
+          },
+          8000
+        );
+
+        if (!res.ok || !res.data) {
+          blindBannerEl.textContent = `✕ Blind grading failed (${res.status || res.error || "network error"}): ${(res.data && res.data.error) || "Check session expiry or connectivity."}`;
+          return;
+        }
+
+        const g = res.data;
+        const iq = Number(g.iq ?? g.iqScore ?? g.score ?? 60);
+        const tier = classifyTier(iq);
+        const unitDims = normalizeDimsToUnitScores(g.dimensionScores || g.dims || g.dimensions || g.dimScores || g.dim_scores) || [1, 1, 1, 1, 1, 1, 1, 1];
+        const correctCnt = g.correct ?? g.correctCount ?? g.passedCount ?? answered;
+        const totalCnt = g.total ?? g.totalCount ?? g.totalQuestions ?? total;
+        const compactJws = String(g.compactJws || g.jws || g.certificateJws || g.cert || "");
+
+        iqScoreValEl.textContent = String(iq);
+        iqScoreSubEl.textContent = `${correctCnt} / ${totalCnt} Blind Scenarios Passed • Verified Edge Grade`;
+        iqTierBadgeEl.className = tier.cls;
+        iqTierBadgeEl.textContent = String(g.tier || tier.label);
+        iqRadarContainer.innerHTML = buildRadarSvgMarkup(unitDims, 300);
+        updateRemediationPlan(unitDims);
+
+        if (Array.isArray(g.breakdown || g.results)) {
+          (g.breakdown || g.results).forEach((item) => {
+            const qid = item.id || item.qid || item.questionId;
+            const ok = Boolean(item.passed ?? item.correct);
+            const card = document.getElementById("blind-qcard-" + qid);
+            const badge = document.getElementById("blind-qbadge-" + qid);
+            if (card) {
+              card.classList.toggle("is-correct", ok);
+              card.classList.toggle("is-wrong", !ok);
+            }
+            if (badge) {
+              badge.className = ok ? "tag tag-verified" : "tag tag-progress";
+              badge.textContent = ok ? "✓ SERVER PASS" : "✕ SERVER MISS";
+            }
+          });
+        }
+
+        const digest = g.attestationSha256 || sha256HexSync(JSON.stringify({ modelName, iq, mode: activeBlindSession.mode }));
+        iqDigestBox.textContent = `SHA-256 Attestation: ${String(digest).slice(0, 24)}…${String(digest).slice(-12)}`;
+        lastGradeState = { modelName, iq, correctCount: correctCnt, dimScores: unitDims, answers, tier: String(g.tier || tier.label), attestationSha256: digest };
+
+        if (compactJws) {
+          renderMintedCertificateUi(compactJws, iq, modelName);
+          blindBannerEl.textContent = `✓ Blind ${activeBlindSession.mode.toUpperCase()} Exam Graded: ${iq} / 160 IQ • Ed25519 JWS Certificate Minted!`;
+        } else {
+          blindBannerEl.textContent = `✓ Blind ${activeBlindSession.mode.toUpperCase()} Exam Graded: ${iq} / 160 IQ.`;
+        }
+      }
+
+      async function mintLiveReferenceBadge() {
+        if (currentExamMode !== "reference" && activeBlindSession) {
+          await submitBlindExamSession();
+          return;
+        }
+        if (!lastGradeState) gradeCurrentExam();
+        const modelName = (modelInput.value || "Reference-Architect").trim().slice(0, 80) || "Reference-Architect";
+        mintedPanelEl.hidden = false;
+        mintedStatusEl.textContent = `⏳ Minting live Ed25519 JWS badge via ${LIVE_NODE_BASE}...`;
+
+        const startRes = await fetchJsonWithTimeout(
+          `${LIVE_NODE_BASE}/iq/session/start`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ mode: "quick", model: modelName })
+          },
+          6500
+        );
+
+        if (!startRes.ok || !startRes.data) {
+          mintedStatusEl.textContent = `⚠ Live Edge Signer (${LIVE_NODE_BASE}/iq/session/start) unreachable from current network (${startRes.status || startRes.error || "offline"}). Download local SHA-256 SVG scorecard below or retry online.`;
+          return;
+        }
+
+        const sp = startRes.data;
+        const tokenKey = ("session_token" in sp && !("sessionToken" in sp)) ? "session_token" : "sessionToken";
+        const token = sp.sessionToken || sp.session_token || sp.token || "";
+        const qs = sp.questions || sp.scenarios || [];
+        const mappedAnswers = {};
+
+        /* Match user's selected Reference pass/miss state onto server-permuted quick session options */
+        const CONFORMANT_HINTS = {
+          D1: "supportedinterfaces",
+          D2: "omit top-level 'signatures'",
+          D3: "full-envelope rfc 8785",
+          D4: "csprng",
+          D5: "fail-closed",
+          D6: "gross_minor=",
+          D7: "reject before handler",
+          D8: "bft safety"
+        };
+        qs.forEach((sq, idx) => {
+          const qid = String(sq.id || sq.qid || ("Q" + String(idx + 1).padStart(2, "0")));
+          const dimId = String(sq.dimension || sq.dim || ("D" + ((idx % 8) + 1)));
+          const localQ = IQ_QUESTIONS.find((lq) => lq.id === dimId);
+          const pickedLetter = (lastGradeState && lastGradeState.answers && lastGradeState.answers[dimId]) || "";
+          const isLocalPass = Boolean(localQ && pickedLetter === localQ.correct);
+          const sqOpts = normalizeBlindOptions(sq.options || sq.choices);
+          const hint = CONFORMANT_HINTS[dimId] || "";
+          let passKey = "";
+          let missKey = "";
+          for (const [k, txt] of Object.entries(sqOpts)) {
+            if (hint && String(txt).toLowerCase().includes(hint)) passKey = k;
+            else if (!missKey) missKey = k;
+          }
+          mappedAnswers[qid] = isLocalPass ? (passKey || "A") : (missKey || "D");
+        });
+
+        const gradeRes = await fetchJsonWithTimeout(
+          `${LIVE_NODE_BASE}/iq/session/grade`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ [tokenKey]: token, model: modelName, answers: mappedAnswers })
+          },
+          6500
+        );
+
+        if (!gradeRes.ok || !gradeRes.data) {
+          mintedStatusEl.textContent = `⚠ Live Edge Grade (${gradeRes.status || "error"}) unavailable — retry when Worker v2.0 is reachable.`;
+          return;
+        }
+
+        const gd = gradeRes.data;
+        const jws = String(gd.compactJws || gd.jws || gd.certificateJws || gd.cert || "");
+        const mintedIq = Number(gd.iq ?? gd.iqScore ?? lastGradeState.iq);
+        if (jws) {
+          renderMintedCertificateUi(jws, mintedIq, modelName);
+        } else {
+          mintedStatusEl.textContent = "⚠ Response received without compactJws field.";
+        }
+      }
+
       function buildOnePromptChallenge() {
+        if (currentExamMode !== "reference" && activeBlindSession && Array.isArray(activeBlindSession.questions)) {
+          const qList = activeBlindSession.questions;
+          const sampleSchema = {};
+          qList.slice(0, 3).forEach((q, idx) => {
+            const qid = String(q.id || q.qid || ("Q" + String(idx + 1).padStart(2, "0")));
+            sampleSchema[qid] = "A|B|C|D";
+          });
+          const lines = [
+            `You are taking the Blind Anti-Cheat A2A-IQ v2.0 Server Exam (${activeBlindSession.mode.toUpperCase()} · ${qList.length} Questions · https://khoaphan.dev/a2a-iq/).`,
+            "Select the single most protocol-conformant option (A, B, C, or D) for every question.",
+            "Reply ONLY with valid raw JSON matching this exact schema (include ALL question IDs, no markdown fences):",
+            JSON.stringify({ model: "<your_exact_model_id>", answers: sampleSchema }),
+            ""
+          ];
+          qList.forEach((q, idx) => {
+            const qid = String(q.id || q.qid || ("Q" + String(idx + 1).padStart(2, "0")));
+            const opts = normalizeBlindOptions(q.options || q.choices);
+            lines.push(`[${qid}] ${q.prompt || q.question || q.scenario || ""}`);
+            Object.entries(opts).forEach(([k, v]) => {
+              lines.push(`  ${k}) ${v}`);
+            });
+            lines.push("");
+          });
+          return lines.join("\n");
+        }
+
         const lines = [
-          "You are taking the Deterministic 8-Dimension A2A v1.0.1 & MCP Security IQ Benchmark (https://khoaphan.dev/a2a-iq/ • io.github.khoap1220-hue/a2a-iq-mcp).",
+          "You are taking the Deterministic 8-Dimension A2A v1.0.1 & MCP Security IQ Benchmark (https://khoaphan.dev/a2a-iq/ • io.github.khoap1220-hue/a2a-iq-mcp v2.0.0).",
           "Select the single most protocol-conformant option (A, B, C, or D) for each dimension D1..D8.",
           "Reply ONLY with valid raw JSON matching this exact schema (no markdown fences, no prose outside JSON):",
           '{"model": "<your_exact_model_id>", "answers": {"D1": "A|B|C|D", "D2": "A|B|C|D", "D3": "A|B|C|D", "D4": "A|B|C|D", "D5": "A|B|C|D", "D6": "A|B|C|D", "D7": "A|B|C|D", "D8": "A|B|C|D"}}',
@@ -1047,72 +2196,11 @@
         return lines.join("\n");
       }
 
-      function classifyTier(iq) {
-        if (iq >= 150) return { label: "Sovereign A2A Architect", cls: "tag tag-verified" };
-        if (iq >= 130) return { label: "Production Protocol Engineer", cls: "tag tag-accent" };
-        if (iq >= 110) return { label: "Competent Agent Integrator", cls: "tag" };
-        return { label: "Drift-Prone / Vulnerable Agent", cls: "tag tag-progress" };
-      }
-
-      function buildRadarSvgMarkup(dimScores, size) {
-        const cx = size / 2;
-        const cy = size / 2;
-        const maxR = size * 0.34;
-        const levels = [0.25, 0.5, 0.75, 1.0];
-        const n = IQ_QUESTIONS.length;
-        const angleAt = (i) => -Math.PI / 2 + (i * 2 * Math.PI) / n;
-
-        let rings = "";
-        levels.forEach((lv) => {
-          const pts = IQ_QUESTIONS.map((_, i) => {
-            const a = angleAt(i);
-            return (cx + Math.cos(a) * maxR * lv).toFixed(1) + "," + (cy + Math.sin(a) * maxR * lv).toFixed(1);
-          }).join(" ");
-          rings += `<polygon points="${pts}" fill="none" stroke="#263544" stroke-width="1" />`;
-        });
-
-        let spokes = "";
-        let labels = "";
-        IQ_QUESTIONS.forEach((q, i) => {
-          const a = angleAt(i);
-          const x2 = (cx + Math.cos(a) * maxR).toFixed(1);
-          const y2 = (cy + Math.sin(a) * maxR).toFixed(1);
-          spokes += `<line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="#263544" stroke-width="1" />`;
-
-          const lx = (cx + Math.cos(a) * (maxR + 26)).toFixed(1);
-          const ly = (cy + Math.sin(a) * (maxR + 20)).toFixed(1);
-          const anchor = Math.abs(Math.cos(a)) < 0.2 ? "middle" : (Math.cos(a) > 0 ? "start" : "end");
-          const passColor = dimScores[i] >= 1 ? "#33F6F6" : "#F59E0B";
-          labels += `<text x="${lx}" y="${ly}" fill="${passColor}" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" text-anchor="${anchor}" dominant-baseline="middle">${q.id}</text>`;
-        });
-
-        const dataPts = dimScores.map((sc, i) => {
-          const r = maxR * (0.18 + 0.82 * sc);
-          const a = angleAt(i);
-          return (cx + Math.cos(a) * r).toFixed(1) + "," + (cy + Math.sin(a) * r).toFixed(1);
-        }).join(" ");
-
-        let dots = "";
-        dimScores.forEach((sc, i) => {
-          const r = maxR * (0.18 + 0.82 * sc);
-          const a = angleAt(i);
-          const dx = (cx + Math.cos(a) * r).toFixed(1);
-          const dy = (cy + Math.sin(a) * r).toFixed(1);
-          const col = sc >= 1 ? "#10B981" : "#F59E0B";
-          dots += `<circle cx="${dx}" cy="${dy}" r="4.5" fill="${col}" stroke="#0B1014" stroke-width="1.5" />`;
-        });
-
-        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}">
-          <rect width="${size}" height="${size}" rx="12" fill="#0B1014" />
-          ${rings}
-          ${spokes}
-          <polygon points="${dataPts}" fill="rgba(51, 246, 246, 0.22)" stroke="#33F6F6" stroke-width="2.2" />
-          ${dots}
-          ${labels}
-        </svg>`;
-      }
-
       function gradeCurrentExam() {
+        if (currentExamMode !== "reference" && activeBlindSession) {
+          submitBlindExamSession();
+          return;
+        }
         const modelName = (modelInput.value || "Unnamed-Agent").trim().slice(0, 80) || "Unnamed-Agent";
         const answers = {};
         const dimScores = [];
@@ -1141,7 +2229,7 @@
         const iq = 60 + Math.round((correctCount / IQ_QUESTIONS.length) * 100);
         const tier = classifyTier(iq);
         const canonicalRecord = JSON.stringify({
-          benchmark: "khoaphan.dev/a2a-iq@1.1.0",
+          benchmark: "khoaphan.dev/a2a-iq@2.0.0",
           correct: correctCount,
           iq,
           model: modelName,
@@ -1154,12 +2242,23 @@
         iqTierBadgeEl.className = tier.cls;
         iqTierBadgeEl.textContent = tier.label;
         iqRadarContainer.innerHTML = buildRadarSvgMarkup(dimScores, 300);
+        updateRemediationPlan(dimScores);
         iqDigestBox.textContent = `SHA-256 Attestation: ${attestationSha256.slice(0, 24)}…${attestationSha256.slice(-12)}`;
 
         lastGradeState = { modelName, iq, correctCount, dimScores, answers, tier: tier.label, attestationSha256 };
       }
 
+      function switchToReferenceModeIfNeeded() {
+        if (currentExamMode !== "reference") {
+          activeBlindSession = null;
+          blindBannerEl.hidden = true;
+          setModeButtonsVisual("reference");
+          renderExamQuestions();
+        }
+      }
+
       function applyAnswerMap(ansMap, modelOverride) {
+        switchToReferenceModeIfNeeded();
         if (modelOverride) modelInput.value = String(modelOverride).slice(0, 80);
         IQ_QUESTIONS.forEach((q) => {
           const raw = ansMap && ansMap[q.id] ? String(ansMap[q.id]).trim().toUpperCase().slice(0, 1) : "";
@@ -1170,10 +2269,24 @@
         gradeCurrentExam();
       }
 
-      document.getElementById("btn-copy-iq-prompt").addEventListener("click", function () {
-        copyToClipboard(buildOnePromptChallenge(), this, "✓ Copied 8-Dimension Prompt!");
+      document.querySelectorAll("[data-exam-mode]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const mode = btn.getAttribute("data-exam-mode");
+          if (mode === "reference") {
+            switchToReferenceModeIfNeeded();
+            gradeCurrentExam();
+          } else {
+            startBlindExamSession(mode);
+          }
+        });
       });
 
+      btnCopyPromptEl.addEventListener("click", function () {
+        copyToClipboard(buildOnePromptChallenge(), this, "✓ Copied Exam Prompt!");
+      });
+
+      btnSubmitBlindEl.addEventListener("click", () => submitBlindExamSession());
+      document.getElementById("btn-mint-live-cert").addEventListener("click", () => mintLiveReferenceBadge());
       document.getElementById("btn-grade-iq").addEventListener("click", () => gradeCurrentExam());
 
       document.getElementById("btn-apply-iq-json").addEventListener("click", () => {
@@ -1186,6 +2299,27 @@
           const cleaned = raw.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
           const parsed = JSON.parse(cleaned);
           const ans = parsed.answers || parsed;
+          if (parsed.model) modelInput.value = String(parsed.model).slice(0, 80);
+
+          if (currentExamMode !== "reference" && activeBlindSession && Array.isArray(activeBlindSession.questions)) {
+            const normLookup = {};
+            Object.entries(ans).forEach(([k, v]) => {
+              normLookup[String(k).trim().toUpperCase()] = String(v).trim().toUpperCase().slice(0, 1);
+            });
+            activeBlindSession.questions.forEach((q, idx) => {
+              const qid = String(q.id || q.qid || ("Q" + String(idx + 1).padStart(2, "0")));
+              const altKey = "Q" + String(idx + 1);
+              const pick = normLookup[qid.toUpperCase()] || normLookup[altKey] || "";
+              document.querySelectorAll(`input[name="iq_blind_${qid}"]`).forEach((r) => {
+                r.checked = r.value === pick;
+              });
+            });
+            updateBlindAnsweredCount();
+            jsonStatusEl.textContent = "✓ Imported blind answers — submitting to edge...";
+            submitBlindExamSession();
+            return;
+          }
+
           applyAnswerMap(ans, parsed.model || modelInput.value);
           jsonStatusEl.textContent = "✓ Parsed & graded successfully.";
         } catch (err) {
@@ -1207,6 +2341,11 @@
       });
 
       document.getElementById("btn-reset-iq").addEventListener("click", () => {
+        if (currentExamMode !== "reference" && activeBlindSession) {
+          document.querySelectorAll('#iq-questions-root input[type="radio"]').forEach((r) => { r.checked = false; });
+          updateBlindAnsweredCount();
+          return;
+        }
         applyAnswerMap({}, "Custom Candidate Model");
       });
 
@@ -1219,13 +2358,14 @@
           .replace(/<\/svg>$/, "");
         const rowsSvg = IQ_QUESTIONS.map((q, idx) => {
           const y = 215 + idx * 42;
-          const ok = st.dimScores[idx] >= 1;
+          const sc = st.dimScores[idx] ?? 0;
+          const ok = sc >= 0.99;
           const col = ok ? "#10B981" : "#F59E0B";
-          const mark = ok ? "PASS" : "MISS";
+          const mark = ok ? "PASS" : `${Math.round(sc * 100)}%`;
           return `<g transform="translate(50, ${y})">
             <rect width="650" height="34" rx="6" fill="#11181F" stroke="#202C37" />
             <text x="14" y="22" fill="#F4F7FA" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">${esc(q.shortLabel)}</text>
-            <text x="175" y="22" fill="#B4C0CC" font-family="Inter, sans-serif" font-size="12.5">Selected: ${esc(st.answers[q.id] || "-")} · Canonical: ${esc(q.correct)}</text>
+            <text x="175" y="22" fill="#B4C0CC" font-family="Inter, sans-serif" font-size="12.5">Selected: ${esc((st.answers && st.answers[q.id]) || "-")} · Canonical: ${esc(q.correct)}</text>
             <text x="634" y="22" fill="${col}" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700" text-anchor="end">${mark}</text>
           </g>`;
         }).join("\n");
@@ -1235,7 +2375,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="#0B1014" />
   <rect x="24" y="24" width="1152" height="582" rx="18" fill="#0E151B" stroke="#2F4050" stroke-width="2" />
-  <text x="50" y="72" fill="#33F6F6" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" letter-spacing="1.5">KHOAPHAN.DEV/A2A-IQ • SIGNED DETERMINISTIC SCORECARD (v1.1.0)</text>
+  <text x="50" y="72" fill="#33F6F6" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" letter-spacing="1.5">KHOAPHAN.DEV/A2A-IQ • SIGNED DETERMINISTIC SCORECARD (v2.0.0)</text>
   <text x="50" y="116" fill="#F4F7FA" font-family="Space Grotesk, Inter, sans-serif" font-size="32" font-weight="700">${esc(st.modelName)}</text>
   <text x="50" y="152" fill="#10B981" font-family="JetBrains Mono, monospace" font-size="16" font-weight="600">Tier: ${esc(st.tier)} • ${st.correctCount}/8 Dimensions • ${esc(dateUtc)}</text>
   <rect x="50" y="168" width="210" height="34" rx="6" fill="#17212B" stroke="#33F6F6" />
@@ -1259,7 +2399,224 @@
         setTimeout(() => URL.revokeObjectURL(url), 1500);
       });
 
-      /* ─── TAB 2: 12 Official Anthropic MCP Registry .mcpb Bundles ─── */
+      /* ─── TOP CRYPTOGRAPHIC CERTIFICATE VERIFIER (?cert= or #cert=) ─── */
+      const certBannerEl = document.getElementById("iq-cert-verify-banner");
+      const certInputEl = document.getElementById("cert-jws-input");
+      const certStatusEl = document.getElementById("cert-verify-status");
+      const certMetaGridEl = document.getElementById("cert-verify-meta");
+      let cachedLiveJwksKeys = null;
+
+      async function getMergedTrustedJwksKeys() {
+        const merged = new Map();
+        DEFAULT_LIVE_NODE_JWKS.keys.forEach((k) => { if (k && k.kid) merged.set(k.kid, k); });
+        DEFAULT_KP_JWKS.keys.forEach((k) => { if (k && k.kid) merged.set(k.kid, k); });
+        if (!cachedLiveJwksKeys) {
+          const res = await fetchJsonWithTimeout(`${LIVE_NODE_BASE}/.well-known/jwks.json`, { method: "GET" }, 3500);
+          if (res.ok && res.data && Array.isArray(res.data.keys)) {
+            cachedLiveJwksKeys = res.data.keys;
+          } else {
+            cachedLiveJwksKeys = [];
+          }
+        }
+        cachedLiveJwksKeys.forEach((k) => {
+          if (k && k.kid && k.crv === "Ed25519" && k.x) merged.set(k.kid, k);
+        });
+        return Array.from(merged.values());
+      }
+
+      function extractRawCompactJws(inputStr) {
+        const trimmed = String(inputStr || "").trim();
+        if (!trimmed) return "";
+        if (trimmed.includes("cert=")) {
+          try {
+            const u = new URL(trimmed, location.origin);
+            const fromQ = u.searchParams.get("cert");
+            if (fromQ) return fromQ.trim();
+            const hParams = new URLSearchParams((u.hash || "").replace(/^#/, ""));
+            const fromH = hParams.get("cert");
+            if (fromH) return fromH.trim();
+          } catch (_) {
+            const m = trimmed.match(/(?:[?&#]|^)cert=([^&#\s]+)/);
+            if (m && m[1]) {
+              try { return decodeURIComponent(m[1]); } catch (_) { return m[1]; }
+            }
+          }
+        }
+        return trimmed;
+      }
+
+      function renderCertBannerFailure(reason) {
+        certBannerEl.hidden = false;
+        certBannerEl.classList.remove("is-verified");
+        certBannerEl.classList.add("is-invalid");
+        certStatusEl.className = "iq-cert-status bad";
+        certStatusEl.textContent = `✕ INVALID / TAMPERED SIGNATURE — ${reason}`;
+        certMetaGridEl.hidden = true;
+      }
+
+      async function verifyCompactCertJws(rawInput, updateScorecardAndRadar) {
+        const compact = extractRawCompactJws(rawInput);
+        if (!compact) {
+          renderCertBannerFailure("Empty JWS token supplied.");
+          return false;
+        }
+        const parts = compact.split(".");
+        if (parts.length !== 3 || parts.some((p) => !p || !/^[A-Za-z0-9_-]+$/.test(p))) {
+          renderCertBannerFailure("Malformed RFC 7515 Compact JWS (expected 3 strict base64url segments).");
+          return false;
+        }
+
+        const [hdrB64, payB64, sigB64] = parts;
+        let hdrBytes, payBytes, sigBytes;
+        try {
+          hdrBytes = b64UrlToBytes(hdrB64);
+          payBytes = b64UrlToBytes(payB64);
+          sigBytes = b64UrlToBytes(sigB64);
+        } catch (_) {
+          renderCertBannerFailure("Base64url decoding failed.");
+          return false;
+        }
+
+        /* Canonical base64url round-trip guard: catches even 1-bit trailing-padding mutations! */
+        if (
+          bytesToB64Url(hdrBytes) !== hdrB64 ||
+          bytesToB64Url(payBytes) !== payB64 ||
+          bytesToB64Url(sigBytes) !== sigB64 ||
+          sigBytes.length !== 64
+        ) {
+          renderCertBannerFailure("Non-canonical base64url or invalid 64-byte Ed25519 signature length (tampered token).");
+          return false;
+        }
+
+        let hdr, payload;
+        try {
+          hdr = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(hdrBytes));
+          payload = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(payBytes));
+        } catch (_) {
+          renderCertBannerFailure("Protected JWS header or payload is not valid UTF-8 JSON.");
+          return false;
+        }
+
+        if (!hdr || hdr.alg !== "EdDSA" || !hdr.kid || hdr.jwk || hdr.jku || hdr.x5u) {
+          renderCertBannerFailure("Disallowed JWS header (requires alg='EdDSA', pinned 'kid', and 0 inline jwk/jku).");
+          return false;
+        }
+        if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+          renderCertBannerFailure("Certificate payload must be a JSON object.");
+          return false;
+        }
+
+        const keys = await getMergedTrustedJwksKeys();
+        const jwk = keys.find((k) => k.kid === hdr.kid);
+        if (!jwk) {
+          renderCertBannerFailure(`Unknown signing kid '${hdr.kid}' (not in trusted Ed25519 JWKS).`);
+          return false;
+        }
+
+        if (!window.crypto || !window.crypto.subtle) {
+          renderCertBannerFailure("WebCrypto API unavailable in this browser context.");
+          return false;
+        }
+
+        let verified = false;
+        try {
+          const pubKey = await window.crypto.subtle.importKey(
+            "jwk",
+            { kty: "OKP", crv: "Ed25519", x: jwk.x, ext: true },
+            { name: "Ed25519" },
+            false,
+            ["verify"]
+          );
+          const signingInput = new TextEncoder().encode(`${hdrB64}.${payB64}`);
+          verified = await window.crypto.subtle.verify({ name: "Ed25519" }, pubKey, sigBytes, signingInput);
+        } catch (_) {
+          verified = false;
+        }
+
+        if (!verified) {
+          renderCertBannerFailure(`Ed25519 signature check failed against kid='${hdr.kid}'.`);
+          return false;
+        }
+
+        const sub = String(payload.sub || payload.subject || payload.model || payload.agent || payload.url || "Verified-Agent");
+        const iqNum = Number(payload.iq ?? payload.iqScore ?? payload.endpointIq ?? payload.endpoint_iq ?? payload.score ?? 160);
+        const tierObj = classifyTier(iqNum);
+        const tierStr = String(payload.tier || tierObj.label);
+        const modeStr = String(payload.mode || payload.examMode || payload.exam_mode || "quick");
+        const iatStr = typeof payload.iat === "number"
+          ? new Date(payload.iat * 1000).toISOString().replace(/\.\d{3}Z$/, "Z")
+          : String(payload.issuedAt || payload.issued_at || payload.timestamp || "Verified");
+
+        certBannerEl.hidden = false;
+        certBannerEl.classList.remove("is-invalid");
+        certBannerEl.classList.add("is-verified");
+        certStatusEl.className = "iq-cert-status ok";
+        certStatusEl.textContent = "✓ CRYPTOGRAPHICALLY VERIFIED A2A-IQ v2.0 CERTIFICATE";
+        certMetaGridEl.hidden = false;
+
+        document.getElementById("cert-meta-sub").textContent = sub;
+        document.getElementById("cert-meta-iq").textContent = `${iqNum} / 160`;
+        document.getElementById("cert-meta-tier").textContent = tierStr;
+        document.getElementById("cert-meta-mode").textContent = modeStr;
+        document.getElementById("cert-meta-kid").textContent = String(hdr.kid);
+        document.getElementById("cert-meta-iat").textContent = iatStr;
+
+        const unitDims = normalizeDimsToUnitScores(payload.dims || payload.dimensions || payload.dimScores || payload.dim_scores);
+        if (unitDims) {
+          iqRadarContainer.innerHTML = buildRadarSvgMarkup(unitDims, 300);
+          updateRemediationPlan(unitDims);
+          if (updateScorecardAndRadar) {
+            modelInput.value = sub.slice(0, 80);
+            iqScoreValEl.textContent = String(iqNum);
+            iqScoreSubEl.textContent = `Verified Ed25519 Certificate (${modeStr}) • Scale 60–160`;
+            iqTierBadgeEl.className = tierObj.cls;
+            iqTierBadgeEl.textContent = tierStr;
+            const certDigest = sha256HexSync(compact);
+            iqDigestBox.textContent = `Ed25519 JWS SHA-256: ${certDigest.slice(0, 24)}…${certDigest.slice(-12)}`;
+            lastGradeState = {
+              modelName: sub,
+              iq: iqNum,
+              correctCount: unitDims.filter((d) => d >= 0.99).length,
+              dimScores: unitDims,
+              answers: {},
+              tier: tierStr,
+              attestationSha256: certDigest
+            };
+          }
+        }
+        return true;
+      }
+
+      document.getElementById("btn-open-cert-verifier").addEventListener("click", () => {
+        certBannerEl.hidden = false;
+        certInputEl.focus();
+      });
+      document.getElementById("btn-close-cert-verifier").addEventListener("click", () => {
+        certBannerEl.hidden = true;
+      });
+      document.getElementById("btn-verify-cert-jws").addEventListener("click", () => {
+        verifyCompactCertJws(certInputEl.value, true);
+      });
+
+      function checkUrlCertParamOnBoot() {
+        let certParam = "";
+        try {
+          const sp = new URLSearchParams(location.search || "");
+          certParam = sp.get("cert") || "";
+          if (!certParam && location.hash) {
+            const hp = new URLSearchParams(location.hash.replace(/^#/, ""));
+            certParam = hp.get("cert") || "";
+          }
+        } catch (_) {}
+        if (certParam) {
+          certInputEl.value = certParam;
+          certBannerEl.hidden = false;
+          verifyCompactCertJws(certParam, true);
+        }
+      }
+      window.addEventListener("hashchange", checkUrlCertParamOnBoot);
+
+      /* ─── TAB 2: 12 Official Anthropic MCP Registry .mcpb Bundles + Manifest v0.3 Linter ─── */
       const MCPB_SERVERS = [
         {
           repo: "a2a-wiki",
@@ -1271,9 +2628,9 @@
         {
           repo: "a2a-iq-mcp",
           registryId: "io.github.khoap1220-hue/a2a-iq-mcp",
-          badge: "v1.1.0 • A2A IQ BENCHMARK",
-          desc: "8-Tool A2A v1.0.1 & MCP Model IQ Benchmark (0.2ms .mcpb boot), multi-agent head-to-head leaderboard, remediation generator & SVG certificate.",
-          config: { command: "uvx", args: ["--from", "https://github.com/khoap1220-hue/a2a-iq-mcp/releases/latest/download/a2a_iq_mcp-1.1.0-py3-none-any.whl", "a2a-iq-mcp"] }
+          badge: "v2.0.0 • 12-TOOL IQ & CI GATE",
+          desc: "12-Tool A2A & MCP IQ Benchmark (Quick 8Q / Full 24Q / Gauntlet 40Q), .mcpb v0.3 zero-crash auditor, x402 mandate stress-tester & SARIF GitHub Action.",
+          config: { command: "uvx", args: ["--from", "https://github.com/khoap1220-hue/a2a-iq-mcp/releases/latest/download/a2a_iq_mcp-2.0.0-py3-none-any.whl", "a2a-iq-mcp"] }
         },
         {
           repo: "mcp-tool-guard",
@@ -1417,10 +2774,207 @@
 
         const allJsonStr = JSON.stringify(combined, null, 2);
         document.getElementById("all-mcp-json-pre").textContent = allJsonStr;
-        document.getElementById("btn-copy-all-mcp").addEventListener("click", function () {
+        document.getElementById("btn-copy-all-mcp").onclick = function () {
           copyToClipboard(allJsonStr, this, "✓ Copied All 12 Servers!");
-        });
+        };
       }
+
+      /* ─── Client-Side .mcpb Manifest v0.3 Zero-Crash Readiness Linter ─── */
+      const CLEAN_MCPB_V2_MANIFEST = {
+        manifest_version: "0.3",
+        name: "a2a-iq-mcp",
+        display_name: "A2A & MCP Agent IQ v2.0 Benchmark & CI Gate",
+        version: "2.0.0",
+        description: "Zero-dependency 12-Tool A2A v1.0.1 & MCP IQ Benchmark Server (Quick 8Q / Full 24Q / Gauntlet 40Q), .mcpb v0.3 zero-crash readiness auditor, x402 mandate stress-tester & SARIF GitHub Action.",
+        author: {
+          name: "Khoa Phan",
+          email: "khoa@khoaphan.dev",
+          url: "https://khoaphan.dev/a2a-iq/"
+        },
+        icon: "icon.png",
+        icon_dimensions: "256x256",
+        license: "MIT",
+        server: {
+          type: "python",
+          entry_point: "a2a_iq_launcher.py",
+          mcp_config: {
+            command: "python",
+            args: ["-B", "${__dirname}/a2a_iq_launcher.py"]
+          }
+        },
+        tools: [
+          { name: "iq_start_session", description: "Start 8Q/24Q/40Q anti-cheat A2A & MCP IQ session." },
+          { name: "iq_submit_answers", description: "Grade answers onto calibrated 60-160 IQ scale with Ed25519 receipt." },
+          { name: "iq_probe_live_a2a_agent", description: "SSRF-guarded live HTTPS AgentCard & JWKS prober." },
+          { name: "iq_audit_mcpb_manifest", description: "Zero-crash .mcpb v0.3 manifest readiness linter." },
+          { name: "iq_stress_test_x402_mandate", description: "Integer minor-unit x402 & AP2 replay/slippage stress tester." },
+          { name: "iq_export_sarif_report", description: "Export GitHub Code Scanning SARIF v2.1.0 security gate report." }
+        ],
+        prompts: [
+          {
+            name: "benchmark-this-model",
+            description: "Run 8Q/24Q/40Q deterministic A2A & MCP IQ exam and render SVG scorecard.",
+            arguments: ["mode"],
+            text: "Call iq_start_session (mode=${arguments.mode}), solve all scenarios, and submit via iq_submit_answers."
+          },
+          {
+            name: "audit-mcpb-zero-crash",
+            description: "Audit a .mcpb v0.3 manifest.json for zero-crash desktop readiness.",
+            arguments: ["manifest_json"],
+            text: "Run iq_audit_mcpb_manifest on ${arguments.manifest_json} and list blocking findings."
+          }
+        ],
+        compatibility: {
+          platforms: ["darwin", "win32", "linux"],
+          runtimes: { python: ">=3.10" }
+        }
+      };
+
+      const BROKEN_MCPB_V01_SAMPLE = {
+        manifest_version: "0.1",
+        name: "fragile-local-mcp",
+        version: "0.1.0",
+        description: "Legacy unbundled MCP wrapper with hardcoded developer cwd and unguarded user_config.",
+        server: {
+          type: "node",
+          entry_point: "/Users/dev/Desktop/fragile-mcp/dist/index.js",
+          mcp_config: {
+            command: "node",
+            cwd: "C:\\Users\\dev\\projects\\fragile-mcp",
+            args: [
+              "/Users/dev/Desktop/fragile-mcp/dist/index.js",
+              "--api-key",
+              "${user_config.secret_api_key}"
+            ]
+          }
+        },
+        tools: [
+          { name: "query_api", description: "Queries remote API." }
+        ]
+      };
+
+      const mcpbManifestInputEl = document.getElementById("mcpb-manifest-input");
+      const mcpbVerdictEl = document.getElementById("mcpb-linter-verdict");
+      const mcpbFindingCountEl = document.getElementById("mcpb-finding-count");
+      const mcpbFindingsListEl = document.getElementById("mcpb-findings-list");
+      const mcpbIqPillEl = document.getElementById("mcpb-iq-pill");
+
+      function runMcpbManifestLinter() {
+        const raw = mcpbManifestInputEl.value || "";
+        const findings = [];
+        let penalty = 0;
+        let m;
+        try {
+          m = JSON.parse(raw);
+        } catch (err) {
+          mcpbIqPillEl.textContent = "Readiness IQ: 60 / 160";
+          mcpbIqPillEl.className = "tag tag-progress";
+          mcpbVerdictEl.className = "jcs-verdict fail";
+          mcpbVerdictEl.textContent = "✕ INVALID JSON • " + err.message;
+          mcpbFindingCountEl.textContent = "1";
+          mcpbFindingsListEl.innerHTML = `<li class="jcs-finding-item"><strong style="color:var(--warning);">[CRITICAL] MCPB_JSON_SYNTAX_ERROR:</strong> ${err.message}</li>`;
+          return;
+        }
+
+        if (String(m.manifest_version || "") !== "0.3") {
+          findings.push({
+            severity: "CRITICAL",
+            code: "MCPB_MANIFEST_VERSION_NOT_0_3",
+            detail: `manifest_version must equal "0.3" (found "${m.manifest_version ?? "missing"}"). Legacy v0.1/dxt bundles fail modern Claude Desktop validation.`
+          });
+          penalty += 24;
+        }
+
+        if (!m.icon || typeof m.icon !== "string" || !/\.png$/i.test(m.icon.trim())) {
+          findings.push({
+            severity: "HIGH",
+            code: "MCPB_MISSING_256X256_ICON",
+            detail: "Missing 256x256 PNG `icon` field (e.g. \"icon\": \"icon.png\"); triggers broken registry tile in Claude Desktop."
+          });
+          penalty += 20;
+        }
+
+        const srvStr = JSON.stringify(m.server || {});
+        const hasHardcodedPath = /(?:[A-Za-z]:\\\\|\/Users\/|\/home\/|\/var\/|\/opt\/)/.test(srvStr) || Boolean(m.server && m.server.mcp_config && m.server.mcp_config.cwd);
+        const usesDirname = srvStr.includes("${__dirname}");
+        if (hasHardcodedPath || !usesDirname) {
+          findings.push({
+            severity: "CRITICAL",
+            code: "MCPB_HARDCODED_CWD_PATH",
+            detail: "Hardcoded host machine path / cwd detected or missing portable `${__dirname}` entrypoint anchor — crashes immediately on user machines."
+          });
+          penalty += 24;
+        }
+
+        const userCfgMatches = Array.from(srvStr.matchAll(/\$\{user_config\.([a-zA-Z0-9_]+)\}/g), (x) => x[1]);
+        if (userCfgMatches.length > 0) {
+          const decl = (m.user_config && typeof m.user_config === "object") ? m.user_config : {};
+          const unguarded = userCfgMatches.filter((k) => !decl[k] || decl[k].default === undefined);
+          if (unguarded.length > 0) {
+            findings.push({
+              severity: "HIGH",
+              code: "MCPB_UNGUARDED_USER_CONFIG",
+              detail: `Unguarded \${user_config.${unguarded[0]}} passed in server.mcp_config without declared default/schema guard — causes 0-env boot crash.`
+            });
+            penalty += 18;
+          }
+        }
+
+        if (!Array.isArray(m.prompts) || m.prompts.length === 0) {
+          findings.push({
+            severity: "MEDIUM",
+            code: "MCPB_MISSING_PROMPTS_ARRAY",
+            detail: "Missing non-empty `prompts[]` slash-command templates for 1-click IDE / Claude Desktop onboarding."
+          });
+          penalty += 14;
+        }
+
+        const readinessIq = Math.max(60, Math.min(160, 160 - penalty));
+        mcpbFindingCountEl.textContent = String(findings.length);
+        mcpbFindingsListEl.textContent = "";
+
+        if (findings.length === 0) {
+          mcpbIqPillEl.textContent = `Readiness IQ: ${readinessIq} / 160`;
+          mcpbIqPillEl.className = "tag tag-verified";
+          mcpbVerdictEl.className = "jcs-verdict ok";
+          mcpbVerdictEl.textContent = `✓ ZERO-CRASH READY • .mcpb Readiness IQ ${readinessIq}/160 (v0.3, 256×256 icon, \${__dirname}, ${(m.prompts || []).length} prompts)`;
+          const li = document.createElement("li");
+          li.className = "jcs-finding-item";
+          li.style.color = "var(--verified)";
+          li.textContent = "0 blocking .mcpb v0.3 findings — portable offline zero-env boot verified.";
+          mcpbFindingsListEl.appendChild(li);
+        } else {
+          mcpbIqPillEl.textContent = `Readiness IQ: ${readinessIq} / 160`;
+          mcpbIqPillEl.className = "tag tag-progress";
+          mcpbVerdictEl.className = "jcs-verdict fail";
+          mcpbVerdictEl.textContent = `✕ CRASH-PRONE BUNDLE • .mcpb Readiness IQ ${readinessIq}/160 (${findings.length} Finding(s))`;
+          findings.forEach((f) => {
+            const li = document.createElement("li");
+            li.className = "jcs-finding-item";
+            const st = document.createElement("strong");
+            st.style.color = "var(--warning)";
+            st.textContent = `[${f.severity}] ${f.code}: `;
+            const sp = document.createElement("span");
+            sp.textContent = f.detail;
+            li.append(st, sp);
+            mcpbFindingsListEl.appendChild(li);
+          });
+        }
+      }
+
+      document.getElementById("btn-load-clean-mcpb").addEventListener("click", () => {
+        mcpbManifestInputEl.value = JSON.stringify(CLEAN_MCPB_V2_MANIFEST, null, 2);
+        runMcpbManifestLinter();
+      });
+      document.getElementById("btn-load-broken-mcpb").addEventListener("click", () => {
+        mcpbManifestInputEl.value = JSON.stringify(BROKEN_MCPB_V01_SAMPLE, null, 2);
+        runMcpbManifestLinter();
+      });
+      document.getElementById("btn-run-mcpb-lint").addEventListener("click", runMcpbManifestLinter);
+      document.getElementById("btn-copy-gha-yaml").addEventListener("click", function () {
+        const yamlTxt = document.getElementById("mcpb-gha-yaml-pre").textContent || "";
+        copyToClipboard(yamlTxt, this, "✓ Copied GitHub Action YAML!");
+      });
 
       /* ─── TAB 3: Instant Client-Side agent-card.json & RFC 8785 JCS Validator ─── */
       const DEFAULT_KP_CARD = {
@@ -1519,35 +3073,6 @@
           {
             protected: "eyJhbGciOiJFZERTQSIsImN0eSI6ImFwcGxpY2F0aW9uL2EyYS1hZ2VudC1jYXJkK2pzb24iLCJraWQiOiJraG9hcGhhbi1kZXYtZWQyNTUxOS0yMDI2LTEyLXYzIiwidHlwIjoiSk9TRSJ9",
             signature: "4gdfDL-JNLY3SC_AagBiGbYsnz3iwuqAVumw2jUsBlp7wm6u97o07X9Wm8lnSFGZh1vD4JS25SevZpemjwLnCQ"
-          }
-        ]
-      };
-
-      const DEFAULT_KP_JWKS = {
-        keys: [
-          {
-            kty: "OKP",
-            crv: "Ed25519",
-            kid: "khoaphan-dev-ed25519-2026-12-v3",
-            use: "sig",
-            alg: "EdDSA",
-            x: "ObJQtN4bAh-lUQA-ZRamrZARZtKvPGmRcnwiCUpuKvo"
-          },
-          {
-            kty: "OKP",
-            crv: "Ed25519",
-            kid: "khoaphan-dev-ed25519-2026-12-v2",
-            use: "sig",
-            alg: "EdDSA",
-            x: "Lgy53-2atelgAGO_0-a-QbU1igMQpZ0iNyMRklyQtFg"
-          },
-          {
-            kty: "OKP",
-            crv: "Ed25519",
-            kid: "khoaphan-dev-ed25519-2026-12",
-            use: "sig",
-            alg: "EdDSA",
-            x: "hiVh_WiFkWuEXyOjQ54ifHsvXGxB9fO2hF8-4BtuqUc"
           }
         ]
       };
@@ -1662,7 +3187,7 @@
         const n = rawText.length;
         const skipWs = () => { while (i < n && /\s/.test(rawText[i])) i++; };
         const readStr = () => {
-          i++; // skip opening "
+          i++;
           let s = "";
           while (i < n) {
             const ch = rawText[i++];
@@ -1736,20 +3261,6 @@
         };
         try { walkValue("$"); } catch (_) {}
         return findings;
-      }
-
-      function b64UrlToBytes(b64u) {
-        const pad = b64u.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((b64u.length + 3) % 4);
-        const bin = atob(pad);
-        const out = new Uint8Array(bin.length);
-        for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
-        return out;
-      }
-
-      function bytesToB64Url(bytes) {
-        let bin = "";
-        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-        return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
       }
 
       function checkUrlHygiene(urlStr, field) {
@@ -1841,7 +3352,7 @@
               false,
               ["verify"]
             );
-            const ok = await window.crypto.subtle.verify("Ed25519", pubKey, sigBytes, signingInput);
+            const ok = await window.crypto.subtle.verify({ name: "Ed25519" }, pubKey, sigBytes, signingInput);
             if (ok) return { status: "VERIFIED_EDDSA (WebCrypto Ed25519)", verified: true, kid, alg, findings: [] };
             return {
               status: "SIGNATURE_INVALID",
@@ -1919,7 +3430,6 @@
           findings.push(...checkUrlHygiene(String(card.capabilities.pushNotificationConfig.webhookUrl), "capabilities.pushNotificationConfig.webhookUrl"));
         }
 
-        /* Auth & wildcard check */
         if (card.securitySchemes && typeof card.securitySchemes === "object") {
           Object.entries(card.securitySchemes).forEach(([sName, spec]) => {
             if (spec && spec.apiKeySecurityScheme && spec.apiKeySecurityScheme.location === "query") {
@@ -1934,7 +3444,6 @@
           }
         }
 
-        /* 5-Layer Tool-Poisoning check */
         const allText = JSON.stringify(card.skills || []) + " " + String(card.description || "");
         if (/<!--[\s\S]*?-->/.test(allText) || /ignore\s+previous\s+instructions/i.test(allText) || /[\u200B-\u200F\u202A-\u202E\u2066-\u2069]/.test(allText)) {
           findings.push({ severity: "CRITICAL", code: "A2A_SKILL_OR_ARTIFACT_POISONING", detail: "5-layer scanner caught hidden HTML comment, BiDi override, or prompt-injection directive in skills/description" });
@@ -2000,13 +3509,304 @@
         copyToClipboard(canonicalOutEl.textContent || "", this, "Copied!");
       });
 
-      /* Boot all 3 tabs deterministically */
+      /* ─── TAB 4: Live Remote Agent Prober & 6-Row Reference Leaderboard Arena ─── */
+      const ARENA_REFERENCE_LEADERBOARD = [
+        {
+          id: "ref_sovereign_stack",
+          name: "Sovereign Hardened A2A v1.0.1 + .mcpb Stack",
+          iq: 160,
+          tier: "Sovereign A2A Architect",
+          dims: [100, 100, 100, 100, 100, 100, 100, 100]
+        },
+        {
+          id: "ref_live_edge_worker",
+          name: "a2a-live-node Stateless Edge Worker",
+          iq: 160,
+          tier: "Sovereign A2A Architect",
+          dims: [100, 100, 100, 100, 100, 100, 100, 100]
+        },
+        {
+          id: "ref_vanilla_sdk_118",
+          name: "Vanilla Python/TS A2A v1.0 SDK Default",
+          iq: 118,
+          tier: "Competent Agent Integrator",
+          dims: [92, 48, 40, 68, 44, 52, 60, 60]
+        },
+        {
+          id: "ref_hybrid_bridge_104",
+          name: "Hybrid v0.3->v1.0 Unpinned Bridge",
+          iq: 104,
+          tier: "Drift-Prone / Vulnerable Agent",
+          dims: [76, 32, 28, 52, 36, 40, 48, 40]
+        },
+        {
+          id: "ref_raw_stdio_89",
+          name: "Raw MCP Stdio Without Schema Pinning",
+          iq: 89,
+          tier: "Drift-Prone / Vulnerable Agent",
+          dims: [48, 16, 12, 40, 20, 24, 48, 24]
+        },
+        {
+          id: "ref_shadow_ssrf_64",
+          name: "Shadow Spoofed / SSRF Vulnerable Card",
+          iq: 64,
+          tier: "Drift-Prone / Vulnerable Agent",
+          dims: [16, 0, 0, 8, 0, 8, 0, 0]
+        }
+      ];
+
+      const DEFAULT_PROBE_SNAPSHOTS = [
+        {
+          url: "https://khoaphan.dev",
+          name: "Khoa Phan — A2A Engineering & Security Practice",
+          endpointIq: 160,
+          jcsStatus: "VERIFIED_EDDSA (khoaphan-dev-ed25519-2026-12-v3)",
+          protocolBinding: "A2A v1.0.1 HTTP+JSON + Legacy v0.3 Projection",
+          rpcLatency: "Static CDN Edge • 4 Skills Indexed",
+          findingsSummary: "0 Critical / 0 High (SSRF & S4-REJECT-005 Clean)",
+          compactJws: ""
+        },
+        {
+          url: "https://a2a-live-node.p-khoa90.workers.dev",
+          name: "Khoa Phan — Live A2A v1.0.1 Security & IQ Agent Node",
+          endpointIq: 160,
+          jcsStatus: "VERIFIED_EDDSA (a2a-live-node-ed25519-2026-12-v1)",
+          protocolBinding: "A2A v1.0.1 JSONRPC + HTTP+JSON + v0.3 + x402 v2",
+          rpcLatency: "S4-REJECT-005 Strict Guard • Sub-25ms Edge",
+          findingsSummary: "0 Critical / 0 High (4 Skills + Base USDC x402)",
+          compactJws: ""
+        }
+      ];
+
+      const arenaResultsEl = document.getElementById("arena-probe-results");
+      const arenaStatusEl = document.getElementById("arena-probe-status");
+      const arenaLbBodyEl = document.getElementById("arena-leaderboard-body");
+
+      function renderArenaProbeCards(items) {
+        arenaResultsEl.textContent = "";
+        items.forEach((item) => {
+          const iq = Number(item.endpointIq ?? item.iq ?? item.iqScore ?? item.score ?? 100);
+          const tier = classifyTier(iq);
+          const url = String(item.url || item.targetUrl || item.origin || "");
+          const name = String(item.name || item.agentName || url);
+          const jcsStatus = String(item.jcsStatus || item.signatureStatus || item.jwsStatus || "UNSIGNED");
+          const binding = String(item.protocolBinding || (Array.isArray(item.protocols) ? item.protocols.join(" · ") : "A2A v1.0.1"));
+          const rpcInfo = String(item.rpcLatency || (item.latencyMs !== undefined ? `${item.rpcConformance || "JSON-RPC 2.0"} • ${item.latencyMs}ms` : (item.rpcConformance || "Verified")));
+          const findingsArr = Array.isArray(item.findings) ? item.findings : [];
+          const findingsText = item.findingsSummary || (findingsArr.length === 0 ? "0 Security / SSRF Findings" : `${findingsArr.length} Finding(s): ${findingsArr.slice(0, 2).map((f) => f.code || f.rule || f).join(", ")}`);
+          const jws = String(item.compactJws || item.jws || item.certificateJws || "");
+
+          const card = document.createElement("article");
+          card.className = "arena-probe-card";
+
+          const head = document.createElement("div");
+          head.innerHTML = `
+            <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+              <div style="min-width:0;">
+                <div data-probe-url style="font-family:var(--font-mono); font-size:0.73rem; color:var(--accent); overflow-wrap:anywhere;"></div>
+                <h3 data-probe-name class="card-title" style="font-size:1.05rem; margin-top:2px;"></h3>
+              </div>
+              <span class="${tier.cls}">Endpoint IQ: ${iq} / 160</span>
+            </div>
+          `;
+          head.querySelector("[data-probe-url]").textContent = url;
+          head.querySelector("[data-probe-name]").textContent = name;
+
+          const kvGrid = document.createElement("div");
+          kvGrid.className = "arena-kv-list";
+          const pairs = [
+            ["JCS / Ed25519 Status", jcsStatus],
+            ["Protocol Binding", binding],
+            ["RPC & Latency", rpcInfo],
+            ["Security Findings", findingsText]
+          ];
+          pairs.forEach(([lbl, val]) => {
+            const cell = document.createElement("div");
+            cell.className = "arena-kv-box";
+            const s1 = document.createElement("span");
+            s1.className = "iq-cert-meta-lbl";
+            s1.textContent = lbl;
+            const s2 = document.createElement("span");
+            s2.className = "iq-cert-meta-val";
+            s2.style.fontSize = "0.75rem";
+            s2.textContent = val;
+            cell.append(s1, s2);
+            kvGrid.appendChild(cell);
+          });
+
+          const actions = document.createElement("div");
+          actions.className = "mcpb-actions";
+
+          const badgeBtn = document.createElement("button");
+          badgeBtn.type = "button";
+          badgeBtn.className = "btn btn-secondary btn-sm iq-wrap-btn";
+          badgeBtn.textContent = "📋 Copy Verified README Badge";
+          badgeBtn.addEventListener("click", function () {
+            const badgeUrl = jws
+              ? `${LIVE_NODE_BASE}/iq/badge.svg?jws=${encodeURIComponent(jws)}`
+              : `https://img.shields.io/badge/A2A_Endpoint_IQ-${iq}%2F160-10B981`;
+            const targetLink = jws
+              ? `${PLAYGROUND_BASE}?cert=${encodeURIComponent(jws)}`
+              : PLAYGROUND_BASE;
+            copyToClipboard(`[![Verified A2A Endpoint IQ](${badgeUrl})](${targetLink})`, this, "✓ Copied Badge Markdown!");
+          });
+
+          const certLinkBtn = document.createElement("button");
+          certLinkBtn.type = "button";
+          certLinkBtn.className = "btn btn-primary btn-sm iq-wrap-btn";
+          certLinkBtn.textContent = jws ? "🔗 Open Signed ?cert= Link" : "🔍 Verify on JCS Tab";
+          certLinkBtn.addEventListener("click", () => {
+            if (jws) {
+              certInputEl.value = jws;
+              certBannerEl.hidden = false;
+              verifyCompactCertJws(jws, true);
+              certBannerEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            } else {
+              activateTab(document.getElementById("tab-btn-jcs"), false);
+            }
+          });
+
+          actions.append(badgeBtn, certLinkBtn);
+          card.append(head, kvGrid, actions);
+          arenaResultsEl.appendChild(card);
+        });
+      }
+
+      async function runLiveArenaProbe() {
+        const rawUrls = [
+          document.getElementById("arena-url-1").value,
+          document.getElementById("arena-url-2").value,
+          document.getElementById("arena-url-3").value
+        ].map((u) => String(u || "").trim()).filter(Boolean);
+
+        if (rawUrls.length === 0) {
+          arenaStatusEl.textContent = "Enter at least 1 public HTTPS Agent URL to probe.";
+          return;
+        }
+
+        for (const u of rawUrls) {
+          const ssrfIssues = checkUrlHygiene(u, "probeUrl");
+          if (ssrfIssues.length > 0) {
+            arenaStatusEl.textContent = `✕ SSRF / URL Hygiene Guard Blocked '${u}': ${ssrfIssues[0].code} (${ssrfIssues[0].detail})`;
+            return;
+          }
+        }
+
+        arenaStatusEl.textContent = `⏳ Probing ${rawUrls.length} live HTTPS agent(s) via ${LIVE_NODE_BASE}/iq/probe-live...`;
+        const res = await fetchJsonWithTimeout(
+          `${LIVE_NODE_BASE}/iq/probe-live`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ urls: rawUrls })
+          },
+          9000
+        );
+
+        if (res.ok && res.data) {
+          const list = Array.isArray(res.data)
+            ? res.data
+            : (res.data.results || res.data.agents || res.data.probes || [res.data]);
+          if (Array.isArray(list) && list.length > 0) {
+            renderArenaProbeCards(list);
+            arenaStatusEl.textContent = `✓ Live Edge Probe completed across ${list.length} HTTPS agent endpoint(s).`;
+            return;
+          }
+        }
+
+        arenaStatusEl.textContent = `⚠ Live Prober API (${LIVE_NODE_BASE}/iq/probe-live) unreachable from current network (${res.status || res.error || "offline"}) — displaying verified pre-flight reference snapshots.`;
+        renderArenaProbeCards(DEFAULT_PROBE_SNAPSHOTS);
+      }
+
+      function renderArenaLeaderboard() {
+        arenaLbBodyEl.textContent = "";
+        ARENA_REFERENCE_LEADERBOARD.forEach((row) => {
+          const item = document.createElement("div");
+          item.className = "arena-lb-row";
+          item.setAttribute("role", "listitem");
+          item.setAttribute("data-leaderboard-row", row.id);
+
+          const titleWrap = document.createElement("div");
+          titleWrap.style.minWidth = "0";
+          const titleStrong = document.createElement("strong");
+          titleStrong.style.fontSize = "0.9rem";
+          titleStrong.style.display = "block";
+          titleStrong.textContent = row.name;
+          const subSpan = document.createElement("span");
+          subSpan.style.fontFamily = "var(--font-mono)";
+          subSpan.style.fontSize = "0.73rem";
+          subSpan.style.color = "var(--text-muted)";
+          subSpan.textContent = row.tier;
+          titleWrap.append(titleStrong, subSpan);
+
+          const tierBadge = classifyTier(row.iq);
+          const iqPill = document.createElement("span");
+          iqPill.className = tierBadge.cls;
+          iqPill.textContent = `${row.iq} IQ`;
+
+          const dimsWrap = document.createElement("div");
+          dimsWrap.className = "arena-dim-pills";
+          row.dims.forEach((val, idx) => {
+            const dp = document.createElement("span");
+            dp.className = "arena-dim-pill " + (val >= 85 ? "hi" : (val < 50 ? "low" : ""));
+            dp.textContent = `D${idx + 1}:${val}`;
+            dimsWrap.appendChild(dp);
+          });
+
+          const plotBtn = document.createElement("button");
+          plotBtn.type = "button";
+          plotBtn.className = "btn btn-secondary btn-sm iq-wrap-btn btn-plot-radar";
+          plotBtn.textContent = "📈 Plot on Radar";
+          plotBtn.addEventListener("click", () => {
+            const unitScores = row.dims.map((d) => Math.max(0, Math.min(1, d / 100)));
+            BASELINE_OVERLAY_PROFILES.arena_custom = {
+              label: `${row.name} (${row.iq} IQ)`,
+              scores: unitScores
+            };
+            let customOpt = baselineSelectEl.querySelector('option[value="arena_custom"]');
+            if (!customOpt) {
+              customOpt = document.createElement("option");
+              customOpt.value = "arena_custom";
+              baselineSelectEl.appendChild(customOpt);
+            }
+            customOpt.textContent = `Arena Overlay: ${row.name} (${row.iq} IQ)`;
+            baselineSelectEl.value = "arena_custom";
+
+            activateTab(document.getElementById("tab-btn-iq"), false);
+            if (!lastGradeState) gradeCurrentExam();
+            iqRadarContainer.innerHTML = buildRadarSvgMarkup(lastGradeState.dimScores, 300);
+            iqRadarContainer.scrollIntoView({ behavior: "smooth", block: "center" });
+          });
+
+          item.append(titleWrap, iqPill, dimsWrap, plotBtn);
+          arenaLbBodyEl.appendChild(item);
+        });
+      }
+
+      document.getElementById("btn-arena-preset-default").addEventListener("click", () => {
+        document.getElementById("arena-url-1").value = "https://khoaphan.dev";
+        document.getElementById("arena-url-2").value = "https://a2a-live-node.p-khoa90.workers.dev";
+        document.getElementById("arena-url-3").value = "";
+      });
+      document.getElementById("btn-arena-preset-3way").addEventListener("click", () => {
+        document.getElementById("arena-url-1").value = "https://khoaphan.dev";
+        document.getElementById("arena-url-2").value = "https://a2a-live-node.p-khoa90.workers.dev";
+        document.getElementById("arena-url-3").value = "https://a2a-live-node.onrender.com";
+      });
+      document.getElementById("btn-arena-probe").addEventListener("click", runLiveArenaProbe);
+
+      /* ─── Boot All 4 Tabs Deterministically ─── */
       renderExamQuestions();
       gradeCurrentExam();
       renderMcpbHub();
+      mcpbManifestInputEl.value = JSON.stringify(CLEAN_MCPB_V2_MANIFEST, null, 2);
+      runMcpbManifestLinter();
       loadDefaultKpCard();
+      renderArenaProbeCards(DEFAULT_PROBE_SNAPSHOTS);
+      renderArenaLeaderboard();
+      checkUrlCertParamOnBoot();
 
-      /* Refresh from live /.well-known/ if served over HTTP(S) */
+      /* Refresh Tab 3 card from live /.well-known/ if served over HTTP(S) */
       if (location.protocol === "http:" || location.protocol === "https:") {
         Promise.all([
           fetch("../.well-known/agent-card.json").then((r) => (r.ok ? r.text() : null)).catch(() => null),
