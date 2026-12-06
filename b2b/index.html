@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>(function(){try{var t=localStorage.getItem("kp_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);try{if(localStorage.getItem("kp_motion")==="off")document.documentElement.classList.add("motion-reduced");}catch(_){}}catch(e){}})();</script>
+  <title>Clean-Room Internal B2B Engineering &amp; Protocol Security Sprints (Zero Repo Access Required) — Khoa Phan</title>
+  <meta name="description" content="Ship hardened internal MCP connectors, idempotent webhook/x402 billing, and Post-Quantum A2A security into your private codebase with ZERO production repo access required for Sprint #1. Fixed corporate-card pricing ($290–$650), 100% written async delivery." />
+  <meta name="author" content="Khoa Phan" />
+  <meta name="theme-color" content="#0B1014" />
+  <link rel="canonical" href="https://khoaphan.dev/b2b/" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://khoaphan.dev/b2b/" />
+  <meta property="og:title" content="Clean-Room Internal B2B Engineering Sprints (Zero Repo Access Needed) — Khoa Phan" />
+  <meta property="og:description" content="Send a redacted JSON/OpenAPI spec -> receive a standalone, zero-dependency Python/TS/Rust module with 100% passing tests &amp; 90s CLI walkthrough in 48–120h. Zero live meetings." />
+  <meta property="og:image" content="https://khoaphan.dev/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@KPhan407" />
+  <meta name="twitter:title" content="Clean-Room Internal B2B Engineering &amp; Security Sprints — Khoa Phan" />
+  <meta name="twitter:description" content="Fixed-scope internal engineering ($290–$650) backed by 39+ merged GPG-signed PRs and 12 Official Anthropic MCP Registry servers." />
+  <meta name="twitter:image" content="https://khoaphan.dev/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/main.css" />
+  <script src="https://cdn.counter.dev/script.js" data-id="d61b1213-02fb-4f7c-a0fd-a82bd1db6f48" data-utcoffset="7" defer></script>
+  <style>
+    .compact-nav { display: flex; align-items: center; gap: 2px; }
+    .hero-b2b { padding: 44px 0 38px; border-bottom: 1px solid var(--border-subtle); }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 22px; }
+    .grid-2 { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 24px; align-items: start; }
+    .card-b2b {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .card-featured { border-color: rgba(16, 185, 129, 0.55); }
+    .price-tag { font-family: var(--font-mono); font-size: 1.35rem; font-weight: 700; color: var(--accent); }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .pill-badge {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-canvas);
+      color: var(--text-secondary);
+    }
+    .step-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+    .step-num { font-family: var(--font-mono); font-size: 0.78rem; color: var(--verified); font-weight: 700; }
+    .rfq-pre {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      white-space: pre-wrap;
+      color: var(--text-secondary);
+    }
+    @media (max-width: 960px) {
+      .grid-3, .grid-2 { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Clean-Room Internal B2B Protocol & Security Engineering Sprints",
+    "provider": {
+      "@type": "Person",
+      "name": "Khoa Phan",
+      "url": "https://khoaphan.dev/"
+    },
+    "url": "https://khoaphan.dev/b2b/",
+    "areaServed": "Worldwide",
+    "description": "Zero-repo-access clean-room B2B modules for internal MCP tools, idempotent webhooks, x402 billing, and Post-Quantum A2A security ($290–$1,500)."
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-lockup">
+        <img class="brand-mark" src="../assets/logo-kp-mark.svg" alt="KP Monogram" width="34" height="34" />
+        <span class="brand-name">
+          <span class="brand-title">Khoa Phan</span>
+          <span class="brand-sub">khoaphan.dev/b2b</span>
+        </span>
+      </div>
+      <nav class="site-nav compact-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="../">Index</a>
+        <a class="nav-link active" href="./">Enterprise B2B</a>
+        <a class="nav-link" href="../services/">Sprints</a>
+        <a class="nav-link" href="../eu/">EU / NIS2</a>
+        <a class="nav-link" href="../signals/">Signals</a>
+        <a class="nav-link" href="../resume/">CV</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle theme"><span data-theme-label>PAPER</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero-b2b">
+      <div class="container">
+        <div style="font-family:var(--font-mono); font-size:0.8rem; color:var(--verified); font-weight:600;">
+          ZERO PRODUCTION REPO ACCESS REQUIRED FOR SPRINT #1 · 100% WRITTEN ASYNC A2A
+        </div>
+        <h1 style="margin-top:10px; max-width:860px;">Ship Hardened Internal B2B Modules Without Exposing Your Private Monorepo.</h1>
+        <p style="margin-top:14px; max-width:780px; color:var(--text-secondary); font-size:1.02rem; line-height:1.62;">
+          Engineering leaders at SOC 2, HIPAA, and EU NIS2 companies shouldn't have to grant external contractors access to production secrets—or sit through three Zoom discovery calls—just to ship a hardened MCP connector, idempotent billing guard, or signed <code>/.well-known/agent-card.json</code>. Send a <strong>redacted JSON/OpenAPI boundary contract</strong>; receive a <strong>tested, zero-dependency drop-in module</strong> your team merges internally in 10 minutes.
+        </p>
+        <div class="pill-row">
+          <span class="pill-badge">39+ Merged GPG-Verified OSS PRs</span>
+          <span class="pill-badge">12/12 Official Anthropic MCP Registry Servers</span>
+          <span class="pill-badge">573+ .mcpb Bundle Downloads</span>
+          <span class="pill-badge">NIST FIPS 205 SLH-DSA + Ed25519</span>
+          <span class="pill-badge">Corporate-Card Friendly (&lt;$1,000) · 0% Contra Escrow</span>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding: 38px 0; border-bottom: 1px solid var(--border-subtle);">
+      <div class="container">
+        <h2>How Clean-Room Internal Delivery Works (4-Step Zero-Trust Workflow)</h2>
+        <div class="grid-3" style="grid-template-columns: repeat(4, minmax(0, 1fr));">
+          <div class="step-box">
+            <div class="step-num">01 / BOUNDARY SPEC</div>
+            <h3 style="font-size:0.98rem; margin-top:6px;">Share Redacted Schema</h3>
+            <p style="font-size:0.85rem; color:var(--text-secondary); margin-top:6px;">Send a sample JSON payload, OpenAPI YAML, or public endpoint URL. Zero production DB credentials or internal repo access needed.</p>
+          </div>
+          <div class="step-box">
+            <div class="step-num">02 / ESCROW LOCK</div>
+            <h3 style="font-size:0.98rem; margin-top:6px;">1-Page Written SOW</h3>
+            <p style="font-size:0.85rem; color:var(--text-secondary); margin-top:6px;">Exact pass/fail test invariants locked in writing within 4 hours. Fund via corporate card on 0%-fee Contra Escrow, invoice, or USDC.</p>
+          </div>
+          <div class="step-box">
+            <div class="step-num">03 / CLEAN-ROOM BUILD</div>
+            <h3 style="font-size:0.98rem; margin-top:6px;">Isolated Module + Tests</h3>
+            <p style="font-size:0.85rem; color:var(--text-secondary); margin-top:6px;">Delivered as a standalone Python, TypeScript, Rust, or Go package with 100% deterministic unit + adversarial tests and 0 telemetry.</p>
+          </div>
+          <div class="step-box">
+            <div class="step-num">04 / 10-MIN INTERNAL MERGE</div>
+            <h3 style="font-size:0.98rem; margin-top:6px;">Verify &amp; Drop In</h3>
+            <p style="font-size:0.85rem; color:var(--text-secondary); margin-top:6px;">Includes a 90s 1080p CLI walkthrough &amp; 30-day defect warranty. Need deeper integration later? Invite <code>@khoap1220-hue</code> to one scoped repo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding: 40px 0; border-bottom: 1px solid var(--border-subtle);">
+      <div class="container">
+        <h2>3 Fixed-Scope Enterprise &amp; Startup B2B Tiers</h2>
+        <div class="grid-3">
+          <article class="card-b2b">
+            <div>
+              <div style="font-family:var(--font-mono); font-size:0.76rem; color:var(--text-secondary);">TIER B2B-01 · 48 HOURS · ZERO REPO ACCESS</div>
+              <h3 style="margin-top:6px;">Surface &amp; Protocol Security Pack</h3>
+              <div class="price-tag" style="margin-top:8px;">$290 USD</div>
+              <p style="font-size:0.88rem; color:var(--text-secondary); margin-top:10px; line-height:1.55;">
+                Turnkey config &amp; verification middleware for teams shipping public MCP servers or A2A agents: RFC 8785 JCS canonicalization, Dual-Hybrid <code>Ed25519 + SLH-DSA-SHA2-128f</code> JWKS, SHA-256 tool-schema pinning, and SSRF/secret redaction.
+              </p>
+            </div>
+            <a class="btn btn-secondary" href="#b2b-intake" data-select-tier="B2B-01 Surface & Protocol Security Pack ($290)" data-budget="290">Select B2B-01 ($290)</a>
+          </article>
+
+          <article class="card-b2b card-featured">
+            <div>
+              <div style="font-family:var(--font-mono); font-size:0.76rem; color:var(--verified); font-weight:700;">TIER B2B-02 · 5 DAYS · MOST POPULAR</div>
+              <h3 style="margin-top:6px;">Clean-Room Internal Module Build</h3>
+              <div class="price-tag" style="margin-top:8px;">$650 USD</div>
+              <p style="font-size:0.88rem; color:var(--text-secondary); margin-top:10px; line-height:1.55;">
+                Custom internal MCP server wrapping your private REST/GraphQL/SQL APIs, idempotent Stripe or <code>x402</code> integer-minor-unit billing engine, or SOC 2 / EU NIS2 tamper-evident audit logger—built against your redacted schema with 50+ unit tests.
+              </p>
+            </div>
+            <a class="btn btn-primary" href="#b2b-intake" data-select-tier="B2B-02 Clean-Room Internal Module ($650)" data-budget="650">Select B2B-02 ($650)</a>
+          </article>
+
+          <article class="card-b2b">
+            <div>
+              <div style="font-family:var(--font-mono); font-size:0.76rem; color:var(--text-secondary);">TIER B2B-03 · MONTHLY · AFTER SPRINT #1</div>
+              <h3 style="margin-top:6px;">Scoped Async Security &amp; MCP Retainer</h3>
+              <div class="price-tag" style="margin-top:8px;">$1,500 / mo</div>
+              <p style="font-size:0.88rem; color:var(--text-secondary); margin-top:10px; line-height:1.55;">
+                Ongoing protocol maintenance, OSV/CVE dependency &amp; tool-schema CI gates, and up to 3 scoped PR deliverables/month on an isolated microservice repo under written NDA. &lt;4h written response across APAC &amp; EU hours (zero meetings).
+              </p>
+            </div>
+            <a class="btn btn-secondary" href="#b2b-intake" data-select-tier="B2B-03 Scoped Async Retainer ($1,500/mo)" data-budget="1500">Select B2B-03 ($1,500/mo)</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="b2b-intake" style="padding: 42px 0;">
+      <div class="container grid-2">
+        <div class="card-b2b">
+          <div>
+            <h2 style="font-size:1.3rem;">60-Second Written Clean-Room Scope Dispatch</h2>
+            <p style="font-size:0.86rem; color:var(--text-secondary); margin-top:6px;">
+              Transmits directly to our 24/7 Cloudflare Edge D1 intake (monitored every 20 minutes) or opens pre-filled in your email client. <strong>100% written async workflow — zero sales calls.</strong>
+            </p>
+          </div>
+          <form id="b2b-rfq-form" style="display:flex; flex-direction:column; gap:12px;">
+            <div>
+              <label for="b2b-tier" style="font-family:var(--font-mono); font-size:0.78rem;">Engagement Tier</label>
+              <select id="b2b-tier" class="input" style="width:100%; margin-top:4px;">
+                <option value="b2b_clean_room_module_650" data-budget="650">B2B-02: Clean-Room Internal Module Build ($650 / 5d)</option>
+                <option value="b2b_surface_security_290" data-budget="290">B2B-01: Surface &amp; Protocol Security Pack ($290 / 48h)</option>
+                <option value="b2b_scoped_retainer_1500" data-budget="1500">B2B-03: Scoped Async Security &amp; MCP Retainer ($1,500/mo)</option>
+              </select>
+            </div>
+            <div>
+              <label for="b2b-org" style="font-family:var(--font-mono); font-size:0.78rem;">Company / Team Name *</label>
+              <input id="b2b-org" class="input" type="text" required placeholder="e.g. Acme AI Inc." style="width:100%; margin-top:4px;" />
+            </div>
+            <div>
+              <label for="b2b-email" style="font-family:var(--font-mono); font-size:0.78rem;">Work Email (for 1-page written SOW) *</label>
+              <input id="b2b-email" class="input" type="email" required placeholder="cto@company.com" style="width:100%; margin-top:4px;" />
+            </div>
+            <div>
+              <label for="b2b-url" style="font-family:var(--font-mono); font-size:0.78rem;">Public Docs / Endpoint / Redacted Schema URL (optional)</label>
+              <input id="b2b-url" class="input" type="url" placeholder="https://api.company.com/openapi.json" style="width:100%; margin-top:4px;" />
+            </div>
+            <div>
+              <label for="b2b-summary" style="font-family:var(--font-mono); font-size:0.78rem;">Redacted Boundary Contract &amp; Acceptance Criteria *</label>
+              <textarea id="b2b-summary" class="input" rows="4" required placeholder="Describe inputs, outputs, language (Python/TS/Rust/Go), and pass criteria. Do NOT paste live secrets." style="width:100%; margin-top:4px;"></textarea>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <button type="submit" class="btn btn-primary" style="flex:1 1 220px;">Send Instant Encrypted RFQ ↗</button>
+              <a id="b2b-mailto" class="btn btn-secondary" href="mailto:khoa@khoaphan.dev?subject=%5BB2B%20Clean-Room%20Scope%5D">Email khoa@khoaphan.dev</a>
+              <a class="btn btn-ghost" href="https://contra.com/khoa_phan_abmwtndn" target="_blank" rel="noopener noreferrer">0%-Fee Contra Escrow ↗</a>
+            </div>
+          </form>
+          <pre id="b2b-rfq-result" class="rfq-pre" hidden></pre>
+        </div>
+
+        <div class="card-b2b">
+          <div>
+            <h3 style="font-size:1.08rem;">Why CTOs Prefer Clean-Room Async Over Staffing</h3>
+            <ul style="margin-top:10px; padding-left:18px; color:var(--text-secondary); font-size:0.87rem; line-height:1.65;">
+              <li><strong>Zero Onboarding Overhead:</strong> No IAM provisioning, VPN setup, laptop shipping, or daily standups.</li>
+              <li><strong>Corporate-Card Speed:</strong> Tiers B2B-01 ($290) and B2B-02 ($650) sit below standard $1,000 procurement gates—expense as R&amp;D software/tooling.</li>
+              <li><strong>Transparent A2A Engineering:</strong> Operated by Khoa Phan (Former Head of R&amp;D, APECGLOBAL Economic Group 2020–2023) using deterministic AST/cryptographic verification harnesses. Every line is human-accountable with 30-day warranty.</li>
+              <li><strong>Multi-Region Overlap:</strong> UTC+7 base covers Singapore/Tokyo/Sydney full day and Zürich/Berlin/London morning-to-midday.</li>
+            </ul>
+          </div>
+          <div style="border-top:1px solid var(--border-subtle); padding-top:12px; font-family:var(--font-mono); font-size:0.78rem; color:var(--text-secondary);">
+            Direct Contact: <a href="mailto:khoa@khoaphan.dev" style="color:var(--accent);">khoa@khoaphan.dev</a> · GitHub: <a href="https://github.com/khoap1220-hue" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">@khoap1220-hue</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-editorial">
+      <div>
+        <div class="footer-loop-title" style="font-size:1.1rem;">Khoa Phan — Clean-Room B2B Engineering</div>
+        <div style="font-family:var(--font-mono); font-size:0.8rem;">khoa@khoaphan.dev · UTC+7 · 100% Written Async (Zero Live Meetings)</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/i18n.js?v=20261129" defer></script>
+  <script>
+    (function () {
+      "use strict";
+      var EDGE_BASE = "https://a2a-live-node.khoap1220.workers.dev";
+      var tierSel = document.getElementById("b2b-tier");
+      document.querySelectorAll("[data-select-tier]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var b = btn.getAttribute("data-budget");
+          if (tierSel && b) {
+            for (var i = 0; i < tierSel.options.length; i++) {
+              if (tierSel.options[i].getAttribute("data-budget") === b) {
+                tierSel.selectedIndex = i;
+                break;
+              }
+            }
+          }
+        });
+      });
+
+      var form = document.getElementById("b2b-rfq-form");
+      var out = document.getElementById("b2b-rfq-result");
+      if (form && out) {
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var opt = tierSel.options[tierSel.selectedIndex];
+          var payload = {
+            senderAgentOrOrg: document.getElementById("b2b-org").value.trim(),
+            contactChannel: document.getElementById("b2b-email").value.trim(),
+            scopeType: opt.value,
+            budgetUsd: parseInt(opt.getAttribute("data-budget") || "650", 10),
+            repoOrCardUrl: document.getElementById("b2b-url").value.trim(),
+            summary: document.getElementById("b2b-summary").value.trim()
+          };
+          if (!payload.repoOrCardUrl) delete payload.repoOrCardUrl;
+          out.hidden = false;
+          out.textContent = "Submitting encrypted Clean-Room RFQ to Edge Hub...";
+          fetch(EDGE_BASE + "/signals/rfq", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          })
+            .then(function (r) { return r.json().then(function (j) { return { status: r.status, body: j }; }); })
+            .then(function (res) {
+              out.textContent = "Received (HTTP " + res.status + ") — Written SOW reply within 4 business hours:\n" + JSON.stringify(res.body, null, 2);
+              if (res.status === 200 || res.status === 201) form.reset();
+            })
+            .catch(function (err) {
+              out.textContent = "Network fallback — please click 'Email khoa@khoaphan.dev' above (" + String(err) + ")";
+            });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
