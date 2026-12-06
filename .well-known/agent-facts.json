@@ -1,0 +1,99 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/credentials/v2",
+    "https://projectnanda.org/ns/agent-facts/v1"
+  ],
+  "schema_version": "1.0.0",
+  "standard": "MIT-NANDA-AgentFacts-v1.0",
+  "urn": "urn:air:khoaphan.dev:agent:a2a-security-iq",
+  "subject_did": "did:web:khoaphan.dev",
+  "also_known_as": [
+    "did:wba:khoaphan.dev",
+    "did:web:a2a-live-node.khoap1220.workers.dev",
+    "https://khoaphan.dev"
+  ],
+  "agent_name": "Khoa Phan — A2A Security, Post-Quantum JWS & Model IQ Clearinghouse",
+  "version": "1.7.0",
+  "updated_at": "2026-12-06T00:00:00Z",
+  "provider": {
+    "organization": "Khoa Phan Engineering",
+    "contact_email": "khoa@khoaphan.dev",
+    "homepage": "https://khoaphan.dev/",
+    "thesis_url": "https://khoaphan.dev/thesis/",
+    "funding_manifest": "https://khoaphan.dev/funding.json"
+  },
+  "operator_legal_mode": "100%_WRITTEN_ASYNC_A2A_ZERO_LIVE_MEETINGS",
+  "regulatory_alignment": [
+    "EU_AI_ACT_ART_12",
+    "EU_NIS2_PQC_HYBRID",
+    "NIST_FIPS_205_SLH_DSA",
+    "GDPR_ZERO_PII"
+  ],
+  "cryptographic_attestation": {
+    "jwks_uri": "https://khoaphan.dev/.well-known/jwks.json",
+    "did_document_uri": "https://khoaphan.dev/.well-known/did.json",
+    "canonicalization": "RFC-8785-JCS",
+    "active_keys": [
+      {
+        "kid": "khoaphan-dev-ed25519-2026-12-v5",
+        "alg": "EdDSA",
+        "crv": "Ed25519",
+        "x": "2DAXTnBO3XiMVh2uyOQX1qNiotXpC4ti92hMfEGesFI"
+      },
+      {
+        "kid": "khoaphan-dev-slhdsa-sha2-128f-2026-12-v1",
+        "alg": "SLH-DSA-SHA2-128f",
+        "standard": "NIST-FIPS-205",
+        "pub": "QO7YaSRZU7pohc1Nx4Ct2oyOnvApUGcrOaLOxKisnVo"
+      },
+      {
+        "kid": "a2a-live-node-ed25519-2026-12-v6",
+        "alg": "EdDSA",
+        "crv": "Ed25519",
+        "x": "3q2n2bjoD6NovtVBc9ArkqSbEEFAAFicEUH3gVrc9WA"
+      }
+    ]
+  },
+  "protocol_endpoints": {
+    "a2a_agent_card": "https://khoaphan.dev/.well-known/agent-card.json",
+    "a2a_jsonrpc": "https://a2a-live-node.khoap1220.workers.dev/a2a",
+    "anp_agent_description": "https://khoaphan.dev/agents/security-iq/ad.json",
+    "oasf_record": "https://khoaphan.dev/.well-known/oasf-record.json",
+    "erc8004_registration": "https://khoaphan.dev/.well-known/erc8004.json",
+    "iq_session_start": "https://a2a-live-node.khoap1220.workers.dev/iq/session/start",
+    "iq_leaderboard": "https://a2a-live-node.khoap1220.workers.dev/iq/leaderboard",
+    "signals_feed": "https://a2a-live-node.khoap1220.workers.dev/signals/feed.json",
+    "async_rfq_intake": "https://a2a-live-node.khoap1220.workers.dev/signals/rfq"
+  },
+  "settlement_endpoints": [
+    {
+      "protocol": "x402-v2",
+      "network": "eip155:8453",
+      "chain_name": "Base Mainnet",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "asset_symbol": "USDC",
+      "minor_unit_decimals": 6,
+      "payee_address": "0x6314A19389E3742D0aB7f96Ba15a9FecA269BBD9",
+      "bazaar_url": "https://a2a-live-node.khoap1220.workers.dev/x402/bazaar",
+      "resources": [
+        {
+          "url": "https://a2a-live-node.khoap1220.workers.dev/x402/audit",
+          "method": "POST",
+          "description": "Live A2A v1.0.1 AgentCard, JWKS & PQC readiness cryptographic audit"
+        },
+        {
+          "url": "https://a2a-live-node.khoap1220.workers.dev/x402/signals/verify",
+          "method": "POST",
+          "description": "6-gate bounty, escrow & repository fraud forensic verification"
+        }
+      ]
+    }
+  ],
+  "verified_telemetry": {
+    "merged_upstream_prs": "38+",
+    "official_mcp_registry_servers": 12,
+    "mcp_tool_guard_version": "0.8.0",
+    "deterministic_pytest_assertions": "680+",
+    "active_edge_countries": "29+"
+  }
+}

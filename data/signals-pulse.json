@@ -1,0 +1,302 @@
+{
+  "schema_version": "1.0.0",
+  "feed_kind": "khoaphan.dev/signals/public-pulse",
+  "zero_alpha_leak_enforced": true,
+  "private_holdback_window_hours": 24,
+  "generated_at_utc": "2026-12-06T10:11:08Z",
+  "total_signals_analyzed": 97,
+  "noise_and_traps_blocked_count": 90,
+  "noise_rejection_rate_pct": 92.78,
+  "active_private_strikes_held_back": 0,
+  "verdict_breakdown": {
+    "ACCEPTED_TIER_2_WATCH": 7,
+    "FILTERED_LOW_SCORE": 9,
+    "REJECTED_ALREADY_ASSIGNED": 22,
+    "REJECTED_EXPENSIFY_BLOCKED_LABEL:needs reproduction": 1,
+    "REJECTED_EXPENSIFY_BLOCKED_LABEL:overdue": 8,
+    "REJECTED_NO_TECH_STACK_MATCH": 18,
+    "REJECTED_SELF_OR_AIRLOCK_REPO": 2,
+    "REJECTED_SWARMED": 14,
+    "REJECTED_UNVERIFIED_LOW_STAR_USER_REPO": 16
+  },
+  "pain_clusters": [
+    {
+      "cluster_id": "PC-01",
+      "name": "Webhook & Lock Idempotency",
+      "signal_count": 2,
+      "real_signal_count": 2,
+      "promotion_ready": false,
+      "reusable_kit": "a2a-task-orchestrator-mcp + KIT-01",
+      "est_poc_minutes": 25
+    },
+    {
+      "cluster_id": "PC-02",
+      "name": "Line-Ending & Path/Symlink Guard",
+      "signal_count": 2,
+      "real_signal_count": 2,
+      "promotion_ready": false,
+      "reusable_kit": "mcp-tool-guard v0.8.0 + KIT-03",
+      "est_poc_minutes": 20
+    },
+    {
+      "cluster_id": "PC-03",
+      "name": "CLI/Shell Hook Injection",
+      "signal_count": 1,
+      "real_signal_count": 1,
+      "promotion_ready": false,
+      "reusable_kit": "mcp-tool-guard v0.8.0 + KIT-04",
+      "est_poc_minutes": 20
+    },
+    {
+      "cluster_id": "PC-04",
+      "name": "MCP Tool Poisoning & Schema Pinning",
+      "signal_count": 10,
+      "real_signal_count": 10,
+      "promotion_ready": true,
+      "reusable_kit": "mcp-tool-guard v0.8.0 + PACK-02",
+      "est_poc_minutes": 25
+    },
+    {
+      "cluster_id": "PC-05",
+      "name": "A2A AgentCard JWS & SSRF Guard",
+      "signal_count": 0,
+      "real_signal_count": 0,
+      "promotion_ready": false,
+      "reusable_kit": "mcp-tool-guard v0.8.0 + a2a-iq-mcp v2.0.0 + PACK-02",
+      "est_poc_minutes": 30
+    },
+    {
+      "cluster_id": "PC-06",
+      "name": "Post-Quantum Cryptography (SLH-DSA / NIS2)",
+      "signal_count": 7,
+      "real_signal_count": 7,
+      "promotion_ready": true,
+      "reusable_kit": "mcp-tool-guard v0.8.0 + PACK-02",
+      "est_poc_minutes": 35
+    },
+    {
+      "cluster_id": "PC-07",
+      "name": "x402 / Escrow Integer Minor-Unit Math",
+      "signal_count": 3,
+      "real_signal_count": 3,
+      "promotion_ready": true,
+      "reusable_kit": "a2a-x402-guard-mcp + mcp-tool-guard v0.8.0 + KIT-01",
+      "est_poc_minutes": 30
+    },
+    {
+      "cluster_id": "PC-08",
+      "name": "Async SDK & Stream Resilience",
+      "signal_count": 41,
+      "real_signal_count": 41,
+      "promotion_ready": true,
+      "reusable_kit": "a2a-task-orchestrator-mcp + a2a-iq-mcp v2.0.0 + KIT-01",
+      "est_poc_minutes": 25
+    },
+    {
+      "cluster_id": "PC-09",
+      "name": "Multi-Tenant Auth & RAG Isolation",
+      "signal_count": 1,
+      "real_signal_count": 1,
+      "promotion_ready": false,
+      "reusable_kit": "mcp-tool-guard v0.8.0 + KIT-03 + PACK-02",
+      "est_poc_minutes": 30
+    },
+    {
+      "cluster_id": "PC-10",
+      "name": "Quantum / Scientific Graph Optimization",
+      "signal_count": 1,
+      "real_signal_count": 1,
+      "promotion_ready": false,
+      "reusable_kit": "a2a-iq-mcp v2.0.0 + KIT-04",
+      "est_poc_minutes": 40
+    },
+    {
+      "cluster_id": "PC-11",
+      "name": "Rust / Go Systems Concurrency",
+      "signal_count": 1,
+      "real_signal_count": 1,
+      "promotion_ready": false,
+      "reusable_kit": "mcp-tool-guard v0.8.0 + a2a-task-orchestrator-mcp + KIT-04",
+      "est_poc_minutes": 35
+    },
+    {
+      "cluster_id": "PC-12",
+      "name": "Unverified Micro-Escrow / Scam Trap",
+      "signal_count": 39,
+      "real_signal_count": 0,
+      "promotion_ready": false,
+      "reusable_kit": "mcp-tool-guard v0.8.0 + KIT-04 (6-Gate Forensic Filter)",
+      "est_poc_minutes": 0
+    }
+  ],
+  "public_ecosystem_signals": [
+    {
+      "signal_id": "sig-3853b48acf42a53e",
+      "source": "global_funded_orgs",
+      "category": "OSS_ECOSYSTEM_SIGNAL",
+      "title": "`Stdio#connect` starts the server process before rejecting an invalid mode or modern protocol version",
+      "url": "https://github.com/modelcontextprotocol/ruby-sdk/issues/765",
+      "repo": "modelcontextprotocol/ruby-sdk",
+      "pain_cluster_id": "PC-08",
+      "pain_cluster_name": "Async SDK & Stream Resilience",
+      "created_utc": "2026-12-06T00:39:43Z",
+      "age_hours": 9.5
+    },
+    {
+      "signal_id": "sig-7efc1abde52b9d06",
+      "source": "global_funded_orgs",
+      "category": "OSS_ECOSYSTEM_SIGNAL",
+      "title": "`SubscriptionBus#publish` stops delivering when the exception reporter raises",
+      "url": "https://github.com/modelcontextprotocol/ruby-sdk/issues/767",
+      "repo": "modelcontextprotocol/ruby-sdk",
+      "pain_cluster_id": "PC-08",
+      "pain_cluster_name": "Async SDK & Stream Resilience",
+      "created_utc": "2026-12-06T00:40:04Z",
+      "age_hours": 9.5
+    },
+    {
+      "signal_id": "sig-c7f2d04e715a8ce7",
+      "source": "global_funded_orgs",
+      "category": "OSS_ECOSYSTEM_SIGNAL",
+      "title": "Tool results cannot return `null` structured content, and a missing one passes a null output schema",
+      "url": "https://github.com/modelcontextprotocol/ruby-sdk/issues/763",
+      "repo": "modelcontextprotocol/ruby-sdk",
+      "pain_cluster_id": "PC-08",
+      "pain_cluster_name": "Async SDK & Stream Resilience",
+      "created_utc": "2026-12-06T00:31:44Z",
+      "age_hours": 9.7
+    },
+    {
+      "signal_id": "sig-0bb50229e4facce9",
+      "source": "global_jobicy_gzip",
+      "category": "OSS_ECOSYSTEM_SIGNAL",
+      "title": "Instructure: Director, Decision Science",
+      "url": "https://jobicy.com/jobs/159063-director-decision-science",
+      "repo": "",
+      "pain_cluster_id": "PC-10",
+      "pain_cluster_name": "Quantum / Scientific Graph Optimization",
+      "created_utc": "2026-12-06T03:11:46+00:00",
+      "age_hours": 7.0
+    },
+    {
+      "signal_id": "sig-8492147b27b3a91f",
+      "source": "global_jobicy_gzip",
+      "category": "OSS_ECOSYSTEM_SIGNAL",
+      "title": "Workato: Senior Rust Developer",
+      "url": "https://jobicy.com/jobs/167581-senior-rust-developer-2",
+      "repo": "",
+      "pain_cluster_id": "PC-11",
+      "pain_cluster_name": "Rust / Go Systems Concurrency",
+      "created_utc": "2026-12-05T17:10:06+00:00",
+      "age_hours": 17.0
+    },
+    {
+      "signal_id": "sig-8627b573c5425e73",
+      "source": "mcp_official_registry",
+      "category": "MCP_REGISTRY_DISCOVERY",
+      "title": "[MCP Registry] ac.inference.sh/mcp — inference.sh",
+      "url": "https://api.inference.sh/mcp",
+      "repo": "",
+      "pain_cluster_id": "PC-04",
+      "pain_cluster_name": "MCP Tool Poisoning & Schema Pinning",
+      "created_utc": "2026-07-27T10:44:51.359634Z",
+      "age_hours": 3167.4
+    },
+    {
+      "signal_id": "sig-ca2bb6ab7556b26d",
+      "source": "mcp_official_registry",
+      "category": "MCP_REGISTRY_DISCOVERY",
+      "title": "[MCP Registry] ac.compare/air-conditioners — compare.ac: US air conditioner, heat pump and space heater prices",
+      "url": "https://compare.ac/ai-assistants",
+      "repo": "",
+      "pain_cluster_id": "PC-04",
+      "pain_cluster_name": "MCP Tool Poisoning & Schema Pinning",
+      "created_utc": "2026-11-26T09:35:04.346359Z",
+      "age_hours": 240.6
+    },
+    {
+      "signal_id": "sig-ed16b26842dd9534",
+      "source": "mcp_official_registry",
+      "category": "MCP_REGISTRY_DISCOVERY",
+      "title": "[MCP Registry] ac.inference.sh/mcp — inference.sh",
+      "url": "https://sh.inference.ac",
+      "repo": "",
+      "pain_cluster_id": "PC-04",
+      "pain_cluster_name": "MCP Tool Poisoning & Schema Pinning",
+      "created_utc": "2026-04-13T17:32:20.852269Z",
+      "age_hours": 5680.6
+    },
+    {
+      "signal_id": "sig-ce9c2d84930ce803",
+      "source": "mcp_official_registry",
+      "category": "MCP_REGISTRY_DISCOVERY",
+      "title": "[MCP Registry] ac.mizan/registry — Mizan",
+      "url": "https://mizan.ac/capabilities",
+      "repo": "",
+      "pain_cluster_id": "PC-04",
+      "pain_cluster_name": "MCP Tool Poisoning & Schema Pinning",
+      "created_utc": "2026-11-05T23:35:33.188176Z",
+      "age_hours": 730.6
+    },
+    {
+      "signal_id": "sig-41053f71c142a7fd",
+      "source": "mcp_official_registry",
+      "category": "MCP_REGISTRY_DISCOVERY",
+      "title": "[MCP Registry] ac.snag/snag — ac.snag/snag",
+      "url": "https://mcp.snag.ac/mcp",
+      "repo": "",
+      "pain_cluster_id": "PC-04",
+      "pain_cluster_name": "MCP Tool Poisoning & Schema Pinning",
+      "created_utc": "2026-09-09T10:35:53.194664Z",
+      "age_hours": 2111.6
+    },
+    {
+      "signal_id": "sig-e11529bdd930b4cf",
+      "source": "mcp_official_registry",
+      "category": "MCP_REGISTRY_DISCOVERY",
+      "title": "[MCP Registry] ac.tandem/docs-mcp — ac.tandem/docs-mcp",
+      "url": "https://tandem.ac/mcp",
+      "repo": "",
+      "pain_cluster_id": "PC-04",
+      "pain_cluster_name": "MCP Tool Poisoning & Schema Pinning",
+      "created_utc": "2026-04-02T11:22:40.005172Z",
+      "age_hours": 5950.8
+    },
+    {
+      "signal_id": "sig-543999066a9176d7",
+      "source": "mcp_official_registry",
+      "category": "MCP_REGISTRY_DISCOVERY",
+      "title": "[MCP Registry] ac.tandem/docs-mcp — ac.tandem/docs-mcp",
+      "url": "https://tandem.ac/docs-mcp",
+      "repo": "",
+      "pain_cluster_id": "PC-04",
+      "pain_cluster_name": "MCP Tool Poisoning & Schema Pinning",
+      "created_utc": "2026-04-02T11:40:41.429277Z",
+      "age_hours": 5950.5
+    },
+    {
+      "signal_id": "sig-e82c0bd4e2dd5bd1",
+      "source": "mcp_official_registry",
+      "category": "MCP_REGISTRY_DISCOVERY",
+      "title": "[MCP Registry] academy.apexai/apex-ai-academy — Apex AI Academy",
+      "url": "https://apexai.academy/developers/",
+      "repo": "",
+      "pain_cluster_id": "PC-04",
+      "pain_cluster_name": "MCP Tool Poisoning & Schema Pinning",
+      "created_utc": "2026-10-16T03:32:46.025467Z",
+      "age_hours": 1230.6
+    },
+    {
+      "signal_id": "sig-e95db6f43968eb13",
+      "source": "mcp_official_registry",
+      "category": "MCP_REGISTRY_DISCOVERY",
+      "title": "[MCP Registry] academy.ase/periodic-system — Agentic Engineering Periodic System",
+      "url": "https://ase.academy/agentic-engineering/periodic-system/",
+      "repo": "",
+      "pain_cluster_id": "PC-04",
+      "pain_cluster_name": "MCP Tool Poisoning & Schema Pinning",
+      "created_utc": "2026-10-22T20:23:57.545065Z",
+      "age_hours": 1069.8
+    }
+  ]
+}

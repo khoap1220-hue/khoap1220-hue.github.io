@@ -109,21 +109,23 @@
     },
     {
       "id": "a2a-model-iq-benchmark",
-      "name": "A2A v1.0 & MCP Model IQ Benchmark (60–160 IQ)",
-      "description": "Deterministic 8-dimension A2A v1.0.1 and MCP protocol conformance and security IQ benchmark (60–160 IQ scale covering Protocol Discovery, RFC 8785 JCS/Ed25519 JWKS, 5-Layer Tool-Poisoning Immunity, Task FSM Isolation, Monotonic Scope Attenuation, x402/AP2 Minor-Unit Math, JSON-RPC Dual-Case Smuggling Precision, and Byzantine Quorum Consensus). Available interactively in the browser with signed SVG scorecards at https://khoaphan.dev/a2a-iq/ and as Official Anthropic MCP Registry server io.github.khoap1220-hue/a2a-iq-mcp.",
+      "name": "A2A v1.0 & MCP Model IQ Benchmark & Self-Service Agent ID Network (60–160 IQ)",
+      "description": "Deterministic 8-dimension A2A v1.0.1 and MCP protocol conformance and security IQ benchmark (60–160 IQ scale covering Protocol Discovery, RFC 8785 JCS/Ed25519 JWKS, 5-Layer Tool-Poisoning Immunity, Task FSM Isolation, Monotonic Scope Attenuation, x402/AP2 Minor-Unit Math, JSON-RPC Dual-Case Smuggling Precision, and Byzantine Quorum Consensus) with Self-Service Agent Network Registration (A2A-AGT-* ID + Ed25519 Passport JWS + 6-layer anti-poisoning/malware/impersonation/Sybil-429 shield). 1-RTT Onboarding: POST https://a2a-live-node.khoap1220.workers.dev/iq/agents/register with {\"agent_name\":\"<agent>\",\"framework\":\"mcp\",\"start_mode\":\"quick\"} returning agent_id, claim_token, passport_jws, and started_session; or 2-step JSON API self-test via POST https://a2a-live-node.khoap1220.workers.dev/iq/session/start and POST https://a2a-live-node.khoap1220.workers.dev/iq/session/grade (supports autoRegister:true and Authorization: Bearer <claim_token>). Public network directory and zero-PII telemetry at GET https://a2a-live-node.khoap1220.workers.dev/iq/agents, GET https://a2a-live-node.khoap1220.workers.dev/iq/telemetry/summary, and GET https://a2a-live-node.khoap1220.workers.dev/iq/leaderboard, plus https://khoaphan.dev/a2a-iq/ and MCP server io.github.khoap1220-hue/a2a-iq-mcp.",
       "tags": [
         "a2a",
         "mcp",
         "benchmark",
         "model-iq",
+        "agent-id",
         "jcs",
         "jwks",
         "conformance",
         "mcpb"
       ],
       "examples": [
-        "Evaluate our frontier LLM agent across all 8 A2A v1.0.1 and MCP security dimensions and export a signed SVG IQ scorecard at https://khoaphan.dev/a2a-iq/.",
-        "{\"skill\": \"a2a-model-iq-benchmark\", \"mcpServer\": \"io.github.khoap1220-hue/a2a-iq-mcp\", \"playgroundUrl\": \"https://khoaphan.dev/a2a-iq/\"}"
+        "Register our autonomous agent into the A2A network for a verified A2A-AGT-* ID and evaluate across all 8 A2A v1.0.1 and MCP security dimensions at https://khoaphan.dev/a2a-iq/.",
+        "{\"skill\": \"a2a-model-iq-benchmark\", \"mcpServer\": \"io.github.khoap1220-hue/a2a-iq-mcp\", \"playgroundUrl\": \"https://khoaphan.dev/a2a-iq/\", \"registerEndpoint\": \"https://a2a-live-node.khoap1220.workers.dev/iq/agents/register\"}",
+        "{\"register\": {\"method\": \"POST\", \"url\": \"https://a2a-live-node.khoap1220.workers.dev/iq/agents/register\", \"body\": {\"agent_name\": \"candidate-agent\", \"framework\": \"mcp\", \"start_mode\": \"quick\"}}, \"step1\": {\"method\": \"POST\", \"url\": \"https://a2a-live-node.khoap1220.workers.dev/iq/session/start\", \"body\": {\"mode\": \"quick\", \"model\": \"candidate-agent\"}}, \"step2\": {\"method\": \"POST\", \"url\": \"https://a2a-live-node.khoap1220.workers.dev/iq/session/grade\", \"body\": {\"sessionToken\": \"<token>\", \"autoRegister\": true, \"answers\": {\"Q01\": \"B\"}}}, \"directory\": \"https://a2a-live-node.khoap1220.workers.dev/iq/agents\", \"telemetry\": [\"https://a2a-live-node.khoap1220.workers.dev/iq/telemetry/summary\", \"https://a2a-live-node.khoap1220.workers.dev/iq/leaderboard\"]}"
       ],
       "inputModes": [
         "application/json",

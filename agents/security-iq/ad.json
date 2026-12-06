@@ -1,0 +1,77 @@
+{
+  "@context": {
+    "@vocab": "https://schema.org/",
+    "did": "https://w3id.org/did#",
+    "ad": "https://agent-network-protocol.com/ad#"
+  },
+  "@type": "ad:AgentDescription",
+  "@id": "https://khoaphan.dev/agents/security-iq/ad.json",
+  "url": "https://khoaphan.dev/agents/security-iq/ad.json",
+  "protocolType": "ANP",
+  "protocolVersion": "1.2.0",
+  "did": "did:wba:khoaphan.dev",
+  "alsoKnownAs": [
+    "did:web:khoaphan.dev",
+    "did:web:a2a-live-node.khoap1220.workers.dev"
+  ],
+  "name": "Khoa Phan — Post-Quantum A2A v1.0.1, MCP Security & Model IQ Clearinghouse",
+  "description": "100% written asynchronous A2A engineering operation and federated clearinghouse (zero live meetings). Provides dual-hybrid Ed25519 + NIST FIPS 205 SLH-DSA-SHA2-128f AgentCard verification, 8-dimension blind Model IQ benchmarking (60-160 IQ), monotonic capability/mandate attenuation, and Base Mainnet x402 USDC forensic APIs.",
+  "version": "1.7.0",
+  "created": "2026-12-06T00:00:00Z",
+  "owner": {
+    "@type": "Organization",
+    "name": "Khoa Phan Engineering",
+    "@id": "https://khoaphan.dev"
+  },
+  "ad:securityDefinitions": {
+    "didwba_sc": {
+      "scheme": "didwba",
+      "in": "header",
+      "name": "Authorization"
+    },
+    "scoped_bearer": {
+      "scheme": "bearer",
+      "bearerFormat": "JWT",
+      "in": "header",
+      "name": "Authorization"
+    }
+  },
+  "ad:security": "didwba_sc",
+  "ad:Infomations": [
+    {
+      "@type": "ad:Information",
+      "type": "AgentCard",
+      "description": "Canonical dual-hybrid signed Linux Foundation A2A v1.0.1 AgentCard (Ed25519 + NIST FIPS 205 SLH-DSA-SHA2-128f).",
+      "url": "https://khoaphan.dev/.well-known/agent-card.json"
+    },
+    {
+      "@type": "ad:Information",
+      "type": "ArchitectureThesis",
+      "description": "Next-Generation A2A Architecture Thesis & Public Goods / Clearinghouse Roadmap.",
+      "url": "https://khoaphan.dev/thesis/"
+    }
+  ],
+  "ad:interfaces": [
+    {
+      "@type": "ad:StructuredInterface",
+      "protocol": "A2A",
+      "version": "1.0.1",
+      "url": "https://khoaphan.dev/.well-known/agent-card.json",
+      "description": "A2A v1.0.1 AgentCard discovery manifest with RFC 8785 JCS + hybrid PQC JWS signatures."
+    },
+    {
+      "@type": "ad:StructuredInterface",
+      "protocol": "JSON-RPC 2.0",
+      "version": "1.0.1",
+      "url": "https://a2a-live-node.khoap1220.workers.dev/a2a",
+      "description": "Live stateless Cloudflare Edge A2A v1.0.1 JSON-RPC 2.0 endpoint (SendMessage, GetTask, CancelTask)."
+    },
+    {
+      "@type": "ad:StructuredInterface",
+      "protocol": "x402",
+      "version": "2.0",
+      "url": "https://a2a-live-node.khoap1220.workers.dev/x402/audit",
+      "description": "Payee-bound Base Mainnet (eip155:8453) USDC x402 security audit & forensic verification endpoint."
+    }
+  ]
+}

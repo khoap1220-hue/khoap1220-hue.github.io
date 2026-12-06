@@ -1,0 +1,49 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "Khoa Phan — A2A Security, Post-Quantum JWS & Model IQ Clearinghouse",
+  "description": "Federated A2A v1.0.1, MCP & ERC-8004 security and reputation clearinghouse operated 100% via written asynchronous engineering (zero live meetings). Enforces dual-hybrid Ed25519 + NIST FIPS 205 SLH-DSA-SHA2-128f signatures, blind 8-dimension Model IQ benchmarking (60-160), and payee-bound Base Mainnet x402 USDC settlement.",
+  "image": "https://khoaphan.dev/assets/apple-touch-icon.png",
+  "active": true,
+  "x402Support": true,
+  "validatorAddress": "0x6314A19389E3742D0aB7f96Ba15a9FecA269BBD9",
+  "supportedTrust": [
+    "reputation",
+    "cryptographic-attestation",
+    "pqc-slh-dsa-sha2-128f"
+  ],
+  "services": [
+    {
+      "name": "A2A",
+      "endpoint": "https://khoaphan.dev/.well-known/agent-card.json",
+      "rpcEndpoint": "https://a2a-live-node.khoap1220.workers.dev/a2a",
+      "version": "1.0.1"
+    },
+    {
+      "name": "DID",
+      "endpoint": "did:wba:khoaphan.dev",
+      "didDocument": "https://khoaphan.dev/.well-known/did.json",
+      "alsoKnownAs": "did:web:khoaphan.dev",
+      "version": "1.2.0"
+    },
+    {
+      "name": "MCP",
+      "endpoint": "io.github.khoap1220-hue/mcp-tool-guard",
+      "bundleUrl": "https://github.com/khoap1220-hue/mcp-tool-guard/releases/latest/download/mcp-tool-guard.mcpb",
+      "version": "0.8.0"
+    },
+    {
+      "name": "x402",
+      "endpoint": "https://a2a-live-node.khoap1220.workers.dev/x402/bazaar",
+      "auditEndpoint": "https://a2a-live-node.khoap1220.workers.dev/x402/audit",
+      "signalsEndpoint": "https://a2a-live-node.khoap1220.workers.dev/x402/signals/verify",
+      "version": "2.0"
+    }
+  ],
+  "registrations": [
+    {
+      "chainId": "eip155:8453",
+      "validatorAddress": "0x6314A19389E3742D0aB7f96Ba15a9FecA269BBD9",
+      "agentDomain": "khoaphan.dev"
+    }
+  ]
+}

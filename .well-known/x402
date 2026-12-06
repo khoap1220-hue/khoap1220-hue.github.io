@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "x402Version": 2,
+  "provider": "Khoa Phan Engineering (khoaphan.dev)",
+  "network": "eip155:8453",
+  "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+  "payTo": "0x6314A19389E3742D0aB7f96Ba15a9FecA269BBD9",
+  "bazaarUrl": "https://a2a-live-node.khoap1220.workers.dev/x402/bazaar",
+  "resources": [
+    "https://a2a-live-node.khoap1220.workers.dev/x402/audit",
+    "https://a2a-live-node.khoap1220.workers.dev/x402/signals/verify"
+  ],
+  "endpoints": [
+    {
+      "resource": "https://a2a-live-node.khoap1220.workers.dev/x402/audit",
+      "method": "POST",
+      "network": "eip155:8453",
+      "payTo": "0x6314A19389E3742D0aB7f96Ba15a9FecA269BBD9",
+      "description": "Live A2A v1.0.1 AgentCard, RFC 8785 JCS, Ed25519 + NIST FIPS 205 SLH-DSA-SHA2-128f & PQC readiness security audit"
+    },
+    {
+      "resource": "https://a2a-live-node.khoap1220.workers.dev/x402/signals/verify",
+      "method": "POST",
+      "network": "eip155:8453",
+      "payTo": "0x6314A19389E3742D0aB7f96Ba15a9FecA269BBD9",
+      "description": "6-Gate global bounty, micro-escrow & repository fraud forensic verification"
+    }
+  ]
+}

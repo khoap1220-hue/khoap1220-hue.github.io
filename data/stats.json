@@ -1,8 +1,43 @@
 {
-  "generated_at": "2026-12-04T16:39:44Z",
+  "generated_at": "2026-12-06T03:00:07Z",
   "user": "khoap1220-hue",
-  "merged_count": 33,
+  "merged_count": 38,
   "merged_prs": [
+    {
+      "repo": "Sagargupta16/awesome-mcp-servers",
+      "number": 748,
+      "title": "Add a2a-iq-mcp to Testing & QA",
+      "merged_at": "2026-12-05T20:44:04Z",
+      "url": "https://github.com/Sagargupta16/awesome-mcp-servers/pull/748"
+    },
+    {
+      "repo": "hybroai/hybro",
+      "number": 315,
+      "title": "fix(execution): redact stored and live provider credentials",
+      "merged_at": "2026-12-05T10:09:09Z",
+      "url": "https://github.com/hybroai/hybro/pull/315"
+    },
+    {
+      "repo": "TensorBlock/awesome-mcp-servers",
+      "number": 8082,
+      "title": "Add mcp-tool-guard to Security",
+      "merged_at": "2026-12-05T09:23:47Z",
+      "url": "https://github.com/TensorBlock/awesome-mcp-servers/pull/8082"
+    },
+    {
+      "repo": "ai-boost/awesome-a2a",
+      "number": 314,
+      "title": "✨ Add a2a-live-node and a2a-iq-mcp",
+      "merged_at": "2026-12-05T08:51:52Z",
+      "url": "https://github.com/ai-boost/awesome-a2a/pull/314"
+    },
+    {
+      "repo": "datalayer/fasta2a",
+      "number": 71,
+      "title": "fix: update [project.urls] in pyproject.toml to datalayer/fasta2a",
+      "merged_at": "2026-12-05T02:09:42Z",
+      "url": "https://github.com/datalayer/fasta2a/pull/71"
+    },
     {
       "repo": "hybroai/a2a-adapter",
       "number": 115,
@@ -248,10 +283,10 @@
     }
   },
   "contributions": {
-    "total": 8890,
-    "active_days": 50,
-    "start": "2025-11-30",
-    "end": "2026-12-04",
+    "total": 9912,
+    "active_days": 52,
+    "start": "2025-12-07",
+    "end": "2026-12-06",
     "source": "github-public-calendar",
     "days": {
       "2026-02-23": 3,
@@ -265,14 +300,14 @@
       "2026-10-17": 50,
       "2026-10-25": 124,
       "2026-10-26": 405,
-      "2026-10-27": 141,
-      "2026-10-28": 90,
-      "2026-10-29": 179,
-      "2026-10-30": 62,
+      "2026-10-27": 140,
+      "2026-10-28": 88,
+      "2026-10-29": 173,
+      "2026-10-30": 61,
       "2026-10-31": 128,
-      "2026-11-01": 270,
-      "2026-11-02": 66,
-      "2026-11-03": 32,
+      "2026-11-01": 268,
+      "2026-11-02": 55,
+      "2026-11-03": 31,
       "2026-11-04": 63,
       "2026-11-05": 142,
       "2026-11-06": 13,
@@ -303,7 +338,9 @@
       "2026-12-01": 74,
       "2026-12-02": 69,
       "2026-12-03": 64,
-      "2026-12-04": 548
+      "2026-12-04": 568,
+      "2026-12-05": 725,
+      "2026-12-06": 301
     }
   }
 }

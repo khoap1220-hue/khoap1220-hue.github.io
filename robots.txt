@@ -5,4 +5,6 @@ Sitemap: https://khoaphan.dev/sitemap.xml
 # AI Discovery (Summary): https://khoaphan.dev/llms.txt
 # AI Discovery (Full A2A v1.0.1 & MCP Wiki Corpus): https://khoaphan.dev/llms-full.txt
 # A2A Protocol Encyclopedia: https://khoaphan.dev/a2a-wiki/
+# Next-Gen A2A Architecture Thesis: https://khoaphan.dev/thesis/
 # A2A Agent Card: https://khoaphan.dev/.well-known/agent-card.json
+# W3C/ANP DID Document: https://khoaphan.dev/.well-known/did.json

@@ -32,7 +32,7 @@ SELF_OWNERS = {"khoap1220-hue", "phankhoa95"}
 # Onboarding/contributor-list repos are not engineering work.
 EXCLUDED_REPOS = {"firstcontributions/first-contributions"}
 TEXT_SUFFIXES = {".html", ".js", ".xml", ".md", ".webmanifest", ".txt"}
-SKIP_DIRS = {"tools", "data", ".github"}
+SKIP_DIRS = {"tools", "data", ".github", ".well-known"}
 # Values baked into the site before the first automated sync.
 BOOTSTRAP = {"merged_count": 17, "contributions_total": 4043, "active_days": 39}
 API = "https://api.github.com"
@@ -179,6 +179,7 @@ def rewrite_baked_values(prev: dict, stats: dict) -> list[str]:
             ),
             rf"\g<1>{new_m}\g<2>",
         ))
+        rules.append((re.compile(rf"(?<!\d){old_m}(?=件以上のOSSマージ実績)"), str(new_m)))
     if old_c != new_c:
         rules.append((re.compile(rf"(?<![\d,]){re.escape(f'{old_c:,}')}(?![\d,])"), f"{new_c:,}"))
     if old_d != new_d:

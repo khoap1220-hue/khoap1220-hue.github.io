@@ -43,7 +43,7 @@
       "headline": "A2A vs MCP (2026): Complete Architecture Comparison, .mcpb v0.3 Bundles & Bidirectional Bridging",
       "description": "Architectural reference comparing Agent2Agent (A2A v1.0.1) horizontal task delegation against Model Context Protocol (MCP) vertical tool execution, Manifest v0.3 .mcpb desktop bundles, and monotonic A2A <-> MCP bridging.",
       "datePublished": "2026-12-04",
-      "dateModified": "2026-12-04",
+      "dateModified": "2026-12-05",
       "url": "https://khoaphan.dev/a2a-wiki/a2a-vs-mcp-bridge/",
       "image": "https://khoaphan.dev/og-image.png",
       "proficiencyLevel": "Expert",
@@ -556,6 +556,88 @@ def attenuate_child_grant(
         expires_at=requested_exp,
     )</code></pre>
         </div>
+
+        <h2 id="ecosystem-field-survey" data-vi="4. Khảo sát Thực địa 2026: Khung Mã nguồn Mở A2A, Bộ chuyển đổi Đa Tiến trình &amp; Máy chủ MCP Đa Nhân">4. Production Open-Source A2A Frameworks, Adapters &amp; Multi-Kernel MCP Runtimes (2026 Field Survey)</h2>
+        <p data-vi-html="Trong triển khai thực tế năm 2026, các đội ngũ hạ tầng AI hiếm khi tự viết lại tầng giao vận từ con số không. Bốn ngăn xếp mã nguồn mở dưới đây giải quyết trọn vẹn bài toán bọc CLI/RPC agent vào A2A, vận hành broker bất đồng bộ ASGI đi kèm Jupyter kernel MCP có trạng thái, và kiểm định tuân thủ tự động trên CI:">In production 2026 deployments, infrastructure teams compose battle-tested open-source A2A adapters, ASGI task brokers, and stateful MCP runtimes rather than rebuilding wire transports from scratch. Below is an architectural field breakdown of four complementary open-source stacks shaping horizontal A2A delegation and vertical MCP execution:</p>
+
+        <div class="wiki-table-wrap" role="region" aria-label="Production open-source A2A frameworks and multi-kernel MCP runtimes" tabindex="0">
+          <table class="wiki-table">
+            <thead>
+              <tr>
+                <th>Open-Source Stack</th>
+                <th>Protocol Plane &amp; Role</th>
+                <th>Runtime &amp; Isolation Architecture</th>
+                <th>Verified Wire &amp; Security Boundaries</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="https://github.com/hybroai/a2a-adapter" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:600; text-decoration:underline; text-underline-offset:3px;"><code>hybroai/a2a-adapter</code> ↗</a><br /><span style="font-size:0.78rem; color:var(--text-muted);">Hybro AI</span></td>
+                <td>Multi-runtime CLI &amp; RPC agent-to-A2A adapter harness</td>
+                <td>Wraps heterogeneous coding &amp; autonomous runtimes (<code>Claude Code</code>, <code>Codex</code>, <code>OpenClaw</code>, <code>OmpRpcProcess</code>) as standardized A2A endpoints via <code>stdio</code>/RPC subprocesses</td>
+                <td>Subprocess lifecycle isolation + strict option-terminator (<code>'--'</code>) argument boundary hardening (<code>#113</code>, <code>#115</code>) preventing flag injection into child binaries</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/datalayer/fasta2a" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:600; text-decoration:underline; text-underline-offset:3px;"><code>datalayer/fasta2a</code> ↗</a> &amp; <a href="https://github.com/datalayer/jupyter-mcp-server" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:600; text-decoration:underline; text-underline-offset:3px;"><code>datalayer/jupyter-mcp-server</code> ↗</a><br /><span style="font-size:0.78rem; color:var(--text-muted);">Datalayer</span></td>
+                <td>ASGI/Starlette A2A server + stateful multi-agent Jupyter RTC/kernel MCP runtime</td>
+                <td>Decouples HTTP/JSON-RPC ingress from async background execution via a typed <code>Storage</code> + <code>Broker</code> + <code>Worker</code> triangle paired with live Jupyter RTC notebooks &amp; kernels</td>
+                <td>Deterministic <code>JSON-RPC 2.0</code> error envelopes over raw <code>500</code> crashes (<code>fasta2a#69</code>), structured worker exception observability in <code>Worker._handle_task_operation</code> (<code>#70</code>), and multi-agent kernel state boundaries</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/a2aproject/A2A" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:600; text-decoration:underline; text-underline-offset:3px;"><code>a2aproject/A2A</code> ↗</a><br /><span style="font-size:0.78rem; color:var(--text-muted);">Linux Foundation / Official SDKs</span></td>
+                <td>Canonical <code>a2a.proto</code> v1.0.1 IDL &amp; reference SDKs</td>
+                <td>Normative ProtoJSON wire bindings (<code>SendMessage</code>, <code>SendStreamingMessage</code>, 8-state <code>TaskState</code> FSM) across Python, TypeScript, Go, Rust, and Java</td>
+                <td><code>supportedInterfaces[]</code> discovery, detached <code>RFC 8785</code> JCS + <code>EdDSA</code> JWS card signatures (§8.4.2), and commit-pinned OSV lockfile advisories</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/khoap1220-hue/a2a-registry-bridge-mcp" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:600; text-decoration:underline; text-underline-offset:3px;"><code>a2a-registry-bridge-mcp</code> ↗</a> &amp; <a href="https://github.com/khoap1220-hue/a2a-iq-mcp" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:600; text-decoration:underline; text-underline-offset:3px;"><code>a2a-iq-mcp v2.0.0</code> ↗</a><br /><span style="font-size:0.78rem; color:var(--text-muted);">Khoa Phan (MIT)</span></td>
+                <td>Bidirectional <code>A2A &harr; MCP</code> schema bridge &amp; CI conformance gate</td>
+                <td>Zero-dependency Python <code>stdio</code> <code>.mcpb</code> v0.3 servers + composite GitHub Action (<code>uses: khoap1220-hue/a2a-iq-mcp@v2</code>) scoring 8 protocol &amp; security dimensions</td>
+                <td><code>S4-REJECT-005</code> dual-case smuggling guard, pure-Python <code>Ed25519</code> JCS card signing, monotonic <code>A2A-06</code> scope attenuation, and CI regression gating</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="wiki-term-grid" style="margin:18px 0 22px;">
+          <div class="wiki-term-card">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;">
+              <strong style="font-family:var(--font-display); font-size:0.96rem; color:var(--text-primary);">Hybro AI · <code>a2a-adapter</code></strong>
+              <span class="tag tag-verified">CLI + RPC Harness</span>
+            </div>
+            <p style="font-size:0.84rem; color:var(--text-secondary); line-height:1.55; margin:0;" data-vi="Thiết kế điểm nhấn của hybroai/a2a-adapter là tách biệt hoàn toàn giao thức mạng A2A khỏi các CLI/RPC agent cục bộ (Claude Code, Codex, OpenClaw, OmpRpcProcess) qua tiến trình con stdio, kết hợp chốt chặn '--' (#113, #115) bảo vệ biên đối số dòng lệnh.">Separates network-facing A2A task lifecycle management from local CLI and RPC coding runtimes (<code>Claude Code</code>, <code>Codex</code>, <code>OpenClaw</code>, <code>OmpRpcProcess</code>) via clean subprocess supervision and option-terminator (<code>'--'</code>) argument boundary guards (<a href="https://github.com/hybroai/a2a-adapter" target="_blank" rel="noopener noreferrer" style="color:var(--accent); text-decoration:underline; text-underline-offset:3px;">GitHub ↗</a>).</p>
+          </div>
+          <div class="wiki-term-card">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;">
+              <strong style="font-family:var(--font-display); font-size:0.96rem; color:var(--text-primary);">Datalayer · <code>fasta2a</code> &amp; Jupyter MCP</strong>
+              <span class="tag tag-verified">ASGI + RTC Kernel</span>
+            </div>
+            <p style="font-size:0.84rem; color:var(--text-secondary); line-height:1.55; margin:0;" data-vi="Datalayer kết hợp máy chủ ASGI/Starlette fasta2a (JSON-RPC 2.0 chuẩn hóa #69, giám sát ngoại lệ worker #70) với jupyter-mcp-server cho phép nhiều tác tử cộng tác thời gian thực (RTC) trên notebook và Python kernel có trạng thái.">Pairs lightweight Starlette/ASGI A2A task brokering (<a href="https://github.com/datalayer/fasta2a" target="_blank" rel="noopener noreferrer" style="color:var(--accent); text-decoration:underline; text-underline-offset:3px;"><code>fasta2a</code> ↗</a>, hardened across <code>JSON-RPC 2.0</code> ingress <code>#69</code> and worker observability <code>#70</code>) with stateful multi-agent Jupyter RTC &amp; kernel execution via <a href="https://github.com/datalayer/jupyter-mcp-server" target="_blank" rel="noopener noreferrer" style="color:var(--accent); text-decoration:underline; text-underline-offset:3px;"><code>jupyter-mcp-server</code> ↗</a>.</p>
+          </div>
+          <div class="wiki-term-card">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;">
+              <strong style="font-family:var(--font-display); font-size:0.96rem; color:var(--text-primary);">A2A Spec + CI Conformance Gate</strong>
+              <span class="tag tag-accent">CI Action v2.0</span>
+            </div>
+            <p style="font-size:0.84rem; color:var(--text-secondary); line-height:1.55; margin:0;" data-vi="Kết hợp chuẩn gốc a2aproject/A2A với a2a-registry-bridge-mcp và GitHub Action khoap1220-hue/a2a-iq-mcp@v2 để tự động chấm điểm 8 chiều bảo mật A2A v1.0.1 + MCP ngay trên từng Pull Request.">Complements <a href="https://github.com/a2aproject/A2A" target="_blank" rel="noopener noreferrer" style="color:var(--accent); text-decoration:underline; text-underline-offset:3px;"><code>a2aproject/A2A</code> ↗</a> with <a href="https://github.com/khoap1220-hue/a2a-registry-bridge-mcp" target="_blank" rel="noopener noreferrer" style="color:var(--accent); text-decoration:underline; text-underline-offset:3px;"><code>a2a-registry-bridge-mcp</code> ↗</a> and automated PR verification via <a href="https://github.com/khoap1220-hue/a2a-iq-mcp" target="_blank" rel="noopener noreferrer" style="color:var(--accent); text-decoration:underline; text-underline-offset:3px;"><code>khoap1220-hue/a2a-iq-mcp@v2</code> ↗</a> across <code>agent-card.json</code> and MCP schemas.</p>
+          </div>
+        </div>
+
+        <div class="code-block">
+          <div class="code-block-head"><span>yaml // .github/workflows/a2a-conformance.yml (CI Gate for A2A Adapters &amp; ASGI Servers)</span><button type="button" class="code-copy-btn" data-copy-code data-vi="Chép mã">Copy</button></div>
+          <pre><code>name: A2A v1.0.1 &amp; MCP Conformance Gate
+on: [pull_request]
+jobs:
+  verify-a2a-surface:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Score AgentCard JWS, S4-REJECT-005 &amp; MCP Tool Boundaries
+        uses: khoap1220-hue/a2a-iq-mcp@v2
+        with:
+          agent-card-path: ".well-known/agent-card.json"
+          min-iq-score: "135"</code></pre>
+        </div>
       </article>
 
       
@@ -676,7 +758,7 @@ def attenuate_child_grant(
       </div>
       <div class="spotlight-preview" aria-label="Engineering proof summary">
         <div class="code-line"><span>A2A AGENT CARD</span><strong style="color:var(--verified);">v1.1.0 · VERIFIED_EDDSA</strong></div>
-        <div class="code-line"><span>UPSTREAM TRACK</span><strong>33+ Merged Pull Requests</strong></div>
+        <div class="code-line"><span>UPSTREAM TRACK</span><strong>38+ Merged Pull Requests</strong></div>
         <div class="code-line"><span>SECURITY SUITE</span><strong>mcp-tool-guard v0.7.0 (0 Deps)</strong></div>
         <div class="code-line"><span>WRITTEN SLA</span><strong style="color:var(--accent);">&lt; 2–4h Initial Async Reply</strong></div>
       </div>
@@ -719,7 +801,7 @@ def attenuate_child_grant(
 # A2A vs MCP (2026): Complete Architecture Comparison, .mcpb v0.3 Bundles & Bidirectional Bridging
 
 Canonical URL: https://khoaphan.dev/a2a-wiki/a2a-vs-mcp-bridge/
-Author: Khoa Phan (https://khoaphan.dev) | Updated: 2026-12-04
+Author: Khoa Phan (https://khoaphan.dev) | Updated: 2026-12-05
 
 ## 1. Orthogonal Protocol Layers: Horizontal Delegation (A2A) vs Vertical Execution (MCP)
 
@@ -842,6 +924,19 @@ def attenuate_child_grant(parent: AttenuatedGrant, requested_tools: set[str], re
         expires_at=requested_exp,
     )
 ```
+
+## 4. Production Open-Source A2A Frameworks, Adapters & Multi-Kernel MCP Runtimes (2026 Field Survey)
+
+Reference URL: https://khoaphan.dev/a2a-wiki/a2a-vs-mcp-bridge/#ecosystem-field-survey
+
+Production teams combine specialized open-source A2A adapters, ASGI task brokers, and stateful MCP runtimes across the horizontal delegation and vertical tool-execution planes:
+
+| Open-Source Stack | Repository | Architectural Role | Key Isolation & Wire Hardening |
+| :--- | :--- | :--- | :--- |
+| **`hybroai/a2a-adapter`** (Hybro AI) | https://github.com/hybroai/a2a-adapter | Multi-runtime CLI & RPC agent-to-A2A adapter harness (`Claude Code`, `Codex`, `OpenClaw`, `OmpRpcProcess`) | `stdio`/RPC subprocess isolation + option-terminator (`'--'`) argument boundary hardening (`#113`, `#115`) |
+| **`datalayer/fasta2a`** & **`datalayer/jupyter-mcp-server`** (Datalayer) | https://github.com/datalayer/fasta2a · https://github.com/datalayer/jupyter-mcp-server | ASGI/Starlette A2A server + async `Storage`/`Broker`/`Worker` engine paired with stateful multi-agent Jupyter RTC/kernel MCP execution | Strict `JSON-RPC 2.0` error boundaries (`fasta2a#69`), `Worker._handle_task_operation` exception observability (`#70`), and shared-kernel RTC isolation |
+| **`a2aproject/A2A`** & Official SDKs | https://github.com/a2aproject/A2A | Canonical `a2a.proto` v1.0.1 wire specification & Python/TS/Go/Rust/Java SDKs | `supportedInterfaces[]`, ProtoJSON `TaskState` FSM, and detached RFC 8785 JCS + `EdDSA` JWS `AgentCardSignature` |
+| **`a2a-registry-bridge-mcp`** & **`a2a-iq-mcp v2.0.0`** | https://github.com/khoap1220-hue/a2a-registry-bridge-mcp · https://github.com/khoap1220-hue/a2a-iq-mcp | Bidirectional `A2A <-> MCP` schema converter, Ed25519 card signer & `uses: khoap1220-hue/a2a-iq-mcp@v2` CI conformance gate | `S4-REJECT-005` ProtoJSON dual-case smuggling guard, monotonic `A2A-06` attenuation, and 8-dimension CI scoring (`IQ 60-160`) |
 
   </script>
   <script src="https://cdn.counter.dev/script.js" data-id="3b1708c7-4d79-4e25-ae15-eb63a3c45224" data-utcoffset="7" defer></script>

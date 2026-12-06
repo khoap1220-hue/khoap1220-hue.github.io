@@ -1,0 +1,139 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/did/v1",
+    "https://w3id.org/security/suites/jws-2020/v1"
+  ],
+  "id": "did:web:khoaphan.dev",
+  "alsoKnownAs": [
+    "did:wba:khoaphan.dev",
+    "did:web:a2a-live-node.khoap1220.workers.dev",
+    "https://khoaphan.dev"
+  ],
+  "verificationMethod": [
+    {
+      "id": "did:web:khoaphan.dev#khoaphan-dev-ed25519-2026-12-v5",
+      "type": "JsonWebKey2020",
+      "controller": "did:web:khoaphan.dev",
+      "publicKeyJwk": {
+        "kty": "OKP",
+        "crv": "Ed25519",
+        "use": "sig",
+        "alg": "EdDSA",
+        "kid": "khoaphan-dev-ed25519-2026-12-v5",
+        "x": "2DAXTnBO3XiMVh2uyOQX1qNiotXpC4ti92hMfEGesFI"
+      }
+    },
+    {
+      "id": "did:web:khoaphan.dev#khoaphan-dev-slhdsa-sha2-128f-2026-12-v1",
+      "type": "JsonWebKey2020",
+      "controller": "did:web:khoaphan.dev",
+      "publicKeyJwk": {
+        "kty": "AKP",
+        "use": "sig",
+        "alg": "SLH-DSA-SHA2-128f",
+        "kid": "khoaphan-dev-slhdsa-sha2-128f-2026-12-v1",
+        "pub": "QO7YaSRZU7pohc1Nx4Ct2oyOnvApUGcrOaLOxKisnVo"
+      }
+    },
+    {
+      "id": "did:web:khoaphan.dev#a2a-live-node-ed25519-2026-12-v6",
+      "type": "JsonWebKey2020",
+      "controller": "did:web:khoaphan.dev",
+      "publicKeyJwk": {
+        "kty": "OKP",
+        "crv": "Ed25519",
+        "use": "sig",
+        "alg": "EdDSA",
+        "kid": "a2a-live-node-ed25519-2026-12-v6",
+        "x": "3q2n2bjoD6NovtVBc9ArkqSbEEFAAFicEUH3gVrc9WA"
+      }
+    },
+    {
+      "id": "did:web:khoaphan.dev#a2a-live-node-ed25519-2026-12-v7",
+      "type": "JsonWebKey2020",
+      "controller": "did:web:khoaphan.dev",
+      "publicKeyJwk": {
+        "kty": "OKP",
+        "crv": "Ed25519",
+        "kid": "a2a-live-node-ed25519-2026-12-v7",
+        "use": "sig",
+        "alg": "EdDSA",
+        "x": "04pstz4vNdl3pP8C5qfvu7qNbNKC21iuIABZ9aYYJGo"
+      }
+    },
+    {
+      "id": "did:web:khoaphan.dev#a2a-live-node-ed25519-2026-12-v8",
+      "type": "JsonWebKey2020",
+      "controller": "did:web:khoaphan.dev",
+      "publicKeyJwk": {
+        "kty": "OKP",
+        "crv": "Ed25519",
+        "kid": "a2a-live-node-ed25519-2026-12-v8",
+        "use": "sig",
+        "alg": "EdDSA",
+        "x": "sb5P5gy_HU0XDtjfq94pxH4CXD36BLzVT8f08AgW-cM"
+      }
+    }
+  ],
+  "authentication": [
+    "did:web:khoaphan.dev#khoaphan-dev-ed25519-2026-12-v5",
+    "did:web:khoaphan.dev#khoaphan-dev-slhdsa-sha2-128f-2026-12-v1",
+    "did:web:khoaphan.dev#a2a-live-node-ed25519-2026-12-v6"
+  ],
+  "assertionMethod": [
+    "did:web:khoaphan.dev#khoaphan-dev-ed25519-2026-12-v5",
+    "did:web:khoaphan.dev#khoaphan-dev-slhdsa-sha2-128f-2026-12-v1",
+    "did:web:khoaphan.dev#a2a-live-node-ed25519-2026-12-v6",
+    "did:web:khoaphan.dev#a2a-live-node-ed25519-2026-12-v7",
+    "did:web:khoaphan.dev#a2a-live-node-ed25519-2026-12-v8"
+  ],
+  "capabilityInvocation": [
+    "did:web:khoaphan.dev#khoaphan-dev-ed25519-2026-12-v5",
+    "did:web:khoaphan.dev#khoaphan-dev-slhdsa-sha2-128f-2026-12-v1",
+    "did:web:khoaphan.dev#a2a-live-node-ed25519-2026-12-v6",
+    "did:web:khoaphan.dev#a2a-live-node-ed25519-2026-12-v7",
+    "did:web:khoaphan.dev#a2a-live-node-ed25519-2026-12-v8"
+  ],
+  "service": [
+    {
+      "id": "did:web:khoaphan.dev#a2a-card",
+      "type": "A2AAgentCard",
+      "serviceEndpoint": "https://khoaphan.dev/.well-known/agent-card.json"
+    },
+    {
+      "id": "did:web:khoaphan.dev#a2a-jsonrpc",
+      "type": "A2AJsonRpcEndpoint",
+      "serviceEndpoint": "https://a2a-live-node.khoap1220.workers.dev/a2a"
+    },
+    {
+      "id": "did:web:khoaphan.dev#anp-ad",
+      "type": "AgentDescription",
+      "serviceEndpoint": "https://khoaphan.dev/agents/security-iq/ad.json"
+    },
+    {
+      "id": "did:web:khoaphan.dev#nanda-facts",
+      "type": "NANDAAgentFacts",
+      "serviceEndpoint": "https://khoaphan.dev/.well-known/agent-facts.json"
+    },
+    {
+      "id": "did:web:khoaphan.dev#agntcy-oasf",
+      "type": "AGNTCYOASFRecord",
+      "serviceEndpoint": "https://khoaphan.dev/.well-known/oasf-record.json"
+    },
+    {
+      "id": "did:web:khoaphan.dev#erc8004",
+      "type": "ERC8004Registration",
+      "serviceEndpoint": "https://khoaphan.dev/.well-known/erc8004.json"
+    },
+    {
+      "id": "did:web:khoaphan.dev#a2a-federation",
+      "type": "A2AFederationDirectory",
+      "serviceEndpoint": "https://a2a-live-node.khoap1220.workers.dev/iq/agents"
+    },
+    {
+      "id": "did:web:khoaphan.dev#x402-bazaar",
+      "type": "X402PaymentBazaar",
+      "serviceEndpoint": "https://a2a-live-node.khoap1220.workers.dev/x402/bazaar"
+    }
+  ]
+}
