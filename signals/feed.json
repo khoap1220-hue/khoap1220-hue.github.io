@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "a2a-signal-feed/v1.0",
+  "nodeVersion": "1.7.1",
+  "generatedAt": "2026-12-06T12:44:00Z",
+  "provider": {
+    "name": "Khoa Phan Engineering",
+    "agentCardUrl": "https://khoaphan.dev/.well-known/agent-card.json",
+    "rpcUrl": "https://a2a-live-node.khoap1220.workers.dev/a2a",
+    "pqcPosture": "QUANTUM_SAFE_HYBRID_ED25519_SLH_DSA_SHA2_128F"
+  },
+  "liveCapabilities": [
+    "a2a-v1.0-jsonrpc",
+    "push-notifications-ssrf-guarded",
+    "mcp-tool-guard-v0.8.0-fips205",
+    "a2a-iq-benchmark-8d",
+    "x402-base-usdc-audit",
+    "x402-signal-forensics-verify",
+    "async-rfq-intake-24x7",
+    "a2a-federation-v1",
+    "erc8004-validation-oracle",
+    "x402scan-openapi-discovery",
+    "did-web-wba-oasf"
+  ],
+  "ecosystemPulse": {
+    "iqSessionsGraded": 4,
+    "edgeTotalRequests": 1162,
+    "activeCountries": 35,
+    "inboundRfqSignalsCount": 3,
+    "buyerIntentRepeatSpikes": 8
+  },
+  "openServiceLanes": [
+    {
+      "laneId": "starter-audit-webhook-slice",
+      "title": "Pay-on-Green-PR-Pass Starter Audit / Webhook SSRF & JCS Slice",
+      "fixedPriceUsd": 150,
+      "billingModel": "pay_on_green_pr_pass",
+      "turnaroundHours": 24,
+      "scopeType": "webhook-remediation",
+      "deliverables": [
+        "SSRF Public-HTTPS webhook guard + CVE-2026-90790/90819 remediation PR",
+        "RFC 8785 JCS + S4-REJECT-005 strict JSON-RPC validation test suite"
+      ],
+      "rfqEndpoint": "https://a2a-live-node.khoap1220.workers.dev/signals/rfq",
+      "communicationMode": "100% written async (GitHub Specs/PRs & Email — zero live meetings)"
+    },
+    {
+      "laneId": "full-72h-a2a-mcp-pqc-audit",
+      "title": "Full 72h A2A v1.0 / MCP / Post-Quantum FIPS-205 Security Audit",
+      "fixedPriceUsd": 450,
+      "billingModel": "fixed_scope_milestone",
+      "turnaroundHours": 72,
+      "scopeType": "security-audit",
+      "deliverables": [
+        "End-to-end A2A v1.0.1 AgentCard Ed25519 + NIST FIPS-205 SLH-DSA-SHA2-128f hybrid attestation",
+        "5-layer MCP tool-poisoning lockfile + multi-hop scope attenuation & x402 replay WAL hardening"
+      ],
+      "rfqEndpoint": "https://a2a-live-node.khoap1220.workers.dev/signals/rfq",
+      "communicationMode": "100% written async (GitHub Specs/PRs & Email — zero live meetings)"
+    },
+    {
+      "laneId": "utc7-whitelabel-sprint",
+      "title": "UTC+7 White-Label A2A / MCP / SecOps Engineering Sprint",
+      "fixedPriceUsd": 900,
+      "billingModel": "fixed_sprint_async",
+      "turnaroundHours": 48,
+      "timezone": "UTC+7",
+      "scopeType": "partnership",
+      "deliverables": [
+        "Clean-room Python / TypeScript / Cloudflare Edge A2A & MCP implementation",
+        "Deterministic pytest / Vitest regression coverage + zero-PII telemetry"
+      ],
+      "rfqEndpoint": "https://a2a-live-node.khoap1220.workers.dev/signals/rfq",
+      "communicationMode": "100% written async (GitHub Specs/PRs & Email — zero live meetings)"
+    }
+  ],
+  "signature": {
+    "alg": "EdDSA",
+    "kid": "a2a-live-node-ephemeral-dev",
+    "jcsSha256": "71b74b57a4e82cfb92cd274a9694f6bb2a880f214606622e8944eb5c96950c09",
+    "value": "PXEZA_SMSzIgxepgCV42CoICUBoUQ_iUVP7VRXa_4nHp5xinOst8u052G_aEA_FuneHtkFYIyMnQNX4ky5XtBg"
+  }
+}
