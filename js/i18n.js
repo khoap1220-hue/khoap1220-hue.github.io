@@ -186,15 +186,15 @@
       hero_h1_html:
         "Building on <em>distributed systems</em>, <em>cryptography</em>, and <em>custom MCP</em> — verified in public code.",
       hero_lead:
-        "Former Head of R&D at APECGLOBAL (2020–2023), now independent systems & A2A architect — backed by 40+ merged upstream pull requests (incl. SakanaAI/ShinkaEvolve#249, datalayer/fasta2a#69/#70, hybroai/a2a-adapter#113/#115, ai-boost/awesome-a2a#310, decover-tech/kosha#611, Lelu-ai/lelu#185 & #160, solana-foundation#760), flagship mcp-tool-guard v0.8.0, a2a-iq-mcp, 12 Official Anthropic MCP Registry servers, and 6 MIT guardkits.",
+        "Former Head of R&D at APECGLOBAL Economic Group (2020–2023), now independent systems & A2A architect — backed by 42+ merged upstream pull requests (incl. SakanaAI/ShinkaEvolve#249, hybroai/hybro#321 & #315 + hybroai/a2a-adapter#113 & #115 [4/4 in HybroAI], Softeria/ms-365-mcp-server#878 & #868, datalayer/fasta2a#69..#71, solana-foundation#760), flagship mcp-tool-guard v0.8.0, a2a-iq-mcp, 12 Official Anthropic MCP Registry servers, and 6 MIT guardkits.",
       cta_proof: "Inspect Verified Proof",
       cta_writing: "Read Engineering Notes",
       cta_arcade: "3D Arcade",
       cta_copy_cv: "Printable CV / PDF",
       portrait_role: "Systems & AI Architect",
-      portrait_prev: "Former Head of R&D at APECGLOBAL (2020–2023)",
+      portrait_prev: "Former Head of R&D at APECGLOBAL Economic Group (2020–2023)",
       portrait_loc: "Vietnam (UTC+7 • Global Remote)",
-      m1_val: "40+ Merged",
+      m1_val: "42+ Merged",
       m1_lbl: "Upstream Pull Requests",
       m2_val: "12 Official",
       m2_lbl: "MCP Registry Servers",
@@ -248,9 +248,9 @@
       f_ts: "TypeScript & Node",
       f_open: "Open In Review",
       sec_kits_kicker: "02 // OPEN-SOURCE PACKAGES, OFFICIAL REGISTRIES & GUARDKITS",
-      sec_kits_h2: "Flagship A2A/MCP Security, 8 Registry Servers & 6 MIT Guardkits",
+      sec_kits_h2: "Flagship A2A/MCP Security, 12 Registry Servers & 6 MIT Guardkits",
       sec_kits_desc:
-        "Zero-dependency security tooling featured in awesome-a2a (716+ ⭐), 8 active Official Anthropic MCP Registry & Glama servers (.mcpb hub at /a2a-iq/), 3 public Apify Store Auditors, and 6 MIT-licensed repositories (4 GPG-signed core guardkits).",
+        "Zero-dependency security tooling featured in awesome-a2a (716+ ⭐), 12 active Official Anthropic MCP Registry & Glama servers (.mcpb hub at /a2a-iq/), 3 public Apify Store Auditors, and 6 MIT-licensed repositories (4 GPG-signed core guardkits).",
       sec_prod_kicker: "03 // PROPRIETARY PLATFORMS & INTERACTIVE CRAFT",
       sec_prod_h2: "Custom MCP Suites, Agent CLIs & 3D Web",
       sec_prod_desc:
@@ -292,7 +292,7 @@
       btn_open_gh: "GitHub ↗",
       toast_copied: "Copied to clipboard",
       links_title: "Khoa Phan — All Platforms & Proof",
-      links_sub: "Polyglot Systems, Web3 & Custom MCP Architect • 38+ Merged PRs & 6 MIT GuardKits",
+      links_sub: "Polyglot Systems, Web3 & Custom MCP Architect • 42+ Merged PRs & 6 MIT GuardKits",
       brand_kicker: "PRESS & VISUAL IDENTITY SYSTEM",
       brand_h1: "Official Brand Kit & Multi-Platform Banners",
       brand_desc:
@@ -324,15 +324,15 @@
       hero_h1_html:
         "Xây dựng <em>hệ thống phân tán</em>, <em>mật mã học</em> và <em>Custom MCP</em> — kiểm chứng trên mã nguồn mở.",
       hero_lead:
-        "Cựu Trưởng Phòng R&D tại APECGLOBAL (2020–2023), hiện là kiến trúc sư hệ thống & A2A độc lập — với 40+ PR đã merge tại các dự án quốc tế (gồm SakanaAI/ShinkaEvolve#249, datalayer/fasta2a#69/#70, hybroai/a2a-adapter#113/#115, ai-boost/awesome-a2a#310, decover-tech/kosha#611, Lelu-ai/lelu#185 & #160, solana-foundation#760), gói chủ lực mcp-tool-guard v0.8.0, a2a-iq-mcp, 12 máy chủ trên Official Anthropic MCP Registry và 6 kho MIT.",
+        "Cựu Trưởng Phòng R&D tại Tập đoàn Kinh tế APECGLOBAL (2020–2023), hiện là kiến trúc sư hệ thống & A2A độc lập — với 42+ PR đã merge tại các dự án quốc tế (gồm SakanaAI/ShinkaEvolve#249, hybroai/hybro#321 & #315 + hybroai/a2a-adapter#113 & #115 [4/4 tại HybroAI], Softeria/ms-365-mcp-server#878 & #868, datalayer/fasta2a#69..#71, solana-foundation#760), gói chủ lực mcp-tool-guard v0.8.0, a2a-iq-mcp, 12 máy chủ trên Official Anthropic MCP Registry và 6 kho MIT.",
       cta_proof: "Xem Bằng chứng Thực chiến",
       cta_writing: "Đọc Bài Kỹ thuật",
       cta_arcade: "Game 3D",
       cta_copy_cv: "Xem CV / Tải PDF",
       portrait_role: "Kiến trúc sư Hệ thống",
-      portrait_prev: "Cựu Trưởng Phòng R&D tại APECGLOBAL (2020–2023)",
+      portrait_prev: "Cựu Trưởng Phòng R&D tại Tập đoàn Kinh tế APECGLOBAL (2020–2023)",
       portrait_loc: "Việt Nam (UTC+7 • Làm việc Toàn cầu)",
-      m1_val: "40+ Merged",
+      m1_val: "42+ Merged",
       m1_lbl: "PR Đã Merge Quốc tế",
       m2_val: "12 Official",
       m2_lbl: "Máy chủ MCP Registry",
@@ -386,9 +386,9 @@
       f_ts: "TypeScript & Node",
       f_open: "Đang chờ Review",
       sec_kits_kicker: "02 // GÓI MÃ NGUỒN MỞ, REGISTRY CHÍNH THỨC & GUARDKITS",
-      sec_kits_h2: "Bảo mật A2A/MCP Chủ lực, 8 Registry Server & 6 Kho MIT",
+      sec_kits_h2: "Bảo mật A2A/MCP Chủ lực, 12 Registry Server & 6 Kho MIT",
       sec_kits_desc:
-        "Bộ bảo mật 0 phụ thuộc được vinh danh trên awesome-a2a (716+ ⭐), 8 máy chủ Official Anthropic MCP Registry & Glama (cổng .mcpb tại /a2a-iq/), 3 Apify Store Auditors và 6 kho mã nguồn mở MIT (4 guardkits ký số GPG).",
+        "Bộ bảo mật 0 phụ thuộc được vinh danh trên awesome-a2a (716+ ⭐), 12 máy chủ Official Anthropic MCP Registry & Glama (cổng .mcpb tại /a2a-iq/), 3 Apify Store Auditors và 6 kho mã nguồn mở MIT (4 guardkits ký số GPG).",
       sec_prod_kicker: "03 // NỀN TẢNG VẬN HÀNH & TRẢI NGHIỆM TƯƠNG TÁC",
       sec_prod_h2: "Bộ Custom MCP, Agent CLI & 3D Web",
       sec_prod_desc:
@@ -430,7 +430,7 @@
       btn_open_gh: "GitHub ↗",
       toast_copied: "Đã sao chép vào bộ nhớ tạm",
       links_title: "Khoa Phan — Hệ sinh thái Liên kết Chính thức",
-      links_sub: "Kiến trúc sư Hệ thống, Web3 & Custom MCP • 38+ PR Merged & 6 Kho MIT",
+      links_sub: "Kiến trúc sư Hệ thống, Web3 & Custom MCP • 42+ PR Merged & 6 Kho MIT",
       brand_kicker: "HỆ THỐNG NHẬN DIỆN & BỘ BÁO CHÍ",
       brand_h1: "Brand Kit Chính thức & Banner Đa Nền tảng",
       brand_desc:
@@ -452,16 +452,16 @@
 
   const ATS_RESUME_TEXT = `KHOA PHAN (Phan Dang Khoa)
 Polyglot Systems, Web3 & Custom MCP Architect (Rust • Go • TypeScript • Python)
-Website: https://khoaphan.dev | Email: khoa@khoaphan.dev | GitHub: https://github.com/khoap1220-hue
-Location: Vietnam (UTC+7 • Global Remote)
+Website: https://khoaphan.dev | Policy: https://khoaphan.dev/policy/ | Email: khoa@khoaphan.dev | GitHub: https://github.com/khoap1220-hue
+Location: Vietnam (UTC+7 • Global Remote • 100% Written Async A2A)
 
 VERIFIED OPEN-SOURCE & PRODUCTION HIGHLIGHTS:
-- 38+ live merged upstream PRs across datalayer/fasta2a#69 & #70 (JSON-RPC 2.0 & worker exception hardening merged by Founder @echarles), hybroai/a2a-adapter#113 (CLI '--' option-terminator injection guard merged by Founder @kevinlu310), ai-boost/awesome-a2a#310 (716+ stars, security listing merged by @ai-boost), openaudr/audr#118, Softeria/ms-365-mcp-server#868, SendDock/senddock-python#1, getrunbase/runbase#145, Lelu-ai/lelu#185 & #160, decover-tech/kosha#611, Miracle656/veil#1350, wraith-protocol/contracts#285, wraith-protocol/www#231, zkpayroll/zk-payroll-dashboard#977, Externalize-Labs/externalize#39, anza-xyz/cargo-build-sbf#116, solana-foundation/program-examples#760, Altacon-Labs/RevMarket#42,#56,#57, sorotrail/SoroBeacon#680, tldr-pages/tldr#24925 (64k+ stars), Wayfare-labs/wayfare#860, ritik4ever/stellar-stream#1436, Farm-credit/stellar-app-os#1797..1799, ritik4ever/stellar-goal-vault#1377..1379, and MMM-pay/payflow-docs#107.
+- 42+ live portfolio-verified merged upstream PRs (46 total merged external PRs) across SakanaAI/ShinkaEvolve#249 (AST candidate evaluation guard merged by Co-Founder @RobertTLange), hybroai/hybro#321 & #315 + hybroai/a2a-adapter#113 & #115 (4/4 merged in HybroAI by Founder @kevinlu310), Softeria/ms-365-mcp-server#878 & #868, datalayer/fasta2a#69, #70 & #71 (merged by Founder @echarles), ai-boost/awesome-a2a#310 & #314 (716+ stars), openaudr/audr#118, SendDock/senddock-python#1, getrunbase/runbase#145, Lelu-ai/lelu#185 & #160, decover-tech/kosha#611, Miracle656/veil#1350, wraith-protocol/contracts#285, wraith-protocol/www#231, zkpayroll/zk-payroll-dashboard#977, Externalize-Labs/externalize#39, anza-xyz/cargo-build-sbf#116, solana-foundation/program-examples#760, Altacon-Labs/RevMarket#42,#56,#57, sorotrail/SoroBeacon#680, tldr-pages/tldr#24925 (64k+ stars), Wayfare-labs/wayfare#860, ritik4ever/stellar-stream#1436, Farm-credit/stellar-app-os#1797..1799, ritik4ever/stellar-goal-vault#1377..1379, and MMM-pay/payflow-docs#107.
 - Boundary-test credit on BasedHardware/omi#23591 (8k+ stars — JPY multi-currency Stripe plan changes); active open PR in review at aibtcdev/x402-api#150.
-- Author of mcp-tool-guard v0.6.0 & a2a-card-guard (featured in awesome-a2a 716+ stars, 0 runtime deps, 11-CVE A2A SDK scanner, RFC 8785 JCS/Ed25519 JWKS verifier, SARIF v2.1.0 GitHub Action), 7 Official Anthropic MCP Registry servers (mcp-tool-guard, caido-mcp, anythingllm-mcp, blender-mcp-suite, shopnex-mcp, wakatime-mcp, trefle-mcp), 3 Public Apify Store Auditors, and 6 MIT-licensed repositories (4 GPG-signed core guardkits).
+- Author of mcp-tool-guard v0.8.0 & a2a-card-guard (featured in awesome-a2a 716+ stars, 0 runtime deps, NIST FIPS 205 SLH-DSA-SHA2-128f PQC JWS, 11-CVE A2A SDK scanner, RFC 8785 JCS/Ed25519 JWKS verifier, SARIF v2.1.0 GitHub Action), a2a-iq-mcp, 12 Official Anthropic MCP Registry servers, 3 Public Apify Store Auditors, and 6 MIT-licensed repositories (4 GPG-signed core guardkits).
 - Architect of stateful Agent-Native Python CLIs (--json + Undo/Redo) and interactive 60-FPS WebGL 3D browser applications (https://khoaphan.dev/arcade/).
 - Former Head of R&D — APECGLOBAL Economic Group (2020 – 2023 • Ho Chi Minh City, Vietnam).
-- Independent CS Research: Self-Directed Engineering: Distributed Systems, Cryptography & Systems Programming (38+ Merged PRs)
+- Independent CS Research: Self-Directed Engineering: Distributed Systems, Cryptography & Systems Programming (42+ Merged PRs)
 - Printable CV & PDF: https://khoaphan.dev/resume/`;
 
   const CMDK_GROUP_VI = {
@@ -487,7 +487,8 @@ VERIFIED OPEN-SOURCE & PRODUCTION HIGHLIGHTS:
     { group: "Articles", title: "Zero-Zombie MCP Servers & Sub-210ms TCP Recovery", viTitle: "Zero-Zombie MCP Servers & Tự phục hồi TCP RST dưới 210ms", kw: "bài viết mcp windows job object socket tiến trình", sub: "10 MIN • MCP", url: "writing/zero-zombie-mcp-servers/" },
     { group: "Articles", title: "Stopping 20x Concurrent Payment Webhook Storms with WAL Locks", viTitle: "Chặn Bão 20x Webhook Thanh toán Đồng thời bằng Khóa In-Flight & WAL", kw: "bài viết thanh toán fintech webhook idempotency wal", sub: "9 MIN • FINTECH", url: "writing/idempotent-webhook-wal/" },
     { group: "Articles", title: "RFC 4506 Binary Stellar XDR Verification & Cross-Chunk SSE DLP", viTitle: "Xác thực Mật mã Stellar XDR (RFC 4506) & Chống Rò rỉ Bí mật SSE", kw: "bài viết mật mã học bảo mật xdr sse dlp jpy", sub: "11 MIN • CRYPTO", url: "writing/soroban-xdr-and-sse-dlp/" },
-    { group: "Pages", title: "A2A IQ Playground & 1-Click .mcpb Hub (8 Servers • IQ 60–160)", viTitle: "Phòng Thử nghiệm A2A Model IQ (60–160) & Cổng Tải .mcpb (8 Server)", kw: "a2a iq benchmark mcpb claude desktop cursor jcs jwks ed25519 radar", sub: "/a2a-iq/", url: "a2a-iq/" },
+    { group: "Pages", title: "A2A IQ Playground & 1-Click .mcpb Hub (12 Servers • IQ 60–160)", viTitle: "Phòng Thử nghiệm A2A Model IQ (60–160) & Cổng Tải .mcpb (12 Server)", kw: "a2a iq benchmark mcpb claude desktop cursor jcs jwks ed25519 radar", sub: "/a2a-iq/", url: "a2a-iq/" },
+    { group: "Pages", title: "Working Charter — 100% Written A2A Engineering Policy", viTitle: "Quy chế Hợp tác A2A 100% Văn bản (/policy)", kw: "policy charter a2a written async kyc nda", sub: "/policy/", url: "policy/" },
     { group: "Pages", title: "Index — Flagship Engineering Hub", viTitle: "Trang chủ — Trung tâm Bằng chứng & Kiến trúc", kw: "trang chủ home index bằng chứng", sub: "/", url: "" },
     { group: "Pages", title: "Resume / CV — Printable Senior Engineer Sheet & PDF", viTitle: "Hồ sơ CV — Bản in A4 & Tải PDF Kỹ sư Senior", kw: "hồ sơ cv resume tuyển dụng pdf a4", sub: "/resume/", url: "resume/" },
     { group: "Pages", title: "Now — Current Focus & Availability", viTitle: "Hiện tại (/now) — Trọng tâm & Lịch nhận dự án", kw: "hiện tại đang làm gì trạng thái lịch", sub: "/now/", url: "now/" },
@@ -502,8 +503,9 @@ VERIFIED OPEN-SOURCE & PRODUCTION HIGHLIGHTS:
     { group: "Instant Toolkits", title: "PACK-02: n8n SMB Automation Pack ($29 — Gumroad)", viTitle: "PACK-02: Bộ Luồng Tự động hóa n8n SMB ($29 — Gumroad)", kw: "gumroad pack-02 n8n smb automation crm", sub: "$29 • GUMROAD", url: "https://khoapster1.gumroad.com/l/n8n-smb-automation-pack", ext: true },
     { group: "Instant Toolkits", title: "KIT-03: EAA / WCAG 2.2 Auditor API ($19 — Gumroad)", viTitle: "KIT-03: API Kiểm toán EAA / WCAG 2.2 Docker ($19 — Gumroad)", kw: "gumroad kit-03 eaa wcag docker fastapi accessibility", sub: "$19 • GUMROAD", url: "https://khoapster1.gumroad.com/l/eaa-wcag-auditor-api", ext: true },
     { group: "Merged Upstream PRs", title: "datalayer/fasta2a #69 & #70 (JSON-RPC 2.0 & Worker Hardening, @echarles)", viTitle: "datalayer/fasta2a #69 & #70 (JSON-RPC 2.0 & Worker Hardening — Đã Merge)", kw: "merged bằng chứng datalayer fasta2a a2a jsonrpc python echarles", sub: "2× MERGED", url: "https://github.com/datalayer/fasta2a/pull/69", ext: true },
-    { group: "Merged Upstream PRs", title: "hybroai/a2a-adapter #113 & ai-boost/awesome-a2a #310 (716+ ⭐)", viTitle: "hybroai/a2a-adapter #113 & ai-boost/awesome-a2a #310 (716+ ⭐ — Đã Merge)", kw: "merged bằng chứng hybroai a2a adapter cli awesome-a2a security", sub: "2× MERGED", url: "https://github.com/hybroai/a2a-adapter/pull/113", ext: true },
-    { group: "Merged Upstream PRs", title: "openaudr/audr #118, Softeria #868, SendDock #1 & runbase #145 (4× Merged)", viTitle: "openaudr/audr #118, Softeria #868, SendDock #1 & runbase #145 (4 PR Đã Merge)", kw: "merged bằng chứng openaudr softeria senddock runbase mcp python typescript", sub: "4× MERGED", url: "https://github.com/openaudr/audr/pull/118", ext: true },
+    { group: "Merged Upstream PRs", title: "SakanaAI/ShinkaEvolve #249 (AST Candidate Guard, @RobertTLange)", viTitle: "SakanaAI/ShinkaEvolve #249 (Guard AST Ứng viên — Đã Merge)", kw: "merged bằng chứng sakanaai shinkaevolve ast python roberttlange", sub: "MERGED", url: "https://github.com/SakanaAI/ShinkaEvolve/pull/249", ext: true },
+    { group: "Merged Upstream PRs", title: "hybroai/hybro #321 & #315 + hybroai/a2a-adapter #113 & #115 (4/4 Merged)", viTitle: "hybroai/hybro #321 & #315 + hybroai/a2a-adapter #113 & #115 (4/4 PR Đã Merge)", kw: "merged bằng chứng hybroai hybro a2a adapter cli omp rpc security", sub: "4× MERGED", url: "https://github.com/hybroai/hybro/pull/321", ext: true },
+    { group: "Merged Upstream PRs", title: "Softeria/ms-365-mcp-server #878 & #868 + openaudr #118, SendDock #1 & runbase #145", viTitle: "Softeria/ms-365-mcp-server #878 & #868 + openaudr #118, SendDock #1 & runbase #145", kw: "merged bằng chứng openaudr softeria ms-365-mcp-server senddock runbase mcp python typescript", sub: "5× MERGED", url: "https://github.com/Softeria/ms-365-mcp-server/pull/878", ext: true },
     { group: "Merged Upstream PRs", title: "Lelu-ai/lelu #185 (Go MCP Tool SHA-256 Pinning & 5-Layer Guard, 5a76dada90)", viTitle: "Lelu-ai/lelu #185 (Go Engine Khóa SHA-256 MCP & Chặn Tiêm Lệnh 5 Tầng — Đã Merge)", kw: "merged bằng chứng lelu go engine mcp sha256 pinning injection security", sub: "MERGED", url: "https://github.com/Lelu-ai/lelu/pull/185", ext: true },
     { group: "Merged Upstream PRs", title: "decover-tech/kosha #611 (Zero-Dep AsyncKoshaClient, b97914250f, 21/21 CI)", viTitle: "decover-tech/kosha #611 (Zero-Dep AsyncKoshaClient Python, 21/21 CI — Đã Merge)", kw: "merged bằng chứng decover kosha python async client cancellation", sub: "MERGED", url: "https://github.com/decover-tech/kosha/pull/611", ext: true },
     { group: "Merged Upstream PRs", title: "Miracle656/veil #1350 (Mobile Notification Categories & Sync)", viTitle: "Miracle656/veil #1350 (4 Nhóm Thông báo & Server Sync — Đã Merge)", kw: "merged bằng chứng veil mobile notification sync", sub: "MERGED", url: "https://github.com/Miracle656/veil/pull/1350", ext: true },
@@ -517,7 +519,7 @@ VERIFIED OPEN-SOURCE & PRODUCTION HIGHLIGHTS:
     { group: "Merged Upstream PRs", title: "stellar-stream #1436, stellar-app-os & Wayfare #860 (9× Merged)", viTitle: "stellar-stream #1436, stellar-app-os & Wayfare #860 (9 PR Đã Merge)", kw: "merged bằng chứng a11y typescript runbook", sub: "9× MERGED", url: "https://github.com/ritik4ever/stellar-stream/pull/1436", ext: true },
     { group: "Merged Upstream PRs", title: "wraith-protocol/contracts #285 (Rust Nervos CKB Fuzz Corpus)", viTitle: "wraith-protocol/contracts #285 (Kiểm thử mờ đối kháng Nervos CKB — Đã Merge)", kw: "merged bằng chứng rust ckb fuzzing contracts", sub: "MERGED", url: "https://github.com/wraith-protocol/contracts/pull/285", ext: true },
     { group: "Open PRs In Review", title: "aibtcdev/x402-api #150 (Cloudflare DO X402_RELAY RPC)", viTitle: "aibtcdev/x402-api #150 (Cloudflare DO X402_RELAY RPC)", kw: "open review cloudflare durable object sbtc", sub: "OPEN PR", url: "https://github.com/aibtcdev/x402-api/pull/150", ext: true },
-    { group: "MIT Repositories", title: "mcp-tool-guard v0.6.0 & a2a-card-guard (awesome-a2a 716+ ⭐ • Official MCP Registry)", viTitle: "mcp-tool-guard v0.6.0 & a2a-card-guard (awesome-a2a 716+ ⭐ • Official MCP Registry)", kw: "mit mcp tool guard a2a card guard sha256 sarif security python uvx", sub: "MIT • v0.6.0", url: "https://github.com/khoap1220-hue/mcp-tool-guard", ext: true },
+    { group: "MIT Repositories", title: "mcp-tool-guard v0.8.0 & a2a-card-guard (FIPS 205 SLH-DSA • awesome-a2a 716+ ⭐)", viTitle: "mcp-tool-guard v0.8.0 & a2a-card-guard (FIPS 205 SLH-DSA • awesome-a2a 716+ ⭐)", kw: "mit mcp tool guard a2a card guard pqc slh-dsa sha256 sarif security python uvx", sub: "MIT • v0.8.0", url: "https://github.com/khoap1220-hue/mcp-tool-guard", ext: true },
     { group: "MIT Repositories", title: "soroban-xdr-proof-kit (Rust / Wasm XDR + SHA-256)", viTitle: "soroban-xdr-proof-kit (Rust / Wasm XDR + SHA-256)", kw: "mit thư viện mật mã rust wasm", sub: "MIT • GPG", url: "https://github.com/khoap1220-hue/soroban-xdr-proof-kit", ext: true },
     { group: "MIT Repositories", title: "go-preflight-sql-guard (Go SQLite WAL & Circuit Breaker)", viTitle: "go-preflight-sql-guard (Go SQLite WAL & Ngắt mạch)", kw: "mit thư viện cơ sở dữ liệu golang sql", sub: "MIT • GPG", url: "https://github.com/khoap1220-hue/go-preflight-sql-guard", ext: true },
     { group: "MIT Repositories", title: "ts-idempotent-webhook-guard (TS WAL Lock & HMAC)", viTitle: "ts-idempotent-webhook-guard (Khóa Webhook WAL & HMAC)", kw: "mit thư viện thanh toán typescript node", sub: "MIT • GPG", url: "https://github.com/khoap1220-hue/ts-idempotent-webhook-guard", ext: true },

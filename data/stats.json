@@ -1,8 +1,38 @@
 {
-  "generated_at": "2026-12-06T03:00:07Z",
+  "generated_at": "2026-12-07T03:53:53Z",
   "user": "khoap1220-hue",
-  "merged_count": 38,
+  "merged_count": 42,
+  "total_merged_external_prs": 46,
+  "official_mcp_registry_servers": 12,
   "merged_prs": [
+    {
+      "repo": "hybroai/hybro",
+      "number": 321,
+      "title": "fix(logging): log <unmatched> for requests answered before routing",
+      "merged_at": "2026-12-06T19:57:46Z",
+      "url": "https://github.com/hybroai/hybro/pull/321"
+    },
+    {
+      "repo": "Softeria/ms-365-mcp-server",
+      "number": 878,
+      "title": "feat(mail): add orderby, skiptoken and nextLink pagination to read-mail-text",
+      "merged_at": "2026-12-06T19:44:15Z",
+      "url": "https://github.com/Softeria/ms-365-mcp-server/pull/878"
+    },
+    {
+      "repo": "SakanaAI/ShinkaEvolve",
+      "number": 249,
+      "title": "fix(examples): guard sine_approx_headless candidates with an import allowlist",
+      "merged_at": "2026-12-06T16:40:57Z",
+      "url": "https://github.com/SakanaAI/ShinkaEvolve/pull/249"
+    },
+    {
+      "repo": "TensorBlock/awesome-mcp-servers",
+      "number": 8089,
+      "title": "Add a2a-iq-mcp to Developer Productivity & Utilities",
+      "merged_at": "2026-12-06T09:34:51Z",
+      "url": "https://github.com/TensorBlock/awesome-mcp-servers/pull/8089"
+    },
     {
       "repo": "Sagargupta16/awesome-mcp-servers",
       "number": 748,
