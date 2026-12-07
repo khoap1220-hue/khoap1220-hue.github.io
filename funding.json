@@ -6,7 +6,7 @@
     "role": "maintainer",
     "name": "Khoa Phan",
     "email": "khoa@khoaphan.dev",
-    "description": "Independent protocol security engineer operating 100% via written asynchronous engineering and maintaining zero-dependency post-quantum security, cryptographic attestation, and conformance infrastructure for the Agent2Agent (A2A v1.0.1) and Model Context Protocol (MCP) ecosystems, alongside 38+ merged upstream open-source patches across Python, TypeScript, Go, and Rust (including datalayer/fasta2a, hybroai/a2a-adapter, Lelu-ai/lelu, and solana-foundation, plus active quantum/security upstream work in unitaryfoundation/mitiq).",
+    "description": "Independent protocol security engineer operating 100% via written asynchronous engineering and maintaining zero-dependency post-quantum security, cryptographic attestation, and conformance infrastructure for the Agent2Agent (A2A v1.0.1) and Model Context Protocol (MCP) ecosystems, alongside 42+ merged upstream open-source patches across Python, TypeScript, Go, and Rust (including datalayer/fasta2a, hybroai/a2a-adapter, Lelu-ai/lelu, and solana-foundation, plus active quantum/security upstream work in unitaryfoundation/mitiq).",
     "webpageUrl": {
       "url": "https://khoaphan.dev"
     }
@@ -81,7 +81,7 @@
     {
       "guid": "a2a-live-node",
       "name": "a2a-live-node",
-      "description": "Global Federated A2A & ERC-8004 Security/IQ Clearinghouse (v1.7.0): stateless Edge gateway unifying A2A v1.0.1 JSON-RPC, W3C did:web / ANP did:wba, MIT NANDA AgentFacts, AGNTCY OASF v1.1.0, blind 8D Model IQ anti-cheat grading, 6-gate bounty fraud radar, and Base Mainnet x402 USDC forensic APIs.",
+      "description": "Global Federated A2A & ERC-8004 Security/IQ Clearinghouse (v1.7.2): stateless Edge gateway unifying A2A v1.0.1 JSON-RPC, W3C did:web / ANP did:wba, MIT NANDA AgentFacts, AGNTCY OASF v1.1.0, blind 8D Model IQ anti-cheat grading, 6-gate bounty fraud radar, and Base Mainnet x402 USDC forensic APIs.",
       "webpageUrl": {
         "url": "https://khoaphan.dev/thesis/"
       },
@@ -103,6 +103,12 @@
   ],
   "funding": {
     "channels": [
+      {
+        "guid": "github-sponsors",
+        "type": "payment-provider",
+        "address": "https://github.com/sponsors/khoap1220-hue",
+        "description": "GitHub Sponsors (0% platform fee, monthly retainer tiers or one-time open-source security sponsorship for @khoap1220-hue)."
+      },
       {
         "guid": "bank-wire-invoice",
         "type": "bank",
@@ -132,6 +138,7 @@
         "currency": "USD",
         "frequency": "yearly",
         "channels": [
+          "github-sponsors",
           "bank-wire-invoice",
           "usdc-base-mainnet",
           "web-portal"
@@ -146,6 +153,7 @@
         "currency": "USD",
         "frequency": "one-time",
         "channels": [
+          "github-sponsors",
           "bank-wire-invoice",
           "usdc-base-mainnet",
           "web-portal"
@@ -160,6 +168,7 @@
         "currency": "USD",
         "frequency": "one-time",
         "channels": [
+          "github-sponsors",
           "bank-wire-invoice",
           "usdc-base-mainnet",
           "web-portal"
