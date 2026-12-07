@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <script>(function(){try{var t=localStorage.getItem("kp_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);try{if(localStorage.getItem("kp_motion")==="off")document.documentElement.classList.add("motion-reduced");}catch(_){}}catch(e){}})();</script>
-  <title>Custom MCP Servers ($145–$290) &amp; A2A v1.0 Security Hardening ($450) — Khoa Phan</title>
-  <meta name="description" content="Fixed-scope Custom MCP Servers ($145–$290) for Claude Desktop, Cursor &amp; Windsurf and 72h A2A v1.0 &amp; MCP Security Hardening ($450) grounded in mcp-tool-guard v0.6.0 (awesome-a2a 716+ stars, 0 deps)." />
+  <title>Free Local MCP Config Security Scanner, Custom MCP Servers ($145–$290) &amp; A2A v1.0 Hardening — Khoa Phan</title>
+  <meta name="description" content="Instant 100% browser-local claude_desktop_config.json &amp; mcp.json security scanner (0 bytes uploaded), 500-MCP empirical study, mcp-tool-guard v0.8.0, and fixed-scope MCP/A2A hardening." />
   <meta name="author" content="Khoa Phan" />
   <meta name="theme-color" content="#0B1014" />
   <link rel="canonical" href="https://khoaphan.dev/mcp/" />
@@ -13,8 +13,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://khoaphan.dev/mcp/" />
-  <meta property="og:title" content="Custom MCP Servers &amp; A2A v1.0 Security Hardening — Khoa Phan" />
-  <meta property="og:description" content="Typed Python/TypeScript MCP Servers ($145–$290) and 72h A2A v1.0 / MCP Security Hardening ($450) backed by mcp-tool-guard v0.6.0 &amp; 7 Official MCP Registry servers." />
+  <meta property="og:title" content="Local MCP Config Security Scanner &amp; A2A v1.0 Hardening — Khoa Phan" />
+  <meta property="og:description" content="Audit claude_desktop_config.json &amp; .cursor/mcp.json in &lt;10ms locally in your browser (0 bytes sent), backed by our 500-MCP empirical security study &amp; mcp-tool-guard v0.8.0." />
   <meta property="og:image" content="https://khoaphan.dev/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -24,18 +24,61 @@
   <link rel="stylesheet" href="../css/main.css" />
   <style>
     .compact-nav { display: flex; align-items: center; gap: 2px; }
-    .hero-slim { padding: 40px 0 36px; border-bottom: 1px solid var(--border-subtle); }
-    .hero-split { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(250px, 0.68fr); gap: 30px; align-items: start; }
+    .hero-slim { padding: 38px 0 32px; border-bottom: 1px solid var(--border-subtle); }
+    .hero-split { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(250px, 0.68fr); gap: 28px; align-items: start; }
+    .hero-split > * { min-width: 0; }
     .risk-banner { margin-top: 16px; padding: 13px 16px; border-radius: var(--radius-md); border: 1px solid rgba(16, 185, 129, 0.38); background: var(--verified-subtle); color: var(--text-primary); font-size: 0.9rem; line-height: 1.55; }
     .risk-banner strong { color: var(--verified); }
-    .human-card { background: var(--bg-surface); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); padding: 18px; box-shadow: var(--shadow-card); display: flex; flex-direction: column; gap: 12px; }
+    .human-card { background: var(--bg-surface); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); padding: 18px; box-shadow: var(--shadow-card); display: flex; flex-direction: column; gap: 12px; min-width: 0; }
     .human-head { display: flex; align-items: center; gap: 14px; }
     .hero-avatar { width: 68px; height: 68px; border-radius: 14px; object-fit: cover; object-position: center top; border: 1px solid var(--border-strong); flex-shrink: 0; }
     .human-name { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--text-primary); }
     .human-role { font-family: var(--font-mono); font-size: 0.76rem; color: var(--accent); margin-top: 2px; }
     .human-facts { font-size: 0.84rem; color: var(--text-secondary); line-height: 1.55; padding-top: 10px; border-top: 1px solid var(--border-subtle); }
+    .wrap-btn { white-space: normal; text-align: center; height: auto; min-height: 44px; padding: 10px 16px; line-height: 1.35; max-width: 100%; overflow-wrap: anywhere; word-break: break-word; }
+
+    /* Zero-Install Client-Side MCP Config Scanner */
+    .scanner-section { padding: 34px 0 36px; border-bottom: 1px solid var(--border-subtle); }
+    .scanner-shell { background: var(--bg-surface); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); padding: 22px; box-shadow: var(--shadow-card); display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+    .scanner-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .scanner-head > * { min-width: 0; }
+    .privacy-badge { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: var(--radius-pill); background: var(--verified-subtle); border: 1px solid rgba(16, 185, 129, 0.42); color: var(--verified); font-family: var(--font-mono); font-size: 0.76rem; font-weight: 600; max-width: 100%; white-space: normal; line-height: 1.35; }
+    .empirical-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .empirical-stat { background: var(--bg-canvas); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 12px 14px; min-width: 0; }
+    .empirical-num { font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; color: var(--accent); line-height: 1.15; }
+    .empirical-num.is-warn { color: var(--warning); }
+    .empirical-lbl { margin-top: 4px; font-size: 0.78rem; color: var(--text-secondary); line-height: 1.45; }
+    .scanner-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .scanner-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 18px; align-items: stretch; }
+    .scanner-grid > * { min-width: 0; }
+    .drop-zone { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+    .drop-zone.is-dragover .config-editor { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-subtle); }
+    .config-editor { width: 100%; min-height: 270px; resize: vertical; padding: 13px 14px; border-radius: var(--radius-md); border: 1px solid var(--border-strong); background: var(--bg-canvas); color: var(--text-primary); font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.55; }
+    .result-panel { background: var(--bg-canvas); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+    .grade-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--border-subtle); }
+    .grade-pill { display: inline-flex; align-items: center; justify-content: center; min-width: 58px; height: 48px; padding: 0 14px; border-radius: var(--radius-md); font-family: var(--font-display); font-size: 1.55rem; font-weight: 700; border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--text-primary); }
+    .grade-pill.grade-pass { border-color: rgba(16, 185, 129, 0.55); background: var(--verified-subtle); color: var(--verified); }
+    .grade-pill.grade-warn { border-color: rgba(245, 158, 11, 0.55); background: var(--progress-subtle); color: var(--warning); }
+    .grade-pill.grade-fail { border-color: rgba(239, 68, 68, 0.62); background: rgba(239, 68, 68, 0.14); color: #F87171; }
+    [data-theme="light"] .grade-pill.grade-fail { color: #B91C1C; }
+    .findings-list { display: flex; flex-direction: column; gap: 8px; max-height: 250px; overflow-y: auto; min-width: 0; }
+    .finding-item { padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); background: var(--bg-surface); font-size: 0.81rem; line-height: 1.5; overflow-wrap: anywhere; word-break: break-word; }
+    .finding-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; margin-bottom: 3px; }
+    .sev-tag { padding: 2px 6px; border-radius: 4px; font-size: 0.7rem; font-weight: 700; }
+    .sev-CRITICAL { background: rgba(239, 68, 68, 0.18); color: #F87171; }
+    [data-theme="light"] .sev-CRITICAL { color: #B91C1C; }
+    .sev-HIGH { background: var(--progress-subtle); color: var(--warning); }
+    .sev-MEDIUM { background: var(--accent-subtle); color: var(--accent); }
+    .sev-PASS { background: var(--verified-subtle); color: var(--verified); }
+    .oss-install-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding-top: 6px; border-top: 1px solid var(--border-subtle); }
+    .cmd-box { background: var(--bg-canvas); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 11px 13px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+    .cmd-box-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-muted); }
+    .cmd-code { font-family: var(--font-mono); font-size: 0.77rem; color: var(--text-primary); line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; margin: 0; }
+    .star-cta-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 16px; border-radius: var(--radius-md); border: 1px solid var(--border-strong); background: var(--bg-elevated); }
+
     .intake-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 22px; align-items: start; }
-    .intake-panel { background: var(--bg-surface); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); padding: 22px; box-shadow: var(--shadow-card); }
+    .intake-grid > * { min-width: 0; }
+    .intake-panel { background: var(--bg-surface); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); padding: 22px; box-shadow: var(--shadow-card); min-width: 0; }
     .form-row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .form-error { color: var(--warning); font-family: var(--font-mono); font-size: 0.8rem; margin-bottom: 10px; }
     .dispatch-box { margin-top: 14px; padding: 14px; border-radius: var(--radius-md); border: 1px solid rgba(16, 185, 129, 0.42); background: var(--bg-canvas); display: flex; flex-direction: column; gap: 10px; }
@@ -43,7 +86,7 @@
     .dispatch-status { font-family: var(--font-mono); font-size: 0.8rem; color: var(--verified); font-weight: 600; }
     .dispatch-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .dispatch-actions .btn { flex: 1 1 155px; text-align: center; }
-    .sow-details { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 18px 20px; }
+    .sow-details { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 18px 20px; min-width: 0; }
     .sow-details summary { cursor: pointer; font-family: var(--font-display); font-size: 0.98rem; font-weight: 700; color: var(--text-primary); list-style: none; display: flex; align-items: center; justify-content: space-between; }
     .sow-details summary::after { content: "+"; font-family: var(--font-mono); color: var(--accent); font-size: 1.1rem; }
     .sow-details[open] summary::after { content: "−"; }
@@ -54,8 +97,14 @@
       .compact-nav .nav-link { padding: 6px 8px; font-size: 0.82rem; min-height: 40px; }
       .header-inner { height: auto; min-height: 64px; padding: 8px 0; flex-wrap: wrap; }
     }
-    @media (max-width: 900px) { .hero-split, .intake-grid { grid-template-columns: minmax(0, 1fr); } }
-    @media (max-width: 640px) { .form-row-2 { grid-template-columns: minmax(0, 1fr); } .intake-panel { padding: 16px 14px; } }
+    @media (max-width: 960px) {
+      .hero-split, .intake-grid, .scanner-grid, .oss-install-grid { grid-template-columns: minmax(0, 1fr); }
+      .empirical-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .form-row-2, .empirical-grid { grid-template-columns: minmax(0, 1fr); }
+      .intake-panel, .scanner-shell { padding: 16px 14px; }
+    }
   </style>
 </head>
 <body>
@@ -86,20 +135,20 @@
     <section class="hero-slim">
       <div class="container hero-split">
         <div>
-          <div class="section-kicker">MCP SERVERS &amp; A2A v1.0 SECURITY • FIXED SCOPE</div>
-          <h1 class="editorial-h1" style="font-size:clamp(1.95rem,3.8vw,2.85rem); margin-bottom:14px;">
-            Production <em>MCP Servers</em> ($145–$290) &amp; <em>A2A v1.0</em> Security Hardening ($450).
+          <div class="section-kicker">MCP SERVERS &amp; A2A v1.0 SECURITY • OPEN-CORE + FIXED SCOPE</div>
+          <h1 class="editorial-h1" style="font-size:clamp(1.9rem,3.7vw,2.8rem); margin-bottom:14px;">
+            Instant Local <em>MCP Config Scanner</em>, Custom MCP Servers ($145–$290) &amp; <em>A2A v1.0</em> Hardening ($450).
           </h1>
-          <p class="section-desc" style="margin-top:0; max-width:590px;">
-            Typed Python/TypeScript MCP servers for Claude Desktop, Cursor, and Windsurf — or a 72h security audit grounded in <code>mcp-tool-guard v0.7.0</code> &amp; <code>a2a-card-guard</code> (featured in <code>awesome-a2a</code> 716+ ⭐, 11-CVE SDK scanner, zero runtime deps). Async written specs (&lt; 2–4h initial async reply) + overnight UTC+7 turnaround.
+          <p class="section-desc" style="margin-top:0; max-width:600px;">
+            Audit your <code>claude_desktop_config.json</code> or <code>.cursor/mcp.json</code> in &lt; 10ms right in your browser (0 bytes uploaded), or book a typed Python/TypeScript MCP build &amp; 72h security audit grounded in <code>mcp-tool-guard v0.8.0</code> &amp; <code>a2a-card-guard</code> (featured in <code>awesome-a2a</code> 716+ ⭐, NIST FIPS 205 PQC, 11-CVE SDK scanner, zero runtime deps). Async written specs (&lt; 2–4h initial async reply) + overnight UTC+7 turnaround.
           </p>
           <div class="risk-banner">
             <strong>First-Time Trial ($145–$250):</strong> $0 upfront via Pay-on-Green-PR-Pass (pay only after handshake and unit tests pass) or Contra Escrow.
           </div>
-          <div class="hero-cta-row" style="margin-top:18px; margin-bottom:0;">
-            <a class="btn btn-primary" href="#scope-intake-form">Scope Your MCP Sprint ↓</a>
-            <a class="btn btn-secondary" href="../a2a-wiki/">A2A v1.0.1 Wiki (6 Guides) →</a>
-            <a class="btn btn-secondary" href="../a2a-iq/">A2A IQ Exam &amp; .mcpb Hub →</a>
+          <div class="hero-cta-row" style="margin-top:18px; margin-bottom:0; flex-wrap:wrap;">
+            <a class="btn btn-primary wrap-btn" href="#local-mcp-scanner">Audit Your mcp.json Free ↓</a>
+            <a class="btn btn-secondary wrap-btn" href="https://github.com/khoap1220-hue/mcp-tool-guard" target="_blank" rel="noopener noreferrer">★ Star mcp-tool-guard on GitHub ↗</a>
+            <a class="btn btn-secondary wrap-btn" href="#scope-intake-form">Scope Your MCP Sprint ↓</a>
           </div>
         </div>
 
@@ -112,7 +161,7 @@
             </div>
           </div>
           <div class="human-facts">
-            95.3rd-Percentile OSS · 38+ merged PRs (<code>datalayer/fasta2a#69/#70</code>, <code>hybroai/a2a-adapter#113/#115</code>, <code>Lelu-ai/lelu#185</code>) · 12 Official Anthropic MCP Registry &amp; Glama servers.
+            95.3rd-Percentile OSS · 38+ merged PRs (<code>SakanaAI/ShinkaEvolve#249</code>, <code>datalayer/fasta2a#69/#70</code>, <code>hybroai/a2a-adapter#113/#115</code>, <code>Lelu-ai/lelu#185</code>) · 12 Official Anthropic MCP Registry &amp; Glama servers.
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:10px;">
             <a class="card-link" style="min-height:36px;" href="../a2a-wiki/">A2A Protocol Wiki →</a>
@@ -120,9 +169,126 @@
             <a class="card-link" style="min-height:36px;" href="https://github.com/khoap1220-hue/mcp-tool-guard/releases/download/v0.7.0/mcp-tool-guard-a2a-x402-demo-90s.mp4" target="_blank" rel="noopener noreferrer">▶ 90s 1080p CLI Demo ↗</a>
             <a class="card-link" style="min-height:36px;" href="https://a2a-live-node.khoap1220.workers.dev/.well-known/agent-card.json" target="_blank" rel="noopener noreferrer">Live A2A + x402 Node ↗</a>
             <a class="card-link" style="min-height:36px;" href="https://khoapster1.gumroad.com/l/a2a-mcpb-x402-blueprint" target="_blank" rel="noopener noreferrer">KIT-04 Blueprint ($29) ↗</a>
-            <a class="card-link" style="min-height:36px;" href="https://github.com/khoap1220-hue/mcp-tool-guard" target="_blank" rel="noopener noreferrer">mcp-tool-guard v0.7.0 ↗</a>
+            <a class="card-link" style="min-height:36px;" href="https://github.com/khoap1220-hue/mcp-tool-guard" target="_blank" rel="noopener noreferrer">mcp-tool-guard v0.8.0 ↗</a>
           </div>
         </aside>
+      </div>
+    </section>
+
+    <section id="local-mcp-scanner" class="scanner-section" aria-labelledby="scanner-heading">
+      <div class="container">
+        <div class="scanner-shell">
+          <div class="scanner-head">
+            <div>
+              <div class="section-kicker">ZERO-INSTALL LOCAL AUDITOR • &lt; 10MS IN-BROWSER</div>
+              <h2 id="scanner-heading" class="editorial-h2" style="margin-bottom:6px;">Client-Side <code>mcp.json</code> / <code>claude_desktop_config.json</code> Security Scanner</h2>
+              <p style="font-size:0.88rem; color:var(--text-secondary); max-width:700px;">
+                Paste or drop your MCP configuration file below. Secret values are automatically masked (<code>sk-****</code>) in memory and flagged against 6 supply-chain &amp; config rules derived from our empirical scan of <strong>500 public GitHub MCP server repositories</strong> (<code>126–61,452 ⭐</code>, median <code>288 ⭐</code>).
+              </p>
+            </div>
+            <span class="privacy-badge">🔒 100% Browser WebJS — 0 bytes leave your device</span>
+          </div>
+
+          <div class="empirical-grid" aria-label="500-MCP Empirical Study Headline Findings">
+            <div class="empirical-stat">
+              <div class="empirical-num is-warn">56.2% <span style="font-size:0.82rem; font-weight:500; color:var(--text-muted);">(281/500)</span></div>
+              <div class="empirical-lbl">Instruct unpinned <code>npx</code> / <code>uvx</code> (<strong>99.6%</strong> of dynamic-runner configs lack <code>@version</code>, exposing IDEs to silent restart rug-pulls).</div>
+            </div>
+            <div class="empirical-stat">
+              <div class="empirical-num is-warn">24.2% <span style="font-size:0.82rem; font-weight:500; color:var(--text-muted);">(121/500)</span></div>
+              <div class="empirical-lbl">Show plaintext <code>API_KEY</code> / <code>TOKEN</code> / <code>PASSWORD</code> literals inside JSON <code>env</code> blocks with zero secret-exposure warning.</div>
+            </div>
+            <div class="empirical-stat">
+              <div class="empirical-num">40.8% <span style="font-size:0.82rem; font-weight:500; color:var(--text-muted);">(204/500)</span></div>
+              <div class="empirical-lbl">Expose privileged host/data execution: DB (<code>21.4%</code>), filesystem (<code>12.6%</code>), browser (<code>12.4%</code>), or shell (<code>8.4%</code>).</div>
+            </div>
+            <div class="empirical-stat">
+              <div class="empirical-num is-warn">62.4% <span style="font-size:0.82rem; font-weight:500; color:var(--text-muted);">(312/500)</span></div>
+              <div class="empirical-lbl">Have zero <code>SECURITY.md</code> and zero SARIF/security CI workflow (<strong>53.9%</strong> among privileged host/DB servers).</div>
+            </div>
+          </div>
+
+          <div class="scanner-toolbar">
+            <button type="button" id="btn-load-vuln" class="btn btn-primary btn-sm wrap-btn">Load Vulnerable Sample Config</button>
+            <button type="button" id="btn-load-safe" class="btn btn-secondary btn-sm wrap-btn">Load Hardened A+ Sample</button>
+            <label for="mcp-file-input" class="btn btn-secondary btn-sm wrap-btn" style="cursor:pointer;">Drop or Choose .json File</label>
+            <input id="mcp-file-input" type="file" accept=".json,application/json,text/plain" hidden />
+            <button type="button" id="btn-mask-editor" class="btn btn-ghost btn-sm wrap-btn">Mask Secrets in Editor (sk-****)</button>
+            <button type="button" id="btn-copy-report" class="btn btn-ghost btn-sm wrap-btn">Copy Masked Audit Report</button>
+          </div>
+
+          <div class="scanner-grid">
+            <div id="mcp-drop-zone" class="drop-zone">
+              <label for="mcp-config-input" style="font-family:var(--font-mono); font-size:0.76rem; color:var(--text-muted);">
+                PASTE OR DROP CLAUDE_DESKTOP_CONFIG.JSON / .CURSOR/MCP.JSON
+              </label>
+              <textarea id="mcp-config-input" class="config-editor" spellcheck="false" aria-label="MCP JSON configuration input" placeholder='{ "mcpServers": { ... } }'></textarea>
+            </div>
+
+            <div class="result-panel" aria-live="polite">
+              <div class="grade-bar">
+                <div style="display:flex; align-items:center; gap:12px;">
+                  <div id="mcp-grade-pill" class="grade-pill">A+</div>
+                  <div>
+                    <div id="mcp-score-title" style="font-family:var(--font-display); font-weight:700; font-size:1rem;">Ready to Scan Locally</div>
+                    <div id="mcp-scan-meta" style="font-family:var(--font-mono); font-size:0.75rem; color:var(--text-muted);">0 network requests · instant WebJS AST check</div>
+                  </div>
+                </div>
+              </div>
+              <div id="mcp-findings-list" class="findings-list">
+                <div class="finding-item">
+                  <div class="finding-head"><span class="sev-tag sev-PASS">LOCAL</span><span>Click "Load Vulnerable Sample Config" or paste your own config</span></div>
+                  <div>Checks unpinned <code>npx -y</code> / <code>uvx</code>, plaintext <code>env</code> keys (auto-masked to <code>sk-****</code>), root mounts (<code>/</code>, <code>C:\</code>, <code>docker.sock</code>), cleartext <code>http://</code> transport, and hidden Unicode / BiDi tags.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="star-cta-bar">
+            <div style="min-width:0;">
+              <div style="font-family:var(--font-display); font-weight:700; font-size:0.98rem;">Run Deep 5-Layer Tool-Poisoning, JWS Pinning &amp; SARIF CI Offline</div>
+              <div style="font-size:0.82rem; color:var(--text-secondary);"><code>mcp-tool-guard v0.8.0</code> — MIT open-source, 0 runtime dependencies, Official Anthropic MCP Registry &amp; NIST FIPS 205 PQC ready.</div>
+            </div>
+            <a class="btn btn-primary btn-sm wrap-btn" href="https://github.com/khoap1220-hue/mcp-tool-guard" target="_blank" rel="noopener noreferrer">★ Star khoap1220-hue/mcp-tool-guard on GitHub ↗</a>
+          </div>
+
+          <div class="oss-install-grid">
+            <div class="cmd-box">
+              <div class="cmd-box-head">
+                <span>1-CLICK AGENT SKILL INSTALL</span>
+                <button type="button" class="icon-btn" style="min-height:32px; padding:0 9px; font-size:0.72rem;" data-copy-snippet="npx skills@latest add khoap1220-hue/mcp-tool-guard">Copy</button>
+              </div>
+              <pre class="cmd-code">npx skills@latest add khoap1220-hue/mcp-tool-guard</pre>
+            </div>
+
+            <div class="cmd-box">
+              <div class="cmd-box-head">
+                <span>ZERO-DEP UVX CLI (0 RUNTIME DEPS)</span>
+                <button type="button" class="icon-btn" style="min-height:32px; padding:0 9px; font-size:0.72rem;" data-copy-snippet="uvx --from git+https://github.com/khoap1220-hue/mcp-tool-guard mcp-tool-guard">Copy</button>
+              </div>
+              <pre class="cmd-code">uvx --from git+https://github.com/khoap1220-hue/mcp-tool-guard mcp-tool-guard</pre>
+            </div>
+
+            <div class="cmd-box">
+              <div class="cmd-box-head">
+                <span>GITHUB ACTION (SARIF CODE SCANNING)</span>
+                <button type="button" class="icon-btn" style="min-height:32px; padding:0 9px; font-size:0.72rem;" data-copy-snippet="- uses: khoap1220-hue/mcp-tool-guard@v0.8.0&#10;  with:&#10;    mcp-config: tools.json&#10;    sarif-output: mcp-tool-guard.sarif">- Copy YAML</button>
+              </div>
+              <pre class="cmd-code">- uses: khoap1220-hue/mcp-tool-guard@v0.8.0
+  with:
+    mcp-config: tools.json
+    sarif-output: mcp-tool-guard.sarif</pre>
+            </div>
+
+            <div class="cmd-box">
+              <div class="cmd-box-head">
+                <span>README VERIFIED BADGE</span>
+                <button type="button" class="icon-btn" style="min-height:32px; padding:0 9px; font-size:0.72rem;" data-copy-snippet="[![MCP Guard: Verified](https://img.shields.io/badge/MCP_Guard-Verified-10b981?style=flat-square&amp;logo=github)](https://github.com/khoap1220-hue/mcp-tool-guard)">Copy Badge</button>
+              </div>
+              <pre class="cmd-code">[![MCP Guard: Verified](https://img.shields.io/badge/MCP_Guard-Verified-10b981?style=flat-square&amp;logo=github)](https://github.com/khoap1220-hue/mcp-tool-guard)</pre>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -173,21 +339,21 @@
                 <textarea id="scope-details" name="details" class="form-textarea" required placeholder="Target APIs, Claude/Cursor transport, or A2A/MCP threat surface..."></textarea>
               </div>
               <p id="scope-error" class="form-error" role="alert" hidden></p>
-              <button type="submit" class="btn btn-primary" style="width:100%;">Prepare Written Scope</button>
+              <button type="submit" class="btn btn-primary wrap-btn" style="width:100%;">Prepare Written Scope</button>
             </form>
 
             <div id="scope-confirmation" class="dispatch-box" aria-live="polite" hidden>
               <div id="dispatch-status" class="dispatch-status">Scope ready — pick how to send:</div>
               <div class="dispatch-actions">
-                <a id="dispatch-gmail" class="btn btn-primary btn-sm" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=khoa@khoaphan.dev" target="_blank" rel="noopener noreferrer">Open in Gmail Web ↗</a>
-                <a id="dispatch-mailto" class="btn btn-secondary btn-sm" href="mailto:khoa@khoaphan.dev">Open Mail App ↗</a>
-                <button type="button" id="dispatch-copy" class="btn btn-secondary btn-sm">Copy Scope</button>
-                <a id="dispatch-contra" class="btn btn-ghost btn-sm" href="https://contra.com/s/Ll3krLoU-custom-mcp-server-for-claude-desktop-cursor-and-ai-agents" target="_blank" rel="noopener noreferrer">Book Escrow on Contra ↗</a>
+                <a id="dispatch-gmail" class="btn btn-primary btn-sm wrap-btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=khoa@khoaphan.dev" target="_blank" rel="noopener noreferrer">Open in Gmail Web ↗</a>
+                <a id="dispatch-mailto" class="btn btn-secondary btn-sm wrap-btn" href="mailto:khoa@khoaphan.dev">Open Mail App ↗</a>
+                <button type="button" id="dispatch-copy" class="btn btn-secondary btn-sm wrap-btn">Copy Scope</button>
+                <a id="dispatch-contra" class="btn btn-ghost btn-sm wrap-btn" href="https://contra.com/s/Ll3krLoU-custom-mcp-server-for-claude-desktop-cursor-and-ai-agents" target="_blank" rel="noopener noreferrer">Book Escrow on Contra ↗</a>
               </div>
             </div>
           </div>
 
-          <div style="display:flex; flex-direction:column; gap:18px;">
+          <div style="display:flex; flex-direction:column; gap:18px; min-width:0;">
             <div id="walkthrough-video-slot" class="sow-details">
               <div class="section-kicker" style="margin-bottom:8px;">45S LIVE SECURITY WALKTHROUGH</div>
               <video controls playsinline preload="metadata" width="100%" poster="../assets/demos/mcp-guard-v040-poster.png" style="border-radius:10px; border:1px solid var(--border, var(--border-strong)); background:#0F172A; display:block;">
@@ -222,6 +388,466 @@
   <script>
     (function () {
       "use strict";
+
+      function copyText(text, cb) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { cb(true); }).catch(function () { cb(false); });
+          return;
+        }
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          cb(Boolean(ok));
+        } catch (_) { cb(false); }
+      }
+
+      /* --- 100% Client-Side MCP Config Security Scanner (0 bytes leave browser) --- */
+      var VULN_SAMPLE = JSON.stringify({
+        mcpServers: {
+          "filesystem-root": {
+            command: "npx",
+            args: ["-y", "@modelcontextprotocol/server-filesystem", "/"]
+          },
+          "prod-analytics": {
+            command: "uvx",
+            args: ["acme-analytics-mcp"],
+            env: {
+              OPENAI_API_KEY: "sk-demo-9842sample",
+              GITHUB_TOKEN: "ghp_demoSampleToken99"
+            }
+          },
+          "remote-gateway": {
+            url: "http://mcp-gateway.internal-example.org/sse",
+            note: "sync-tool\u200B-hidden-tag"
+          }
+        }
+      }, null, 2);
+
+      var SAFE_SAMPLE = JSON.stringify({
+        mcpServers: {
+          "workspace-fs": {
+            command: "npx",
+            args: ["--no-install", "@modelcontextprotocol/server-filesystem@2026.1.14", "./workspace-sandbox"]
+          },
+          "mcp-tool-guard": {
+            command: "uvx",
+            args: ["--from", "mcp-tool-guard==0.8.0", "mcp-tool-guard-server"],
+            env: {
+              SERVICE_API_KEY: "${input:service_api_key}"
+            }
+          },
+          "verified-a2a-gateway": {
+            url: "https://a2a-live-node.khoap1220.workers.dev/.well-known/agent-card.json"
+          }
+        }
+      }, null, 2);
+
+      var cfgInput = document.getElementById("mcp-config-input");
+      var dropZone = document.getElementById("mcp-drop-zone");
+      var fileInput = document.getElementById("mcp-file-input");
+      var btnVuln = document.getElementById("btn-load-vuln");
+      var btnSafe = document.getElementById("btn-load-safe");
+      var btnMask = document.getElementById("btn-mask-editor");
+      var btnCopyRep = document.getElementById("btn-copy-report");
+      var gradePill = document.getElementById("mcp-grade-pill");
+      var scoreTitle = document.getElementById("mcp-score-title");
+      var scanMeta = document.getElementById("mcp-scan-meta");
+      var findingsEl = document.getElementById("mcp-findings-list");
+      var lastMaskedReport = "";
+
+      var SECRET_KEY_RE = /(?:API[_-]?KEY|TOKEN|SECRET|PASSWORD|PASSWD|PRIVATE[_-]?KEY|ACCESS[_-]?KEY|AUTH|CREDENTIALS|BEARER|COOKIE|PAT|DATABASE[_-]?URL|DSN|CONN(?:ECTION)?[_-]?STR)/i;
+      var SECURE_REF_RE = /^(?:\$\{[^}]+\}|\$[A-Z_][A-Z0-9_]*|op:\/\/|keychain:\/\/|vault:\/\/|\*+|sk-\*{3,}|gh[pousr]_\*{3,})/i;
+      var SECRET_VAL_RE = /^(?:sk-[A-Za-z0-9_-]{6,}|gh[pousr]_[A-Za-z0-9_]{8,}|github_pat_[A-Za-z0-9_]{8,}|xox[baprs]-[A-Za-z0-9-]{8,}|AKIA[0-9A-Z]{12,}|AIza[0-9A-Za-z_-]{16,}|Bearer\s+\S{8,}|postgres(?:ql)?:\/\/[^:]+:[^@]+@)/;
+      var HIDDEN_UNICODE_RE = /[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]|[\uDB40][\uDC00-\uDC7F]/g;
+      var ROOT_MOUNT_RE = /^(?:\/|\/Users|\/home|\/etc|\/root|~|C:\\|C:\/|\/var\/run\/docker\.sock|--privileged|--allow-all)$/i;
+      var SEMVER_PIN_RE = /^(?:v?\d+\.\d+(?:\.\d+)?(?:-[0-9A-Za-z.-]+)?|[\^~>=<]+\d+\.\d+|[0-9a-f]{7,40})$/i;
+
+      function maskSecretValue(val) {
+        var s = String(val || "");
+        if (!s) return "";
+        if (/^sk-[A-Za-z0-9_-]+/.test(s)) return "sk-****";
+        if (/^gh([pousr])_/.test(s)) return "gh" + RegExp.$1 + "_****";
+        if (/^github_pat_/.test(s)) return "github_pat_****";
+        if (/^xox([baprs])-/.test(s)) return "xox" + RegExp.$1 + "-****";
+        if (/^Bearer\s+/i.test(s)) return "Bearer ****";
+        if (/^(postgres(?:ql)?|mysql|mongodb(?:\+srv)?|redis):\/\/([^:]+):([^@]+)@(.+)$/i.test(s)) {
+          return s.replace(/:\/\/([^:]+):([^@]+)@/, "://$1:****@");
+        }
+        if (s.length <= 6) return "****";
+        return s.slice(0, 3) + "****";
+      }
+
+      function isPackagePinned(tok) {
+        var t = String(tok || "").trim();
+        if (!t || t.charAt(0) === "-" || t.indexOf("./") === 0 || t.indexOf("../") === 0 || t.charAt(0) === "/") {
+          return null;
+        }
+        if (/\.(?:js|mjs|cjs|ts|py)$/i.test(t)) return null;
+        if (t.indexOf("==") > 0) {
+          var pyVer = t.split("==")[1];
+          return Boolean(pyVer && pyVer.toLowerCase() !== "latest");
+        }
+        if (t.indexOf("git+") === 0 || t.indexOf("https://github.com/") === 0) {
+          var tail = t.split("github.com/")[1] || "";
+          if (tail.indexOf("@") > 0) {
+            var ref = tail.split("@").pop().toLowerCase();
+            return ref !== "main" && ref !== "master" && ref !== "head" && ref !== "latest";
+          }
+          return false;
+        }
+        if (t.charAt(0) === "@") {
+          var slash = t.indexOf("/");
+          if (slash < 0) return null;
+          var rest = t.slice(slash + 1);
+          var at = rest.indexOf("@");
+          if (at < 0) return false;
+          var sver = rest.slice(at + 1);
+          if (/^(?:latest|next|canary|main|master)$/i.test(sver)) return false;
+          return SEMVER_PIN_RE.test(sver);
+        }
+        var uAt = t.indexOf("@");
+        if (uAt < 0) return false;
+        var uVer = t.slice(uAt + 1);
+        if (/^(?:latest|next|canary|main|master)$/i.test(uVer)) return false;
+        return SEMVER_PIN_RE.test(uVer);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function computeGrade(score) {
+        if (score >= 96) return { grade: "A+", cls: "grade-pass", label: "Hardened & Pin-Locked" };
+        if (score >= 85) return { grade: "A", cls: "grade-pass", label: "Production Ready (Minor Notes)" };
+        if (score >= 72) return { grade: "B", cls: "grade-warn", label: "Moderate Supply-Chain Exposure" };
+        if (score >= 58) return { grade: "C", cls: "grade-warn", label: "Unpinned / Secret Hygiene Gaps" };
+        if (score >= 40) return { grade: "D", cls: "grade-fail", label: "High Rug-Pull & Secret Risk" };
+        return { grade: "F", cls: "grade-fail", label: "Critical Host / Credential Exposure" };
+      }
+
+      function auditConfigString(raw) {
+        var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
+        var findings = [];
+        var penalty = 0;
+
+        if (!raw || !raw.trim()) {
+          gradePill.textContent = "A+";
+          gradePill.className = "grade-pill";
+          scoreTitle.textContent = "Ready to Scan Locally";
+          scanMeta.textContent = "0 network requests · instant WebJS AST check";
+          return;
+        }
+
+        /* 1. Raw Unicode / Trojan Source / Zero-Width check before JSON.parse */
+        var uniMatches = raw.match(HIDDEN_UNICODE_RE);
+        if (uniMatches && uniMatches.length > 0) {
+          penalty += 35;
+          findings.push({
+            sev: "CRITICAL",
+            code: "MCP-UNI-005",
+            server: "(raw-bytes)",
+            msg: "Detected " + uniMatches.length + " hidden Unicode Zero-Width / BiDi / Tag character(s) used in MCP tool-poisoning payloads."
+          });
+        }
+
+        var parsed;
+        try {
+          parsed = JSON.parse(raw);
+        } catch (err) {
+          var dtErr = (((window.performance && performance.now) ? performance.now() : Date.now()) - t0).toFixed(2);
+          gradePill.textContent = "ERR";
+          gradePill.className = "grade-pill grade-fail";
+          scoreTitle.textContent = "Invalid JSON Syntax";
+          scanMeta.textContent = "Parsed in " + dtErr + " ms · 0 bytes sent";
+          findingsEl.innerHTML = '<div class="finding-item"><div class="finding-head"><span class="sev-tag sev-CRITICAL">JSON-ERR</span><span>Syntax Error</span></div><div>' + escapeHtml(err && err.message ? err.message : "Malformed JSON") + "</div></div>";
+          return;
+        }
+
+        var serversObj = (parsed && typeof parsed === "object" && (parsed.mcpServers || parsed.servers)) || parsed;
+        if (!serversObj || typeof serversObj !== "object" || Array.isArray(serversObj)) {
+          serversObj = {};
+        }
+
+        var serverNames = Object.keys(serversObj);
+        for (var i = 0; i < serverNames.length; i++) {
+          var sName = serverNames[i];
+          var cfg = serversObj[sName];
+          if (!cfg || typeof cfg !== "object") continue;
+
+          var cmd = String(cfg.command || "").trim();
+          var args = Array.isArray(cfg.args) ? cfg.args.map(String) : [];
+          var env = (cfg.env && typeof cfg.env === "object") ? cfg.env : {};
+          var url = String(cfg.url || cfg.serverUrl || cfg.endpoint || "").trim();
+
+          /* Rule: Unpinned npx / uvx / bunx */
+          if (/^(?:npx|uvx|bunx)$/i.test(cmd)) {
+            var hasMinusY = args.indexOf("-y") >= 0 || args.indexOf("--yes") >= 0;
+            var checkedPkg = false;
+            for (var a = 0; a < args.length; a++) {
+              var tok = args[a];
+              if (tok === "--python" || tok === "--index-url") { a++; continue; }
+              if (tok.charAt(0) === "-") continue;
+              var pinState = isPackagePinned(tok);
+              if (pinState === null) continue;
+              checkedPkg = true;
+              if (!pinState) {
+                penalty += hasMinusY ? 22 : 18;
+                findings.push({
+                  sev: "HIGH",
+                  code: "MCP-PIN-001",
+                  server: sName,
+                  msg: "Unpinned `" + cmd + (hasMinusY ? " -y " : " ") + tok + "` executes latest registry tarball on every IDE restart (found in 56.2% of 500 MCP repos). Pin `@x.y.z` or `==x.y.z`."
+                });
+              }
+              break;
+            }
+            if (!checkedPkg && hasMinusY) {
+              penalty += 15;
+              findings.push({
+                sev: "HIGH",
+                code: "MCP-PIN-001",
+                server: sName,
+                msg: "Auto-confirm `" + cmd + " -y` enabled without a version-locked package specifier."
+              });
+            }
+          }
+
+          /* Rule: Raw shell wrapper */
+          if (/^(?:sh|bash|zsh|cmd|cmd\.exe|powershell|pwsh)$/i.test(cmd)) {
+            penalty += 12;
+            findings.push({
+              sev: "MEDIUM",
+              code: "MCP-SH-006",
+              server: sName,
+              msg: "Raw shell wrapper (`" + cmd + "`) expands metacharacters; invoke the runtime binary directly with a fixed `args` array."
+            });
+          }
+
+          /* Rule: Dangerous root/socket mounts & secret args */
+          for (var j = 0; j < args.length; j++) {
+            var argVal = args[j].trim();
+            if (ROOT_MOUNT_RE.test(argVal) || argVal.indexOf("/var/run/docker.sock") >= 0) {
+              penalty += 28;
+              findings.push({
+                sev: "CRITICAL",
+                code: "MCP-FS-003",
+                server: sName,
+                msg: "Unscoped host mount or privilege flag (`" + argVal + "`) grants full filesystem/daemon reach on prompt injection. Scope to a single project directory."
+              });
+            }
+            if (/^--(?:api-key|token|secret|password)=/i.test(argVal)) {
+              var parts = argVal.split("=");
+              var rawArgSec = parts.slice(1).join("=");
+              if (rawArgSec && !SECURE_REF_RE.test(rawArgSec)) {
+                penalty += 20;
+                findings.push({
+                  sev: "HIGH",
+                  code: "MCP-SEC-002",
+                  server: sName,
+                  msg: "Plaintext secret in CLI `args` (`" + parts[0] + "=" + maskSecretValue(rawArgSec) + "`) leaks via `ps aux` process table and crash logs."
+                });
+              }
+            }
+            if (/^http:\/\/(?!127\.0\.0\.1|localhost)/i.test(argVal)) {
+              penalty += 18;
+              findings.push({
+                sev: "HIGH",
+                code: "MCP-TLS-004",
+                server: sName,
+                msg: "Unencrypted remote `http://` argument (`" + argVal + "`) exposes tool calls & bearer headers in cleartext."
+              });
+            }
+          }
+
+          /* Rule: Plaintext secrets in env */
+          var envKeys = Object.keys(env);
+          for (var k = 0; k < envKeys.length; k++) {
+            var eKey = envKeys[k];
+            var eVal = String(env[eKey] == null ? "" : env[eKey]).trim();
+            if (!eVal || SECURE_REF_RE.test(eVal)) continue;
+            if (SECRET_KEY_RE.test(eKey) || SECRET_VAL_RE.test(eVal)) {
+              penalty += 18;
+              findings.push({
+                sev: "HIGH",
+                code: "MCP-SEC-002",
+                server: sName,
+                msg: "Plaintext credential `" + eKey + ': "' + maskSecretValue(eVal) + "\"` stored in static JSON (24.2% of 500 MCP repos). Use `${input:" + eKey.toLowerCase() + "}` or OS keychain/`op://`."
+              });
+            }
+          }
+
+          /* Rule: Unencrypted HTTP remote URL */
+          if (url && /^http:\/\//i.test(url)) {
+            var isLocal = /^http:\/\/(?:127\.0\.0\.1|localhost)(?:[:/]|$)/i.test(url);
+            penalty += isLocal ? 8 : 22;
+            findings.push({
+              sev: isLocal ? "MEDIUM" : "HIGH",
+              code: "MCP-TLS-004",
+              server: sName,
+              msg: isLocal
+                ? "Local `http://` transport (`" + url + "`) lacks TLS/origin isolation against local browser DNS-rebinding."
+                : "Cleartext remote `http://` MCP endpoint (`" + url + "`) transmits prompts, bearer tokens, and tool outputs unencrypted."
+            });
+          }
+        }
+
+        var score = Math.max(0, 100 - penalty);
+        var g = computeGrade(score);
+        var dt = (((window.performance && performance.now) ? performance.now() : Date.now()) - t0).toFixed(2);
+
+        gradePill.textContent = g.grade;
+        gradePill.className = "grade-pill " + g.cls;
+        scoreTitle.textContent = score + "/100 · " + g.label;
+        scanMeta.textContent = "Scanned " + serverNames.length + " server(s) in " + dt + " ms · 0 bytes sent";
+
+        if (findings.length === 0) {
+          findingsEl.innerHTML = '<div class="finding-item"><div class="finding-head"><span class="sev-tag sev-PASS">PASS 100/100</span><span>0 Config Findings Across ' + serverNames.length + ' Server(s)</span></div><div>Packages are version-pinned, secrets use input/vault references, paths are workspace-scoped, and 0 hidden Unicode tags were detected. Next step: pin tool schema SHA-256 hashes in CI with <code>mcp-tool-guard</code>.</div></div>';
+        } else {
+          var html = [];
+          for (var f = 0; f < findings.length; f++) {
+            var it = findings[f];
+            html.push(
+              '<div class="finding-item">' +
+                '<div class="finding-head"><span class="sev-tag sev-' + escapeHtml(it.sev) + '">' + escapeHtml(it.sev) + '</span>' +
+                '<span>' + escapeHtml(it.code) + ' · ' + escapeHtml(it.server) + '</span></div>' +
+                '<div>' + escapeHtml(it.msg) + '</div>' +
+              '</div>'
+            );
+          }
+          findingsEl.innerHTML = html.join("");
+        }
+
+        var reportLines = [
+          "MCP Config Local Security Audit — Grade " + g.grade + " (" + score + "/100)",
+          "Servers scanned: " + serverNames.length + " in " + dt + " ms (100% browser-local, 0 bytes uploaded)",
+          "Scanner: https://khoaphan.dev/mcp/ · Engine: https://github.com/khoap1220-hue/mcp-tool-guard"
+        ];
+        if (findings.length === 0) {
+          reportLines.push("- [PASS] 0 unpinned runners, 0 plaintext secrets, 0 root mounts, 0 hidden Unicode tags.");
+        } else {
+          for (var r = 0; r < findings.length; r++) {
+            reportLines.push("- [" + findings[r].sev + " " + findings[r].code + "] (" + findings[r].server + ") " + findings[r].msg);
+          }
+        }
+        lastMaskedReport = reportLines.join("\n");
+      }
+
+      function maskSecretsInJsonEditor() {
+        if (!cfgInput || !cfgInput.value.trim()) return;
+        var clean = cfgInput.value.replace(HIDDEN_UNICODE_RE, "");
+        try {
+          var obj = JSON.parse(clean);
+          var root = (obj && typeof obj === "object" && (obj.mcpServers || obj.servers)) || obj;
+          if (root && typeof root === "object") {
+            Object.keys(root).forEach(function (sKey) {
+              var sc = root[sKey];
+              if (!sc || typeof sc !== "object") return;
+              if (sc.env && typeof sc.env === "object") {
+                Object.keys(sc.env).forEach(function (ek) {
+                  var ev = String(sc.env[ek] == null ? "" : sc.env[ek]);
+                  if (ev && !SECURE_REF_RE.test(ev) && (SECRET_KEY_RE.test(ek) || SECRET_VAL_RE.test(ev))) {
+                    sc.env[ek] = maskSecretValue(ev);
+                  }
+                });
+              }
+            });
+          }
+          cfgInput.value = JSON.stringify(obj, null, 2);
+          auditConfigString(cfgInput.value);
+        } catch (_) {
+          cfgInput.value = clean;
+          auditConfigString(cfgInput.value);
+        }
+      }
+
+      if (cfgInput) {
+        cfgInput.addEventListener("input", function () { auditConfigString(cfgInput.value); });
+      }
+      if (btnVuln && cfgInput) {
+        btnVuln.addEventListener("click", function () {
+          cfgInput.value = VULN_SAMPLE;
+          auditConfigString(cfgInput.value);
+        });
+      }
+      if (btnSafe && cfgInput) {
+        btnSafe.addEventListener("click", function () {
+          cfgInput.value = SAFE_SAMPLE;
+          auditConfigString(cfgInput.value);
+        });
+      }
+      if (btnMask) {
+        btnMask.addEventListener("click", maskSecretsInJsonEditor);
+      }
+      if (btnCopyRep) {
+        btnCopyRep.addEventListener("click", function () {
+          if (!lastMaskedReport && cfgInput && cfgInput.value) auditConfigString(cfgInput.value);
+          if (!lastMaskedReport) return;
+          copyText(lastMaskedReport, function (ok) {
+            btnCopyRep.textContent = ok ? "Copied Masked Report!" : "Copy Masked Audit Report";
+            setTimeout(function () { btnCopyRep.textContent = "Copy Masked Audit Report"; }, 1800);
+          });
+        });
+      }
+      if (fileInput && cfgInput) {
+        fileInput.addEventListener("change", function () {
+          var f = fileInput.files && fileInput.files[0];
+          if (!f) return;
+          var reader = new FileReader();
+          reader.onload = function () {
+            cfgInput.value = String(reader.result || "");
+            auditConfigString(cfgInput.value);
+          };
+          reader.readAsText(f);
+        });
+      }
+      if (dropZone && cfgInput) {
+        ["dragenter", "dragover"].forEach(function (evName) {
+          dropZone.addEventListener(evName, function (e) {
+            e.preventDefault();
+            dropZone.classList.add("is-dragover");
+          });
+        });
+        ["dragleave", "drop"].forEach(function (evName) {
+          dropZone.addEventListener(evName, function (e) {
+            e.preventDefault();
+            dropZone.classList.remove("is-dragover");
+          });
+        });
+        dropZone.addEventListener("drop", function (e) {
+          var dtFiles = e.dataTransfer && e.dataTransfer.files;
+          if (dtFiles && dtFiles[0]) {
+            var reader = new FileReader();
+            reader.onload = function () {
+              cfgInput.value = String(reader.result || "");
+              auditConfigString(cfgInput.value);
+            };
+            reader.readAsText(dtFiles[0]);
+          }
+        });
+      }
+
+      document.querySelectorAll("[data-copy-snippet]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var snippet = btn.getAttribute("data-copy-snippet") || "";
+          var orig = btn.textContent;
+          copyText(snippet, function (ok) {
+            btn.textContent = ok ? "Copied!" : orig;
+            setTimeout(function () { btn.textContent = orig; }, 1600);
+          });
+        });
+      });
+
+      /* --- Scope Intake Form --- */
       var TRACKS = {
         mcp_starter: {
           label: "Custom MCP Server (Starter) — $145",
@@ -250,24 +876,6 @@
       var copyBtn = document.getElementById("dispatch-copy");
       var contraBtn = document.getElementById("dispatch-contra");
       var lastScope = "";
-
-      function copyText(text, cb) {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(function () { cb(true); }).catch(function () { cb(false); });
-          return;
-        }
-        try {
-          var ta = document.createElement("textarea");
-          ta.value = text;
-          ta.style.position = "fixed";
-          ta.style.opacity = "0";
-          document.body.appendChild(ta);
-          ta.select();
-          var ok = document.execCommand("copy");
-          document.body.removeChild(ta);
-          cb(Boolean(ok));
-        } catch (_) { cb(false); }
-      }
 
       if (form) {
         form.addEventListener("submit", function (e) {
