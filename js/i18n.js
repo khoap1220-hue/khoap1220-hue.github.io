@@ -1,6 +1,6 @@
 /* Khoa Phan (khoaphan.dev) — v2.4 Complete Flagship Runtime:
    100% EN/VI Bilingual Engine, Zero-FOUC Theme & Theme-Color Sync, Bilingual Cmd+K Search + WAI-ARIA Focus Trap & Return,
-   Global Brief + Mailto Modal, Daily-Synced GitHub Heatmap (11,092 contributions), Reading Progress, Print CV & Code Copy */
+   Global Brief + Mailto Modal, Daily-Synced GitHub Heatmap (12,115 contributions), Reading Progress, Print CV & Code Copy */
 (function () {
   "use strict";
 
@@ -186,7 +186,7 @@
       hero_h1_html:
         "Building on <em>distributed systems</em>, <em>cryptography</em>, and <em>custom MCP</em> — verified in public code.",
       hero_lead:
-        "Former Head of R&D at APECGLOBAL Economic Group (2020–2023), now independent systems & A2A architect — backed by 44+ merged upstream pull requests (incl. SakanaAI/ShinkaEvolve#249, hybroai/hybro#321 & #315 + hybroai/a2a-adapter#113 & #115 [4/4 in HybroAI], Softeria/ms-365-mcp-server#878 & #868, datalayer/fasta2a#69..#71, solana-foundation#760), flagship mcp-tool-guard v0.8.0, a2a-iq-mcp, 12 Official Anthropic MCP Registry servers, and 6 MIT guardkits.",
+        "Former Head of R&D at APECGLOBAL Economic Group (2020–2023), now independent systems & A2A architect — backed by 48+ merged upstream pull requests (incl. SakanaAI/ShinkaEvolve#249, hybroai/hybro#321 & #315 + hybroai/a2a-adapter#113 & #115 [4/4 in HybroAI], Softeria/ms-365-mcp-server#878 & #868, datalayer/fasta2a#69..#71, solana-foundation#760), flagship mcp-tool-guard v0.8.0, a2a-iq-mcp, 12 Official Anthropic MCP Registry servers, and 6 MIT guardkits.",
       cta_proof: "Inspect Verified Proof",
       cta_writing: "Read Engineering Notes",
       cta_arcade: "3D Arcade",
@@ -194,7 +194,7 @@
       portrait_role: "Systems & AI Architect",
       portrait_prev: "Former Head of R&D at APECGLOBAL Economic Group (2020–2023)",
       portrait_loc: "Vietnam (UTC+7 • Global Remote)",
-      m1_val: "44+ Merged",
+      m1_val: "48+ Merged",
       m1_lbl: "Upstream Pull Requests",
       m2_val: "12 Official",
       m2_lbl: "MCP Registry Servers",
@@ -292,7 +292,7 @@
       btn_open_gh: "GitHub ↗",
       toast_copied: "Copied to clipboard",
       links_title: "Khoa Phan — All Platforms & Proof",
-      links_sub: "Polyglot Systems, Web3 & Custom MCP Architect • 44+ Merged PRs & 6 MIT GuardKits",
+      links_sub: "Polyglot Systems, Web3 & Custom MCP Architect • 48+ Merged PRs & 6 MIT GuardKits",
       brand_kicker: "PRESS & VISUAL IDENTITY SYSTEM",
       brand_h1: "Official Brand Kit & Multi-Platform Banners",
       brand_desc:
@@ -308,7 +308,7 @@
       journal_kicker: "DAILY ENGINEERING LOG (SYNCED DAILY FROM GITHUB)",
       journal_h1: "Journal & 52-Week Contribution Heatmap",
       journal_lead:
-        "Chronological log of upstream merges, guardkit releases, and active engineering milestones synced from @khoap1220-hue's real GitHub contribution calendar (11,092 contributions across 53 active days)."
+        "Chronological log of upstream merges, guardkit releases, and active engineering milestones synced from @khoap1220-hue's real GitHub contribution calendar (12,115 contributions across 54 active days)."
     },
     vi: {
       nav_index: "Trang chủ",
@@ -324,7 +324,7 @@
       hero_h1_html:
         "Xây dựng <em>hệ thống phân tán</em>, <em>mật mã học</em> và <em>Custom MCP</em> — kiểm chứng trên mã nguồn mở.",
       hero_lead:
-        "Cựu Trưởng Phòng R&D tại Tập đoàn Kinh tế APECGLOBAL (2020–2023), hiện là kiến trúc sư hệ thống & A2A độc lập — với 44+ PR đã merge tại các dự án quốc tế (gồm SakanaAI/ShinkaEvolve#249, hybroai/hybro#321 & #315 + hybroai/a2a-adapter#113 & #115 [4/4 tại HybroAI], Softeria/ms-365-mcp-server#878 & #868, datalayer/fasta2a#69..#71, solana-foundation#760), gói chủ lực mcp-tool-guard v0.8.0, a2a-iq-mcp, 12 máy chủ trên Official Anthropic MCP Registry và 6 kho MIT.",
+        "Cựu Trưởng Phòng R&D tại Tập đoàn Kinh tế APECGLOBAL (2020–2023), hiện là kiến trúc sư hệ thống & A2A độc lập — với 48+ PR đã merge tại các dự án quốc tế (gồm SakanaAI/ShinkaEvolve#249, hybroai/hybro#321 & #315 + hybroai/a2a-adapter#113 & #115 [4/4 tại HybroAI], Softeria/ms-365-mcp-server#878 & #868, datalayer/fasta2a#69..#71, solana-foundation#760), gói chủ lực mcp-tool-guard v0.8.0, a2a-iq-mcp, 12 máy chủ trên Official Anthropic MCP Registry và 6 kho MIT.",
       cta_proof: "Xem Bằng chứng Thực chiến",
       cta_writing: "Đọc Bài Kỹ thuật",
       cta_arcade: "Game 3D",
@@ -332,7 +332,7 @@
       portrait_role: "Kiến trúc sư Hệ thống",
       portrait_prev: "Cựu Trưởng Phòng R&D tại Tập đoàn Kinh tế APECGLOBAL (2020–2023)",
       portrait_loc: "Việt Nam (UTC+7 • Làm việc Toàn cầu)",
-      m1_val: "44+ Merged",
+      m1_val: "48+ Merged",
       m1_lbl: "PR Đã Merge Quốc tế",
       m2_val: "12 Official",
       m2_lbl: "Máy chủ MCP Registry",
@@ -430,7 +430,7 @@
       btn_open_gh: "GitHub ↗",
       toast_copied: "Đã sao chép vào bộ nhớ tạm",
       links_title: "Khoa Phan — Hệ sinh thái Liên kết Chính thức",
-      links_sub: "Kiến trúc sư Hệ thống, Web3 & Custom MCP • 44+ PR Merged & 6 Kho MIT",
+      links_sub: "Kiến trúc sư Hệ thống, Web3 & Custom MCP • 48+ PR Merged & 6 Kho MIT",
       brand_kicker: "HỆ THỐNG NHẬN DIỆN & BỘ BÁO CHÍ",
       brand_h1: "Brand Kit Chính thức & Banner Đa Nền tảng",
       brand_desc:
@@ -446,7 +446,7 @@
       journal_kicker: "NHẬT KÝ KỸ SƯ (ĐỒNG BỘ HẰNG NGÀY TỪ GITHUB)",
       journal_h1: "Nhật ký & Biểu đồ Đóng góp 52 Tuần",
       journal_lead:
-        "Nhật ký theo trình tự thời gian các PR đã merge, đợt phát hành thư viện MIT và cột mốc kỹ thuật đồng bộ từ lịch sử GitHub thật của @khoap1220-hue (11,092 đóng góp trên 53 ngày hoạt động)."
+        "Nhật ký theo trình tự thời gian các PR đã merge, đợt phát hành thư viện MIT và cột mốc kỹ thuật đồng bộ từ lịch sử GitHub thật của @khoap1220-hue (12,115 đóng góp trên 54 ngày hoạt động)."
     }
   };
 
@@ -461,7 +461,7 @@ VERIFIED OPEN-SOURCE & PRODUCTION HIGHLIGHTS:
 - Author of mcp-tool-guard v0.8.0 & a2a-card-guard (featured in awesome-a2a 716+ stars, 0 runtime deps, NIST FIPS 205 SLH-DSA-SHA2-128f PQC JWS, 11-CVE A2A SDK scanner, RFC 8785 JCS/Ed25519 JWKS verifier, SARIF v2.1.0 GitHub Action), a2a-iq-mcp, 12 Official Anthropic MCP Registry servers, 3 Public Apify Store Auditors, and 6 MIT-licensed repositories (4 GPG-signed core guardkits).
 - Architect of stateful Agent-Native Python CLIs (--json + Undo/Redo) and interactive 60-FPS WebGL 3D browser applications (https://khoaphan.dev/arcade/).
 - Former Head of R&D — APECGLOBAL Economic Group (2020 – 2023 • Ho Chi Minh City, Vietnam).
-- Independent CS Research: Self-Directed Engineering: Distributed Systems, Cryptography & Systems Programming (44+ Merged PRs)
+- Independent CS Research: Self-Directed Engineering: Distributed Systems, Cryptography & Systems Programming (48+ Merged PRs)
 - Printable CV & PDF: https://khoaphan.dev/resume/`;
 
   const CMDK_GROUP_VI = {
@@ -493,7 +493,7 @@ VERIFIED OPEN-SOURCE & PRODUCTION HIGHLIGHTS:
     { group: "Pages", title: "Resume / CV — Printable Senior Engineer Sheet & PDF", viTitle: "Hồ sơ CV — Bản in A4 & Tải PDF Kỹ sư Senior", kw: "hồ sơ cv resume tuyển dụng pdf a4", sub: "/resume/", url: "resume/" },
     { group: "Pages", title: "Now — Current Focus & Availability", viTitle: "Hiện tại (/now) — Trọng tâm & Lịch nhận dự án", kw: "hiện tại đang làm gì trạng thái lịch", sub: "/now/", url: "now/" },
     { group: "Pages", title: "Writing — Series, Articles & RSS", viTitle: "Kho Bài viết — Chuỗi bài Kỹ thuật & RSS", kw: "bài viết blog rss series kiến trúc", sub: "/writing/", url: "writing/" },
-    { group: "Pages", title: "Journal — Daily Log & Real 52-Week Heatmap (11,092)", viTitle: "Nhật ký — Biểu đồ Đóng góp 52 Tuần (11,092)", kw: "nhật ký đóng góp heatmap lịch sử github", sub: "/journal/", url: "journal/" },
+    { group: "Pages", title: "Journal — Daily Log & Real 52-Week Heatmap (12,115)", viTitle: "Nhật ký — Biểu đồ Đóng góp 52 Tuần (12,115)", kw: "nhật ký đóng góp heatmap lịch sử github", sub: "/journal/", url: "journal/" },
     { group: "Pages", title: "Brand & Press Kit — Official KP Logos & Banners", viTitle: "Brand Kit — Hệ thống Logo KP & Banner Đa nền tảng", kw: "thương hiệu nhận diện logo banner màu sắc bio", sub: "/brand/", url: "brand/" },
     { group: "Pages", title: "Links — All-Platform Link-in-Bio Hub", viTitle: "Liên kết (/links) — Cổng Kết nối Đa nền tảng", kw: "liên kết mạng xã hội fiverr freelancer email", sub: "/links/", url: "links/" },
     { group: "Pages", title: "3D Arcade — Polyglot Core Defender 60-FPS", viTitle: "Game 3D — Polyglot Core Defender 60-FPS", kw: "game trò chơi 3d webgl arcade", sub: "/arcade/", url: "arcade/" },
@@ -529,7 +529,7 @@ VERIFIED OPEN-SOURCE & PRODUCTION HIGHLIGHTS:
     { group: "Pages", title: "Privacy & Terms — Zero-Tracking Static & First-Party APIs", viTitle: "Quyền riêng tư (/privacy) — Lưu trữ Tĩnh & API Chính chủ", kw: "quyền riêng tư điều khoản privacy terms", sub: "/privacy/", url: "privacy/" }
   ];
 
-  // Fallback snapshot of the public GitHub contribution calendar (data/stats.json is fresher) for @khoap1220-hue (queried 2026-12-07: 11,092 total across 53 active days)
+  // Fallback snapshot of the public GitHub contribution calendar (data/stats.json is fresher) for @khoap1220-hue (queried 2026-12-08: 12,115 total across 54 active days)
   const REAL_GH_CONTRIBUTIONS = {
     "2026-02-23": 3, "2026-04-02": 2, "2026-06-15": 1, "2026-10-12": 6,
     "2026-10-13": 2, "2026-10-14": 48, "2026-10-15": 1, "2026-10-16": 287,
@@ -538,13 +538,13 @@ VERIFIED OPEN-SOURCE & PRODUCTION HIGHLIGHTS:
     "2026-11-01": 268, "2026-11-02": 55, "2026-11-03": 25, "2026-11-04": 55,
     "2026-11-05": 141, "2026-11-06": 13, "2026-11-07": 11, "2026-11-08": 10,
     "2026-11-09": 7, "2026-11-10": 5, "2026-11-11": 18, "2026-11-12": 4,
-    "2026-11-13": 4, "2026-11-14": 54, "2026-11-15": 176, "2026-11-16": 80,
-    "2026-11-17": 84, "2026-11-18": 76, "2026-11-19": 293, "2026-11-20": 1014,
-    "2026-11-21": 1894, "2026-11-22": 1558, "2026-11-23": 130, "2026-11-24": 95,
+    "2026-11-13": 3, "2026-11-14": 54, "2026-11-15": 176, "2026-11-16": 80,
+    "2026-11-17": 81, "2026-11-18": 75, "2026-11-19": 292, "2026-11-20": 1013,
+    "2026-11-21": 1893, "2026-11-22": 1558, "2026-11-23": 130, "2026-11-24": 95,
     "2026-11-25": 36, "2026-11-26": 92, "2026-11-27": 95, "2026-11-28": 94,
     "2026-11-29": 109, "2026-11-30": 77, "2026-12-01": 74, "2026-12-02": 69,
     "2026-12-03": 64, "2026-12-04": 577, "2026-12-05": 725, "2026-12-06": 954,
-    "2026-12-07": 537
+    "2026-12-07": 869, "2026-12-08": 699
   };
 
   let currentLang = localStorage.getItem("kp_lang") || "en";
