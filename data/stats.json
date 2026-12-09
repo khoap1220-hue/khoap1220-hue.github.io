@@ -1,8 +1,29 @@
 {
-  "generated_at": "2026-12-08T11:54:42Z",
+  "generated_at": "2026-12-09T12:52:21Z",
   "user": "khoap1220-hue",
-  "merged_count": 48,
+  "merged_count": 51,
   "merged_prs": [
+    {
+      "repo": "ai-boost/awesome-a2a",
+      "number": 320,
+      "title": "docs: update a2a-live-node canonical endpoint URL",
+      "merged_at": "2026-12-09T08:52:38Z",
+      "url": "https://github.com/ai-boost/awesome-a2a/pull/320"
+    },
+    {
+      "repo": "taskade/integrations",
+      "number": 68,
+      "title": "feat(examples): Add a Node.js starter with one webhook trigger and one task action",
+      "merged_at": "2026-12-09T07:35:19Z",
+      "url": "https://github.com/taskade/integrations/pull/68"
+    },
+    {
+      "repo": "scadastrangelove/awesome-ai-security-tools",
+      "number": 339,
+      "title": "Add mcp-tool-guard to AI Agent & Coding-Agent Security (Scanners & Auditors)",
+      "merged_at": "2026-12-08T23:12:32Z",
+      "url": "https://github.com/scadastrangelove/awesome-ai-security-tools/pull/339"
+    },
     {
       "repo": "taskade/mcp",
       "number": 179,
@@ -353,10 +374,10 @@
     }
   },
   "contributions": {
-    "total": 12115,
-    "active_days": 54,
+    "total": 12823,
+    "active_days": 55,
     "start": "2025-12-07",
-    "end": "2026-12-08",
+    "end": "2026-12-09",
     "source": "github-public-calendar",
     "days": {
       "2026-02-23": 3,
@@ -396,11 +417,11 @@
       "2026-11-19": 292,
       "2026-11-20": 1013,
       "2026-11-21": 1893,
-      "2026-11-22": 1558,
+      "2026-11-22": 1557,
       "2026-11-23": 130,
       "2026-11-24": 95,
       "2026-11-25": 36,
-      "2026-11-26": 92,
+      "2026-11-26": 86,
       "2026-11-27": 95,
       "2026-11-28": 94,
       "2026-11-29": 109,
@@ -408,11 +429,12 @@
       "2026-12-01": 74,
       "2026-12-02": 69,
       "2026-12-03": 64,
-      "2026-12-04": 577,
+      "2026-12-04": 584,
       "2026-12-05": 725,
-      "2026-12-06": 954,
-      "2026-12-07": 869,
-      "2026-12-08": 699
+      "2026-12-06": 955,
+      "2026-12-07": 870,
+      "2026-12-08": 856,
+      "2026-12-09": 549
     }
   }
 }
