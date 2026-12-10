@@ -3,7 +3,7 @@
 Official personal brand hub and technical publication for **Khoa Phan (Phan Đăng Khoa)** — Polyglot Systems, Web3 & Custom MCP Architect (`Rust` • `Go` • `TypeScript` • `Python`).
 
 ## Routes (15 Canonical Routes)
-- `/` — Flagship Index (Fraunces Serif Hero, Featured Series, Latest Engineering Notes, Journal Preview, Filterable Proof Matrix across 51+ Merged External OSS PRs, PyPI Packages `argonmesh-gate v1.3.1` & `argonmesh-mcp-guard v1.0.0`, 6 MIT-Verified GuardKits, 60-FPS 3D WebGL Arcade & Editorial Footer)
+- `/` — Flagship Index (Fraunces Serif Hero, Featured Series, Latest Engineering Notes, Journal Preview, Filterable Proof Matrix across 52+ Merged External OSS PRs, PyPI Packages `argonmesh-gate v1.3.1` & `argonmesh-mcp-guard v1.0.0`, 6 MIT-Verified GuardKits, 60-FPS 3D WebGL Arcade & Editorial Footer)
 - `/services/` — Commercial Services, Interactive 48h Scope Estimator & Fixed Packages (`CLI-Anything` Agent-Native Python CLI, Custom MCP Server, Webhook & Smart Contract Audits)
 - `/resume/` — Printable 1-Page A4 Senior Engineer Curriculum Vitae & Downloadable PDF (`Khoa_Phan_Senior_Engineer_Resume.pdf`)
 - `/now/` — Live Status & Current Focus Snapshot (`UTC+7`)
@@ -13,7 +13,7 @@ Official personal brand hub and technical publication for **Khoa Phan (Phan Đă
   - `/writing/zero-zombie-mcp-servers/`
   - `/writing/idempotent-webhook-wal/`
   - `/writing/soroban-xdr-and-sse-dlp/`
-- `/journal/` — Chronological Engineering Log & 52-Week GitHub Heatmap synced daily by `.github/workflows/sync-stats.yml` (`12,823` contributions across `55` active days)
+- `/journal/` — Chronological Engineering Log & 52-Week GitHub Heatmap synced daily by `.github/workflows/sync-stats.yml` (`13,038` contributions across `56` active days)
 - `/brand/` — Official KP Vector Logos (`#0B1014` / `#33F6F6`), Warm Paper Tokens (`#FCFBF7`), 6 Exact-Pixel Social Banners & Copy-Ready Bios
 - `/links/` — Self-Hosted All-Platform Link-in-Bio Hub
 - `/arcade/` — Interactive 60-FPS Holiday Arcade Mini-Game (*Super Mario Noel 3D*, full `EN`/`VI` bilingual sync & mobile-responsive HUD)

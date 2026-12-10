@@ -1,6 +1,6 @@
 /* Khoa Phan (khoaphan.dev) — v2.4 Complete Flagship Runtime:
    100% EN/VI Bilingual Engine, Zero-FOUC Theme & Theme-Color Sync, Bilingual Cmd+K Search + WAI-ARIA Focus Trap & Return,
-   Global Brief + Mailto Modal, Daily-Synced GitHub Heatmap (12,823 contributions), Reading Progress, Print CV & Code Copy */
+   Global Brief + Mailto Modal, Daily-Synced GitHub Heatmap (13,038 contributions), Reading Progress, Print CV & Code Copy */
 (function () {
   "use strict";
 
@@ -174,7 +174,7 @@
       hero_h1_html:
         "Building on <em>distributed systems</em>, <em>cryptography</em>, and <em>custom MCP</em> — verified in public code.",
       hero_lead:
-        "Former Head of R&D at APECGLOBAL Economic Group (2020–2023), now independent systems & A2A architect — backed by 51+ merged external OSS pull requests (incl. taskade/mcp#179, SakanaAI/ShinkaEvolve#249, hybroai/hybro#321 & #315 + hybroai/a2a-adapter#113 & #115, Softeria/ms-365-mcp-server#878 & #868, datalayer/fasta2a#69..#72, solana-foundation#760), flagship argonmesh-gate v1.3.1, mcp-tool-guard v1.0.0, a2a-iq-mcp v2.2.0, 12 Official Anthropic MCP Registry servers, and 6 MIT guardkits.",
+        "Former Head of R&D at APECGLOBAL Economic Group (2020–2023), now independent systems & A2A architect — backed by 52+ merged external OSS pull requests (incl. taskade/mcp#179, SakanaAI/ShinkaEvolve#249, hybroai/hybro#321 & #315 + hybroai/a2a-adapter#113 & #115, Softeria/ms-365-mcp-server#878 & #868, datalayer/fasta2a#69..#72, solana-foundation#760), flagship argonmesh-gate v1.3.1, mcp-tool-guard v1.0.0, a2a-iq-mcp v2.2.0, 12 Official Anthropic MCP Registry servers, and 6 MIT guardkits.",
       cta_proof: "Inspect Verified Proof",
       cta_writing: "Read Engineering Notes",
       cta_arcade: "3D Arcade",
@@ -182,7 +182,7 @@
       portrait_role: "Systems & AI Architect",
       portrait_prev: "Former Head of R&D at APECGLOBAL Economic Group (2020–2023)",
       portrait_loc: "Vietnam (UTC+7 • Global Remote)",
-      m1_val: "51+ Merged",
+      m1_val: "52+ Merged",
       m1_lbl: "Upstream Pull Requests",
       m2_val: "12 Official",
       m2_lbl: "MCP Registry Servers",
@@ -217,7 +217,7 @@
       eyebrow_journal: "FROM THE ENGINEERING LOG",
       link_journal: "Open 52-week heatmap →",
       j0_note:
-        "Same-day upstream A2A merges across datalayer/fasta2a#69..#72 (merged by Founder @echarles), hybroai/a2a-adapter#113 & #115 (merged by Founder @kevinlu310), taskade/mcp#179, and ai-boost/awesome-a2a#341 (716+ ⭐, merged by @ai-boost) — reaching 51+ merged external OSS PRs alongside argonmesh-gate v1.3.1, mcp-tool-guard v1.0.0, a2a-iq-mcp v2.2.0, and 12 Official Anthropic MCP Registry servers.",
+        "Same-day upstream A2A merges across datalayer/fasta2a#69..#72 (merged by Founder @echarles), hybroai/a2a-adapter#113 & #115 (merged by Founder @kevinlu310), taskade/mcp#179, and ai-boost/awesome-a2a#341 (716+ ⭐, merged by @ai-boost) — reaching 52+ merged external OSS PRs alongside argonmesh-gate v1.3.1, mcp-tool-guard v1.0.0, a2a-iq-mcp v2.2.0, and 12 Official Anthropic MCP Registry servers.",
       j1_note:
         "Shipped khoaphan.dev Hybrid Flagship with official KP vector system, warm editorial paper mode, ⌘K command palette, RSS feed, and live-verified GitHub contribution heatmap.",
       j2_note:
@@ -280,7 +280,7 @@
       btn_open_gh: "GitHub ↗",
       toast_copied: "Copied to clipboard",
       links_title: "Khoa Phan — All Platforms & Proof",
-      links_sub: "Polyglot Systems, Web3 & Custom MCP Architect • 51+ Merged PRs & 6 MIT GuardKits",
+      links_sub: "Polyglot Systems, Web3 & Custom MCP Architect • 52+ Merged External OSS PRs & 6 MIT GuardKits",
       brand_kicker: "PRESS & VISUAL IDENTITY SYSTEM",
       brand_h1: "Official Brand Kit & Multi-Platform Banners",
       brand_desc:
@@ -296,7 +296,7 @@
       journal_kicker: "DAILY ENGINEERING LOG (SYNCED DAILY FROM GITHUB)",
       journal_h1: "Journal & 52-Week Contribution Heatmap",
       journal_lead:
-        "Chronological log of upstream merges, guardkit releases, and active engineering milestones synced from @khoap1220-hue's real GitHub contribution calendar (12,823 contributions across 55 active days)."
+        "Chronological log of upstream merges, guardkit releases, and active engineering milestones synced from @khoap1220-hue's real GitHub contribution calendar (13,038 contributions across 56 active days)."
     },
     vi: {
       nav_index: "Trang chủ",
@@ -312,7 +312,7 @@
       hero_h1_html:
         "Xây dựng <em>hệ thống phân tán</em>, <em>mật mã học</em> và <em>Custom MCP</em> — kiểm chứng trên mã nguồn mở.",
       hero_lead:
-        "Cựu Trưởng Phòng R&D tại Tập đoàn Kinh tế APECGLOBAL (2020–2023), hiện là kiến trúc sư hệ thống & A2A độc lập — với 51+ PR mã nguồn mở quốc tế đã merge (gồm taskade/mcp#179, SakanaAI/ShinkaEvolve#249, hybroai/hybro#321 & #315 + hybroai/a2a-adapter#113 & #115, Softeria/ms-365-mcp-server#878 & #868, datalayer/fasta2a#69..#72, solana-foundation#760), gói chủ lực argonmesh-gate v1.3.1, mcp-tool-guard v1.0.0, a2a-iq-mcp v2.2.0, 12 máy chủ trên Official Anthropic MCP Registry và 6 kho MIT.",
+        "Cựu Trưởng Phòng R&D tại Tập đoàn Kinh tế APECGLOBAL (2020–2023), hiện là kiến trúc sư hệ thống & A2A độc lập — với 52+ PR mã nguồn mở quốc tế đã merge (gồm taskade/mcp#179, SakanaAI/ShinkaEvolve#249, hybroai/hybro#321 & #315 + hybroai/a2a-adapter#113 & #115, Softeria/ms-365-mcp-server#878 & #868, datalayer/fasta2a#69..#72, solana-foundation#760), gói chủ lực argonmesh-gate v1.3.1, mcp-tool-guard v1.0.0, a2a-iq-mcp v2.2.0, 12 máy chủ trên Official Anthropic MCP Registry và 6 kho MIT.",
       cta_proof: "Xem Bằng chứng Thực chiến",
       cta_writing: "Đọc Bài Kỹ thuật",
       cta_arcade: "Game 3D",
@@ -320,7 +320,7 @@
       portrait_role: "Kiến trúc sư Hệ thống",
       portrait_prev: "Cựu Trưởng Phòng R&D tại Tập đoàn Kinh tế APECGLOBAL (2020–2023)",
       portrait_loc: "Việt Nam (UTC+7 • Làm việc Toàn cầu)",
-      m1_val: "51+ Merged",
+      m1_val: "52+ Merged",
       m1_lbl: "PR Đã Merge Quốc tế",
       m2_val: "12 Official",
       m2_lbl: "Máy chủ MCP Registry",
@@ -355,7 +355,7 @@
       eyebrow_journal: "TRÍCH TỪ NHẬT KÝ KỸ SƯ",
       link_journal: "Mở Heatmap 52 tuần →",
       j0_note:
-        "Chuỗi PR A2A upstream được Founder merge: datalayer/fasta2a#69..#72 (@echarles), hybroai/a2a-adapter#113 & #115 (@kevinlu310), taskade/mcp#179 và ai-boost/awesome-a2a#341 (716+ ⭐, @ai-boost) — đạt 51+ PR mã nguồn mở quốc tế đã merge cùng argonmesh-gate v1.3.1, mcp-tool-guard v1.0.0, a2a-iq-mcp v2.2.0 và 12 máy chủ Official Anthropic MCP Registry.",
+        "Chuỗi PR A2A upstream được Founder merge: datalayer/fasta2a#69..#72 (@echarles), hybroai/a2a-adapter#113 & #115 (@kevinlu310), taskade/mcp#179 và ai-boost/awesome-a2a#341 (716+ ⭐, @ai-boost) — đạt 52+ PR mã nguồn mở quốc tế đã merge cùng argonmesh-gate v1.3.1, mcp-tool-guard v1.0.0, a2a-iq-mcp v2.2.0 và 12 máy chủ Official Anthropic MCP Registry.",
       j1_note:
         "Phát hành khoaphan.dev Hybrid Flagship đồng bộ hệ vector Logo KP, chế độ giấy ấm Editorial, thanh tìm kiếm ⌘K, nguồn RSS và Heatmap đóng góp GitHub thực tế.",
       j2_note:
@@ -418,7 +418,7 @@
       btn_open_gh: "GitHub ↗",
       toast_copied: "Đã sao chép vào bộ nhớ tạm",
       links_title: "Khoa Phan — Hệ sinh thái Liên kết Chính thức",
-      links_sub: "Kiến trúc sư Hệ thống, Web3 & Custom MCP • 51+ PR Merged & 6 Kho MIT",
+      links_sub: "Kiến trúc sư Hệ thống, Web3 & Custom MCP • 52+ PR Merged & 6 Kho MIT",
       brand_kicker: "HỆ THỐNG NHẬN DIỆN & BỘ BÁO CHÍ",
       brand_h1: "Brand Kit Chính thức & Banner Đa Nền tảng",
       brand_desc:
@@ -434,7 +434,7 @@
       journal_kicker: "NHẬT KÝ KỸ SƯ (ĐỒNG BỘ HẰNG NGÀY TỪ GITHUB)",
       journal_h1: "Nhật ký & Biểu đồ Đóng góp 52 Tuần",
       journal_lead:
-        "Nhật ký theo trình tự thời gian các PR đã merge, đợt phát hành thư viện MIT và cột mốc kỹ thuật đồng bộ từ lịch sử GitHub thật của @khoap1220-hue (12,823 đóng góp trên 55 ngày hoạt động)."
+        "Nhật ký theo trình tự thời gian các PR đã merge, đợt phát hành thư viện MIT và cột mốc kỹ thuật đồng bộ từ lịch sử GitHub thật của @khoap1220-hue (13,038 đóng góp trên 56 ngày hoạt động)."
     }
   };
 
@@ -444,12 +444,12 @@ Website: https://khoaphan.dev | Policy: https://khoaphan.dev/policy/ | Email: kh
 Location: Vietnam (UTC+7 • Global Remote • 100% Written Async A2A)
 
 VERIFIED OPEN-SOURCE & PRODUCTION HIGHLIGHTS:
-- 51+ Merged External OSS PRs across taskade/mcp#179, taskade/integrations#68, SakanaAI/ShinkaEvolve#249 (AST candidate evaluation guard merged by Co-Founder @RobertTLange), hybroai/hybro#315..#326 + hybroai/a2a-adapter#113 & #115 (6/6 merged in HybroAI by Founder @kevinlu310), Softeria/ms-365-mcp-server#878 & #868, datalayer/fasta2a#69..#72 (merged by Founder @echarles), ai-boost/awesome-a2a#310..#341 (716+ stars), openaudr/audr#118, SendDock/senddock-python#1, getrunbase/runbase#145, Lelu-ai/lelu#185 & #160, decover-tech/kosha#611, Miracle656/veil#1350, wraith-protocol/contracts#285, wraith-protocol/www#231, zkpayroll/zk-payroll-dashboard#977, Externalize-Labs/externalize#39, anza-xyz/cargo-build-sbf#116, solana-foundation/program-examples#760, Altacon-Labs/RevMarket#42,#56,#57, sorotrail/SoroBeacon#680, tldr-pages/tldr#24925 (64k+ stars), Wayfare-labs/wayfare#860, ritik4ever/stellar-stream#1436, Farm-credit/stellar-app-os#1797..1799, ritik4ever/stellar-goal-vault#1377..1379, and MMM-pay/payflow-docs#107.
+- 52+ Merged External OSS PRs across taskade/mcp#179, taskade/integrations#68, SakanaAI/ShinkaEvolve#249 (AST candidate evaluation guard merged by Co-Founder @RobertTLange), hybroai/hybro#315..#326 + hybroai/a2a-adapter#113 & #115 (6/6 merged in HybroAI by Founder @kevinlu310), Softeria/ms-365-mcp-server#878 & #868, datalayer/fasta2a#69..#72 (merged by Founder @echarles), ai-boost/awesome-a2a#310..#341 (716+ stars), openaudr/audr#118, SendDock/senddock-python#1, getrunbase/runbase#145, Lelu-ai/lelu#185 & #160, decover-tech/kosha#611, Miracle656/veil#1350, wraith-protocol/contracts#285, wraith-protocol/www#231, zkpayroll/zk-payroll-dashboard#977, Externalize-Labs/externalize#39, anza-xyz/cargo-build-sbf#116, solana-foundation/program-examples#760, Altacon-Labs/RevMarket#42,#56,#57, sorotrail/SoroBeacon#680, tldr-pages/tldr#24925 (64k+ stars), Wayfare-labs/wayfare#860, ritik4ever/stellar-stream#1436, Farm-credit/stellar-app-os#1797..1799, ritik4ever/stellar-goal-vault#1377..1379, and MMM-pay/payflow-docs#107.
 - Boundary-test credit on BasedHardware/omi#23591 (8k+ stars — JPY multi-currency Stripe plan changes).
 - Author of argonmesh-gate v1.3.1 (PyPI + GitHub Marketplace SARIF Action), mcp-tool-guard v1.0.0 (PyPI: argonmesh-mcp-guard, featured in awesome-a2a 716+ stars, 0 runtime deps, NIST FIPS 205 SLH-DSA-SHA2-128f PQC JWS, RFC 8785 JCS/Ed25519 JWKS verifier), a2a-iq-mcp v2.2.0, 12 Official Anthropic MCP Registry servers, and 6 MIT-licensed repositories.
 - Architect of stateful Agent-Native Python CLIs (--json + Undo/Redo) and interactive 60-FPS WebGL 3D browser applications (https://khoaphan.dev/arcade/).
 - Former Head of R&D — APECGLOBAL Economic Group (2020 – 2023 • Ho Chi Minh City, Vietnam).
-- Independent CS Research: Self-Directed Engineering: Distributed Systems, Cryptography & Systems Programming (51+ Merged External OSS PRs)
+- Independent CS Research: Self-Directed Engineering: Distributed Systems, Cryptography & Systems Programming (52+ Merged External OSS PRs)
 - Printable CV & PDF: https://khoaphan.dev/resume/`;
 
   const CMDK_GROUP_VI = {
@@ -479,7 +479,7 @@ VERIFIED OPEN-SOURCE & PRODUCTION HIGHLIGHTS:
     { group: "Pages", title: "Resume / CV — Printable Senior Engineer Sheet & PDF", viTitle: "Hồ sơ CV — Bản in A4 & Tải PDF Kỹ sư Senior", kw: "hồ sơ cv resume tuyển dụng pdf a4", sub: "/resume/", url: "resume/" },
     { group: "Pages", title: "Now — Current Focus & Availability", viTitle: "Hiện tại (/now) — Trọng tâm & Lịch nhận dự án", kw: "hiện tại đang làm gì trạng thái lịch", sub: "/now/", url: "now/" },
     { group: "Pages", title: "Writing — Series, Articles & RSS", viTitle: "Kho Bài viết — Chuỗi bài Kỹ thuật & RSS", kw: "bài viết blog rss series kiến trúc", sub: "/writing/", url: "writing/" },
-    { group: "Pages", title: "Journal — Daily Log & Real 52-Week Heatmap (12,823)", viTitle: "Nhật ký — Biểu đồ Đóng góp 52 Tuần (12,823)", kw: "nhật ký đóng góp heatmap lịch sử github", sub: "/journal/", url: "journal/" },
+    { group: "Pages", title: "Journal — Daily Log & Real 52-Week Heatmap (13,038)", viTitle: "Nhật ký — Biểu đồ Đóng góp 52 Tuần (13,038)", kw: "nhật ký đóng góp heatmap lịch sử github", sub: "/journal/", url: "journal/" },
     { group: "Pages", title: "Brand & Press Kit — Official KP Logos & Banners", viTitle: "Brand Kit — Hệ thống Logo KP & Banner Đa nền tảng", kw: "thương hiệu nhận diện logo banner màu sắc bio", sub: "/brand/", url: "brand/" },
     { group: "Pages", title: "Links — Verified Engineering Profiles & Contact Hub", viTitle: "Liên kết (/links) — Cổng Kết nối Chính thức", kw: "liên kết github argonmesh email", sub: "/links/", url: "links/" },
     { group: "Pages", title: "3D Arcade — Polyglot Core Defender 60-FPS", viTitle: "Game 3D — Polyglot Core Defender 60-FPS", kw: "game trò chơi 3d webgl arcade", sub: "/arcade/", url: "arcade/" },
@@ -513,7 +513,7 @@ VERIFIED OPEN-SOURCE & PRODUCTION HIGHLIGHTS:
     { group: "Pages", title: "Privacy & Terms — Zero-Tracking Static & First-Party APIs", viTitle: "Quyền riêng tư (/privacy) — Lưu trữ Tĩnh & API Chính chủ", kw: "quyền riêng tư điều khoản privacy terms", sub: "/privacy/", url: "privacy/" }
   ];
 
-  // Fallback snapshot of the public GitHub contribution calendar (data/stats.json is fresher) for @khoap1220-hue (queried 2026-12-09: 12,823 total across 55 active days)
+  // Fallback snapshot of the public GitHub contribution calendar (data/stats.json is fresher) for @khoap1220-hue (queried 2026-12-10: 13,038 total across 56 active days)
   const REAL_GH_CONTRIBUTIONS = {
     "2026-02-23": 3, "2026-04-02": 2, "2026-06-15": 1, "2026-10-12": 6,
     "2026-10-13": 2, "2026-10-14": 48, "2026-10-15": 1, "2026-10-16": 287,
@@ -525,10 +525,10 @@ VERIFIED OPEN-SOURCE & PRODUCTION HIGHLIGHTS:
     "2026-11-13": 3, "2026-11-14": 54, "2026-11-15": 176, "2026-11-16": 80,
     "2026-11-17": 81, "2026-11-18": 75, "2026-11-19": 292, "2026-11-20": 1013,
     "2026-11-21": 1893, "2026-11-22": 1557, "2026-11-23": 130, "2026-11-24": 95,
-    "2026-11-25": 36, "2026-11-26": 86, "2026-11-27": 95, "2026-11-28": 94,
+    "2026-11-25": 36, "2026-11-26": 85, "2026-11-27": 95, "2026-11-28": 94,
     "2026-11-29": 109, "2026-11-30": 77, "2026-12-01": 74, "2026-12-02": 69,
     "2026-12-03": 64, "2026-12-04": 584, "2026-12-05": 725, "2026-12-06": 955,
-    "2026-12-07": 870, "2026-12-08": 856, "2026-12-09": 549
+    "2026-12-07": 870, "2026-12-08": 856, "2026-12-09": 650, "2026-12-10": 115
   };
 
   let currentLang = localStorage.getItem("kp_lang") || "en";
