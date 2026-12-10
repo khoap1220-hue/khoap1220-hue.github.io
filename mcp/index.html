@@ -140,10 +140,10 @@
             Instant Local <em>MCP Config Scanner</em>, Custom MCP Servers ($145–$290) &amp; <em>A2A v1.0</em> Hardening ($450).
           </h1>
           <p class="section-desc" style="margin-top:0; max-width:600px;">
-            Audit your <code>claude_desktop_config.json</code> or <code>.cursor/mcp.json</code> in &lt; 10ms right in your browser (0 bytes uploaded), or book a typed Python/TypeScript MCP build &amp; 72h security audit grounded in <code>mcp-tool-guard@v1</code> (<code>v1.0.0</code>, 247/247 tests, offline &lt;50ms local config auto-discovery) &amp; <code>a2a-card-guard</code> (featured in <code>awesome-a2a</code> 716+ ⭐, NIST FIPS 205 PQC, 11-CVE SDK scanner, zero runtime deps). Async written specs (&lt; 2–4h initial async reply) + overnight UTC+7 turnaround.
+            Audit your <code>claude_desktop_config.json</code> or <code>.cursor/mcp.json</code> in &lt; 10ms right in your browser (0 bytes uploaded), or book a typed Python/TypeScript MCP build &amp; 72h security audit grounded in <code>mcp-tool-guard@v1</code> (<code>v1.0.0</code>, 247/247 tests, offline &lt;50ms local config auto-discovery) &amp; <code>argonmesh-gate v1.3.1</code> (featured in <code>awesome-a2a</code> 716+ ⭐, NIST FIPS 205 PQC, 11-CVE SDK scanner, zero runtime deps). Async written specs (&lt; 2–4h initial async reply) + overnight UTC+7 turnaround.
           </p>
           <div class="risk-banner">
-            <strong>First-Time Trial ($145–$250):</strong> $0 upfront via Pay-on-Green-PR-Pass (pay only after handshake and unit tests pass) or Contra Escrow.
+            <strong>First-Time Trial ($145–$250):</strong> $0 upfront via Pay-on-Green-PR-Pass (pay only after handshake and unit tests pass).
           </div>
           <div class="hero-cta-row" style="margin-top:18px; margin-bottom:0; flex-wrap:wrap;">
             <a class="btn btn-primary wrap-btn" href="#local-mcp-scanner">Audit Your mcp.json Free ↓</a>
@@ -166,9 +166,8 @@
           <div style="display:flex; flex-wrap:wrap; gap:10px;">
             <a class="card-link" style="min-height:36px;" href="../a2a-wiki/">A2A Protocol Wiki →</a>
             <a class="card-link" style="min-height:36px;" href="../a2a-iq/">A2A IQ &amp; .mcpb Hub →</a>
-            <a class="card-link" style="min-height:36px;" href="https://github.com/khoap1220-hue/mcp-tool-guard/releases/download/v0.7.0/mcp-tool-guard-a2a-x402-demo-90s.mp4" target="_blank" rel="noopener noreferrer">▶ 90s 1080p CLI Demo ↗</a>
+            <a class="card-link" style="min-height:36px;" href="https://pypi.org/project/argonmesh-mcp-guard/" target="_blank" rel="noopener noreferrer">▶ 90s 1080p CLI Demo ↗</a>
             <a class="card-link" style="min-height:36px;" href="https://a2a-live-node.khoap1220.workers.dev/.well-known/agent-card.json" target="_blank" rel="noopener noreferrer">Live A2A + x402 Node ↗</a>
-            <a class="card-link" style="min-height:36px;" href="https://khoapster1.gumroad.com/l/a2a-mcpb-x402-blueprint" target="_blank" rel="noopener noreferrer">KIT-04 Blueprint ($29) ↗</a>
             <a class="card-link" style="min-height:36px;" href="https://github.com/khoap1220-hue/mcp-tool-guard" target="_blank" rel="noopener noreferrer">mcp-tool-guard@v1 (v1.0.0) ↗</a>
           </div>
         </aside>
@@ -348,7 +347,7 @@
                 <a id="dispatch-gmail" class="btn btn-primary btn-sm wrap-btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=khoa@khoaphan.dev" target="_blank" rel="noopener noreferrer">Open in Gmail Web ↗</a>
                 <a id="dispatch-mailto" class="btn btn-secondary btn-sm wrap-btn" href="mailto:khoa@khoaphan.dev">Open Mail App ↗</a>
                 <button type="button" id="dispatch-copy" class="btn btn-secondary btn-sm wrap-btn">Copy Scope</button>
-                <a id="dispatch-contra" class="btn btn-ghost btn-sm wrap-btn" href="https://contra.com/s/Ll3krLoU-custom-mcp-server-for-claude-desktop-cursor-and-ai-agents" target="_blank" rel="noopener noreferrer">Book Escrow on Contra ↗</a>
+                <a id="dispatch-b2b" class="btn btn-ghost btn-sm wrap-btn" href="../b2b/">Clean-Room B2B Portal ↗</a>
               </div>
             </div>
           </div>
@@ -366,7 +365,7 @@
               <summary>1-Page Sample SOW</summary>
               <div class="sow-body">
                 <div><strong>Acceptance:</strong> Offline handshake + <code>pytest</code>/<code>jest</code> tests pass green in CI, plus a 60s walkthrough.</div>
-                <div><strong>Payment:</strong> $0 upfront Pay-on-Green-PR-Pass ($145–$250 trials) or Contra Escrow.</div>
+                <div><strong>Payment:</strong> $0 upfront Pay-on-Green-PR-Pass ($145–$250 trials).</div>
                 <div><strong>Warranty:</strong> 30-day bug warranty on delivered code.</div>
                 <div><strong>Out of Scope:</strong> Unscoped new tools or production credential changes outside staging.</div>
               </div>
@@ -850,16 +849,13 @@
       /* --- Scope Intake Form --- */
       var TRACKS = {
         mcp_starter: {
-          label: "Custom MCP Server (Starter) — $145",
-          contra: "https://contra.com/s/lUkcc27W-48-hour-starter-milestone-2-tool-mcp-api-or-webhook-fix"
+          label: "Custom MCP Server (Starter) — $145"
         },
         mcp_prod: {
-          label: "Custom MCP Server (Production) — $290",
-          contra: "https://contra.com/s/Ll3krLoU-custom-mcp-server-for-claude-desktop-cursor-and-ai-agents"
+          label: "Custom MCP Server (Production) — $290"
         },
         a2a_audit: {
-          label: "A2A v1.0 & MCP Security Hardening — $450 (72h)",
-          contra: "https://contra.com/khoa_phan_abmwtndn"
+          label: "A2A v1.0 & MCP Security Hardening — $450 (72h)"
         }
       };
 
@@ -874,7 +870,6 @@
       var gmailBtn = document.getElementById("dispatch-gmail");
       var mailtoBtn = document.getElementById("dispatch-mailto");
       var copyBtn = document.getElementById("dispatch-copy");
-      var contraBtn = document.getElementById("dispatch-contra");
       var lastScope = "";
 
       if (form) {
@@ -916,13 +911,6 @@
 
           gmailBtn.href = "https://mail.google.com/mail/?view=cm&fs=1&to=khoa@khoaphan.dev&su=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lastScope);
           mailtoBtn.href = "mailto:khoa@khoaphan.dev?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lastScope);
-          try {
-            var cu = new URL(cfg.contra);
-            cu.searchParams.set("utm_source", "khoaphan_dev");
-            cu.searchParams.set("utm_medium", "mcp_form");
-            cu.searchParams.set("utm_content", refTag || "direct");
-            contraBtn.href = cu.toString();
-          } catch (_) { contraBtn.href = cfg.contra; }
           boxEl.hidden = false;
           copyText(lastScope, function (copied) {
             statusEl.textContent = copied ? "Scope ready & copied to clipboard — pick how to send:" : "Scope ready — pick how to send:";

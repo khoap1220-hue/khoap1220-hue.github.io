@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1.0",
   "name": "io.github.khoap1220-hue/khoaphan-a2a-security-hub",
-  "version": "1.2.0",
+  "version": "1.3.1",
   "description": "Post-Quantum A2A v1.0.1, MCP Security & Model IQ Clearinghouse. Delivers pure-stdlib NIST FIPS 205 SLH-DSA-SHA2-128f + Ed25519 AgentCard signing, monotonic capability/x402 mandate attenuation, 8-dimension blind Model IQ evaluation (60-160), and 12 Official Anthropic MCP Registry .mcpb v0.3 servers under a 100% written async engineering model.",
   "authors": [
     "Khoa Phan <khoa@khoaphan.dev>"
@@ -79,7 +79,7 @@
       "protocol_version": "1.0.1",
       "artifact": {
         "name": "Khoa Phan — A2A Engineering & Security Practice",
-        "version": "1.2.0",
+        "version": "1.3.1",
         "agent_card_url": "https://khoaphan.dev/.well-known/agent-card.json",
         "jsonrpc_endpoint": "https://a2a-live-node.khoap1220.workers.dev/a2a",
         "jwks_url": "https://khoaphan.dev/.well-known/jwks.json",

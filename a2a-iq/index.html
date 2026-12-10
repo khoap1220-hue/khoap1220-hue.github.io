@@ -1073,15 +1073,14 @@
             <span class="tag tag-verified">v2.0 • MIT • 0 DEPS</span>
           </div>
           <div style="font-size:0.83rem; color:var(--text-secondary); line-height:1.55;">
-            Grounded in <code>a2a-iq-mcp v2.2.0</code> (13 tools + <code>A2A-AGT-*</code> Network ID + SARIF CI Gate), <code>a2a-wiki v1.0.0</code>, <code>mcp-tool-guard v0.7.0</code>, <code>a2a-registry-bridge-mcp</code>, <code>a2a-x402-guard-mcp</code> &amp; <code>a2a-task-orchestrator-mcp</code> (featured in <code>ai-boost/awesome-a2a</code> 716+ ⭐).
+            Grounded in <code>a2a-iq-mcp v2.2.0</code> (13 tools + <code>A2A-AGT-*</code> Network ID + SARIF CI Gate), <code>a2a-wiki v1.0.0</code>, <code>mcp-tool-guard v1.0.0</code>, <code>a2a-registry-bridge-mcp</code>, <code>a2a-x402-guard-mcp</code> &amp; <code>a2a-task-orchestrator-mcp</code> (featured in <code>ai-boost/awesome-a2a</code> 716+ ⭐).
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
             <a class="tag tag-accent" href="../a2a-wiki/">A2A Protocol Wiki (6 Guides) →</a>
             <a class="tag tag-verified" href="https://a2a-live-node.khoap1220.workers.dev/.well-known/agent-card.json" target="_blank" rel="noopener noreferrer">Live A2A v1.0.1 + x402 Node ↗</a>
-            <a class="tag tag-accent" href="https://github.com/khoap1220-hue/mcp-tool-guard/releases/download/v0.7.0/mcp-tool-guard-a2a-x402-demo-90s.mp4" target="_blank" rel="noopener noreferrer">▶ 90s 1080p Security Demo ↗</a>
-            <a class="tag tag-verified" href="https://khoapster1.gumroad.com/l/a2a-mcpb-x402-blueprint" target="_blank" rel="noopener noreferrer">KIT-04 Blueprint ($29) ↗</a>
+            <a class="tag tag-accent" href="https://pypi.org/project/argonmesh-mcp-guard/" target="_blank" rel="noopener noreferrer">▶ 90s 1080p Security Demo ↗</a>
             <a class="tag tag-accent" href="https://github.com/khoap1220-hue/a2a-iq-mcp" target="_blank" rel="noopener noreferrer">a2a-iq-mcp v2.2.0 ↗</a>
-            <a class="tag tag-verified" href="https://github.com/khoap1220-hue/mcp-tool-guard" target="_blank" rel="noopener noreferrer">mcp-tool-guard v0.7.0 ↗</a>
+            <a class="tag tag-verified" href="https://github.com/khoap1220-hue/mcp-tool-guard" target="_blank" rel="noopener noreferrer">mcp-tool-guard v1.0.0 ↗</a>
             <button type="button" id="btn-open-cert-verifier" class="tag" style="cursor:pointer; border:1px solid var(--border-strong);">🔐 Verify ?cert= JWS</button>
           </div>
         </aside>
@@ -1318,7 +1317,7 @@
               <button type="button" id="btn-download-svg" class="btn btn-secondary iq-wrap-btn" style="width:100%;">⬇ Download Signed SVG IQ Scorecard</button>
 
               <div style="font-size:0.78rem; color:var(--text-muted); line-height:1.5;">
-                Run locally inside Claude Desktop, Cursor, or GitHub Actions via <code>uvx a2a-iq-mcp</code> (v2.0.0 · 12 tools) or grab <code>a2a-iq-mcp.mcpb</code> in Tab 2.
+                Run locally inside Claude Desktop, Cursor, or GitHub Actions via <code>uvx a2a-iq-mcp</code> (v2.2.0 · 12 tools) or grab <code>a2a-iq-mcp.mcpb</code> in Tab 2.
               </div>
             </aside>
           </div>
@@ -1376,7 +1375,7 @@
                 <span id="mcpb-iq-pill" class="tag tag-verified">Readiness IQ: 160 / 160</span>
               </div>
               <div class="iq-toolbar-row">
-                <button type="button" id="btn-load-clean-mcpb" class="btn btn-secondary btn-sm iq-wrap-btn">✓ Load a2a-iq-mcp v2.0.0 (160 IQ)</button>
+                <button type="button" id="btn-load-clean-mcpb" class="btn btn-secondary btn-sm iq-wrap-btn">✓ Load a2a-iq-mcp v2.2.0 (160 IQ)</button>
                 <button type="button" id="btn-load-broken-mcpb" class="btn btn-ghost btn-sm iq-wrap-btn" style="border-color:rgba(245,158,11,0.5); color:var(--warning);">☠ Load Broken .mcpb v0.1 Sample</button>
                 <button type="button" id="btn-run-mcpb-lint" class="btn btn-primary btn-sm iq-wrap-btn">🔍 Lint .mcpb Manifest</button>
               </div>
@@ -2677,7 +2676,7 @@ jobs:
         }
 
         const lines = [
-          "You are taking the Deterministic 8-Dimension A2A v1.0.1 & MCP Security IQ Benchmark (https://khoaphan.dev/a2a-iq/ • io.github.khoap1220-hue/a2a-iq-mcp v2.0.0).",
+          "You are taking the Deterministic 8-Dimension A2A v1.0.1 & MCP Security IQ Benchmark (https://khoaphan.dev/a2a-iq/ • io.github.khoap1220-hue/a2a-iq-mcp v2.2.0).",
           "Select the single most protocol-conformant option (A, B, C, or D) for each dimension D1..D8.",
           "Reply ONLY with valid raw JSON matching this exact schema (no markdown fences, no prose outside JSON):",
           '{"model": "<your_exact_model_id>", "answers": {"D1": "A|B|C|D", "D2": "A|B|C|D", "D3": "A|B|C|D", "D4": "A|B|C|D", "D5": "A|B|C|D", "D6": "A|B|C|D", "D7": "A|B|C|D", "D8": "A|B|C|D"}}',
@@ -3476,7 +3475,7 @@ jobs:
       /* ─── TAB 3: Instant Client-Side agent-card.json & RFC 8785 JCS Validator ─── */
       const DEFAULT_KP_CARD = {
         name: "Khoa Phan — A2A Engineering & Security Practice",
-        description: "Transparent A2A (AI-Orchestrated Senior Engineering) operation delivering 100% written asynchronous execution (Email, GitHub Specs/PRs — zero live meetings) and Code-First PoCs with automated test suites upfront. Author of 32+ merged upstream pull requests across Rust, Go, TypeScript, and Python, creator of mcp-tool-guard v0.6.0 (featured in awesome-a2a), a2a-iq-mcp (8-Dimension A2A Model IQ Benchmark), and 8 Official Anthropic MCP Registry servers, specializing in A2A v1.0.1 and MCP security hardening, 48-hour idempotent webhook remediation, and UTC+7 follow-the-sun white-label engineering sprints.",
+        description: "Transparent A2A (AI-Orchestrated Senior Engineering) operation delivering 100% written asynchronous execution (Email, GitHub Specs/PRs — zero live meetings) and Code-First PoCs with automated test suites upfront. Author of 32+ merged upstream pull requests across Rust, Go, TypeScript, and Python, creator of mcp-tool-guard v1.0.0 (featured in awesome-a2a), a2a-iq-mcp (8-Dimension A2A Model IQ Benchmark), and 8 Official Anthropic MCP Registry servers, specializing in A2A v1.0.1 and MCP security hardening, 48-hour idempotent webhook remediation, and UTC+7 follow-the-sun white-label engineering sprints.",
         version: "1.1.0",
         documentationUrl: "https://khoaphan.dev/a2a-iq/",
         iconUrl: "https://khoaphan.dev/assets/apple-touch-icon.png",
@@ -3520,7 +3519,7 @@ jobs:
           {
             id: "a2a-mcp-security-audit",
             name: "A2A v1.0 & MCP Security Hardening Audit",
-            description: "72-hour fixed-scope security audit ($450 fixed, or $150 starter slice with $0 upfront Pay-on-Green-PR-Pass) grounded in mcp-tool-guard v0.6.0 (zero runtime dependencies, featured in awesome-a2a 716+ stars). Covers RFC 8785 JCS and RFC 7515 JWS agent-card.json pinning, A2ABreak 7-vector and 11 SDK CVE lockfile checks (webhook SSRF, cross-tenant IDOR, FSM TOCTOU, redirect API-key leak), 5-layer MCP tool-poisoning detection, monotonic A2A-to-MCP capability attenuation, and AP2/x402 payee-bound minor-unit spend caps. Delivered via written findings report plus regression-tested remediation PR (https://khoaphan.dev/mcp/).",
+            description: "72-hour fixed-scope security audit ($450 fixed, or $150 starter slice with $0 upfront Pay-on-Green-PR-Pass) grounded in mcp-tool-guard v1.0.0 (zero runtime dependencies, featured in awesome-a2a 716+ stars). Covers RFC 8785 JCS and RFC 7515 JWS agent-card.json pinning, A2ABreak 7-vector and 11 SDK CVE lockfile checks (webhook SSRF, cross-tenant IDOR, FSM TOCTOU, redirect API-key leak), 5-layer MCP tool-poisoning detection, monotonic A2A-to-MCP capability attenuation, and AP2/x402 payee-bound minor-unit spend caps. Delivered via written findings report plus regression-tested remediation PR (https://khoaphan.dev/mcp/).",
             tags: ["a2a", "mcp", "security-audit", "jws", "ssrf", "x402", "hardening"],
             examples: [
               "Audit our A2A v1.0 /.well-known/agent-card.json, pushNotification webhook validators, and MCP gateway tools/list for SSRF, JWS bypass, and schema drift ($450 / 72h fixed scope).",
@@ -3532,7 +3531,7 @@ jobs:
           {
             id: "idempotent-webhook-remediation",
             name: "48h Idempotent Webhook & API Reliability Remediation",
-            description: "48-hour fixed-scope remediation ($150 fixed, $0 upfront Pay-on-Green-PR-Pass or Contra Escrow) eliminating duplicate webhook execution, race conditions, and floating-point billing drift across Stripe, HubSpot, Zapier, and n8n pipelines. Ships atomic SQLite WAL or PostgreSQL ON CONFLICT idempotency locks, constant-time HMAC signature verification, bounded retry backoff, integer minor-unit accounting, and deterministic pytest or vitest regression tests via async GitHub PR (https://khoaphan.dev/webhooks/).",
+            description: "48-hour fixed-scope remediation ($150 fixed, $0 upfront Pay-on-Green-PR-Pass) eliminating duplicate webhook execution, race conditions, and floating-point billing drift across Stripe, HubSpot, Zapier, and n8n pipelines. Ships atomic SQLite WAL or PostgreSQL ON CONFLICT idempotency locks, constant-time HMAC signature verification, bounded retry backoff, integer minor-unit accounting, and deterministic pytest or vitest regression tests via async GitHub PR (https://khoaphan.dev/webhooks/).",
             tags: ["webhooks", "idempotency", "stripe", "hubspot", "n8n", "hmac", "reliability"],
             examples: [
               "Eliminate duplicate Stripe checkout.session.completed credits under 20x concurrent retry bursts and add deterministic pytest WAL locking coverage ($150 / 48h Pay-on-Green-PR-Pass).",

@@ -19,7 +19,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@KPhan407" />
   <meta name="twitter:title" content="Webhook Reliability, Custom MCP Servers &amp; A2A v1.0 Hardening — Khoa Phan" />
-  <meta name="twitter:description" content="Fixed-scope sprints ($150–$650) backed by 39+ merged upstream PRs, mcp-tool-guard v0.8.0 (awesome-a2a), and 12 Official MCP Registry servers." />
+  <meta name="twitter:description" content="Fixed-scope sprints ($150–$650) backed by 51+ merged external PRs, mcp-tool-guard v1.0.0 (awesome-a2a), and 12 Official MCP Registry servers." />
   <meta name="twitter:image" content="https://khoaphan.dev/og-image.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -226,8 +226,7 @@
       "name": "Khoa Phan",
       "url": "https://khoaphan.dev/",
       "sameAs": [
-        "https://github.com/khoap1220-hue",
-        "https://www.linkedin.com/in/khoa-phan-55bab8448/"
+        "https://github.com/khoap1220-hue"
       ]
     }
   }
@@ -269,11 +268,10 @@
             Deterministic fixes and tested PRs for SaaS, AI, and agency engineering teams. Async-first written specs (&lt; 2–4h initial async reply) plus short screen walkthroughs — overnight UTC+7 turnaround.
           </p>
           <div class="risk-banner">
-            <strong>First-Time Client Trial ($150–$250):</strong> $0 upfront via Pay-on-Green-PR-Pass (pay only after automated tests pass on staging) or Contra Escrow.
+            <strong>First-Time Client Trial ($150–$250):</strong> $0 upfront via Pay-on-Green-PR-Pass (pay only after automated tests pass on staging).
           </div>
           <div class="hero-cta-row" style="margin-top:20px; margin-bottom:0;">
             <a class="btn btn-primary" href="#scope-intake-form">Send Written Scope ↓</a>
-            <a class="btn btn-secondary" href="https://contra.com/s/lUkcc27W-48-hour-starter-milestone-2-tool-mcp-api-or-webhook-fix" target="_blank" rel="noopener noreferrer">Book $65 Contra Starter ↗</a>
           </div>
         </div>
 
@@ -286,12 +284,11 @@
             </div>
           </div>
           <div class="human-facts">
-            <strong>95.3rd-Percentile OSS</strong> · 38+ merged upstream PRs (<code>datalayer/fasta2a#69/#70</code>, <code>hybroai/a2a-adapter#113</code>, <code>awesome-a2a#310</code>, DecoverAI, Solana, Anza) · 7 Official MCP Registry servers.
+            <strong>95.3rd-Percentile OSS</strong> · 51+ merged external PRs (<code>datalayer/fasta2a#69/#70</code>, <code>hybroai/a2a-adapter#113</code>, <code>awesome-a2a#310</code>, DecoverAI, Solana, Anza) · 7 Official MCP Registry servers.
           </div>
           <div class="human-links">
             <a href="https://github.com/khoap1220-hue" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            <a href="https://github.com/khoap1220-hue/mcp-tool-guard" target="_blank" rel="noopener noreferrer">mcp-tool-guard v0.6.0 ↗</a>
-            <a href="https://www.linkedin.com/in/khoa-phan-55bab8448/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a href="https://github.com/khoap1220-hue/mcp-tool-guard" target="_blank" rel="noopener noreferrer">mcp-tool-guard v1.0.0 ↗</a>
           </div>
         </aside>
       </div>
@@ -341,7 +338,7 @@
               </div>
               <span class="tag tag-accent">$450</span>
             </div>
-            <p class="card-body">Powered by <code>mcp-tool-guard v0.6.0</code> &amp; <code>a2a-card-guard</code> (featured in <code>awesome-a2a</code> 716+ ⭐, 11-CVE SDK scanner, SARIF Action; built on <code>mcp-tool-guard v0.4.0</code>, 150/150 tests, zero runtime deps): JWS <code>agent-card.json</code> pinning, 5-layer tool-poisoning scan, and <code>x402/AP2</code> idempotency.</p>
+            <p class="card-body">Powered by <code>mcp-tool-guard v1.0.0</code> &amp; <code>argonmesh-gate v1.3.1</code> (featured in <code>awesome-a2a</code> 716+ ⭐, 11-CVE SDK scanner, SARIF Action; built on <code>mcp-tool-guard v1.0.0</code>, 150/150 tests, zero runtime deps): JWS <code>agent-card.json</code> pinning, 5-layer tool-poisoning scan, and <code>x402/AP2</code> idempotency.</p>
             <div class="card-footer">
               <button type="button" class="card-link" data-pick-track="a2a">Select $450 ↓</button>
               <span class="card-subtitle" style="margin:0;">Report + Patch PR</span>
@@ -365,14 +362,14 @@
           <div class="terminal">
             <div class="terminal-bar">
               <span class="t-dot"></span><span class="t-dot"></span><span class="t-dot"></span>
-              <span class="terminal-title">verification // mcp-tool-guard v0.6.0 &amp; v0.4.0</span>
+              <span class="terminal-title">verification // mcp-tool-guard v1.0.0</span>
             </div>
             <pre class="terminal-body terminal-compact"><span class="t-prompt">$</span> uvx --from git+https://github.com/khoap1220-hue/mcp-tool-guard \
-    a2a-card-guard audit https://khoaphan.dev --auto-jwks --strict-v1
+    argonmesh-gate probe https://khoaphan.dev --strict-v1
 <span class="t-ok">✓ VERIFIED_EDDSA · 0 runtime deps · 11-CVE scanner (150 passed in 0.41s)</span>
 
 <span class="t-prompt">$</span> gh search prs --author=khoap1220-hue --merged
-<span class="t-ok">✓ 38+ merged upstream PRs</span>
+<span class="t-ok">✓ 51+ merged external PRs</span>
 <span class="t-muted">  ↳ datalayer/fasta2a#69/#70 · hybroai/a2a-adapter#113 · awesome-a2a#310 · Lelu-ai#185</span></pre>
           </div>
 
@@ -398,14 +395,14 @@
           <article class="card">
             <div class="card-top">
               <div>
-                <h3 class="card-title">mcp-tool-guard v0.6.0</h3>
+                <h3 class="card-title">mcp-tool-guard v1.0.0</h3>
                 <div class="card-subtitle">AWESOME-A2A (716+ ⭐) • 0 DEPS</div>
               </div>
               <span class="tag tag-verified">MIT</span>
             </div>
             <p class="card-body">11-CVE multi-language A2A SDK lockfile scanner, RFC 8785 JCS/Ed25519 JWKS verifier, SARIF v2.1.0 GitHub Action, and Official Anthropic MCP Registry <code>stdio</code> server.</p>
             <div class="card-footer">
-              <span><code>a2a-card-guard</code></span>
+              <span><code>argonmesh-gate v1.3.1</code></span>
               <a class="card-link" href="https://github.com/khoap1220-hue/mcp-tool-guard" target="_blank" rel="noopener noreferrer">Inspect Repo ↗</a>
             </div>
           </article>
@@ -418,10 +415,9 @@
               </div>
               <span class="tag tag-verified">10 LIVE</span>
             </div>
-            <p class="card-body">7 Official Anthropic MCP Registry servers (<code>mcp-tool-guard</code>, <code>caido-mcp</code>, <code>anythingllm-mcp</code>, <code>blender-mcp-suite</code>, <code>shopnex-mcp</code>, <code>wakatime-mcp</code>, <code>trefle-mcp</code>) + 3 Apify Auditors (<code>a2a-mcp-security-auditor</code>, <code>eaa-accessibility-auditor</code>, <code>b2b-contact-auditor</code>).</p>
+            <p class="card-body">12 Official Anthropic MCP Registry servers (<code>mcp-tool-guard</code>, <code>caido-mcp</code>, <code>anythingllm-mcp</code>, <code>blender-mcp-suite</code>, <code>shopnex-mcp</code>, <code>wakatime-mcp</code>, <code>trefle-mcp</code>) + 3 PyPI Auditors (<code>a2a-mcp-security-auditor</code>, <code>eaa-accessibility-auditor</code>, <code>b2b-contact-auditor</code>).</p>
             <div class="card-footer">
               <span>Public Registries</span>
-              <a class="card-link" href="https://apify.com/khoaphan/a2a-mcp-security-auditor" target="_blank" rel="noopener noreferrer">Apify Auditor ↗</a>
             </div>
           </article>
 
@@ -527,7 +523,6 @@
               <a id="dispatch-gmail" class="btn btn-primary btn-sm" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=khoa@khoaphan.dev" target="_blank" rel="noopener noreferrer">Open in Gmail Web ↗</a>
               <a id="dispatch-mailto" class="btn btn-secondary btn-sm" href="mailto:khoa@khoaphan.dev">Open Mail App ↗</a>
               <button type="button" id="dispatch-copy" class="btn btn-secondary btn-sm">Copy Scope</button>
-              <a id="dispatch-contra" class="btn btn-ghost btn-sm" href="https://contra.com/s/lUkcc27W-48-hour-starter-milestone-2-tool-mcp-api-or-webhook-fix" target="_blank" rel="noopener noreferrer">Book Escrow on Contra ↗</a>
             </div>
           </div>
         </div>
@@ -536,7 +531,7 @@
           <summary>1-Page Sample SOW</summary>
           <div class="sow-body">
             <div><strong>Acceptance:</strong> Automated <code>pytest</code> or <code>jest</code> suite passes green on staging plus a 60s walkthrough.</div>
-            <div><strong>Payment:</strong> $0 upfront Pay-on-Green-PR-Pass ($150–$250 trials) or Contra Escrow.</div>
+            <div><strong>Payment:</strong> $0 upfront Pay-on-Green-PR-Pass ($150–$250 trials).</div>
             <div><strong>Warranty:</strong> 30-day bug warranty on all delivered code.</div>
             <div><strong>Out of Scope:</strong> Unbacked production migrations or endpoints added after sign-off.</div>
           </div>
@@ -562,19 +557,19 @@
       var TRACKS = {
         webhook: {
           label: "48h Webhook/API Fix — $150",
-          contra: "https://contra.com/s/lUkcc27W-48-hour-starter-milestone-2-tool-mcp-api-or-webhook-fix"
+          contra:
         },
         mcp: {
           label: "Custom MCP Server — $145/$290",
-          contra: "https://contra.com/s/Ll3krLoU-custom-mcp-server-for-claude-desktop-cursor-and-ai-agents"
+          contra:
         },
         a2a: {
           label: "A2A v1.0 & MCP Hardening — $450",
-          contra: "https://contra.com/khoa_phan_abmwtndn"
+          contra:
         },
         whitelabel: {
           label: "Agency Overnight Overflow Trial — $150",
-          contra: "https://contra.com/s/lUkcc27W-48-hour-starter-milestone-2-tool-mcp-api-or-webhook-fix"
+          contra:
         }
       };
 

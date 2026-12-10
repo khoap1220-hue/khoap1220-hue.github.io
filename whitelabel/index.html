@@ -93,7 +93,7 @@
             NDA-friendly white-label async overflow for boutique HubSpot, n8n, Shopify, and AI agencies across US, UK, EU, and AU. Clean commits to your staging branch, zero client poaching (&lt; 2–4h initial async reply).
           </p>
           <div class="risk-banner">
-            <strong>$150 Pay-on-PR-Pass Trial Ticket:</strong> $0 upfront — pay only after automated staging tests pass, or book via Contra Escrow.
+            <strong>$150 Pay-on-PR-Pass Trial Ticket:</strong> $0 upfront — pay only after automated staging tests pass.
           </div>
           <div class="hero-cta-row" style="margin-top:18px; margin-bottom:0;">
             <a class="btn btn-primary" href="#scope-intake-form">Send Overnight Trial Ticket ↓</a>
@@ -109,10 +109,9 @@
             </div>
           </div>
           <div class="human-facts">
-            95.3rd-Percentile OSS · 38+ merged upstream PRs incl. <a class="card-link" style="display:inline; min-height:auto; padding:0;" href="https://github.com/decover-tech/kosha/pull/611" target="_blank" rel="noopener noreferrer">decover-tech/kosha#611 ↗</a> (21/21 CI green).
+            95.3rd-Percentile OSS · 51+ merged external PRs incl. <a class="card-link" style="display:inline; min-height:auto; padding:0;" href="https://github.com/decover-tech/kosha/pull/611" target="_blank" rel="noopener noreferrer">decover-tech/kosha#611 ↗</a> (21/21 CI green).
           </div>
           <div>
-            <a class="card-link" style="min-height:36px;" href="https://www.linkedin.com/in/khoa-phan-55bab8448/" target="_blank" rel="noopener noreferrer">Verify on LinkedIn ↗</a>
           </div>
         </aside>
       </div>
@@ -157,7 +156,7 @@
               <a id="dispatch-gmail" class="btn btn-primary btn-sm" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=khoa@khoaphan.dev" target="_blank" rel="noopener noreferrer">Open in Gmail Web ↗</a>
               <a id="dispatch-mailto" class="btn btn-secondary btn-sm" href="mailto:khoa@khoaphan.dev">Open Mail App ↗</a>
               <button type="button" id="dispatch-copy" class="btn btn-secondary btn-sm">Copy Ticket</button>
-              <a id="dispatch-contra" class="btn btn-ghost btn-sm" href="https://contra.com/s/lUkcc27W-48-hour-starter-milestone-2-tool-mcp-api-or-webhook-fix" target="_blank" rel="noopener noreferrer">Book Escrow on Contra ↗</a>
+              <a id="dispatch-b2b" class="btn btn-ghost btn-sm" href="../b2b/">Clean-Room B2B Portal ↗</a>
             </div>
           </div>
         </div>
@@ -176,7 +175,7 @@
             <div class="sow-body">
               <div><strong>Confidentiality:</strong> Mutual NDA ready; zero client contact or portfolio attribution.</div>
               <div><strong>Handoff:</strong> Clean PR to staging with <code>pytest</code>/<code>jest</code> tests + unbranded 60s walkthrough by 8am EST/GMT.</div>
-              <div><strong>Terms:</strong> $150 Pay-on-PR-Pass first ticket or Contra Escrow. 30-day bug warranty included.</div>
+              <div><strong>Terms:</strong> $150 Pay-on-PR-Pass first ticket. 30-day bug warranty included.</div>
               <div><strong>Out of Scope:</strong> Direct end-client calls or unapproved production schema changes.</div>
             </div>
           </details>
@@ -196,7 +195,6 @@
   <script>
     (function () {
       "use strict";
-      var CONTRA_URL = "https://contra.com/s/lUkcc27W-48-hour-starter-milestone-2-tool-mcp-api-or-webhook-fix";
       var form = document.getElementById("scope-intake-form");
       var trackEl = document.getElementById("scope-track");
       var emailEl = document.getElementById("scope-email");
@@ -208,7 +206,6 @@
       var gmailBtn = document.getElementById("dispatch-gmail");
       var mailtoBtn = document.getElementById("dispatch-mailto");
       var copyBtn = document.getElementById("dispatch-copy");
-      var contraBtn = document.getElementById("dispatch-contra");
       var lastScope = "";
 
       function copyText(text, cb) {
@@ -267,13 +264,6 @@
 
           gmailBtn.href = "https://mail.google.com/mail/?view=cm&fs=1&to=khoa@khoaphan.dev&su=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lastScope);
           mailtoBtn.href = "mailto:khoa@khoaphan.dev?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lastScope);
-          try {
-            var cu = new URL(CONTRA_URL);
-            cu.searchParams.set("utm_source", "khoaphan_dev");
-            cu.searchParams.set("utm_medium", "whitelabel_form");
-            cu.searchParams.set("utm_content", refTag || "direct");
-            contraBtn.href = cu.toString();
-          } catch (_) { contraBtn.href = CONTRA_URL; }
           boxEl.hidden = false;
           copyText(lastScope, function (copied) {
             statusEl.textContent = copied ? "Ticket ready & copied to clipboard — pick how to send:" : "Ticket ready — pick how to send:";

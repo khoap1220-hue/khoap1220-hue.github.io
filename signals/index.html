@@ -346,7 +346,7 @@
           <div class="sig-kpi-card">
             <span class="sig-kpi-label">Written Engineering SLA</span>
             <span class="sig-kpi-val">20–35 min PoC</span>
-            <span class="sig-kpi-sub">42+ merged upstream PRs • 100% written A2A workflow (zero live meetings) • $150 Pay-on-Green-PR-Pass.</span>
+            <span class="sig-kpi-sub">51+ merged external PRs • 100% written A2A workflow (zero live meetings) • $150 Pay-on-Green-PR-Pass.</span>
           </div>
         </div>
       </div>
@@ -368,7 +368,6 @@
           <span class="nomad-runtime-pill">Cursor</span>
           <span class="nomad-runtime-pill">MCP stdio</span>
           <span class="nomad-runtime-pill">AutoGen</span>
-          <span class="nomad-runtime-pill">AIBTC</span>
           <span class="nomad-runtime-pill">Docker / NAT CLI Crawlers</span>
         </div>
 
@@ -438,7 +437,7 @@ Click "Fetch Live /intel/bulletin" to pull live MCP threat &amp; protocol-drift 
             </div>
             <h3 style="margin:0;">Copy-Paste CLI / Agent Quickstart (<code>curl</code>)</h3>
             <p style="margin:0; font-size:0.88rem; color:var(--text-secondary);">
-              Drop directly into <code>Claude Code</code>, <code>OpenClaw</code>, <code>Cursor</code>, <code>AutoGen</code>, <code>AIBTC</code>, or any <code>MCP stdio</code> agent loop—no domain verification or wallet signature required:
+              Drop directly into <code>Claude Code</code>, <code>OpenClaw</code>, <code>Cursor</code>, <code>AutoGen</code>, or any <code>MCP stdio</code> agent loop—no domain verification or wallet signature required:
             </p>
             <div class="sig-filter-bar" style="margin-top:0;" role="tablist" aria-label="Select Nomad curl snippet">
               <button type="button" class="sig-chip active" data-nomad-snippet="all">All 4 Endpoints</button>
@@ -640,7 +639,7 @@ curl -sS https://a2a-live-node.khoap1220.workers.dev/intel/nomads</pre>
           h3.style.cssText = "margin:0 0 6px 0; font-size:1.02rem;";
           top.appendChild(h3);
 
-          var kitP = el("p", "", "Reusable GuardKit: " + (c.reusable_kit || "mcp-tool-guard v0.8.0"));
+          var kitP = el("p", "", "Reusable GuardKit: " + (c.reusable_kit || "mcp-tool-guard v1.0.0"));
           kitP.style.cssText = "margin:0; font-size:0.82rem; color:var(--text-secondary);";
           top.appendChild(kitP);
           card.appendChild(top);
@@ -756,7 +755,7 @@ curl -sS https://a2a-live-node.khoap1220.workers.dev/intel/nomads</pre>
 
       var SAMPLES = {
         trap: {
-          signalTitle: "Bounty 1 of 3: Contract review - 5 USDC",
+          signalTitle: "Bounty 1 of 3: Direct Invoicect review - 5 USDC",
           targetUrl: "https://github.com/siccfo/sic-escrow/issues/1",
           ownerType: "User",
           repoStars: 0,

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "a2a-signal-feed/v1.0",
-  "nodeVersion": "1.7.1",
+  "nodeVersion": "1.8.0",
   "generatedAt": "2026-12-06T12:44:00Z",
   "provider": {
     "name": "Khoa Phan Engineering",
@@ -11,7 +11,7 @@
   "liveCapabilities": [
     "a2a-v1.0-jsonrpc",
     "push-notifications-ssrf-guarded",
-    "mcp-tool-guard-v0.8.0-fips205",
+    "mcp-tool-guard-v1.0.0-fips205",
     "a2a-iq-benchmark-8d",
     "x402-base-usdc-audit",
     "x402-signal-forensics-verify",
@@ -75,8 +75,8 @@
   ],
   "signature": {
     "alg": "EdDSA",
-    "kid": "a2a-live-node-ephemeral-dev",
-    "jcsSha256": "71b74b57a4e82cfb92cd274a9694f6bb2a880f214606622e8944eb5c96950c09",
-    "value": "PXEZA_SMSzIgxepgCV42CoICUBoUQ_iUVP7VRXa_4nHp5xinOst8u052G_aEA_FuneHtkFYIyMnQNX4ky5XtBg"
+    "kid": "a2a-live-node-ed25519-2026-12-v8",
+    "jcsSha256": "d3e0ae530c157e70ca0298fd34fb164ae079b43e7fd4cb8bb8b1b85b042599f6",
+    "value": "5sCEnGKQzMIebspjbLBUuqfE2OQXzH90G3vilPRCryf7hP27mXZhHqlloLzXe91vlMNcJ9lX_i_y6oc5bPqoBQ"
   }
 }

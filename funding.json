@@ -15,7 +15,7 @@
     {
       "guid": "mcp-tool-guard",
       "name": "mcp-tool-guard",
-      "description": "Zero-dependency Python 3.10+ post-quantum security guard, CLI, and SARIF GitHub Action for MCP and A2A v1.0.1 (v0.8.0, 213/213 pytest): implements pure-stdlib NIST FIPS 205 SLH-DSA-SHA2-128f post-quantum JWS verification (7.55ms) and Gidney-2025 (<1M-qubit) / EU NIS2 PQC readiness auditing, pins AgentCard and tools/list schemas with RFC 8785 JCS SHA-256 lockfiles, verifies Ed25519/ES256/PS256 JWKS fail-closed, checks 11 multi-language SDK CVEs, and scans tool schemas for 5-layer prompt injection.",
+      "description": "Zero-dependency Python 3.10+ post-quantum security guard, CLI, and SARIF GitHub Action for MCP and A2A v1.0.1 (v1.0.0, 213/213 pytest): implements pure-stdlib NIST FIPS 205 SLH-DSA-SHA2-128f post-quantum JWS verification (7.55ms) and Gidney-2025 (<1M-qubit) / EU NIS2 PQC readiness auditing, pins AgentCard and tools/list schemas with RFC 8785 JCS SHA-256 lockfiles, verifies Ed25519/ES256/PS256 JWKS fail-closed, checks 11 multi-language SDK CVEs, and scans tool schemas for 5-layer prompt injection.",
       "webpageUrl": {
         "url": "https://khoaphan.dev/mcp/"
       },

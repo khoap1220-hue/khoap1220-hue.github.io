@@ -170,6 +170,9 @@ def rewrite_baked_values(prev: dict, stats: dict) -> list[str]:
         (re.compile(r"(?<=queried )\d{4}-\d{2}-\d{2}"), end.isoformat()),
         (re.compile(r'(?<=data-stat="merged">)\d+(?=<)'), str(new_m)),
         (re.compile(r'(?<=data-stat="contrib">)[\d,]+(?=<)'), f"{new_c:,}"),
+        (re.compile(r"\s*\(\d+\s*(?:Total|total(?:\s+merged)?(?:\s+external(?:\s+(?:merges|PRs))?)?|TỔNG|PR\s+ngoài[^)]*)\)"), ""),
+        (re.compile(r"\s*•\s*\d+\s*TỔNG"), ""),
+        (re.compile(r"\b\d+\+\s+Merged\s+PRs\b"), f"{new_m}+ Merged External OSS PRs"),
     ]
     if old_m != new_m:
         rules.append((

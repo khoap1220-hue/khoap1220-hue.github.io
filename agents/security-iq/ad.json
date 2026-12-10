@@ -16,7 +16,7 @@
   ],
   "name": "Khoa Phan — Post-Quantum A2A v1.0.1, MCP Security & Model IQ Clearinghouse",
   "description": "100% written asynchronous A2A engineering operation and federated clearinghouse (zero live meetings). Provides dual-hybrid Ed25519 + NIST FIPS 205 SLH-DSA-SHA2-128f AgentCard verification, 8-dimension blind Model IQ benchmarking (60-160 IQ), monotonic capability/mandate attenuation, and Base Mainnet x402 USDC forensic APIs.",
-  "version": "1.7.0",
+  "version": "1.3.1",
   "created": "2026-12-06T00:00:00Z",
   "owner": {
     "@type": "Organization",

@@ -362,15 +362,15 @@
     }
   ],
   "tracked": {
-    "aibtcdev/x402-api#150": {
-      "state": "open",
-      "merged_at": null,
-      "url": "https://github.com/aibtcdev/x402-api/pull/150"
-    },
     "wraith-protocol/contracts#285": {
       "state": "merged",
       "merged_at": "2026-11-23T21:14:57Z",
       "url": "https://github.com/wraith-protocol/contracts/pull/285"
+    },
+    "taskade/mcp#179": {
+      "state": "merged",
+      "merged_at": "2026-12-08T10:14:33Z",
+      "url": "https://github.com/taskade/mcp/pull/179"
     }
   },
   "contributions": {

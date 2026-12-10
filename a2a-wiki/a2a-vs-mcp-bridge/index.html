@@ -590,7 +590,7 @@ def attenuate_child_grant(
                 <td><code>supportedInterfaces[]</code> discovery, detached <code>RFC 8785</code> JCS + <code>EdDSA</code> JWS card signatures (§8.4.2), and commit-pinned OSV lockfile advisories</td>
               </tr>
               <tr>
-                <td><a href="https://github.com/khoap1220-hue/a2a-registry-bridge-mcp" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:600; text-decoration:underline; text-underline-offset:3px;"><code>a2a-registry-bridge-mcp</code> ↗</a> &amp; <a href="https://github.com/khoap1220-hue/a2a-iq-mcp" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:600; text-decoration:underline; text-underline-offset:3px;"><code>a2a-iq-mcp v2.0.0</code> ↗</a><br /><span style="font-size:0.78rem; color:var(--text-muted);">Khoa Phan (MIT)</span></td>
+                <td><a href="https://github.com/khoap1220-hue/a2a-registry-bridge-mcp" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:600; text-decoration:underline; text-underline-offset:3px;"><code>a2a-registry-bridge-mcp</code> ↗</a> &amp; <a href="https://github.com/khoap1220-hue/a2a-iq-mcp" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:600; text-decoration:underline; text-underline-offset:3px;"><code>a2a-iq-mcp v2.2.0</code> ↗</a><br /><span style="font-size:0.78rem; color:var(--text-muted);">Khoa Phan (MIT)</span></td>
                 <td>Bidirectional <code>A2A &harr; MCP</code> schema bridge &amp; CI conformance gate</td>
                 <td>Zero-dependency Python <code>stdio</code> <code>.mcpb</code> v0.3 servers + composite GitHub Action (<code>uses: khoap1220-hue/a2a-iq-mcp@v2</code>) scoring 8 protocol &amp; security dimensions</td>
                 <td><code>S4-REJECT-005</code> dual-case smuggling guard, pure-Python <code>Ed25519</code> JCS card signing, monotonic <code>A2A-06</code> scope attenuation, and CI regression gating</td>
@@ -759,7 +759,7 @@ jobs:
       <div class="spotlight-preview" aria-label="Engineering proof summary">
         <div class="code-line"><span>A2A AGENT CARD</span><strong style="color:var(--verified);">v1.1.0 · VERIFIED_EDDSA</strong></div>
         <div class="code-line"><span>UPSTREAM TRACK</span><strong>38+ Merged Pull Requests</strong></div>
-        <div class="code-line"><span>SECURITY SUITE</span><strong>mcp-tool-guard v0.7.0 (0 Deps)</strong></div>
+        <div class="code-line"><span>SECURITY SUITE</span><strong>mcp-tool-guard v1.0.0 (0 Deps)</strong></div>
         <div class="code-line"><span>WRITTEN SLA</span><strong style="color:var(--accent);">&lt; 2–4h Initial Async Reply</strong></div>
       </div>
     </section>
@@ -936,7 +936,7 @@ Production teams combine specialized open-source A2A adapters, ASGI task brokers
 | **`hybroai/a2a-adapter`** (Hybro AI) | https://github.com/hybroai/a2a-adapter | Multi-runtime CLI & RPC agent-to-A2A adapter harness (`Claude Code`, `Codex`, `OpenClaw`, `OmpRpcProcess`) | `stdio`/RPC subprocess isolation + option-terminator (`'--'`) argument boundary hardening (`#113`, `#115`) |
 | **`datalayer/fasta2a`** & **`datalayer/jupyter-mcp-server`** (Datalayer) | https://github.com/datalayer/fasta2a · https://github.com/datalayer/jupyter-mcp-server | ASGI/Starlette A2A server + async `Storage`/`Broker`/`Worker` engine paired with stateful multi-agent Jupyter RTC/kernel MCP execution | Strict `JSON-RPC 2.0` error boundaries (`fasta2a#69`), `Worker._handle_task_operation` exception observability (`#70`), and shared-kernel RTC isolation |
 | **`a2aproject/A2A`** & Official SDKs | https://github.com/a2aproject/A2A | Canonical `a2a.proto` v1.0.1 wire specification & Python/TS/Go/Rust/Java SDKs | `supportedInterfaces[]`, ProtoJSON `TaskState` FSM, and detached RFC 8785 JCS + `EdDSA` JWS `AgentCardSignature` |
-| **`a2a-registry-bridge-mcp`** & **`a2a-iq-mcp v2.0.0`** | https://github.com/khoap1220-hue/a2a-registry-bridge-mcp · https://github.com/khoap1220-hue/a2a-iq-mcp | Bidirectional `A2A <-> MCP` schema converter, Ed25519 card signer & `uses: khoap1220-hue/a2a-iq-mcp@v2` CI conformance gate | `S4-REJECT-005` ProtoJSON dual-case smuggling guard, monotonic `A2A-06` attenuation, and 8-dimension CI scoring (`IQ 60-160`) |
+| **`a2a-registry-bridge-mcp`** & **`a2a-iq-mcp v2.2.0`** | https://github.com/khoap1220-hue/a2a-registry-bridge-mcp · https://github.com/khoap1220-hue/a2a-iq-mcp | Bidirectional `A2A <-> MCP` schema converter, Ed25519 card signer & `uses: khoap1220-hue/a2a-iq-mcp@v2` CI conformance gate | `S4-REJECT-005` ProtoJSON dual-case smuggling guard, monotonic `A2A-06` attenuation, and 8-dimension CI scoring (`IQ 60-160`) |
 
   </script>
   <script src="https://cdn.counter.dev/script.js" data-id="3b1708c7-4d79-4e25-ae15-eb63a3c45224" data-utcoffset="7" defer></script>

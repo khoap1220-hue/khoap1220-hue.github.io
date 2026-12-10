@@ -19,7 +19,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@KPhan407" />
   <meta name="twitter:title" content="Clean-Room Internal B2B Engineering &amp; Security Sprints — Khoa Phan" />
-  <meta name="twitter:description" content="Fixed-scope internal engineering ($290–$650) backed by 39+ merged GPG-signed PRs and 12 Official Anthropic MCP Registry servers." />
+  <meta name="twitter:description" content="Fixed-scope internal engineering ($290–$650) backed by 51+ merged GPG-signed PRs and 12 Official Anthropic MCP Registry servers." />
   <meta name="twitter:image" content="https://khoaphan.dev/og-image.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -127,14 +127,14 @@
         </div>
         <h1 style="margin-top:10px; max-width:860px;">Ship Hardened Internal B2B Modules Without Exposing Your Private Monorepo.</h1>
         <p style="margin-top:14px; max-width:780px; color:var(--text-secondary); font-size:1.02rem; line-height:1.62;">
-          Engineering leaders at SOC 2, HIPAA, and EU NIS2 companies shouldn't have to grant external contractors access to production secrets—or sit through three Zoom discovery calls—just to ship a hardened MCP connector, idempotent billing guard, or signed <code>/.well-known/agent-card.json</code>. Send a <strong>redacted JSON/OpenAPI boundary contract</strong>; receive a <strong>tested, zero-dependency drop-in module</strong> your team merges internally in 10 minutes.
+          Engineering leaders at SOC 2, HIPAA, and EU NIS2 companies shouldn't have to grant external contractors access to production secrets—or sit through three live video meetings—just to ship a hardened MCP connector, idempotent billing guard, or signed <code>/.well-known/agent-card.json</code>. Send a <strong>redacted JSON/OpenAPI boundary contract</strong>; receive a <strong>tested, zero-dependency drop-in module</strong> your team merges internally in 10 minutes.
         </p>
         <div class="pill-row">
-          <span class="pill-badge">39+ Merged GPG-Verified OSS PRs</span>
+          <span class="pill-badge">51+ Merged GPG-Verified OSS PRs</span>
           <span class="pill-badge">12/12 Official Anthropic MCP Registry Servers</span>
           <span class="pill-badge">573+ .mcpb Bundle Downloads</span>
           <span class="pill-badge">NIST FIPS 205 SLH-DSA + Ed25519</span>
-          <span class="pill-badge">Corporate-Card Friendly (&lt;$1,000) · 0% Contra Escrow</span>
+          <span class="pill-badge">Corporate-Card Friendly (&lt;$1,000) · Direct Fiat / Wise / USDC</span>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:18px;">
           <a class="btn btn-primary" href="./prework/">Inspect 6 Pre-Built Clean-Room Reference Modules (73/73 Tests) &rarr;</a>
@@ -155,7 +155,7 @@
           <div class="step-box">
             <div class="step-num">02 / ESCROW LOCK</div>
             <h3 style="font-size:0.98rem; margin-top:6px;">1-Page Written SOW</h3>
-            <p style="font-size:0.85rem; color:var(--text-secondary); margin-top:6px;">Exact pass/fail test invariants locked in writing within 4 hours. Fund via corporate card on 0%-fee Contra Escrow, invoice, or USDC.</p>
+            <p style="font-size:0.85rem; color:var(--text-secondary); margin-top:6px;">Exact pass/fail test invariants locked in writing within 4 hours. Fund via corporate invoice, Wise, or Base Mainnet USDC.</p>
           </div>
           <div class="step-box">
             <div class="step-num">03 / CLEAN-ROOM BUILD</div>
@@ -245,13 +245,12 @@
               <input id="b2b-url" class="input" type="url" placeholder="https://api.company.com/openapi.json" style="width:100%; margin-top:4px;" />
             </div>
             <div>
-              <label for="b2b-summary" style="font-family:var(--font-mono); font-size:0.78rem;">Redacted Boundary Contract &amp; Acceptance Criteria *</label>
+              <label for="b2b-summary" style="font-family:var(--font-mono); font-size:0.78rem;">Redacted Boundary Direct Invoicect &amp; Acceptance Criteria *</label>
               <textarea id="b2b-summary" class="input" rows="4" required placeholder="Describe inputs, outputs, language (Python/TS/Rust/Go), and pass criteria. Do NOT paste live secrets." style="width:100%; margin-top:4px;"></textarea>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:10px;">
               <button type="submit" class="btn btn-primary" style="flex:1 1 220px;">Send Instant Encrypted RFQ ↗</button>
               <a id="b2b-mailto" class="btn btn-secondary" href="mailto:khoa@khoaphan.dev?subject=%5BB2B%20Clean-Room%20Scope%5D">Email khoa@khoaphan.dev</a>
-              <a class="btn btn-ghost" href="https://contra.com/khoa_phan_abmwtndn" target="_blank" rel="noopener noreferrer">0%-Fee Contra Escrow ↗</a>
             </div>
           </form>
           <pre id="b2b-rfq-result" class="rfq-pre" hidden></pre>

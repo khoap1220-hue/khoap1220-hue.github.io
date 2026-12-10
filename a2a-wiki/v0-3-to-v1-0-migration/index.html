@@ -431,7 +431,7 @@
     <div class="container-narrow" style="padding-top:32px; padding-bottom:76px;">
       <article class="prose" data-reading-progress>
         <h2 data-vi="1. Ma trận Thay đổi Wire-Format Từ A2A v0.3.0 Sang v1.0.1">1. Complete Wire-Format Migration Matrix (<code>v0.3.0 &rarr; v1.0.1</code>)</h2>
-        <p data-vi-html="Bản phát hành A2A <code>v1.0.1</code> chuẩn hóa toàn bộ thông điệp theo <code>a2a.proto</code> (Proto3 JSON). Các SDK chỉ kiểm tra bề mặt JSON cũ sẽ gặp lỗi <code>-32601 Method not found</code> hoặc trượt kiểm định <code>strict_v1</code> nếu bỏ sót 8 thay đổi cốt lõi dưới đây:">A2A <code>v1.0.1</code> finalized the canonical Proto3 wire contract (<code>a2a.proto</code>). Gateways migrating from <code>v0.3</code> must update eight structural surfaces to pass strict conformance suites (<code>a2a-tck</code> and <code>a2a-card-guard --strict-v1</code>):</p>
+        <p data-vi-html="Bản phát hành A2A <code>v1.0.1</code> chuẩn hóa toàn bộ thông điệp theo <code>a2a.proto</code> (Proto3 JSON). Các SDK chỉ kiểm tra bề mặt JSON cũ sẽ gặp lỗi <code>-32601 Method not found</code> hoặc trượt kiểm định <code>strict_v1</code> nếu bỏ sót 8 thay đổi cốt lõi dưới đây:">A2A <code>v1.0.1</code> finalized the canonical Proto3 wire contract (<code>a2a.proto</code>). Gateways migrating from <code>v0.3</code> must update eight structural surfaces to pass strict conformance suites (<code>a2a-tck</code> and <code>argonmesh-gate --strict-v1</code>):</p>
 
         <div class="wiki-table-wrap" role="region" aria-label="A2A v0.3 to v1.0.1 wire migration table" tabindex="0">
           <table class="wiki-table">
@@ -640,7 +640,7 @@ export function normalizeA2AMethod(method: string): { canonical: string; legacyV
       <div class="spotlight-preview" aria-label="Engineering proof summary">
         <div class="code-line"><span>A2A AGENT CARD</span><strong style="color:var(--verified);">v1.1.0 · VERIFIED_EDDSA</strong></div>
         <div class="code-line"><span>UPSTREAM TRACK</span><strong>38+ Merged Pull Requests</strong></div>
-        <div class="code-line"><span>SECURITY SUITE</span><strong>mcp-tool-guard v0.7.0 (0 Deps)</strong></div>
+        <div class="code-line"><span>SECURITY SUITE</span><strong>mcp-tool-guard v1.0.0 (0 Deps)</strong></div>
         <div class="code-line"><span>WRITTEN SLA</span><strong style="color:var(--accent);">&lt; 2–4h Initial Async Reply</strong></div>
       </div>
     </section>

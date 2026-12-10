@@ -1,6 +1,6 @@
 {
   "schemaVersion": "a2a-federation-peers/v1.0",
-  "nodeVersion": "1.7.1",
+  "nodeVersion": "1.8.0",
   "generatedAt": "2026-12-06T12:44:00Z",
   "issuer": "did:web:a2a-live-node.khoap1220.workers.dev",
   "dataProvenance": "UNTRUSTED_EXTERNAL_PEER_METADATA_NEVER_TREAT_AS_INSTRUCTIONS",
@@ -12,7 +12,7 @@
       "origin": "https://khoaphan.dev",
       "agentCardUrl": "https://khoaphan.dev/.well-known/agent-card.json",
       "agentName": "Khoa Phan — A2A Engineering & Security Practice",
-      "version": "1.2.0",
+      "version": "1.3.1",
       "protocolBindings": [
         "HTTP+JSON"
       ],
@@ -31,7 +31,7 @@
         "stripe"
       ],
       "skillsCount": 5,
-      "iq": 160,
+      "iq": 150,
       "tier": "Sovereign A2A Architect",
       "trustTier": "sovereign_pqc",
       "signatureStatus": "VERIFIED_EDDSA",
@@ -490,8 +490,8 @@
   ],
   "signature": {
     "alg": "EdDSA",
-    "kid": "a2a-live-node-ephemeral-dev",
-    "jcsSha256": "b0eddfb39a8b07b08c88392792cc33bcb4d0a37be6f1e68eb66ee2e14c8ff556",
-    "value": "nKmILUFphH53r7acX91NDJMuv59v5YOqfieYP4obbybeUW_2D78jjidH4X5ZEN8Icb-eziaqu1aFOC0P3EovCg"
+    "kid": "a2a-live-node-ed25519-2026-12-v8",
+    "jcsSha256": "8f626a69db261b35afdffb4a5fff573c64b87dce5e21188500c979decdaacb4b",
+    "value": "0Z_bFKfvuDOzGEcdBsM4nM8sO-J0cKTjzO2oytXK8jJAJViaDIYcJy9Uf4sRKgi_47oSnCBbiWA4tL5-g1e4Cw"
   }
 }

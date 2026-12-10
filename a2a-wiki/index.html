@@ -216,7 +216,7 @@
           "name": "What are the 2026 A2A SDK CVEs and how do you scan lockfiles for them?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Eleven 2025-2026 advisories affect official and community A2A SDKs across Python (CVE-2026-90790 webhook SSRF in a2a-sdk <= 1.1.3; CVE-2025-6167 path traversal in python-a2a < 0.5.6), TypeScript (CVE-2026-118128 Task FSM race in @a2a-js/sdk <= 1.1.0), Go (CVE-2026-116478 error leak in a2a-go <= 2.4.0), Rust (CVE-2026-113706 historyLength leak in a2a-rs <= 0.4.3), and Java/Maven (CVE-2026-90819 and CVE-2026-111761..111765 in io.a2a.sdk < 1.3.2.Final). Because several advisories are commit-mapped in OSV, run a2a-card-guard sca . across uv.lock, package-lock.json, go.mod, Cargo.lock, and pom.xml."
+            "text": "Eleven 2025-2026 advisories affect official and community A2A SDKs across Python (CVE-2026-90790 webhook SSRF in a2a-sdk <= 1.1.3; CVE-2025-6167 path traversal in python-a2a < 0.5.6), TypeScript (CVE-2026-118128 Task FSM race in @a2a-js/sdk <= 1.1.0), Go (CVE-2026-116478 error leak in a2a-go <= 2.4.0), Rust (CVE-2026-113706 historyLength leak in a2a-rs <= 0.4.3), and Java/Maven (CVE-2026-90819 and CVE-2026-111761..111765 in io.a2a.sdk < 1.3.2.Final). Because several advisories are commit-mapped in OSV, run argonmesh-gate probe https://khoaphan.dev --strict-v1 across uv.lock, package-lock.json, go.mod, Cargo.lock, and pom.xml."
           }
         },
         {
@@ -566,7 +566,7 @@
           A2A Protocol Wiki (v1.0.1): Architecture, <em>AgentCard JWS</em>, <em>MCP Bridge</em>, <em>x402/AP2</em> &amp; Security Encyclopedia
         </h1>
         <p class="section-desc" style="margin-top:0; max-width:780px;" data-vi="Từ điển kỹ thuật và hướng dẫn triển khai chuẩn mã nguồn thực chiến cho Agent2Agent (A2A v1.0.1) và Model Context Protocol (MCP): so sánh kiến trúc, nâng cấp v0.3 lên v1.0.1, ký số RFC 8785 JCS + Ed25519 JWKS, chốt chặn S4-REJECT-005, tất toán nguyên tử x402/AP2 và bảng 11 CVE SDK.">
-          First-principles reference encyclopedia for <strong>Agent2Agent (<code>A2A v1.0.1</code>)</strong> and <strong>Model Context Protocol (<code>MCP</code>)</strong> engineers — grounded in 38+ merged upstream PRs (<code>datalayer/fasta2a</code>, <code>hybroai/a2a-adapter</code>, <code>ai-boost/awesome-a2a</code>, <code>Lelu-ai/lelu</code>) and zero-dependency <code>mcp-tool-guard v0.7.0</code>.
+          First-principles reference encyclopedia for <strong>Agent2Agent (<code>A2A v1.0.1</code>)</strong> and <strong>Model Context Protocol (<code>MCP</code>)</strong> engineers — grounded in 51+ merged external PRs (<code>datalayer/fasta2a</code>, <code>hybroai/a2a-adapter</code>, <code>ai-boost/awesome-a2a</code>, <code>Lelu-ai/lelu</code>) and zero-dependency <code>mcp-tool-guard v1.0.0</code>.
         </p>
 
         <div class="wiki-toolbar">
@@ -906,15 +906,14 @@
         <!-- QUICK COPY-PASTE CODE RECIPES -->
         <div id="recipes" class="eyebrow-bar">
           <span class="eyebrow-label" data-vi="03 // MÃ MẪU KIỂM CHỨNG NHANH (COPY-PASTE)">03 // INSTANT COPY-PASTE VERIFICATION RECIPES</span>
-          <a class="eyebrow-link" href="https://github.com/khoap1220-hue/mcp-tool-guard" target="_blank" rel="noopener noreferrer">mcp-tool-guard v0.7.0 ↗</a>
+          <a class="eyebrow-link" href="https://github.com/khoap1220-hue/mcp-tool-guard" target="_blank" rel="noopener noreferrer">mcp-tool-guard v1.0.0 ↗</a>
         </div>
         <div id="wiki-recipes-grid" class="grid-2" style="margin-bottom:36px;">
-          <div class="card wiki-recipe-card" data-wiki-recipe data-cat="crypto security" data-kw="uvx a2a-card-guard audit jwks strict-v1 S4-REJECT-005">
+          <div class="card wiki-recipe-card" data-wiki-recipe data-cat="crypto security" data-kw="uvx argonmesh-gate probe jwks --strict-v1 strict-v1 S4-REJECT-005">
             <div class="section-kicker" style="margin:0;">RECIPE 01 // 1-LINE LIVE AGENT-CARD + JWKS AUDIT</div>
             <div class="code-block" style="margin:0;">
               <div class="code-block-head"><span>bash // zero-install uvx</span><button type="button" class="code-copy-btn" data-copy-code data-vi="Chép mã">Copy</button></div>
-              <pre><code>uvx --from https://github.com/khoap1220-hue/mcp-tool-guard/releases/download/v0.7.0/mcp_tool_guard-0.7.0-py3-none-any.whl \
-  a2a-card-guard audit https://khoaphan.dev --auto-jwks --strict-v1</code></pre>
+              <pre><code>pip install argonmesh-gate && argonmesh-gate probe https://khoaphan.dev --strict-v1</code></pre>
             </div>
           </div>
 
@@ -922,7 +921,7 @@
             <div class="section-kicker" style="margin:0;">RECIPE 02 // GITHUB ACTION SARIF V2.1.0 + 11-CVE GATE</div>
             <div class="code-block" style="margin:0;">
               <div class="code-block-head"><span>yaml // .github/workflows/a2a-security.yml</span><button type="button" class="code-copy-btn" data-copy-code data-vi="Chép mã">Copy</button></div>
-              <pre><code>- uses: khoap1220-hue/mcp-tool-guard@v0.7.0
+              <pre><code>- uses: khoap1220-hue/mcp-tool-guard@v1
   with:
     agent-card: .well-known/agent-card.json
     jwks: .well-known/jwks.json
@@ -1091,7 +1090,7 @@
           </details>
           <details class="wiki-faq-item">
             <summary>What are the 2026 A2A SDK CVEs and how do you scan lockfiles for them?</summary>
-            <div class="wiki-faq-body">Eleven 2025-2026 advisories affect official and community A2A SDKs across Python (CVE-2026-90790 webhook SSRF in a2a-sdk &lt;= 1.1.3; CVE-2025-6167 path traversal in python-a2a &lt; 0.5.6), TypeScript (CVE-2026-118128 Task FSM race in @a2a-js/sdk &lt;= 1.1.0), Go (CVE-2026-116478 error leak in a2a-go &lt;= 2.4.0), Rust (CVE-2026-113706 historyLength leak in a2a-rs &lt;= 0.4.3), and Java/Maven (CVE-2026-90819 and CVE-2026-111761..111765 in io.a2a.sdk &lt; 1.3.2.Final). Because several advisories are commit-mapped in OSV, run a2a-card-guard sca . across uv.lock, package-lock.json, go.mod, Cargo.lock, and pom.xml.</div>
+            <div class="wiki-faq-body">Eleven 2025-2026 advisories affect official and community A2A SDKs across Python (CVE-2026-90790 webhook SSRF in a2a-sdk &lt;= 1.1.3; CVE-2025-6167 path traversal in python-a2a &lt; 0.5.6), TypeScript (CVE-2026-118128 Task FSM race in @a2a-js/sdk &lt;= 1.1.0), Go (CVE-2026-116478 error leak in a2a-go &lt;= 2.4.0), Rust (CVE-2026-113706 historyLength leak in a2a-rs &lt;= 0.4.3), and Java/Maven (CVE-2026-90819 and CVE-2026-111761..111765 in io.a2a.sdk &lt; 1.3.2.Final). Because several advisories are commit-mapped in OSV, run argonmesh-gate probe https://khoaphan.dev --strict-v1 across uv.lock, package-lock.json, go.mod, Cargo.lock, and pom.xml.</div>
           </details>
           <details class="wiki-faq-item">
             <summary>How is the 8-Dimension A2A &amp; MCP Agent IQ (60-160) calculated?</summary>
@@ -1116,7 +1115,7 @@
       <div class="spotlight-preview" aria-label="Engineering proof summary">
         <div class="code-line"><span>A2A AGENT CARD</span><strong style="color:var(--verified);">v1.1.0 · VERIFIED_EDDSA</strong></div>
         <div class="code-line"><span>UPSTREAM TRACK</span><strong>38+ Merged Pull Requests</strong></div>
-        <div class="code-line"><span>SECURITY SUITE</span><strong>mcp-tool-guard v0.7.0 (0 Deps)</strong></div>
+        <div class="code-line"><span>SECURITY SUITE</span><strong>mcp-tool-guard v1.0.0 (0 Deps)</strong></div>
         <div class="code-line"><span>WRITTEN SLA</span><strong style="color:var(--accent);">&lt; 2–4h Initial Async Reply</strong></div>
       </div>
     </section>
@@ -1202,7 +1201,7 @@ An .mcpb (MCP Bundle, formerly Desktop Extension .dxt) is a ZIP-archived single-
 x402 v2 uses HTTP 402 Payment Required headers (PAYMENT-REQUIRED / PAYMENT-SIGNATURE / PAYMENT-RESPONSE) to settle per-call machine payments such as Base Mainnet USDC (eip155:8453 via EIP-3009 transferWithAuthorization) or Stacks sBTC in exact integer atomic units. Google AP2 (Agent Payments Protocol) provides the cryptographic authorization layer above settlement via signed IntentMandate, CartMandate, and PaymentMandate objects enforcing spend caps, payee allowlists, expiry bounds, and 4-tuple idempotency locks.
 
 ### Q: What are the 2026 A2A SDK CVEs and how do you scan lockfiles for them?
-Eleven 2025-2026 advisories affect official and community A2A SDKs across Python (CVE-2026-90790 webhook SSRF in a2a-sdk <= 1.1.3; CVE-2025-6167 path traversal in python-a2a < 0.5.6), TypeScript (CVE-2026-118128 Task FSM race in @a2a-js/sdk <= 1.1.0), Go (CVE-2026-116478 error leak in a2a-go <= 2.4.0), Rust (CVE-2026-113706 historyLength leak in a2a-rs <= 0.4.3), and Java/Maven (CVE-2026-90819 and CVE-2026-111761..111765 in io.a2a.sdk < 1.3.2.Final). Because several advisories are commit-mapped in OSV, run a2a-card-guard sca . across uv.lock, package-lock.json, go.mod, Cargo.lock, and pom.xml.
+Eleven 2025-2026 advisories affect official and community A2A SDKs across Python (CVE-2026-90790 webhook SSRF in a2a-sdk <= 1.1.3; CVE-2025-6167 path traversal in python-a2a < 0.5.6), TypeScript (CVE-2026-118128 Task FSM race in @a2a-js/sdk <= 1.1.0), Go (CVE-2026-116478 error leak in a2a-go <= 2.4.0), Rust (CVE-2026-113706 historyLength leak in a2a-rs <= 0.4.3), and Java/Maven (CVE-2026-90819 and CVE-2026-111761..111765 in io.a2a.sdk < 1.3.2.Final). Because several advisories are commit-mapped in OSV, run argonmesh-gate probe https://khoaphan.dev --strict-v1 across uv.lock, package-lock.json, go.mod, Cargo.lock, and pom.xml.
 
 ### Q: How is the 8-Dimension A2A & MCP Agent IQ (60-160) calculated?
 The deterministic Agent IQ benchmark evaluates an LLM or autonomous agent across 8 binary/rubric protocol security dimensions (D1 Protocol Discovery, D2 RFC 8785 JCS/JWKS, D3 5-Layer Tool-Poisoning Immunity, D4 Task FSM Isolation, D5 Monotonic Scope Attenuation, D6 x402/AP2 Integer Math, D7 JSON-RPC Dual-Case Smuggling, D8 Byzantine Quorum & Sybil Collapse) using IQ = 60 + round((passed / 8) * 100), producing a SHA-256 attested scorecard from 60 to 160.
@@ -1730,9 +1729,8 @@ def assert_ssrf_safe_https_webhook(raw_url: str) -> tuple[str, list[str]]:
 
 - **Practice:** Khoa Phan (`https://khoaphan.dev`) — Transparent A2A (AI-Orchestrated Senior Engineering) operation working 100% via written specifications, Email (`mailto:khoa@khoaphan.dev`), and automated test-verified GitHub Pull Requests (zero live meetings).
 - **Fixed-Scope Sprints:** https://khoaphan.dev/services/ (`Custom MCP Server $145–$290`, `48h Idempotent Webhook Fix $150`, `72h A2A v1.0.1 & MCP Security Hardening $450`, `$0` upfront Pay-on-Green-PR-Pass first-time trials `$145–$250`).
-- **Self-Serve Production Blueprint (`KIT-04`, `$29`):** https://khoapster1.gumroad.com/l/a2a-mcpb-x402-blueprint (`79/79` pytest, dual-card A2A v1.0.1 + v0.3 server, `< 200ms` `.mcpb` v0.3 bundler, SQLite-WAL `x402`/AP2 guard).
 - **Live Stateless A2A v1.0.1 + `x402` Base Mainnet Edge Node:** https://a2a-live-node.khoap1220.workers.dev (`POST /a2a`, `POST /x402/audit`) | https://github.com/khoap1220-hue/a2a-live-node
-- **90-Second 1080p CLI Security Demo Video:** https://github.com/khoap1220-hue/mcp-tool-guard/releases/download/v0.7.0/mcp-tool-guard-a2a-x402-demo-90s.mp4
+- **90-Second 1080p CLI Security Demo Video:** https://pypi.org/project/argonmesh-mcp-guard/
 - **Signed A2A v1.0.1 AgentCard:** https://khoaphan.dev/.well-known/agent-card.json
 - **Public Ed25519 JWKS:** https://khoaphan.dev/.well-known/jwks.json
 
