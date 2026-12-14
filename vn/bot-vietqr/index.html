@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <script>(function(){try{var t=localStorage.getItem("kp_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);try{if(localStorage.getItem("kp_motion")==="off")document.documentElement.classList.add("motion-reduced");}catch(_){}}catch(e){}})();</script>
   <title>Bot Bán Hàng Telegram Tự Động VietQR / SePay / Casso — @argonmesh/tg-commerce-core | Khoa Phan</title>
-  <meta name="description" content="Cài đặt trọn gói Bot bán hàng Telegram tự động gạch nợ VietQR/SePay/Casso chống cộng tiền trùng (idempotency), trừ kho nguyên tử, bảo hành /baohanh 30 ngày &amp; Lõi Đa-Shop 1 Core -> 1,000,000 Shops. Hỗ trợ MMO4ME Trung gian (GDTG), VietQR, Wise." />
+  <meta name="description" content="Cài đặt trọn gói Bot bán hàng Telegram tự động gạch nợ VietQR/SePay/Casso chống cộng tiền trùng (idempotency), trừ kho nguyên tử, bảo hành /baohanh 30 ngày &amp; Lõi Đa-Shop 1 Core -> 1,000,000 Shops. Thanh toán VietQR theo mốc nghiệm thu hoặc Wise." />
   <meta name="author" content="Khoa Phan (Phan Đăng Khoa)" />
   <meta name="theme-color" content="#0B1014" />
   <link rel="canonical" href="https://khoaphan.dev/vn/bot-vietqr/" />
@@ -14,12 +14,12 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://khoaphan.dev/vn/bot-vietqr/" />
   <meta property="og:title" content="Bot Bán Hàng Telegram VietQR / SePay / Casso — Mode A Self-Hosted &amp; Mode B Lõi Đa-Shop" />
-  <meta property="og:description" content="Full source + Docker + gạch nợ VietQR chống trùng lặp + trừ kho nguyên tử + Telegram Mini App HMAC-SHA256. Bàn giao 24h–48h, hỗ trợ MMO4ME Trung gian (GDTG) / VietQR / Wise." />
+  <meta property="og:description" content="Full source + Docker + gạch nợ VietQR chống trùng lặp + trừ kho nguyên tử + Telegram Mini App HMAC-SHA256. Bàn giao 24h–48h, nghiệm thu demo chạy thật qua VietQR / Wise." />
   <meta property="og:image" content="https://khoaphan.dev/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@KPhan407" />
   <meta name="twitter:title" content="Bot Telegram VietQR / SePay / Casso — @argonmesh/tg-commerce-core" />
-  <meta name="twitter:description" content="Gói Mode A Self-Hosted (3tr / 5tr / 8tr) &amp; Gói Mode B Lõi Đa-Shop (1 Core -> 1,000,000 Shops). 100% làm việc qua văn bản, bảo hành lỗi kỹ thuật 30 ngày." />
+  <meta name="twitter:description" content="Gói Mode A Self-Hosted (3tr / 5tr / 8tr) &amp; Gói Mode B Lõi Đa-Shop (1 Core -> 1,000,000 Shops). Bàn giao 24h–48h kèm kiểm thử tự động, bảo hành lỗi kỹ thuật 30 ngày." />
   <meta name="twitter:image" content="https://khoaphan.dev/og-image.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -236,7 +236,7 @@
       <div class="container">
         <div class="hero-eyebrow">
           <span class="status-pill"><span class="status-dot"></span><span>@argonmesh/tg-commerce-core • FULL SOURCE + DOCKER • BÀN GIAO 24H–48H</span></span>
-          <span class="tag tag-accent">100% VĂN BẢN • 0 GỌI ĐIỆN • GDTG MMO4ME</span>
+          <span class="tag tag-accent">NGHIỆM THU DEMO CHẠY THẬT • BẢO HÀNH 30 NGÀY</span>
         </div>
 
         <h1 class="editorial-h1" style="max-width:940px;">
@@ -244,7 +244,7 @@
         </h1>
 
         <p class="hero-lead" style="max-width:800px;">
-          Xây dựng trên lõi <code>@argonmesh/tg-commerce-core</code> (TypeScript / Node.js 22+): gạch nợ tự động 24/7 chống cộng tiền trùng (<code>idempotency</code>), trừ kho nguyên tử, tự động bảo hành <code>/baohanh</code> 30 ngày và Telegram Mini App xác thực chữ ký <code>HMAC-SHA256</code>. Làm việc <strong>100% qua văn bản (<code>Ticket-In -&gt; Tested Code-Out</code>, <code>0</code> gọi điện)</strong>, thanh toán minh bạch qua <strong>MMO4ME Trung gian (GDTG)</strong>, <strong>VietQR</strong> hoặc <strong>Wise</strong>.
+          Xây dựng trên lõi <code>@argonmesh/tg-commerce-core</code> (TypeScript / Node.js 22+): gạch nợ tự động 24/7 chống cộng tiền trùng (<code>idempotency</code>), trừ kho nguyên tử, tự động bảo hành <code>/baohanh</code> 30 ngày và Telegram Mini App xác thực chữ ký <code>HMAC-SHA256</code>. Bàn giao full source kèm bộ test tự động, thanh toán minh bạch qua <strong>VietQR theo mốc nghiệm thu</strong> hoặc <strong>Wise</strong>.
         </p>
 
         <div class="hero-cta-row">
@@ -397,7 +397,7 @@
             </div>
             <div class="bvq-price-row">
               <span class="bvq-price-vnd">Báo giá theo Scope</span>
-              <span class="bvq-price-sub">(GDTG MMO4ME / VietQR / Wise)</span>
+              <span class="bvq-price-sub">(VietQR theo mốc / Wise)</span>
             </div>
             <p class="card-body">
               Phù hợp Agency bán dịch vụ tạo bot bán hàng cho khách, hoặc hệ thống MMO vận hành cùng lúc hàng chục/hàng trăm gian hàng thương hiệu riêng.
@@ -432,22 +432,22 @@
             </ul>
             <div class="bvq-banner" style="margin-top:auto;">
               <div class="bvq-banner-text" style="font-size:0.86rem;">
-                <strong>Bảo chứng Giao dịch An toàn:</strong> Chấp nhận thanh toán qua <strong>MMO4ME Trung gian (GDTG)</strong>, chuyển khoản <strong>VietQR</strong> hoặc <strong>Wise</strong>. Bảo hành lỗi kỹ thuật <strong>30 ngày</strong> sau bàn giao.
+                <strong>Bảo chứng Giao dịch An toàn:</strong> Chấp nhận chuyển khoản <strong>VietQR theo mốc nghiệm thu demo</strong> hoặc <strong>Wise</strong>. Bảo hành lỗi kỹ thuật <strong>30 ngày</strong> sau bàn giao.
               </div>
             </div>
           </article>
         </div>
 
-        <div class="bvq-arch-grid" aria-label="Quy trình phối hợp 100% văn bản">
+        <div class="bvq-arch-grid" aria-label="Quy trình phối hợp rõ ràng">
           <div class="bvq-arch-card">
-            <div class="bvq-arch-kicker">QUY TẮC 01 // 100% VĂN BẢN</div>
-            <h3 class="card-title" style="font-size:1rem;">Ticket-In → Tested Code-Out</h3>
-            <p class="card-body" style="margin-top:6px;">Không họp thoại/video, <code>0</code> gọi điện. Mọi yêu cầu, phạm vi, tài liệu bàn giao và bảo hành đều lưu rõ ràng bằng văn bản qua email <code>khoa@khoaphan.dev</code> hoặc GitHub.</p>
+            <div class="bvq-arch-kicker">QUY TẮC 01 // PHỐI HỢP GỌN RÕ</div>
+            <h3 class="card-title" style="font-size:1rem;">Chốt Đặc Tả &amp; Bàn Giao Rõ Ràng</h3>
+            <p class="card-body" style="margin-top:6px;">Ưu tiên trao đổi và chốt phạm vi qua văn bản / ticket (<code>khoa@khoaphan.dev</code> hoặc GitHub) để lưu vết rõ ràng, đẩy nhanh tiến độ và hạn chế họp kéo dài.</p>
           </div>
           <div class="bvq-arch-card">
             <div class="bvq-arch-kicker">QUY TẮC 02 // THANH TOÁN MINH BẠCH</div>
-            <h3 class="card-title" style="font-size:1rem;">MMO4ME GDTG / VietQR / Wise</h3>
-            <p class="card-body" style="margin-top:6px;">Hỗ trợ giao dịch qua Trung gian uy tín trên MMO4ME (GDTG), chuyển khoản VietQR nội địa hoặc Wise quốc tế. Kiểm tra demo chạy thật + bộ test xanh rồi mới nghiệm thu.</p>
+            <h3 class="card-title" style="font-size:1rem;">VietQR Theo Mốc / Wise</h3>
+            <p class="card-body" style="margin-top:6px;">Hỗ trợ chuyển khoản VietQR nội địa theo mốc nghiệm thu hoặc Wise quốc tế. Kiểm tra demo chạy thật + bộ test xanh rồi mới bàn giao hoàn tất.</p>
           </div>
           <div class="bvq-arch-card">
             <div class="bvq-arch-kicker">QUY TẮC 03 // BẢO HÀNH 30 NGÀY</div>
@@ -463,10 +463,10 @@
       <div class="container">
         <div class="section-header" style="margin-bottom:12px;">
           <div>
-            <div class="section-kicker">03 // GỬI TICKET ĐẶT TRIỂN KHAI (100% VĂN BẢN • PHẢN HỒI &lt; 4H)</div>
+            <div class="section-kicker">03 // GỬI YÊU CẦU TRIỂN KHAI (PHẢN HỒI &lt; 4H)</div>
             <h2>Khởi Tạo Yêu Cầu Triển Khai <em>Bot VietQR</em> Trong 15 Giây</h2>
             <p class="section-desc" style="max-width:760px;">
-              Chọn gói Mode A hoặc Mode B và điền thông tin cổng thanh toán để tạo sẵn nội dung gửi thẳng tới <code>khoa@khoaphan.dev</code> (hoặc sao chép dán vào inbox/topic MMO4ME).
+              Chọn gói Mode A hoặc Mode B và điền thông tin cổng thanh toán để tạo sẵn nội dung gửi thẳng tới <code>khoa@khoaphan.dev</code>.
             </p>
           </div>
         </div>
@@ -485,8 +485,7 @@
             <div class="form-field">
               <label for="bvq-pay">2. Hình thức Thanh toán Mong muốn</label>
               <select id="bvq-pay" class="form-select">
-                <option value="MMO4ME Trung gian (GDTG)">MMO4ME Trung gian (GDTG)</option>
-                <option value="Chuyển khoản VietQR">Chuyển khoản VietQR</option>
+                <option value="Chuyển khoản VietQR theo mốc nghiệm thu">Chuyển khoản VietQR theo mốc nghiệm thu</option>
                 <option value="Wise (Quốc tế)">Wise (Quốc tế)</option>
               </select>
             </div>
@@ -497,7 +496,7 @@
           </div>
           <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-top:14px;">
             <span id="bvq-summary-line" style="font-family:var(--font-mono); font-size:0.8rem; color:var(--verified);">
-              ✔ Mode A Pro • 5.000.000đ • 100% Văn bản (0 gọi điện) • Bảo hành 30 ngày
+              ✔ Mode A Pro • 5.000.000đ • Full Source + Mini App HMAC-SHA256 • Bảo hành 30 ngày
             </span>
             <div style="display:flex; flex-wrap:wrap; gap:10px;">
               <a id="bvq-mailto-btn" class="btn btn-primary" href="mailto:khoa@khoaphan.dev?subject=%5Bkhoaphan.dev%2Fvn%2Fbot-vietqr%5D%20Mode%20A%20Pro">Mở Email Gửi Ticket Ngay ↗</a>
@@ -513,7 +512,7 @@
     <div class="container footer-editorial">
       <div>
         <div class="footer-loop-title">Cần cài Bot bán hàng VietQR chuẩn kỹ thuật trong 24h–48h?</div>
-        <p style="max-width:490px;">100% làm việc qua văn bản (<code>Ticket-In -&gt; Tested Code-Out</code>, <code>0</code> gọi điện). Hỗ trợ MMO4ME Trung gian (GDTG), VietQR, Wise. Bảo hành lỗi kỹ thuật 30 ngày.</p>
+        <p style="max-width:490px;">Bàn giao full source + bộ kiểm thử tự động trong 24h–48h. Hỗ trợ thanh toán VietQR theo mốc nghiệm thu hoặc Wise. Bảo hành lỗi kỹ thuật 30 ngày.</p>
         <div class="footer-pills">
           <a class="footer-pill" href="mailto:khoa@khoaphan.dev">Email &nbsp;<code>khoa@khoaphan.dev</code></a>
           <a class="footer-pill" href="https://github.com/khoap1220-hue" target="_blank" rel="noopener noreferrer">GitHub &nbsp;<code>@khoap1220-hue</code></a>
@@ -571,7 +570,7 @@
 
       function buildPayload() {
         var p = PKGS[pkgEl.value] || PKGS.mode_a_pro;
-        var pay = payEl ? payEl.value : "MMO4ME Trung gian (GDTG)";
+        var pay = payEl ? payEl.value : "Chuyển khoản VietQR theo mốc nghiệm thu";
         var notes = notesEl && notesEl.value.trim()
           ? notesEl.value.trim()
           : "(Ghi rõ sản phẩm số đang bán, cổng gạch nợ SePay/Casso/VietQR, đã có VPS chưa...)";
@@ -582,7 +581,6 @@
             "",
             "Gói quan tâm: " + p.title,
             "Kênh thanh toán dự kiến: " + pay,
-            "Hình thức làm việc: 100% qua văn bản (Ticket-In -> Tested Code-Out, 0 gọi điện)",
             "Bảo hành: 30 ngày lỗi kỹ thuật",
             "",
             "Mô tả shop & cổng gạch nợ:",
