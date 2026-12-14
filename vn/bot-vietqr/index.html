@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <script>(function(){try{var t=localStorage.getItem("kp_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);try{if(localStorage.getItem("kp_motion")==="off")document.documentElement.classList.add("motion-reduced");}catch(_){}}catch(e){}})();</script>
   <title>Bot Bán Hàng Telegram Tự Động VietQR / SePay / Casso — @argonmesh/tg-commerce-core | Khoa Phan</title>
-  <meta name="description" content="Cài đặt trọn gói Bot bán hàng Telegram tự động gạch nợ VietQR/SePay/Casso chống cộng tiền trùng (idempotency), trừ kho nguyên tử, bảo hành /baohanh 30 ngày &amp; Lõi Đa-Shop 1 Core -> 1,000,000 Shops. Thanh toán VietQR theo mốc nghiệm thu hoặc Wise." />
+  <meta name="description" content="Cài đặt trọn gói Bot bán hàng Telegram tự động gạch nợ VietQR/SePay/Casso chống cộng tiền trùng, phân quyền RBAC 6 cấp, quản lý nhiều nhóm luật riêng, thiết lập 1 chạm cho người dùng phổ thông &amp; kiến trúc 5 tầng API/Plugin độc lập (1 Core -&gt; 1,000,000 Shops)." />
   <meta name="author" content="Khoa Phan (Phan Đăng Khoa)" />
   <meta name="theme-color" content="#0B1014" />
   <link rel="canonical" href="https://khoaphan.dev/vn/bot-vietqr/" />
@@ -245,7 +245,7 @@
         </h1>
 
         <p class="hero-lead" style="max-width:800px;">
-          Xây dựng trên lõi <code>@argonmesh/tg-commerce-core</code> (TypeScript / Node.js 22+): gạch nợ tự động 24/7 chống cộng tiền trùng (<code>idempotency</code>), trừ kho nguyên tử, tự động bảo hành <code>/baohanh</code> 30 ngày và Telegram Mini App xác thực chữ ký <code>HMAC-SHA256</code>. Bàn giao full source kèm bộ test tự động, thanh toán minh bạch qua <strong>VietQR theo mốc nghiệm thu</strong> hoặc <strong>Wise</strong>.
+          Xây dựng trên lõi <code>@argonmesh/tg-commerce-core</code> (TypeScript / Node.js 22+, 0 dependency ngoài): gạch nợ tự động 24/7 chống cộng tiền trùng (<code>idempotency</code>), trừ kho nguyên tử, tự động bảo hành <code>/baohanh</code> 30 ngày, <strong>phân quyền RBAC 6 cấp + quản lý nhiều nhóm luật riêng + thiết lập 1 chạm (6 mẫu tiếng Việt)</strong> và <strong>5 tầng API/Plugin độc lập</strong>. Bàn giao full source kèm bộ test tự động, thanh toán minh bạch qua <strong>VietQR theo mốc nghiệm thu</strong> hoặc <strong>Wise</strong>.
         </p>
 
         <div class="hero-cta-row">
@@ -262,16 +262,16 @@
             <div class="metric-label">Khóa Idempotency (shop_id, provider, ref)</div>
           </div>
           <div class="metric-card">
-            <div class="metric-val">HMAC-256</div>
-            <div class="metric-label">Xác thực Telegram Mini App initData</div>
+            <div class="metric-val">RBAC 6 Cấp</div>
+            <div class="metric-label">Phân quyền Shop + Luật riêng từng Nhóm</div>
           </div>
           <div class="metric-card">
-            <div class="metric-val">24h–48h</div>
-            <div class="metric-label">Cài đặt hoàn chỉnh + Test xanh</div>
+            <div class="metric-val">5 Tầng API</div>
+            <div class="metric-label">8 Subpath Exports + Plugin / Hook linh hoạt</div>
           </div>
           <div class="metric-card">
-            <div class="metric-val">30 Ngày</div>
-            <div class="metric-label">Bảo hành lỗi kỹ thuật toàn hệ thống</div>
+            <div class="metric-val">1 Chạm</div>
+            <div class="metric-label">6 Mẫu Nhóm TV + Mini App /setup No-Code</div>
           </div>
         </div>
       </div>
@@ -336,9 +336,9 @@
             </p>
             <ul class="check-list">
               <li><span>Toàn bộ tính năng gói Cơ bản (Full source + Docker + gạch nợ VietQR/SePay/Casso chống trùng)</span></li>
-              <li><span><strong>Telegram Mini App</strong> xác thực chữ ký <code>HMAC-SHA256</code> (<code>Telegram.WebApp.initData</code>) chống giả mạo ID khách</span></li>
-              <li><span>Tự động bảo hành <code>/baohanh</code> trong 30 ngày: tự đổi hàng mới nếu còn kho, hoặc tự hoàn số dư &amp; báo Admin</span></li>
-              <li><span>Cài đặt SSL/Webhook hoàn chỉnh trên VPS + bộ unit/integration test tự động xanh 100%</span></li>
+              <li><span><strong>Telegram Mini App</strong> xác thực chữ ký <code>HMAC-SHA256</code> (<code>Telegram.WebApp.initData</code>) kèm màn hình <strong>Thiết lập Nhóm 1 chạm</strong> (<code>/miniapp/:shopId/setup</code>)</span></li>
+              <li><span><strong>Quản trị Nhóm VIP &amp; Phân quyền RBAC:</strong> Tự động duyệt khách đã mua vào nhóm VIP, chặn link/forward/spam, giờ im lặng ban đêm và lọc khách hết hạn</span></li>
+              <li><span>Tự động bảo hành <code>/baohanh</code> trong 30 ngày + cài đặt SSL/Webhook trên VPS + bộ kiểm thử tự động xanh 100%</span></li>
             </ul>
             <div class="bvq-cta-stack">
               <a class="btn btn-primary" href="#dat-trien-khai" data-select-pkg="mode_a_pro">Chọn Mode A Pro — 5.000.000đ</a>
@@ -370,6 +370,68 @@
             <div class="bvq-cta-stack">
               <a class="btn btn-primary" href="#dat-trien-khai" data-select-pkg="mode_a_custom">Chọn Mode A Custom API — 8.000.000đ</a>
             </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHÂN QUYỀN RBAC, QUẢN LÝ ĐA NHÓM & KIẾN TRÚC 5 TẦNG API -->
+    <section id="quan-tri-nhom-api" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">01B // PHÂN QUYỀN RBAC, QUẢN LÝ ĐA NHÓM &amp; KIẾN TRÚC 5 TẦNG API ĐỘC LẬP</div>
+            <h2>Dễ Dùng Cho <em>Chủ Shop Phổ Thông</em> — Mở Rộng Linh Hoạt Cho <em>Đội Ngũ Kỹ Thuật</em></h2>
+            <p class="section-desc" style="max-width:800px;">
+              Cùng một lõi <code>@argonmesh/tg-commerce-core</code> vừa giúp chủ shop không biết code bật tắt luật nhóm trong 30 giây, vừa tách sẵn <strong>5 tầng API độc lập + hệ thống Plugin/Hook</strong> để đội dev hoặc Agency tùy biến tính năng không cần sửa lõi.
+            </p>
+          </div>
+        </div>
+
+        <div class="bvq-tier-grid">
+          <article class="bvq-card">
+            <div class="card-top">
+              <div>
+                <h3 class="card-title">Phân Quyền RBAC 6 Cấp</h3>
+                <div class="card-subtitle">Toàn Shop &amp; Riêng Từng Nhóm</div>
+              </div>
+              <span class="tag tag-verified">ZERO-ESCALATION</span>
+            </div>
+            <ul class="check-list">
+              <li><span>Phân cấp chặt <code>OWNER &gt; ADMIN &gt; MODERATOR &gt; STAFF &gt; VIP_MEMBER &gt; MEMBER</code> với 9 quyền hạt mịn</span></li>
+              <li><span>Cấp quyền theo <strong>toàn shop</strong> hoặc chỉ trong <strong>1 nhóm cụ thể</strong> (<code>shop_id + group_id</code>), hỗ trợ quyền có thời hạn (<code>expiresAt</code>)</span></li>
+              <li><span>Hỗ trợ nhãn tiếng Việt dễ nhớ (<code>quan_ly</code>, <code>kiem_duyet</code>, <code>nhan_vien</code>, <code>khach_vip</code>) và chặn leo thang đặc quyền</span></li>
+            </ul>
+          </article>
+
+          <article class="bvq-card bvq-featured">
+            <div class="card-top">
+              <div>
+                <h3 class="card-title">Luật Riêng Từng Nhóm &amp; Thiết Lập 1 Chạm</h3>
+                <div class="card-subtitle">6 Mẫu Tiếng Việt • Mini App /setup No-Code</div>
+              </div>
+              <span class="tag tag-accent">PHỔ THÔNG 1 CHẠM</span>
+            </div>
+            <ul class="check-list">
+              <li><span><strong>6 mẫu nhóm cài sẵn:</strong> Cộng đồng bán hàng, Khách VIP trả phí, Chống spam nghiêm, CTV/Sỉ, Thông báo 1 chiều, Hỗ trợ bảo hành</span></li>
+              <li><span><strong>Xét điều kiện vào nhóm độc lập:</strong> Yêu cầu đơn hàng còn hạn, sản phẩm cụ thể, chi tiêu tối thiểu (VNĐ), <code>@username</code>, hoặc chờ duyệt tay</span></li>
+              <li><span><strong>Kiểm duyệt tự động theo từng nhóm:</strong> Chặn link (trừ domain shop), chặn forward, từ cấm, chống spam flood, giờ im lặng <code>23:00–07:00</code> (UTC+7), thang phạt <code>WARN → MUTE → BAN</code> &amp; lọc khách VIP hết hạn</span></li>
+            </ul>
+          </article>
+
+          <article class="bvq-card">
+            <div class="card-top">
+              <div>
+                <h3 class="card-title">5 Tầng API Độc Lập &amp; Plugin/Hook</h3>
+                <div class="card-subtitle">8 Subpath Exports • Lưu Trữ Linh Hoạt</div>
+              </div>
+              <span class="tag tag-verified">EXTENSIBLE</span>
+            </div>
+            <ul class="check-list">
+              <li><span>Import độc lập từng lớp (<code>/types</code>, <code>/security</code>, <code>/payments</code>, <code>/governance</code>, <code>/storage</code>, <code>/api</code>, <code>/runtime</code>) và REST API v1 <code>/api/v1/shops/:shopId/*</code></span></li>
+              <li><span>Mở rộng bằng <code>platform.use(plugin)</code>: gắn hook <code>before:purchase</code>/<code>after:*</code>, luật duyệt/kiểm duyệt tùy biến và route động <code>/ext/*</code> bảo vệ sẵn bằng <code>initData</code> + RBAC</span></li>
+              <li><span><strong>Dữ liệu khách hàng linh hoạt:</strong> Tự lưu SQLite WAL trên VPS riêng (Mode A) hoặc cắm adapter <strong>PostgreSQL RLS + Redis</strong> qua <code>TenantStorageAdapter</code> (Mode B)</span></li>
+            </ul>
           </article>
         </div>
       </div>
@@ -424,7 +486,7 @@
               <span class="tag tag-verified">PRODUCTION-GRADE</span>
             </div>
             <div class="bvq-code-line">
-              POST /tg/:shopId &nbsp;|&nbsp; POST /pay/:shopId/:provider &nbsp;|&nbsp; POST /api/miniapp/:shopId/order
+              POST /tg/:shopId &nbsp;|&nbsp; POST /pay/:shopId/:provider &nbsp;|&nbsp; /api/v1/shops/:shopId/{groups,roles,ext/*}
             </div>
             <ul class="check-list">
               <li><span><strong>Chống cộng tiền 2 lần:</strong> Khóa chính tổng hợp <code>(shop_id, provider, reference_code)</code> — webhook lặp từ ngân hàng/SePay/Casso trả về <code>HTTP 200 { success: true, duplicate: true }</code></span></li>
