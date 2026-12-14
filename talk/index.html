@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark" data-root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://a2a-live-node.khoap1220.workers.dev wss://generativelanguage.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self';" />
+  <title>Trợ Lý Kỹ Thuật AI (Voice 24/7) — Khoa Phan | khoaphan.dev/talk</title>
+  <meta name="description" content="Trao đổi trực tiếp bằng giọng nói tiếng Việt hoặc tiếng Anh với Trợ lý Kỹ thuật AI công khai của Khoa Phan (Gemini Live API). Tự động tổng hợp bản đặc tả kỹ thuật gửi về cho Khoa phản hồi trong 2–4 giờ." />
+  <meta name="author" content="Khoa Phan (Phan Đăng Khoa)" />
+  <meta name="theme-color" content="#0B1014" />
+  <link rel="canonical" href="https://khoaphan.dev/talk/" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/main.css" />
+  <style>
+    .vl-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 22px; margin-top: 24px; align-items: start; }
+    .vl-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 22px; }
+    .vl-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+    .vl-status-wrap { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); }
+    #vl-status-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--text-muted); display: inline-block; }
+    #vl-status-dot[data-state="connecting"] { background: #f59e0b; }
+    #vl-status-dot[data-state="live"] { background: #10b981; box-shadow: 0 0 10px rgba(16, 185, 129, 0.75); }
+    .vl-controls { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; align-items: center; }
+    .vl-feed { margin-top: 16px; height: 280px; overflow-y: auto; padding: 14px; border-radius: var(--radius-md); background: rgba(11, 16, 20, 0.55); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; }
+    .vl-msg { padding: 10px 12px; border-radius: 10px; font-size: 0.88rem; line-height: 1.5; max-width: 92%; }
+    .vl-msg-user { align-self: flex-end; background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35); }
+    .vl-msg-ai { align-self: flex-start; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); }
+    .vl-msg-system { align-self: center; font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-muted); background: transparent; border: 1px dashed var(--border); }
+    .vl-msg-who { display: block; font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 4px; }
+    .vl-msg-body { margin: 0; white-space: pre-wrap; word-break: break-word; }
+    .vl-text-row { display: flex; gap: 8px; margin-top: 12px; }
+    .vl-text-row input { flex: 1; }
+    .vl-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+    .vl-field label { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); }
+    .vl-disclosure { margin-top: 16px; padding: 12px 14px; border-radius: var(--radius-md); border: 1px solid var(--border); background: rgba(56, 189, 248, 0.06); font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; }
+    @media (max-width: 900px) { .vl-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../">
+        <img src="../assets/logo-kp-mark.svg" alt="Khoa Phan" width="26" height="26" />
+        <span>KHOA PHAN</span>
+      </a>
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a class="nav-link" href="../">Trang chủ</a>
+        <a class="nav-link" href="../vn/">Việt Nam</a>
+        <a class="nav-link" href="../vn/bot-vietqr/">Bot VietQR</a>
+        <a class="nav-link" href="../services/">Services (EN)</a>
+        <a class="nav-link active" href="./">Trợ lý AI (Voice)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="section" style="padding-top:36px;">
+    <div class="container" id="voice-assistant-root" data-brand="khoaphan" data-default-lang="auto">
+      <div class="hero-eyebrow" style="margin-bottom:14px;">
+        <span class="status-pill"><span class="status-dot"></span><span>CÔNG KHAI • TRỢ LÝ KỸ THUẬT AI CỦA KHOA PHAN (GEMINI 4 LIVE)</span></span>
+        <span class="tag tag-accent">24/7 • TIẾNG VIỆT &amp; ENGLISH</span>
+      </div>
+
+      <h1 class="editorial-h1" style="max-width:900px; font-size:clamp(1.8rem,3.4vw,2.6rem);">
+        Trao Đổi Trực Tiếp Bằng Giọng Nói Với <em>Trợ Lý Kỹ Thuật AI</em>
+      </h1>
+      <p class="hero-lead" style="max-width:780px; margin-top:10px;">
+        Đây là <strong>Trợ lý AI công khai của Khoa Phan</strong> (không phải người thật nghe máy). Bạn có thể nói tiếng Việt hoặc tiếng Anh để hỏi về dịch vụ Backend/API, Bot Telegram-VietQR (<code>@argonmesh/tg-commerce-core</code>), hoặc Kiểm toán MCP/A2A. Cuối phiên, trợ lý sẽ tự động tổng hợp <strong>bản đặc tả kỹ thuật có cấu trúc</strong> gửi thẳng cho Khoa để phản hồi chi tiết trong <strong>2–4 giờ</strong>.
+      </p>
+
+      <div class="vl-grid">
+        <!-- LIVE VOICE CONSOLE -->
+        <section class="vl-panel" aria-label="Bảng điều khiển hội thoại giọng nói AI">
+          <div class="vl-bar">
+            <div class="vl-status-wrap">
+              <span id="vl-status-dot" data-state="idle"></span>
+              <span id="vl-status-text">Sẵn sàng · Bấm Bắt Đầu Trò Chuyện</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <select id="vl-lang-select" class="form-select" aria-label="Ngôn ngữ ưu tiên" style="padding:6px 10px; font-size:0.8rem;">
+                <option value="auto">Tự động (Việt / Eng)</option>
+                <option value="vi">Tiếng Việt</option>
+                <option value="en">English</option>
+              </select>
+              <span id="vl-timer-text" style="font-family:var(--font-mono); font-size:0.84rem; color:var(--text-muted);">05:00</span>
+            </div>
+          </div>
+
+          <div class="vl-controls">
+            <button type="button" id="vl-start-btn" class="btn btn-primary">🎙️ Bắt Đầu Trò Chuyện (Voice)</button>
+            <button type="button" id="vl-mute-btn" class="btn btn-secondary" disabled>Mute Mic</button>
+            <button type="button" id="vl-stop-btn" class="btn btn-ghost" disabled>Kết Thúc Phiên</button>
+          </div>
+
+          <div id="vl-transcript-feed" class="vl-feed" aria-live="polite">
+            <div class="vl-msg vl-msg-system">
+              <span class="vl-msg-who">System</span>
+              <p class="vl-msg-body">Bấm "Bắt Đầu Trò Chuyện" và cấp quyền Micro (hoặc gõ chữ bên dưới sau khi kết nối). Khuyên dùng tai nghe để tránh vọng tiếng. Tối đa 5 phút/phiên.</p>
+            </div>
+          </div>
+
+          <form id="vl-text-form" class="vl-text-row">
+            <input id="vl-text-input" class="form-input" type="text" placeholder="Không tiện bật mic? Gõ tin nhắn trực tiếp cho Trợ lý AI tại đây..." disabled />
+            <button type="submit" class="btn btn-secondary">Gửi</button>
+          </form>
+
+          <div class="vl-disclosure">
+            <strong>Minh bạch &amp; Bảo mật:</strong> Kết nối dùng <em>Ephemeral Token</em> ngắn hạn (1 lần dùng, tự hủy sau 5 phút). Tuyệt đối không đọc hoặc dán mật khẩu, API key, hay thông tin thẻ thanh toán trong phiên trò chuyện.
+          </div>
+        </section>
+
+        <!-- STRUCTURED BRIEF OUTPUT -->
+        <section class="vl-panel" aria-label="Bản đặc tả kỹ thuật tự động">
+          <h2 style="font-size:1.15rem; margin:0 0 6px;">Bản Đặc Tả Gửi Về Khoa Phan</h2>
+          <p style="font-size:0.84rem; color:var(--text-muted); margin:0 0 16px;">
+            Trợ lý AI sẽ tự động điền và gửi form này khi bạn trao đổi xong — bạn cũng có thể chỉnh sửa hoặc gửi trực tiếp bất kỳ lúc nào.
+          </p>
+
+          <form id="vl-brief-form">
+            <div class="vl-field">
+              <label for="vl-f-name">Tên / Công ty</label>
+              <input id="vl-f-name" class="form-input" type="text" placeholder="VD: Anh Minh / Studio ABC" />
+            </div>
+            <div class="vl-field">
+              <label for="vl-f-email">Email / Telegram / GitHub nhận phản hồi</label>
+              <input id="vl-f-email" class="form-input" type="text" placeholder="VD: ban@company.com hoặc @telegram_handle" />
+            </div>
+            <div class="vl-field">
+              <label for="vl-f-stack">Hệ thống / Nền tảng / Link Repo (nếu có)</label>
+              <input id="vl-f-stack" class="form-input" type="text" placeholder="VD: Bot Telegram + SePay/VietQR, n8n, Python/TS API..." />
+            </div>
+            <div class="vl-field">
+              <label for="vl-f-budget">Ngân sách dự kiến &amp; Mốc thời gian</label>
+              <input id="vl-f-budget" class="form-input" type="text" placeholder="VD: 5 triệu VND / hoàn thành trong 48h" />
+            </div>
+            <div class="vl-field">
+              <label for="vl-f-summary">Tóm tắt yêu cầu kỹ thuật *</label>
+              <textarea id="vl-f-summary" class="form-textarea" style="min-height:92px;" placeholder="Mô tả ngắn vấn đề hoặc tính năng cần triển khai..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Gửi Bản Đặc Tả Ngay</button>
+            <p id="vl-brief-status" style="font-family:var(--font-mono); font-size:0.78rem; color:var(--verified); margin:10px 0 0;"></p>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-editorial">
+      <div>
+        <div class="footer-loop-title">Khoa Phan — Backend, Automation &amp; AI Security</div>
+        <p style="max-width:480px;">Email trực tiếp: <code>khoa@khoaphan.dev</code> · Web tổ chức: <a href="https://argonmesh.com/talk/">argonmesh.com/talk</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/voice-live.js?v=1" defer></script>
+</body>
+</html>
