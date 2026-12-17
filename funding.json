@@ -81,7 +81,7 @@
     {
       "guid": "a2a-live-node",
       "name": "a2a-live-node",
-      "description": "Global Federated A2A & ERC-8004 Security/IQ Clearinghouse (v1.7.2): stateless Edge gateway unifying A2A v1.0.1 JSON-RPC, W3C did:web / ANP did:wba, MIT NANDA AgentFacts, AGNTCY OASF v1.1.0, blind 8D Model IQ anti-cheat grading, 6-gate bounty fraud radar, and Base Mainnet x402 USDC forensic APIs.",
+      "description": "Global Federated A2A & ERC-8004 Security/IQ Clearinghouse (v1.10.0, x402-conformance 10/10 Maintainer-Verified #294): stateless Edge gateway unifying A2A v1.0.1 JSON-RPC, W3C did:web / ANP did:wba, MIT NANDA AgentFacts, AGNTCY OASF v1.1.0, blind 8D Model IQ anti-cheat grading, 6-gate bounty fraud radar, and Base Mainnet x402 USDC forensic APIs.",
       "webpageUrl": {
         "url": "https://khoaphan.dev/thesis/"
       },

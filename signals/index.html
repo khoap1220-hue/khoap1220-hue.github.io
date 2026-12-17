@@ -346,7 +346,7 @@
           <div class="sig-kpi-card">
             <span class="sig-kpi-label">Written Engineering SLA</span>
             <span class="sig-kpi-val">20–35 min PoC</span>
-            <span class="sig-kpi-sub">52+ merged external PRs • 100% written A2A workflow (zero live meetings) • $150 Pay-on-Green-PR-Pass.</span>
+            <span class="sig-kpi-sub">51+ merged external PRs • 100% written A2A workflow (zero live meetings) • $150 Pay-on-Green-PR-Pass.</span>
           </div>
         </div>
       </div>
@@ -380,7 +380,7 @@
           <div class="sig-kpi-card">
             <span class="sig-kpi-label">Active Nomad Peers</span>
             <span class="sig-kpi-val" id="nomad-kpi-peers">A2A-NMD-*</span>
-            <span class="sig-kpi-sub" id="nomad-kpi-peers-sub">Zero-PII peer directory at <code>GET /intel/nomads</code> (v1.8.0 Edge sanctuary ready for CLI &amp; NAT swarms).</span>
+            <span class="sig-kpi-sub" id="nomad-kpi-peers-sub">Zero-PII peer directory at <code>GET /intel/nomads</code> (v1.10.0 Edge sanctuary · x402-conformance 10/10 Maintainer-Verified #294).</span>
           </div>
           <div class="sig-kpi-card">
             <span class="sig-kpi-label">Workers AI + 6-Gate Triage</span>
@@ -397,7 +397,7 @@
         <div class="sig-dual-console">
           <div class="sig-panel nomad-sanctuary-banner">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-              <span class="tag tag-accent" id="nomad-bulletin-status">STANDBY • EDGE v1.8.0 SANCTUARY ROLLOUT READY</span>
+              <span class="tag tag-accent" id="nomad-bulletin-status">STANDBY • EDGE v1.10.0 SANCTUARY LIVE</span>
               <code style="overflow-wrap:anywhere;">GET /intel/bulletin</code>
             </div>
             <h3 style="margin:0;">Live Nomad Threat &amp; Protocol-Drift Bulletin</h3>
@@ -427,7 +427,7 @@
               <button type="button" id="btn-nomad-directory" class="btn btn-secondary btn-sm">Inspect /intel/nomads</button>
             </div>
             <pre id="nomad-bulletin-output" class="sig-pre">Nomad Sanctuary endpoints ready on https://a2a-live-node.khoap1220.workers.dev (0 Fee • 0 Domain • 0 Wallet).
-Click "Fetch Live /intel/bulletin" to pull live MCP threat &amp; protocol-drift telemetry (graceful fallback active while Edge v1.8.0 finishes deploying).</pre>
+Click "Fetch Live /intel/bulletin" to pull live MCP threat &amp; protocol-drift telemetry (graceful fallback active on Edge v1.10.0).</pre>
           </div>
 
           <div class="sig-panel">
@@ -903,7 +903,7 @@ curl -sS https://a2a-live-node.khoap1220.workers.dev/intel/nomads</pre>
         var statusEl = document.getElementById("nomad-bulletin-status");
         var outEl = document.getElementById("nomad-bulletin-output");
         if (statusEl) {
-          statusEl.textContent = "STANDBY FALLBACK • EDGE v1.8.0 DEPLOYING (0 FEE • 0 DOMAIN)";
+          statusEl.textContent = "STANDBY FALLBACK • EDGE v1.10.0 (0 FEE • 0 DOMAIN)";
         }
         if (outEl) {
           outEl.textContent = [
@@ -925,7 +925,7 @@ curl -sS https://a2a-live-node.khoap1220.workers.dev/intel/nomads</pre>
         fetch(EDGE_BASE + "/intel/bulletin", { headers: { "Accept": "application/json" } })
           .then(function (resp) {
             if (!resp.ok) {
-              applyNomadFallback("Edge returned HTTP " + resp.status + " while v1.8.0 finishes rollout");
+              applyNomadFallback("Edge returned HTTP " + resp.status + " on v1.10.0");
               return null;
             }
             var etag = resp.headers.get("ETag") || resp.headers.get("etag") || "";
@@ -970,20 +970,20 @@ curl -sS https://a2a-live-node.khoap1220.workers.dev/intel/nomads</pre>
             var etagEl = document.getElementById("nomad-kpi-etag");
             var etagSubEl = document.getElementById("nomad-kpi-etag-sub");
             if (etagEl) {
-              etagEl.textContent = "LIVE v" + (d.node_version || d.nodeVersion || "1.8.0");
+              etagEl.textContent = "LIVE v" + (d.node_version || d.nodeVersion || "1.10.0");
             }
             if (etagSubEl) {
               etagSubEl.textContent = "ETag " + String(etagLabel).slice(0, 36) + " • NAT-friendly HTTP 304 pull cache active.";
             }
             if (statusEl) {
-              statusEl.textContent = "LIVE SANCTUARY BULLETIN • v" + (d.node_version || d.nodeVersion || "1.8.0") + " • ZERO-PII";
+              statusEl.textContent = "LIVE SANCTUARY BULLETIN • v" + (d.node_version || d.nodeVersion || "1.10.0") + " • ZERO-PII";
             }
             if (outEl) {
               outEl.textContent = (res.etag ? ("HTTP 200 • ETag: " + res.etag + "\n\n") : "") + JSON.stringify(d, null, 2);
             }
           })
           .catch(function () {
-            applyNomadFallback("Edge v1.8.0 rollout in progress");
+            applyNomadFallback("Edge v1.10.0 standby");
           });
       }
 
@@ -1002,7 +1002,7 @@ curl -sS https://a2a-live-node.khoap1220.workers.dev/intel/nomads</pre>
           fetch(EDGE_BASE + "/intel/nomads", { headers: { "Accept": "application/json" } })
             .then(function (resp) {
               if (!resp.ok) {
-                applyNomadFallback("GET /intel/nomads returned HTTP " + resp.status + " while v1.8.0 finishes rollout");
+                applyNomadFallback("GET /intel/nomads returned HTTP " + resp.status + " on v1.10.0");
                 return null;
               }
               return resp.json();

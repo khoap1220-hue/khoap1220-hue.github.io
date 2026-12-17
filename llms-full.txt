@@ -639,5 +639,6 @@ curl -sS https://a2a-live-node.khoap1220.workers.dev/intel/nomads
 
 - **Practice:** Khoa Phan (`https://khoaphan.dev`) — Transparent A2A (AI-Orchestrated Senior Engineering) operation working 100% via written specifications, Email (`mailto:khoa@khoaphan.dev`), and automated test-verified GitHub Pull Requests (zero live meetings).
 - **Fixed-Scope Sprints:** https://khoaphan.dev/services/ (`Custom MCP Server $145–$290`, `48h Idempotent Webhook Fix $150`, `72h A2A v1.0.1 & MCP Security Hardening $450`, `$0` upfront Pay-on-Green-PR-Pass first-time trials `$145–$250`).
+- **Live Non-Custodial B2A2A2C Security Stack:** `argonmesh-gate v1.5.0` (PyPI + SARIF Action), `argonmesh-proxy v1.2.0` (GHCR), `a2a-live-node v1.10.0` (https://a2a-live-node.khoap1220.workers.dev) · `x402-conformance 10/10 Maintainer-Verified (#294)`.
 - **Signed A2A v1.0.1 AgentCard:** https://khoaphan.dev/.well-known/agent-card.json
 - **Public Ed25519 JWKS:** https://khoaphan.dev/.well-known/jwks.json

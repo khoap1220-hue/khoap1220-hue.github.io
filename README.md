@@ -3,7 +3,7 @@
 Official personal brand hub and technical publication for **Khoa Phan (Phan Đăng Khoa)** — Polyglot Systems, Web3 & Custom MCP Architect (`Rust` • `Go` • `TypeScript` • `Python`).
 
 ## Routes (15 Canonical Routes)
-- `/` — Flagship Index (Fraunces Serif Hero, Authorized Zapier Silver Solution Partner Credential, Featured Series, Latest Engineering Notes & 505-Endpoint Empirical Study, Journal Preview, Filterable Proof Matrix across 51+ Merged External OSS PRs, PyPI Packages `argonmesh-gate==1.3.2` & `argonmesh-mcp-guard==1.0.0`, 6 MIT-Verified GuardKits, 60-FPS 3D WebGL Arcade & Editorial Footer)
+- `/` — Flagship Index (Fraunces Serif Hero, Authorized Zapier Silver Solution Partner Credential, Featured Series, Latest Engineering Notes & 505-Endpoint Empirical Study, Journal Preview, Filterable Proof Matrix across 51+ Merged External OSS PRs, PyPI Packages `argonmesh-gate==1.5.0`, `argonmesh-proxy v1.2.0`, `a2a-live-node v1.10.0` [`x402-conformance 10/10 Maintainer-Verified (#294)`] & `argonmesh-mcp-guard==1.0.0`, 6 MIT-Verified GuardKits, 60-FPS 3D WebGL Arcade & Editorial Footer)
 - `/services/` — Commercial Services, Interactive 48h Scope Estimator & Fixed Packages (`CLI-Anything` Agent-Native Python CLI, Custom MCP Server, Webhook & Smart Contract Audits)
 - `/resume/` — Printable 1-Page A4 Senior Engineer Curriculum Vitae & Downloadable PDF (`Khoa_Phan_Senior_Engineer_Resume.pdf`)
 - `/now/` — Live Status & Current Focus Snapshot (`UTC+7`)

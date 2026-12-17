@@ -174,7 +174,7 @@
       hero_h1_html:
         "Building on <em>distributed systems</em>, <em>cryptography</em>, and <em>custom MCP</em> — verified in public code.",
       hero_lead:
-        "Authorized Zapier Silver Solution Partner (Khoa Phan Engineering) and Former Head of R&D at APECGLOBAL Economic Group (2020–2023) — backed by 51+ merged external OSS pull requests (incl. taskade/mcp#179, SakanaAI/ShinkaEvolve#249, hybroai/hybro#321 & #315 + hybroai/a2a-adapter#113 & #115, Softeria/ms-365-mcp-server#878 & #868, datalayer/fasta2a#69..#72, solana-foundation#760), PyPI packages argonmesh-gate==1.3.2 & argonmesh-mcp-guard==1.0.0, a2a-iq-mcp v2.2.0, 12 Official Anthropic MCP Registry servers, and 6 MIT guardkits.",
+        "Authorized Zapier Silver Solution Partner (Khoa Phan Engineering) and Former Head of R&D at APECGLOBAL Economic Group (2020–2023) — backed by 51+ merged external OSS pull requests (incl. taskade/mcp#179, SakanaAI/ShinkaEvolve#249, hybroai/hybro#321 & #315 + hybroai/a2a-adapter#113 & #115, Softeria/ms-365-mcp-server#878 & #868, datalayer/fasta2a#69..#72, solana-foundation#760), PyPI packages argonmesh-gate==1.5.0, argonmesh-proxy v1.2.0, a2a-live-node v1.10.0 (x402-conformance 10/10 Maintainer-Verified #294) & argonmesh-mcp-guard==1.0.0, a2a-iq-mcp v2.2.0, 12 Official Anthropic MCP Registry servers, and 6 MIT guardkits.",
       cta_proof: "Inspect Verified Proof",
       cta_writing: "Read Engineering Notes",
       cta_arcade: "3D Arcade",
@@ -217,7 +217,7 @@
       eyebrow_journal: "FROM THE ENGINEERING LOG",
       link_journal: "Open 52-week heatmap →",
       j0_note:
-        "Same-day upstream A2A merges across datalayer/fasta2a#69..#72 (merged by Founder @echarles), hybroai/a2a-adapter#113 & #115 (merged by Founder @kevinlu310), taskade/mcp#179, and ai-boost/awesome-a2a#341 (716+ ⭐, merged by @ai-boost) — reaching 51+ merged external OSS PRs alongside argonmesh-gate v1.3.2, argonmesh-mcp-guard v1.0.0, a2a-iq-mcp v2.2.0, and 12 Official Anthropic MCP Registry servers.",
+        "Same-day upstream A2A merges across datalayer/fasta2a#69..#72 (merged by Founder @echarles), hybroai/a2a-adapter#113 & #115 (merged by Founder @kevinlu310), taskade/mcp#179, and ai-boost/awesome-a2a#341 (716+ ⭐, merged by @ai-boost) — reaching 51+ merged external OSS PRs alongside argonmesh-gate v1.5.0, argonmesh-proxy v1.2.0, a2a-live-node v1.10.0 (x402-conformance 10/10 Maintainer-Verified #294), argonmesh-mcp-guard v1.0.0, a2a-iq-mcp v2.2.0, and 12 Official Anthropic MCP Registry servers.",
       j1_note:
         "Shipped khoaphan.dev Hybrid Flagship with official KP vector system, warm editorial paper mode, ⌘K command palette, RSS feed, and live-verified GitHub contribution heatmap.",
       j2_note:
@@ -238,7 +238,7 @@
       sec_kits_kicker: "02 // OPEN-SOURCE PACKAGES, OFFICIAL REGISTRIES & GUARDKITS",
       sec_kits_h2: "Flagship A2A/MCP Security, 12 Registry Servers & 6 MIT Guardkits",
       sec_kits_desc:
-        "Zero-dependency security tooling featured in awesome-a2a (716+ ⭐), live PyPI packages (argonmesh-gate==1.3.2 & argonmesh-mcp-guard==1.0.0), 12 active Official Anthropic MCP Registry servers (.mcpb hub at /a2a-iq/), and 6 MIT-licensed repositories.",
+        "Zero-dependency security tooling featured in awesome-a2a (716+ ⭐), live PyPI packages (argonmesh-gate==1.5.0, argonmesh-proxy v1.2.0, a2a-live-node v1.10.0, x402-conformance 10/10 Maintainer-Verified #294 & argonmesh-mcp-guard==1.0.0), 12 active Official Anthropic MCP Registry servers (.mcpb hub at /a2a-iq/), and 6 MIT-licensed repositories.",
       sec_prod_kicker: "03 // PROPRIETARY PLATFORMS & INTERACTIVE CRAFT",
       sec_prod_h2: "Custom MCP Suites, Agent CLIs & 3D Web",
       sec_prod_desc:
@@ -312,7 +312,7 @@
       hero_h1_html:
         "Xây dựng <em>hệ thống phân tán</em>, <em>mật mã học</em> và <em>Custom MCP</em> — kiểm chứng trên mã nguồn mở.",
       hero_lead:
-        "Đối tác Giải pháp Bạc Chính hãng của Zapier (Authorized Zapier Silver Solution Partner — Khoa Phan Engineering) và Cựu Trưởng Phòng R&D tại Tập đoàn Kinh tế APECGLOBAL (2020–2023) — với 51+ PR mã nguồn mở quốc tế đã merge (gồm taskade/mcp#179, SakanaAI/ShinkaEvolve#249, hybroai/hybro#321 & #315 + hybroai/a2a-adapter#113 & #115, Softeria/ms-365-mcp-server#878 & #868, datalayer/fasta2a#69..#72, solana-foundation#760), gói PyPI argonmesh-gate==1.3.2 & argonmesh-mcp-guard==1.0.0, a2a-iq-mcp v2.2.0, 12 máy chủ trên Official Anthropic MCP Registry và 6 kho MIT.",
+        "Đối tác Giải pháp Bạc Chính hãng của Zapier (Authorized Zapier Silver Solution Partner — Khoa Phan Engineering) và Cựu Trưởng Phòng R&D tại Tập đoàn Kinh tế APECGLOBAL (2020–2023) — với 51+ PR mã nguồn mở quốc tế đã merge (gồm taskade/mcp#179, SakanaAI/ShinkaEvolve#249, hybroai/hybro#321 & #315 + hybroai/a2a-adapter#113 & #115, Softeria/ms-365-mcp-server#878 & #868, datalayer/fasta2a#69..#72, solana-foundation#760), gói PyPI argonmesh-gate==1.5.0, argonmesh-proxy v1.2.0, a2a-live-node v1.10.0 (x402-conformance 10/10 Maintainer-Verified #294) & argonmesh-mcp-guard==1.0.0, a2a-iq-mcp v2.2.0, 12 máy chủ trên Official Anthropic MCP Registry và 6 kho MIT.",
       cta_proof: "Xem Bằng chứng Thực chiến",
       cta_writing: "Đọc Bài Kỹ thuật",
       cta_arcade: "Game 3D",
@@ -355,7 +355,7 @@
       eyebrow_journal: "TRÍCH TỪ NHẬT KÝ KỸ SƯ",
       link_journal: "Mở Heatmap 52 tuần →",
       j0_note:
-        "Chuỗi PR A2A upstream được Founder merge: datalayer/fasta2a#69..#72 (@echarles), hybroai/a2a-adapter#113 & #115 (@kevinlu310), taskade/mcp#179 và ai-boost/awesome-a2a#341 (716+ ⭐, @ai-boost) — đạt 51+ PR mã nguồn mở quốc tế đã merge cùng argonmesh-gate v1.3.2, argonmesh-mcp-guard v1.0.0, a2a-iq-mcp v2.2.0 và 12 máy chủ Official Anthropic MCP Registry.",
+        "Chuỗi PR A2A upstream được Founder merge: datalayer/fasta2a#69..#72 (@echarles), hybroai/a2a-adapter#113 & #115 (@kevinlu310), taskade/mcp#179 và ai-boost/awesome-a2a#341 (716+ ⭐, @ai-boost) — đạt 51+ PR mã nguồn mở quốc tế đã merge cùng argonmesh-gate v1.5.0, argonmesh-proxy v1.2.0, a2a-live-node v1.10.0 (x402-conformance 10/10 Maintainer-Verified #294), argonmesh-mcp-guard v1.0.0, a2a-iq-mcp v2.2.0 và 12 máy chủ Official Anthropic MCP Registry.",
       j1_note:
         "Phát hành khoaphan.dev Hybrid Flagship đồng bộ hệ vector Logo KP, chế độ giấy ấm Editorial, thanh tìm kiếm ⌘K, nguồn RSS và Heatmap đóng góp GitHub thực tế.",
       j2_note:
@@ -376,7 +376,7 @@
       sec_kits_kicker: "02 // GÓI MÃ NGUỒN MỞ, REGISTRY CHÍNH THỨC & GUARDKITS",
       sec_kits_h2: "Bảo mật A2A/MCP Chủ lực, 12 Registry Server & 6 Kho MIT",
       sec_kits_desc:
-        "Bộ bảo mật 0 phụ thuộc được vinh danh trên awesome-a2a (716+ ⭐), gói PyPI (argonmesh-gate==1.3.2 & argonmesh-mcp-guard==1.0.0), 12 máy chủ Official Anthropic MCP Registry (cổng .mcpb tại /a2a-iq/) và 6 kho mã nguồn mở MIT.",
+        "Bộ bảo mật 0 phụ thuộc được vinh danh trên awesome-a2a (716+ ⭐), gói PyPI (argonmesh-gate==1.5.0, argonmesh-proxy v1.2.0, a2a-live-node v1.10.0, x402-conformance 10/10 Maintainer-Verified #294 & argonmesh-mcp-guard==1.0.0), 12 máy chủ Official Anthropic MCP Registry (cổng .mcpb tại /a2a-iq/) và 6 kho mã nguồn mở MIT.",
       sec_prod_kicker: "03 // NỀN TẢNG VẬN HÀNH & TRẢI NGHIỆM TƯƠNG TÁC",
       sec_prod_h2: "Bộ Custom MCP, Agent CLI & 3D Web",
       sec_prod_desc:
@@ -447,7 +447,7 @@ VERIFIED OPEN-SOURCE & PRODUCTION HIGHLIGHTS:
 - Authorized Zapier Silver Solution Partner (Khoa Phan Engineering — khoaphan.dev): Custom Zapier CLI/TypeScript Apps, OAuth2/HMAC Webhook Bridges & MCP/AI Security Gateways ($500+ Fixed-Scope, 100% Written Async, Zero Live Calls).
 - 51+ Merged External OSS PRs across taskade/mcp#179, taskade/integrations#68, SakanaAI/ShinkaEvolve#249 (AST candidate evaluation guard merged by Co-Founder @RobertTLange), hybroai/hybro#315..#326 + hybroai/a2a-adapter#113 & #115 (6/6 merged in HybroAI by Founder @kevinlu310), Softeria/ms-365-mcp-server#878 & #868, datalayer/fasta2a#69..#72 (merged by Founder @echarles), ai-boost/awesome-a2a#310..#341 (716+ stars), openaudr/audr#118, SendDock/senddock-python#1, getrunbase/runbase#145, Lelu-ai/lelu#185 & #160, decover-tech/kosha#611, Miracle656/veil#1350, wraith-protocol/contracts#285, wraith-protocol/www#231, zkpayroll/zk-payroll-dashboard#977, Externalize-Labs/externalize#39, anza-xyz/cargo-build-sbf#116, solana-foundation/program-examples#760, Altacon-Labs/RevMarket#42,#56,#57, sorotrail/SoroBeacon#680, tldr-pages/tldr#24925 (64k+ stars), Wayfare-labs/wayfare#860, ritik4ever/stellar-stream#1436, Farm-credit/stellar-app-os#1797..1799, ritik4ever/stellar-goal-vault#1377..1379, and MMM-pay/payflow-docs#107.
 - Boundary-test credit on BasedHardware/omi#23591 (8k+ stars — JPY multi-currency Stripe plan changes).
-- Author of argonmesh-gate==1.3.2 (PyPI + GitHub Marketplace SARIF Action + 5-line pre-commit), argonmesh-mcp-guard==1.0.0 (mcp-tool-guard on PyPI, featured in awesome-a2a 716+ stars, 0 runtime deps, NIST FIPS 205 SLH-DSA-SHA2-128f PQC JWS, RFC 8785 JCS/Ed25519 JWKS verifier), a2a-iq-mcp v2.2.0, empirical study across 505 public MCP & A2A endpoints (https://dev.to/khoap1220hue/why-560-of-505-public-mcp-a2a-endpoints-land-in-advisory-an-empirical-supply-chain-cwe-347-mfm), 12 Official Anthropic MCP Registry servers, and 6 MIT-licensed repositories.
+- Author of argonmesh-gate==1.5.0 (PyPI + GitHub Marketplace SARIF Action + 5-line pre-commit), argonmesh-proxy v1.2.0 (GHCR), a2a-live-node v1.10.0 (x402-conformance 10/10 Maintainer-Verified #294), argonmesh-mcp-guard==1.0.0 (mcp-tool-guard on PyPI, featured in awesome-a2a 716+ stars, 0 runtime deps, NIST FIPS 205 SLH-DSA-SHA2-128f PQC JWS, RFC 8785 JCS/Ed25519 JWKS verifier), a2a-iq-mcp v2.2.0, empirical study across 505 public MCP & A2A endpoints (https://dev.to/khoap1220hue/why-560-of-505-public-mcp-a2a-endpoints-land-in-advisory-an-empirical-supply-chain-cwe-347-mfm), 12 Official Anthropic MCP Registry servers, and 6 MIT-licensed repositories.
 - Architect of stateful Agent-Native Python CLIs (--json + Undo/Redo) and interactive 60-FPS WebGL 3D browser applications (https://khoaphan.dev/arcade/).
 - Former Head of R&D — APECGLOBAL Economic Group (2020 – 2023 • Ho Chi Minh City, Vietnam).
 - Independent CS Research: Self-Directed Engineering: Distributed Systems, Cryptography & Systems Programming (51+ Merged External OSS PRs)
@@ -470,7 +470,7 @@ VERIFIED OPEN-SOURCE & PRODUCTION HIGHLIGHTS:
     { group: "A2A Protocol Wiki", title: "Signing agent-card.json: Ed25519 JWKS, RFC 8785 JCS & S4-REJECT-005", viTitle: "Ký số agent-card.json: Ed25519 JWKS, RFC 8785 JCS & Chốt S4-REJECT-005", kw: "agent-card.json jws ed25519 eddsa jwks rfc 8785 jcs S4-REJECT-005 dual case smuggling", sub: "CH 03 • CRYPTO", url: "a2a-wiki/agent-card-jws-rfc8785/" },
     { group: "A2A Protocol Wiki", title: "x402 HTTP 402 & AP2 Agent Payments: Base USDC EIP-3009 & sBTC", viTitle: "Thanh toán Agent x402 HTTP 402 & AP2: Base USDC EIP-3009 & Stacks sBTC", kw: "x402 http 402 ap2 base usdc eip-3009 eip155:8453 stacks sbtc CartMandate minor unit", sub: "CH 04 • X402", url: "a2a-wiki/x402-ap2-agent-payments/" },
     { group: "A2A Protocol Wiki", title: "11 A2A SDK CVEs, 5-Layer Tool Poisoning, SSRF & Agent IQ Rubric", viTitle: "11 CVE SDK A2A, Đầu độc 5 Tầng MCP, SSRF Webhook & Thang Agent IQ", kw: "a2a cve security CVE-2026-90790 CVE-2026-118128 mcp tool poisoning rug pull ssrf agent iq", sub: "CH 05 • SEC", url: "a2a-wiki/security-cves-and-iq-benchmark/" },
-    { group: "Articles", title: "Why 56.0% of 505 Public MCP & A2A Endpoints Land in Advisory (CWE-347 Study)", viTitle: "Vì sao 56.0% trên 505 Endpoint MCP & A2A Công khai Rơi vào Advisory (Nghiên cứu CWE-347)", kw: "dev.to research 505 mcp a2a advisory rubric v2.0.0 cwe-347 argonmesh-gate 1.3.2", sub: "DEV.TO • 505", url: "https://dev.to/khoap1220hue/why-560-of-505-public-mcp-a2a-endpoints-land-in-advisory-an-empirical-supply-chain-cwe-347-mfm", ext: true },
+    { group: "Articles", title: "Why 56.0% of 505 Public MCP & A2A Endpoints Land in Advisory (CWE-347 Study)", viTitle: "Vì sao 56.0% trên 505 Endpoint MCP & A2A Công khai Rơi vào Advisory (Nghiên cứu CWE-347)", kw: "dev.to research 505 mcp a2a advisory rubric v2.0.0 cwe-347 argonmesh-gate 1.5.0", sub: "DEV.TO • 505", url: "https://dev.to/khoap1220hue/why-560-of-505-public-mcp-a2a-endpoints-land-in-advisory-an-empirical-supply-chain-cwe-347-mfm", ext: true },
     { group: "Articles", title: "Idempotency Key Scoping for Production MCP Servers (4-Tuple + WAL)", viTitle: "Phạm vi Khóa Bất biến cho Production MCP Server (4-Tuple + WAL)", kw: "bài viết mcp idempotency key scoping sha256 409 postgres sqlite wal ttl", sub: "9 MIN • MCP", url: "writing/mcp-idempotency-key-scoping/" },
     { group: "Articles", title: "Zero-Zombie MCP Servers & Sub-210ms TCP Recovery", viTitle: "Zero-Zombie MCP Servers & Tự phục hồi TCP RST dưới 210ms", kw: "bài viết mcp windows job object socket tiến trình", sub: "10 MIN • MCP", url: "writing/zero-zombie-mcp-servers/" },
     { group: "Articles", title: "Stopping 20x Concurrent Payment Webhook Storms with WAL Locks", viTitle: "Chặn Bão 20x Webhook Thanh toán Đồng thời bằng Khóa In-Flight & WAL", kw: "bài viết thanh toán fintech webhook idempotency wal", sub: "9 MIN • FINTECH", url: "writing/idempotent-webhook-wal/" },
@@ -504,7 +504,7 @@ VERIFIED OPEN-SOURCE & PRODUCTION HIGHLIGHTS:
     { group: "Merged Upstream PRs", title: "stellar-stream #1436, stellar-app-os & Wayfare #860 (9× Merged)", viTitle: "stellar-stream #1436, stellar-app-os & Wayfare #860 (9 PR Đã Merge)", kw: "merged bằng chứng a11y typescript runbook", sub: "9× MERGED", url: "https://github.com/ritik4ever/stellar-stream/pull/1436", ext: true },
     { group: "Merged Upstream PRs", title: "wraith-protocol/contracts #285 (Rust Nervos CKB Fuzz Corpus)", viTitle: "wraith-protocol/contracts #285 (Kiểm thử mờ đối kháng Nervos CKB — Đã Merge)", kw: "merged bằng chứng rust ckb fuzzing contracts", sub: "MERGED", url: "https://github.com/wraith-protocol/contracts/pull/285", ext: true },
     { group: "Merged Upstream PRs", title: "taskade/mcp #179 (OpenAPI Nullable Zod Codegen — 111/111 Tests)", viTitle: "taskade/mcp #179 (Bảo toàn kiểu nullable OpenAPI-to-Zod — Đã Merge)", kw: "merged bằng chứng taskade mcp openapi zod nullable", sub: "MERGED", url: "https://github.com/taskade/mcp/pull/179", ext: true },
-    { group: "MIT Repositories", title: "argonmesh-gate v1.3.2 (PyPI + pre-commit + GitHub Marketplace SARIF Action)", viTitle: "argonmesh-gate v1.3.2 (PyPI + pre-commit + GitHub Marketplace SARIF Action)", kw: "mit argonmesh gate pypi pre-commit sarif pqc slh-dsa ed25519 1.3.2", sub: "MIT • v1.3.2", url: "https://github.com/argonmesh/argonmesh-gate", ext: true },
+    { group: "MIT Repositories", title: "argonmesh-gate v1.5.0 (PyPI + pre-commit + GitHub Marketplace SARIF Action)", viTitle: "argonmesh-gate v1.5.0 (PyPI + pre-commit + GitHub Marketplace SARIF Action)", kw: "mit argonmesh gate pypi pre-commit sarif pqc slh-dsa ed25519 1.5.0 quote-lock x402", sub: "MIT • v1.5.0", url: "https://github.com/argonmesh/argonmesh-gate", ext: true },
     { group: "MIT Repositories", title: "mcp-tool-guard v1.0.0 (PyPI: argonmesh-mcp-guard • FIPS 205 SLH-DSA • awesome-a2a 716+ ⭐)", viTitle: "mcp-tool-guard v1.0.0 (PyPI: argonmesh-mcp-guard • FIPS 205 SLH-DSA • awesome-a2a 716+ ⭐)", kw: "mit mcp tool guard pqc slh-dsa sha256 sarif security python pypi", sub: "MIT • v1.0.0", url: "https://github.com/khoap1220-hue/mcp-tool-guard", ext: true },
     { group: "MIT Repositories", title: "soroban-xdr-proof-kit (Rust / Wasm XDR + SHA-256)", viTitle: "soroban-xdr-proof-kit (Rust / Wasm XDR + SHA-256)", kw: "mit thư viện mật mã rust wasm", sub: "MIT • GPG", url: "https://github.com/khoap1220-hue/soroban-xdr-proof-kit", ext: true },
     { group: "MIT Repositories", title: "go-preflight-sql-guard (Go SQLite WAL & Circuit Breaker)", viTitle: "go-preflight-sql-guard (Go SQLite WAL & Ngắt mạch)", kw: "mit thư viện cơ sở dữ liệu golang sql", sub: "MIT • GPG", url: "https://github.com/khoap1220-hue/go-preflight-sql-guard", ext: true },
