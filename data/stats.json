@@ -1,8 +1,57 @@
 {
-  "generated_at": "2026-12-10T15:26:24Z",
+  "generated_at": "2026-12-20T17:17:31Z",
   "user": "khoap1220-hue",
-  "merged_count": 52,
+  "merged_count": 59,
   "merged_prs": [
+    {
+      "repo": "LLMSecurity/awesome-agent-skills-security",
+      "number": 150,
+      "title": "Add ArgonMesh Gate, Proxy, and Security Index to Tools & Frameworks and Benchmarks & Datasets",
+      "merged_at": "2026-12-20T14:24:28Z",
+      "url": "https://github.com/LLMSecurity/awesome-agent-skills-security/pull/150"
+    },
+    {
+      "repo": "unitaryfoundation/mitiq",
+      "number": 3214,
+      "title": "Generate LRE monomial basis exponents in O(comb(L + d, d)) time",
+      "merged_at": "2026-12-20T02:29:53Z",
+      "url": "https://github.com/unitaryfoundation/mitiq/pull/3214"
+    },
+    {
+      "repo": "abubakarsiddik31/claude-skills-collection",
+      "number": 92,
+      "title": "Add mcp-tool-guard skill to Security & Testing",
+      "merged_at": "2026-12-16T16:12:26Z",
+      "url": "https://github.com/abubakarsiddik31/claude-skills-collection/pull/92"
+    },
+    {
+      "repo": "hybroai/a2a-adapter",
+      "number": 117,
+      "title": "feat(server): support detached JWS signatures on AgentCard",
+      "merged_at": "2026-12-12T03:59:22Z",
+      "url": "https://github.com/hybroai/a2a-adapter/pull/117"
+    },
+    {
+      "repo": "Jenqyang/Awesome-AI-Agents",
+      "number": 960,
+      "title": "Add mcp-tool-guard to Applications / Tools",
+      "merged_at": "2026-12-11T05:06:51Z",
+      "url": "https://github.com/Jenqyang/Awesome-AI-Agents/pull/960"
+    },
+    {
+      "repo": "Gloriaameng/Awesome-Agent-Harness",
+      "number": 62,
+      "title": "Add agent-human-trainer to capability modules",
+      "merged_at": "2026-12-10T19:11:07Z",
+      "url": "https://github.com/Gloriaameng/Awesome-Agent-Harness/pull/62"
+    },
+    {
+      "repo": "Lelu-ai/lelu",
+      "number": 331,
+      "title": "docs: add reference architectures for IdP, workload identity, and policy engines (#254)",
+      "merged_at": "2026-12-10T19:07:26Z",
+      "url": "https://github.com/Lelu-ai/lelu/pull/331"
+    },
     {
       "repo": "ai-boost/awesome-a2a",
       "number": 341,
@@ -381,10 +430,10 @@
     }
   },
   "contributions": {
-    "total": 13038,
-    "active_days": 56,
-    "start": "2025-12-07",
-    "end": "2026-12-10",
+    "total": 20691,
+    "active_days": 66,
+    "start": "2025-12-21",
+    "end": "2026-12-20",
     "source": "github-public-calendar",
     "days": {
       "2026-02-23": 3,
@@ -429,7 +478,7 @@
       "2026-11-24": 95,
       "2026-11-25": 36,
       "2026-11-26": 85,
-      "2026-11-27": 95,
+      "2026-11-27": 90,
       "2026-11-28": 94,
       "2026-11-29": 109,
       "2026-11-30": 77,
@@ -439,10 +488,20 @@
       "2026-12-04": 584,
       "2026-12-05": 725,
       "2026-12-06": 955,
-      "2026-12-07": 870,
+      "2026-12-07": 871,
       "2026-12-08": 856,
-      "2026-12-09": 650,
-      "2026-12-10": 115
+      "2026-12-09": 651,
+      "2026-12-10": 120,
+      "2026-12-11": 654,
+      "2026-12-12": 566,
+      "2026-12-13": 517,
+      "2026-12-14": 529,
+      "2026-12-15": 638,
+      "2026-12-16": 643,
+      "2026-12-17": 882,
+      "2026-12-18": 1097,
+      "2026-12-19": 1025,
+      "2026-12-20": 1100
     }
   }
 }

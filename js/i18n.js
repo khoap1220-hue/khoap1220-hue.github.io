@@ -280,7 +280,7 @@
       btn_open_gh: "GitHub ↗",
       toast_copied: "Copied to clipboard",
       links_title: "Khoa Phan — All Platforms & Proof",
-      links_sub: "Polyglot Systems, Web3 & Custom MCP Architect • 51+ Merged PRs & 6 MIT GuardKits",
+      links_sub: "Polyglot Systems, Web3 & Custom MCP Architect • 59+ Merged External OSS PRs & 6 MIT GuardKits",
       brand_kicker: "PRESS & VISUAL IDENTITY SYSTEM",
       brand_h1: "Official Brand Kit & Multi-Platform Banners",
       brand_desc:
@@ -515,7 +515,7 @@ VERIFIED OPEN-SOURCE & PRODUCTION HIGHLIGHTS:
     { group: "Pages", title: "Privacy & Terms — Zero-Tracking Static & First-Party APIs", viTitle: "Quyền riêng tư (/privacy) — Lưu trữ Tĩnh & API Chính chủ", kw: "quyền riêng tư điều khoản privacy terms", sub: "/privacy/", url: "privacy/" }
   ];
 
-  // Fallback snapshot of the public GitHub contribution calendar (data/stats.json is fresher) for @khoap1220-hue (queried 2026-12-09: 12,823 total across 55 active days)
+  // Fallback snapshot of the public GitHub contribution calendar (data/stats.json is fresher) for @khoap1220-hue (queried 2026-12-20: 12,823 total across 55 active days)
   const REAL_GH_CONTRIBUTIONS = {
     "2026-02-23": 3, "2026-04-02": 2, "2026-06-15": 1, "2026-10-12": 6,
     "2026-10-13": 2, "2026-10-14": 48, "2026-10-15": 1, "2026-10-16": 287,
@@ -527,10 +527,13 @@ VERIFIED OPEN-SOURCE & PRODUCTION HIGHLIGHTS:
     "2026-11-13": 3, "2026-11-14": 54, "2026-11-15": 176, "2026-11-16": 80,
     "2026-11-17": 81, "2026-11-18": 75, "2026-11-19": 292, "2026-11-20": 1013,
     "2026-11-21": 1893, "2026-11-22": 1557, "2026-11-23": 130, "2026-11-24": 95,
-    "2026-11-25": 36, "2026-11-26": 86, "2026-11-27": 95, "2026-11-28": 94,
+    "2026-11-25": 36, "2026-11-26": 85, "2026-11-27": 90, "2026-11-28": 94,
     "2026-11-29": 109, "2026-11-30": 77, "2026-12-01": 74, "2026-12-02": 69,
     "2026-12-03": 64, "2026-12-04": 584, "2026-12-05": 725, "2026-12-06": 955,
-    "2026-12-07": 870, "2026-12-08": 856, "2026-12-09": 549
+    "2026-12-07": 871, "2026-12-08": 856, "2026-12-09": 651, "2026-12-10": 120,
+    "2026-12-11": 654, "2026-12-12": 566, "2026-12-13": 517, "2026-12-14": 529,
+    "2026-12-15": 638, "2026-12-16": 643, "2026-12-17": 882, "2026-12-18": 1097,
+    "2026-12-19": 1025, "2026-12-20": 1100
   };
 
   let currentLang = localStorage.getItem("kp_lang") || "en";
