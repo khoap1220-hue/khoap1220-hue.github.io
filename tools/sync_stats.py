@@ -214,6 +214,7 @@ def rewrite_baked_values(prev: dict, stats: dict) -> list[str]:
 
 def main() -> int:
     prev = dict(BOOTSTRAP)
+    prev_merged_prs: list[dict] = []
     if STATS_PATH.exists():
         old = json.loads(STATS_PATH.read_text(encoding="utf-8"))
         prev = {
@@ -221,6 +222,7 @@ def main() -> int:
             "contributions_total": old["contributions"]["total"],
             "active_days": old["contributions"]["active_days"],
         }
+        prev_merged_prs = old.get("merged_prs") or []
 
     merged = fetch_merged_prs()
     stats = {
@@ -232,9 +234,34 @@ def main() -> int:
         "contributions": fetch_contributions(),
     }
     if stats["merged_count"] < prev["merged_count"]:
-        # Merged PRs never un-merge; a drop means a transient API/search gap.
-        print(f"refusing to lower merged count {prev['merged_count']} -> {stats['merged_count']}", file=sys.stderr)
-        return 1
+        # Allow a drop only when every missing PR explicitly returns HTTP 404
+        # (upstream repo deleted or made private). Refuse transient API/search gaps.
+        live_refs = {f"{p['repo']}#{p['number']}" for p in merged}
+        dropped_refs = [f"{p['repo']}#{p['number']}" for p in prev_merged_prs if f"{p['repo']}#{p['number']}" not in live_refs]
+        unexplained: list[str] = []
+        if not dropped_refs:
+            unexplained.append("no previous merged_prs list to verify")
+        for ref in dropped_refs:
+            repo, num = ref.split("#", 1)
+            try:
+                _api(f"/repos/{repo}/pulls/{num}")
+                unexplained.append(f"{ref} still exists")
+            except urllib.error.HTTPError as exc:
+                if exc.code != 404:
+                    unexplained.append(f"{ref} HTTP {exc.code}")
+            except Exception as exc:
+                unexplained.append(f"{ref} {exc}")
+        if unexplained:
+            print(
+                f"refusing to lower merged count {prev['merged_count']} -> {stats['merged_count']} "
+                f"({', '.join(unexplained)})",
+                file=sys.stderr,
+            )
+            return 1
+        print(
+            f"reconciled merged count drop {prev['merged_count']} -> {stats['merged_count']} "
+            f"(HTTP 404 removed: {', '.join(dropped_refs)})"
+        )
 
     changed = rewrite_baked_values(prev, stats)
     STATS_PATH.parent.mkdir(parents=True, exist_ok=True)
