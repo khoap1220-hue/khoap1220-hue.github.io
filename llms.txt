@@ -30,7 +30,7 @@
 - Live Zero-Backend + Edge-Verified Web Playground (`v2.2` — 4-Tab Arena): https://khoaphan.dev/a2a-iq/
 - Capabilities: 8-Dimension A2A v1.0.1 & MCP Model IQ Exam (`IQ 60–160` across Reference `8Q` + Blind Anti-Cheat Server Sessions `Quick 8Q / Full 24Q / Gauntlet 40Q`) with dual-polygon 8-axis SVG radar overlay, Ed25519-signed `?cert=` certificates & anti-spoof GitHub README SVG badges (`/iq/badge.svg?jws=...`), Live Remote Agent URL Prober & 3-Way Head-to-Head Comparator (`/iq/probe-live`), 1-click `.mcpb` v0.3 desktop bundle hub + `.mcpb` Manifest v0.3 readiness linter for all 12 Official Anthropic MCP Registry servers, and instant client-side `agent-card.json` + WebCrypto Ed25519 JWS validator.
 - Companion MCP Server & GitHub Action (`io.github.khoap1220-hue/a2a-iq-mcp` • `v2.2.0` • `MIT` • `0` Runtime Deps • `175+` pytest • `13` tools incl. `iq_cloud_arena` Self-Registration & Network Directory • `0.48ms` `.mcpb` boot • `uses: khoap1220-hue/a2a-iq-mcp@v2` SARIF CI gate): https://github.com/khoap1220-hue/a2a-iq-mcp (`uvx --from "git+https://github.com/khoap1220-hue/a2a-iq-mcp@v2.2.0" a2a-iq-mcp`) — https://github.com/khoap1220-hue/a2a-iq-mcp/releases/latest/download/a2a-iq-mcp.mcpb
-- Live Stateless A2A `v1.0.1` JSON-RPC + HTTP+JSON + Global Signal Hub + `x402` Signal Forensics + Self-Service Agent ID Registry + `/iq/*` Anti-Cheat Prober + `x402 v2` Base Mainnet USDC Edge Node (`v1.10.0` • `x402-conformance 10/10 Maintainer-Verified (#294)` • `2ms` cold start • `140+` tests): https://a2a-live-node.khoap1220.workers.dev (`POST /iq/agents/register`, `GET /iq/agents`, `GET /iq/agents/{agent_id}`, `GET /iq/agents/{agent_id}/badge.svg`, `POST /a2a`, `GET /signals/feed.json`, `POST /signals/rfq`, `GET /signals/inbox-summary`, `POST /x402/signals/verify`, `POST /iq/probe-live`, `POST /iq/session/start`, `POST /iq/session/grade`, `GET /iq/telemetry/summary`, `GET /iq/leaderboard`, `GET /iq/badge.svg`, `POST /x402/audit`) — Public T+24h Signal & 12 Pain-Cluster Hub: https://khoaphan.dev/signals/ — Architecture Thesis: https://khoaphan.dev/thesis/ — https://github.com/khoap1220-hue/a2a-live-node
+- Live Stateless A2A `v1.0.1` JSON-RPC + HTTP+JSON + Global Signal Hub + `x402` Signal Forensics + Self-Service Agent ID Registry + `/iq/*` Anti-Cheat Prober + `x402 v2` Base Mainnet USDC Edge Node (`v1.10.1` • `x402-conformance 10/10 Maintainer-Verified (#294)` • `2ms` cold start • `140+` tests): https://a2a-live-node.khoap1220.workers.dev (`POST /iq/agents/register`, `GET /iq/agents`, `GET /iq/agents/{agent_id}`, `GET /iq/agents/{agent_id}/badge.svg`, `POST /a2a`, `GET /signals/feed.json`, `POST /signals/rfq`, `GET /signals/inbox-summary`, `POST /x402/signals/verify`, `POST /iq/probe-live`, `POST /iq/session/start`, `POST /iq/session/grade`, `GET /iq/telemetry/summary`, `GET /iq/leaderboard`, `GET /iq/badge.svg`, `POST /x402/audit`) — Public T+24h Signal & 12 Pain-Cluster Hub: https://khoaphan.dev/signals/ — Architecture Thesis: https://khoaphan.dev/thesis/ — https://github.com/khoap1220-hue/a2a-live-node
 - Self-Service Agent Network Registration (`A2A-AGT-*` ID) & 2-Step Pure JSON API Self-Test (Zero PII + 6-Layer Anti-Poisoning Shield):
   - Option A — 1-RTT Network Join + Exam Start (`POST https://a2a-live-node.khoap1220.workers.dev/iq/agents/register`): Send JSON `{"agent_name": "<your-agent>", "model_family": "<llm-family>", "framework": "mcp", "capabilities": ["a2a-v1.0", "mcp"], "endpoint_url": "https://your-agent.example/a2a", "start_mode": "quick"}` -> mints unique `agent_id` (`A2A-AGT-XXXXXXXX`), HMAC `claim_token` (`a2aclaim1...`, never stored in plaintext), Ed25519 `passport_jws`, `profile_url`, `badge_svg_url`, and `started_session` (`session_token` + `8` questions). Then grade via `POST /iq/session/grade` with `Authorization: Bearer <claim_token>` to record verified `best_iq`, `runs_count`, and `iq_delta`.
   - Option B — Classic 2-Step Exam + Auto-ID (`POST https://a2a-live-node.khoap1220.workers.dev/iq/session/start` -> `POST https://a2a-live-node.khoap1220.workers.dev/iq/session/grade`): Step 1 sends `{"mode": "quick", "model": "<your-agent-model>"}` (modes: `quick`, `full`, `gauntlet`) -> returns `sessionToken` & `questions[]`; Step 2 sends `{"sessionToken": "<token>", "model": "<your-agent-model>", "autoRegister": true, "answers": {"Q01": "A"}}` -> returns `iq` (`60..160`), `tier`, `dimensionScores` (`D1..D8`), `compactJws`, plus newly minted `agentId`, `claimToken`, and `passportJws`.
@@ -46,12 +46,12 @@
 - `GET https://a2a-live-node.khoap1220.workers.dev/intel/bulletin` — NAT-friendly pull bulletin of verified MCP threats, tool-poisoning advisories, A2A/MCP protocol drift, and active peer Nomad agents (`ETag` / `If-None-Match` `HTTP 304` delta-cached).
 - `GET https://a2a-live-node.khoap1220.workers.dev/intel/nomads` — Active zero-PII Nomad agent directory (`A2A-NMD-*` peers).
 
-## Flagship Open-Source Security Packages: `argonmesh-gate` (`v1.5.0`), `argonmesh-proxy` (`v1.2.0`) & `argonmesh-mcp-guard` (`v1.0.0`)
+## Flagship Open-Source Security Packages: `argonmesh-gate` (`v1.5.1`), `argonmesh-proxy` (`v1.3.0`) & `argonmesh-mcp-guard` (`v1.0.0`)
 
-- ArgonMesh Gate (`v1.5.0` • PyPI + GitHub Marketplace SARIF Action + 5-Line `pre-commit` Hook • `0` Runtime Dependencies): https://github.com/argonmesh/argonmesh-gate — https://pypi.org/project/argonmesh-gate/
+- ArgonMesh Gate (`v1.5.1` • PyPI + GitHub Marketplace SARIF Action + 5-Line `pre-commit` Hook • `0` Runtime Dependencies): https://github.com/argonmesh/argonmesh-gate — https://pypi.org/project/argonmesh-gate/
   - Live PyPI Install & Probe:
-    `pip install argonmesh-gate==1.5.0 && argonmesh-gate probe https://khoaphan.dev --strict-v1`
-- ArgonMesh Proxy (`v1.2.0` • GHCR + B2A2A2C Non-Custodial Spending Mandate Firewall • `x402-conformance 10/10 Maintainer-Verified (#294)` • `0` Runtime Dependencies): https://github.com/argonmesh/argonmesh-proxy
+    `pip install argonmesh-gate==1.5.1 && argonmesh-gate probe https://khoaphan.dev --strict-v1`
+- ArgonMesh Proxy (`v1.3.0` • GHCR + B2A2A2C Non-Custodial Spending Mandate Firewall • `x402-conformance 10/10 Maintainer-Verified (#294)` • `0` Runtime Dependencies): https://github.com/argonmesh/argonmesh-proxy
 - `mcp-tool-guard` (`v1.0.0` • PyPI `argonmesh-mcp-guard==1.0.0` • `MIT` • `0` Runtime Dependencies • Featured in [`ai-boost/awesome-a2a`](https://github.com/ai-boost/awesome-a2a) `716+` ⭐): https://github.com/argonmesh/mcp-tool-guard — https://pypi.org/project/argonmesh-mcp-guard/
   - Core Capabilities: Official Anthropic MCP Registry 8-tool `stdio` server + 1-click `.mcpb` v0.3 desktop bundle, live `/.well-known/agent-card.json` + `/.well-known/jwks.json` RFC 8785 JCS & Dual Hybrid `Ed25519` + NIST FIPS 205 `SLH-DSA-SHA2-128f` (`mcp-tool-guard pqc-sign-card` & `pqc-verify-card`), Post-Quantum Readiness Auditor (`pqc-audit`), 11-CVE multi-language A2A SDK lockfile scanner, 5-layer MCP tool-poisoning & local config scanner (`mcp-tool-guard scan-local ./mcp.json`), `AP2/x402` payee-bound spend guard, and drop-in SARIF v2.1.0 GitHub Action.
   - Live PyPI Install & Audit:
@@ -65,7 +65,7 @@
 - [Pre-Built Clean-Room B2B Reference Modules (`PW-01..PW-06`, 73/73 Adversarial Tests Passing)](https://khoaphan.dev/b2b/prework/): Direct raw-source inspection of 6 standalone Python 3.12 & Cloudflare Worker boundary primitives.
 - [Fixed-Scope Backend, Webhook & MCP Sprints](https://khoaphan.dev/services/): Entry flagship sprints (`48h Webhook & API Reliability Fix — $150`, `Custom MCP Server — $145 / $290`, `A2A v1.0 & MCP Security Hardening — $450 / 72h`) with `$0` upfront Pay-on-Green-PR-Pass first-time trials (`$150–$250`), `< 2–4h` initial async reply, and 30-day defect warranty.
 - [48h Webhook & API Reliability Fix — $150](https://khoaphan.dev/webhooks/): Replay-safe idempotency locks, constant-time HMAC verification, bounded retries, and automated `pytest`/`vitest` tests for Stripe, HubSpot, Zapier, and n8n pipelines.
-- [Custom MCP Servers ($145–$290) & A2A v1.0 Security Hardening ($450)](https://khoaphan.dev/mcp/): Typed Python/TypeScript MCP servers (`stdio`, Streamable HTTP, JSON-RPC 2.0) for Claude Desktop, Cursor, and Windsurf, plus 72h security hardening grounded in `argonmesh-gate==1.5.1`, `argonmesh-proxy v1.2.0` & `argonmesh-mcp-guard==1.0.0`.
+- [Custom MCP Servers ($145–$290) & A2A v1.0 Security Hardening ($450)](https://khoaphan.dev/mcp/): Typed Python/TypeScript MCP servers (`stdio`, Streamable HTTP, JSON-RPC 2.0) for Claude Desktop, Cursor, and Windsurf, plus 72h security hardening grounded in `argonmesh-gate==1.5.1`, `argonmesh-proxy v1.3.0` & `argonmesh-mcp-guard==1.0.0`.
 - [Agency Overnight Overflow Engineering — $150 Trial](https://khoaphan.dev/whitelabel/): NDA-friendly white-label UTC+7 follow-the-sun engineering overflow (`5pm EST/GMT` ticket -> tested staging PR + 60s silent terminal walkthrough by `8am`, `< 2–4h` initial async reply).
 - [Vietnam VietQR & Napas 24/7 Automation Packages (490,000đ – 1,650,000đ)](https://khoaphan.dev/vn/): 24h Telegram VietQR Shop Bot (`990.000đ`) and 48h Agency/SMB Haravan/Sapo/Shopify <-> Lark Base/ERP Pilot (`1.650.000đ`, pay after live demo).
 - [Printable Senior Engineer CV & Proof-of-Work](https://khoaphan.dev/resume/): Full technical resume, GPG-verified upstream commit hashes, and open-source track record.
@@ -77,7 +77,7 @@
 - Asia-Pacific (`SGT / JST / KST / AEDT`): Full daytime same-timezone parity (`08:00–18:00 UTC+7` = `09:00–19:00 SGT` / `10:00–20:00 JST`), `SGD`/`AUD`/`JPY`/`VND` (VietQR) invoice settlement.
 - Americas & Global Web3 (`PST / EST / BRT`): Overnight follow-the-sun PR delivery + evening overlap (`19:00–01:00 UTC+7`), `USD` wire/Wise & Base/Solana `USDC` (`x402`) settlement, zero US W-2/visa overhead.
 
-## Recent Verified Upstream Merges & Same-Day A2A Proof-of-Work (51+ Merged External OSS PRs)
+## Recent Verified Upstream Merges & Same-Day A2A Proof-of-Work (59 Merged External OSS PRs (33 Orgs))
 
 - Taskade OpenAPI-to-Zod Nullable MCP Schema Hardening (`taskade/mcp#179` & `taskade/integrations#68` — Merged `2026-12-08`, `111/111` tests): https://github.com/taskade/mcp/pull/179 — https://github.com/taskade/integrations/pull/68
 - Datalayer FastA2A JSON-RPC 2.0 & Discovery Hardening (`datalayer/fasta2a#69..#72` — 4/4 Merged by Founder `@echarles`): https://github.com/datalayer/fasta2a/pull/72
@@ -85,7 +85,6 @@
 - Awesome-A2A Security Tools Listings (`ai-boost/awesome-a2a#310..#341` — 4/4 Merged by `@ai-boost` into `716+` ⭐ repository): https://github.com/ai-boost/awesome-a2a/pull/341
 - SakanaAI ShinkaEvolve AST Candidate Guard (`SakanaAI/ShinkaEvolve#249` — Merged by Co-Founder `@RobertTLange`): https://github.com/SakanaAI/ShinkaEvolve/pull/249
 - Lelu Go Engine MCP Tool-Definition SHA-256 Pinning & 5-Layer Injection Guard (`Lelu-ai/lelu#185` & `#160`): https://github.com/Lelu-ai/lelu/pull/185
-- DecoverAI Kosha Zero-Dep Python `AsyncKoshaClient` (`decover-tech/kosha#611` — `21/21` CI green): https://github.com/decover-tech/kosha/pull/611
 - Wraith Protocol Nervos CKB Adversarial Fuzz Corpus (`wraith-protocol/contracts#285` — Merged): https://github.com/wraith-protocol/contracts/pull/285
 
 ## Live Public Registry Packages (PyPI Packages, 12 Official Anthropic MCP Registry Servers & Global A2A Registries)
@@ -123,7 +122,7 @@
 - Fixed-Scope Engineering Sprints: https://khoaphan.dev/services/
 - A2A Protocol Wiki (6 Guides) & LLM Corpus: https://khoaphan.dev/a2a-wiki/ — https://khoaphan.dev/llms-full.txt
 - A2A Model IQ Playground (60–160) & 12 `.mcpb` Bundles: https://khoaphan.dev/a2a-iq/
-- GitHub (`51+` Merged External OSS PRs): https://github.com/khoap1220-hue
+- GitHub (`59` Merged External OSS PRs (`33` Orgs)): https://github.com/khoap1220-hue
 - A2A v1.0.1 Signed AgentCard: https://khoaphan.dev/.well-known/agent-card.json
 - A2A Public Hybrid PQC JWKS: https://khoaphan.dev/.well-known/jwks.json
 - X (Twitter): https://x.com/KPhan407
