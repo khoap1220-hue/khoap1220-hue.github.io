@@ -515,7 +515,7 @@ VERIFIED OPEN-SOURCE & PRODUCTION HIGHLIGHTS:
     { group: "Pages", title: "Privacy & Terms — Zero-Tracking Static & First-Party APIs", viTitle: "Quyền riêng tư (/privacy) — Lưu trữ Tĩnh & API Chính chủ", kw: "quyền riêng tư điều khoản privacy terms", sub: "/privacy/", url: "privacy/" }
   ];
 
-  // Fallback snapshot of the public GitHub contribution calendar (data/stats.json is fresher) for @khoap1220-hue (queried 2026-12-24: 12,823 total across 55 active days)
+  // Fallback snapshot of the public GitHub contribution calendar (data/stats.json is fresher) for @khoap1220-hue (queried 2026-12-25: 12,823 total across 55 active days)
   const REAL_GH_CONTRIBUTIONS = {
     "2026-02-23": 3, "2026-04-02": 2, "2026-06-15": 1, "2026-10-12": 6,
     "2026-10-13": 2, "2026-10-14": 48, "2026-10-15": 1, "2026-10-16": 287,
@@ -534,7 +534,7 @@ VERIFIED OPEN-SOURCE & PRODUCTION HIGHLIGHTS:
     "2026-12-11": 654, "2026-12-12": 566, "2026-12-13": 517, "2026-12-14": 529,
     "2026-12-15": 638, "2026-12-16": 643, "2026-12-17": 882, "2026-12-18": 1097,
     "2026-12-19": 1025, "2026-12-20": 1100, "2026-12-21": 952, "2026-12-22": 1085,
-    "2026-12-23": 882, "2026-12-24": 304
+    "2026-12-23": 882, "2026-12-24": 484, "2026-12-25": 152
   };
 
   let currentLang = localStorage.getItem("kp_lang") || "en";
