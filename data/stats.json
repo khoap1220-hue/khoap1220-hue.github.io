@@ -1,8 +1,15 @@
 {
-  "generated_at": "2026-12-27T07:19:33Z",
+  "generated_at": "2026-12-28T08:14:48Z",
   "user": "khoap1220-hue",
-  "merged_count": 59,
+  "merged_count": 60,
   "merged_prs": [
+    {
+      "repo": "datalayer/agent-runtimes",
+      "number": 186,
+      "title": "fix(routes): honor AGENT_RUNTIMES_MODEL in dynamic agent creation",
+      "merged_at": "2026-12-27T15:24:12Z",
+      "url": "https://github.com/datalayer/agent-runtimes/pull/186"
+    },
     {
       "repo": "datalayer/fasta2a",
       "number": 76,
@@ -430,10 +437,10 @@
     }
   },
   "contributions": {
-    "total": 24363,
-    "active_days": 73,
+    "total": 24429,
+    "active_days": 74,
     "start": "2025-12-28",
-    "end": "2026-12-27",
+    "end": "2026-12-28",
     "source": "github-public-calendar",
     "days": {
       "2026-02-23": 3,
@@ -508,7 +515,8 @@
       "2026-12-24": 484,
       "2026-12-25": 193,
       "2026-12-26": 73,
-      "2026-12-27": 32
+      "2026-12-27": 68,
+      "2026-12-28": 30
     }
   }
 }
